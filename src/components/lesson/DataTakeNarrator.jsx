@@ -37,7 +37,7 @@ export default function DataTakeNarrator({take,active=true,skipping=[],stemOnly=
  const reading=Boolean(take&&active&&enabled);
  function replay(){const a=audio.current;if(!a)return;a.currentTime=0;a.play().catch(()=>setStatus("blocked"));}
  return <>
- {reading&&<audio data-suku-voice src={take.url} preload="auto" ref={audio}/>}
+ {reading&&<audio data-suku-voice src={stemOnly?take.url+"#t=0,"+take.windows[0][0]:take.url} preload="auto" ref={audio}/>}
  {children({talking:reading&&status==="playing"?option:null,groupCue:!reading||status==="ended"||status==="blocked"?"ready":undefined})}
  {reading&&["ended","blocked"].includes(status)&&<button type="button" className={WANG_BUTTON} onClick={replay}>{status==="blocked"?"Dengar suara Suku":replayLabel}</button>}
  </>;

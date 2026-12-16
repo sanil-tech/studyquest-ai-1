@@ -4,7 +4,7 @@ export const guidedVersion="bucu-rotasi-v1";
 // Coordinates share ShapeMark's 74 × 74 viewBox and triangle path.
 export const triangleVertices=[[36,11],[10,63],[62,63]];
 export const triangleZones=[
- ...triangleVertices.map(([x,y],i)=>({id:"p"+i,x,y,choice:["Bucu atas","Bucu kiri bawah","Bucu kanan bawah"][i],label:["Titik di atas","Titik di kiri bawah","Titik di kanan bawah"][i]})),
+ ...triangleVertices.map(([x,y],i)=>({id:"p"+i,x,y,choice:["Bucu atas","Bucu kiri bawah","Bucu kanan bawah"][i],label:["Tempat di atas","Tempat di kiri bawah","Tempat di kanan bawah"][i]})),
  {id:"s0",x:23,y:37,label:"Tempat di kiri"},
  {id:"s1",x:49,y:37,label:"Tempat di kanan"},
  {id:"s2",x:36,y:63,label:"Tempat di bawah"},

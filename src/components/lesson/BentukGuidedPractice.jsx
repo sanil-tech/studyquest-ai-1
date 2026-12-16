@@ -30,6 +30,7 @@ export default function BentukGuidedPractice({task,taskIndex,onFinish,onAttempt,
     clip?<><WangNarration key={clip+":"+replay} slot={key+"-pilot"} clipUrl={clip} playbackRate={.88}/>
       {voice&&<button type="button" className={WANG_BUTTON} onClick={()=>bump(x=>x+1)}>Dengar {hint?"petunjuk":"arahan"} semula</button>}</>:null)}
   <BentukDiagram spec={task.visual} touch={{picked:done&&!state.done?task.tapOrder:state.picked,onPick:choose,done:complete}}/>
+  {!complete&&(state.picked.length>0||hint)&&<button type="button" className={WANG_BUTTON} onClick={()=>{const fresh=emptyBentukTask();ref.current=fresh;set(fresh);bump(v=>v+1);}}>Ulang kad ini</button>}
   {complete&&<p>Dua sisi bertemu pada setiap bucu.</p>}
  </div>;
 }
