@@ -6,7 +6,7 @@ import "./spokenChoiceButtons.css";
 
 const initial={step:0,status:"loading"};
 
-export default function SpokenChoiceButtons({plan,choices,label,selected,locked,active,onChoose,onRestart,groupCue,rate=.9,onCue,retainAudioOnAction=false,continuousTake}){
+export default function SpokenChoiceButtons({plan,choices,label,replayLabel="Dengar soalan dan pilihan semula",selected,locked,active,onChoose,onRestart,groupCue,rate=.9,onCue,retainAudioOnAction=false,continuousTake}){
  const {enabled}=useContext(WangVoice);
  const [now,setNow]=useState(initial),[replay,setReplay]=useState(0);
  const [clock,setClock]=useState(0);
@@ -38,6 +38,6 @@ export default function SpokenChoiceButtons({plan,choices,label,selected,locked,
     }}>{choice}</button>)}
   </div>
   {hasAudio&&enabled&&!locked&&(!active||now.status==="ended")&&
-   <button type="button" className={WANG_BUTTON} onClick={replayChoices}>Dengar soalan dan pilihan semula</button>}
+   <button type="button" className={WANG_BUTTON} onClick={replayChoices}>{replayLabel}</button>}
  </>;
 }
