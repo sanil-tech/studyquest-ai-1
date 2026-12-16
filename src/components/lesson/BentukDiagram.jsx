@@ -1,5 +1,6 @@
 import React,{useState} from "react";
 import ShapeMark from "./BentukShapeMark";
+import BentukTriangleTouch from "./BentukTriangleTouch";
 import storyMedia from "@/data/kssr/bentukStoryMedia.json";
 import { bentukStoryPattern } from "@/data/kssr/bentukStoryPattern.mjs";
 const names={kubus:"Blok dengan muka-muka persegi",kuboid:"Blok memanjang",kon:"Model dengan tapak bulat dan hujung tirus",silinder:"Model dengan dua hujung bulat dan rata",sfera:"Model bulat seperti bola","piramid-persegi":"Model dengan tapak persegi dan puncak runcing",bulatan:"Kad bulat", "segi-tiga":"Kad tiga sisi","segi-empat-sama":"Kad empat sisi sama panjang","segi-empat-tepat":"Kad memanjang empat sisi",dadu:"Dadu",tin:"Tin",bola:"Bola","kotak-kasut":"Kotak kasut",kapur:"Kapur","topi-pesta":"Topi pesta",manik:"Manik","kotak-pensel":"Kotak pensel"};
@@ -37,7 +38,7 @@ function Composite({spec,placed,targetChoices,onPick}){
  }
  return <div className="mx-auto grid max-w-xs grid-cols-3 grid-rows-3 justify-items-center rounded-xl border border-slate-200 bg-slate-50 p-2" aria-label={"Pelan "+spec.name.replaceAll("-"," ")}>{points.map(({token,x,y},i)=><div key={i} className="grid place-items-center" style={{gridColumn:x+1,gridRow:y+1}}><ShapeMark token={token} label={descriptor(token)} tone={i} width={58}/></div>)}</div>;
 }
-export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],story=false,showRotation=false}){
+export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],story=false,showRotation=false,touch}){
  const [trace,setTrace]=useState(0),[showBase,setShowBase]=useState(false);
  if(!spec)return null;
  const reveal=spec.showResult!=="on-feedback"||reviewed||done;
@@ -46,9 +47,10 @@ export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],
  if(s==="shape-sequence")return <Sequence spec={spec} placed={placed}/>;
  if(s==="shape-pairs")return <div className={group}>{spec.pairs.map((pair,i)=><div key={i} className="flex items-center rounded-lg border bg-white p-1" aria-label={"Pasangan "+(i+1)}>{afterLabels(pair,reveal)}</div>)}</div>;
  if(s==="shape-zones"){
+  if(touch&&spec.form==="segi-tiga")return <BentukTriangleTouch {...touch}/>;
   const turns=spec.targets?.some(t=>t.startsWith("putar"));
   const underside=({kubus:"segi-empat-sama",kuboid:"segi-empat-tepat",kon:"bulatan",silinder:"bulatan","piramid-persegi":"segi-empat-sama"})[spec.form];
-  return <div className="space-y-2"><div className={group}><ShapeMark token={spec.form+(spec.targets?.length===1?"@"+spec.targets[0]:"")} label={descriptor(spec.form)} width={130}/>{showBase&&underside&&<div className="flex flex-col items-center rounded-lg bg-white p-2"><ShapeMark token={underside} label="Pandangan bawah model" width={72}/><small>Pandangan bawah</small></div>}</div>
+  return <div className="space-y-2"><div className={group}><ShapeMark token={spec.form+(spec.targets?.length===1?"@"+spec.targets[0]:"")} label={spec.markPremise?spec.accessibleBrief:descriptor(spec.form)} rotation={spec.rotation} width={130}/>{showBase&&underside&&<div className="flex flex-col items-center rounded-lg bg-white p-2"><ShapeMark token={underside} label="Pandangan bawah model" width={72}/><small>Pandangan bawah</small></div>}</div>
   {turns&&underside&&<button type="button" aria-pressed={showBase} onClick={()=>setShowBase(v=>!v)} className="rounded-lg border border-emerald-700 px-3 py-2 font-bold">{showBase?"Sembunyikan pandangan bawah":"Lihat dari bawah"}</button>}</div>;
  }
  if(s==="shape-trace")return <Trace {...spec} reveal={reveal&&(done||spec.stage!=="setup"||reviewed)}/>;

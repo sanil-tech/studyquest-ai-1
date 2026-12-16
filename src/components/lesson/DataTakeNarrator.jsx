@@ -3,7 +3,7 @@ import {WangVoice} from "@/components/wang/WangNarration";
 import {WANG_BUTTON} from "@/components/wang/wangButtons.mjs";
 import {dataTakeFrame} from "@/lib/dataGroupedTake.mjs";
 
-export default function DataTakeNarrator({take,active=true,skipping=[],replayLabel="Dengar arahan dan pilihan semula",children}){
+export default function DataTakeNarrator({take,active=true,skipping=[],stemOnly=false,replayLabel="Dengar arahan dan pilihan semula",children}){
  const {enabled}=useContext(WangVoice);
  const audio=useRef(null), skip=useRef(skipping);
  const [status,setStatus]=useState("loading"),[option,setOption]=useState(null);
@@ -16,6 +16,7 @@ export default function DataTakeNarrator({take,active=true,skipping=[],replayLab
   function stop(){cancelAnimationFrame(frame);frame=0;update(null);}
   function tick(){
    frame=0;if(a.paused||a.seeking||a.ended||a.readyState<3){stop();return;}
+   if(stemOnly&&a.currentTime>=take.windows[0][0]){ended();a.pause();return;}
    const cue=dataTakeFrame(take,a.currentTime,skip.current);
    update(cue.option);
    if(cue.jump!==null){
@@ -32,7 +33,7 @@ export default function DataTakeNarrator({take,active=true,skipping=[],replayLab
   a.play().catch(()=>{if(!cancelled)bad();});
   let timeout=window.setTimeout(()=>{if(a.paused&&!a.ended&&a.currentTime===0)bad();},6500);
   return ()=>{cancelled=true;clearTimeout(timeout);for(const [name,fn] of Object.entries(handlers))a.removeEventListener(name,fn);cancelAnimationFrame(frame);a.pause();};
- },[take,active,enabled]);
+ },[take,active,enabled,stemOnly]);
  const reading=Boolean(take&&active&&enabled);
  function replay(){const a=audio.current;if(!a)return;a.currentTime=0;a.play().catch(()=>setStatus("blocked"));}
  return <>

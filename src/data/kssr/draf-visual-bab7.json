@@ -1262,7 +1262,9 @@
         "targets": [
           "bucu-atas"
         ],
-        "accessibleBrief": "Segi tiga dengan satu penjuru bertitik",
+        "accessibleBrief": "Segi tiga dipusing dengan satu titik pada rajah",
+        "rotation": 31,
+        "markPremise": true,
         "showResult": "on-feedback"
       },
       {
@@ -1294,7 +1296,7 @@
           [
             "bulatan",
             "segi-tiga",
-            "segi-empat-sama"
+            "segi-empat-tepat"
           ]
         ],
         "accessibleBrief": "Tiga kepingan seperti pilihan",

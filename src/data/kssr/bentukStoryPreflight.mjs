@@ -1,3 +1,5 @@
+import {guidedMission,guidedVisualLedger,triangleZones} from "./bentukGuidedPilot.mjs";
+import {bentukFocusPlans} from "./bentukFocus.mjs";
 import {buildBentukStudioSpec} from "./bentukStudioSpec.mjs";
 import {bentukTaskReducer,emptyBentukTask,isCreativeBentuk} from "./bentukTask.mjs";
 import {diagramProblem} from "../../lib/storyDiagramContracts.mjs";
@@ -143,7 +145,7 @@ const extraRules={
  "ciri-bentuk-3d":[v=>t0(v).startsWith("muka-")?"Permukaan rata":null,v=>t0(v).startsWith("sisi-")?"Sisi":null,v=>t0(v).startsWith("bucu-")?"Bucu":null,v=>all(v).includes("sfera")?"Sfera":null,v=>v.form==="silinder"&&t0(v)==="putar"?"2":null,v=>v.form==="silinder"&&!v.targets?.length?"Bahagian di sekeliling":null,v=>v.form==="kubus"?String(face.kubus):null,v=>v.form==="piramid-persegi"&&t0(v)==="putar"?String(4+4):null,v=>v.form==="kon"&&t0(v)==="putar-tapak"?"Tapak bulat":null,v=>v.rows?.flat().filter(x=>x.includes("@bucu-")).length===1?"Kubus dengan satu titik di penjuru":null],
  "bina-bentuk-3d":[v=>asLabel(part(v,"slot-badan")),v=>asLabel(part(v,"slot-bumbung")),v=>v.type==="shape-choice-bank"?"Silinder di bawah, kon di atas":null,v=>asLabel(part(v,"kepala")),v=>part(v,"kaki-kiri")==="silinder"&&part(v,"kaki-kanan")==="silinder"?"Dua kaki robot":null,v=>part(v,"atas")==="sfera"&&part(v,"bawah-terbalik")==="kon"?"Sfera dan kon":null,v=>v.pairs?.filter(p=>base(p[0])!==base(p[1])).map(p=>p.map(base).map(asLabel).join(" dan ")).join()??null,v=>part(v,"badan")==="kuboid"&&part(v,"ganti")==="kon"?"Badan kuboid":null,v=>all(v).includes("kuboid")?"Kuboid dengan permukaan rata di bawah":null,v=>String(v.parts.filter(p=>base(p)==="silinder").length)+" silinder"],
  "kenali-bentuk-2d":[...Array(3).fill(v=>asLabel(first(v))),v=>all(v).includes("segi-empat-tepat")?"Papan memanjang":null,v=>asLabel(first(v)),v=>trace[v.form]===v.result?asLabel(v.result):null,v=>trace[v.form]===v.result?asLabel(v.result):null,v=>v.pairs.some(p=>p.every(x=>base(x)==="bulatan")&&p[0]!==p[1])?"Dua bulatan, satu besar dan satu kecil":null,v=>asLabel(first(v)),v=>v.pairs.some(p=>p.every(x=>dimensions[base(x)]===4))?"Segi empat sama dan segi empat tepat yang memanjang":null],
- "ciri-bentuk-2d":[v=>t0(v).startsWith("bucu-")?"Bucu":null,v=>t0(v).startsWith("lengkung")?"Lengkung":null,v=>String(dimensions[v.form]),v=>String(face[v.form]),v=>all(v).find(x=>face[x]===0)?asLabel("bulatan"):null,v=>String(dimensions[v.form]),v=>new Set(all(v)).size===1?String(face[first(v)]):null,v=>all(v).every(x=>dimensions[x]===4)?"Kedua-duanya ada empat sisi lurus":null,v=>v.rows.flat().filter(x=>x.includes("@sisi-")).length===1?"Satu sisi penuh berwarna":null,v=>asLabel(all(v).find(x=>face[x]===3))],
+ "ciri-bentuk-2d":[v=>v.form==="segi-tiga"&&v.markPremise&&v.rotation===31&&triangleZones.some(z=>z.choice&&z.id==="p0")&&t0(v)==="bucu-atas"?"Bucu":null,v=>t0(v).startsWith("lengkung")?"Lengkung":null,v=>String(dimensions[v.form]),v=>String(face[v.form]),v=>all(v).find(x=>face[x]===0)?asLabel("bulatan"):null,v=>String(dimensions[v.form]),v=>new Set(all(v)).size===1?String(face[first(v)]):null,v=>all(v).every(x=>dimensions[x]===4)?"Kedua-duanya ada empat sisi lurus":null,v=>v.rows.flat().filter(x=>x.includes("@sisi-")).length===1?"Satu sisi penuh berwarna":null,v=>asLabel(all(v).find(x=>face[x]===3))],
  "corak-bentuk-2d":[v=>asLabel(part(v,"layar")),v=>asLabel(part(v,"slot-tingkap")),v=>asLabel(part(v,"kepala")),v=>String(v.parts.filter(x=>x?.startsWith("bulatan@tingkap-")).length),v=>asLabel(part(v,"slot-badan")),v=>new Set(all(v)).size===1?asLabel(first(v)):null,v=>3-all(v).filter(x=>x==="bulatan").length===1?"Satu bulatan":null,v=>v.parts.length===5&&!v.parts.some(x=>base(x)==="segi-empat-sama")?"Segi empat sama":null,v=>[part(v,"slot-layar"),part(v,"slot-tingkap")].every(Boolean)?[asLabel(part(v,"slot-layar")),label(part(v,"slot-tingkap"))].join(" dan "):null,v=>new Set(all(v)).size===4?"Susun semula kepingan":null],
 };
 const semanticChoices={
@@ -174,6 +176,11 @@ export function checkBentukStoryPreflight(draft,visual,art,questionStems,records
  curriculum:{reference:"Buku Teks Matematik Tahun 1 SK KSSR Semakan 2017 Jilid 2; DSKP m.s. 58",pages:p.pages,sp:draft.sp,status:"verified"},
  art:{opening:{assetId:key,url:art.pairUrl,panel:"top",panelAspect:art.panelAspect,reference:"pasangan-Bab7-Studio",state:p.before},ending:{assetId:d+":ending",url:art.pairUrl,panel:"bottom",panelAspect:art.panelAspect,reference:key,state:p.end}},
  props:{setting:p.setting},renderCases:["story-pair","diagram-counts","wrong-retry","reset","no-early-reveal","quiz-and-bonus","asset-fallback"],cards,audioEvidence:records};
+ if(d===guidedMission){
+  const plan=bentukFocusPlans[d+":teroka-1"];
+  j.preflight.guidedVisual=guidedVisualLedger.map(entry=>({...entry,...(entry.phrase?{audioSha256:plan.sha256,audioClip:plan.clip}:{})}));
+ }
  const result=validateStoryDiagramPreflight(j,spec.questions,{deriveAnswer:derive,inspectDiagram:inspectVisual,inspectSteps:(row)=>{const i=Number(row.id.slice(5));const task=j.practice[i];return Boolean(task&&verifyTask(task,i,p,d));}});
+ if(d===guidedMission&&result.packet)result.packet={...result.packet,guidedVisual:j.preflight.guidedVisual};
  return result;
 }

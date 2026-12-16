@@ -1,6 +1,8 @@
 import BentukLessonFocus from "./BentukLessonFocus";
 import {bentukFocusAt,bentukFocusPlans} from "@/data/kssr/bentukFocus.mjs";
-import React,{useState} from "react";
+import React,{useRef,useState} from "react";
+import BentukGuidedPractice from "./BentukGuidedPractice";
+import {guidedMission,recordGuidedAttempt} from "@/data/kssr/bentukGuidedPilot.mjs";
 import confetti from "canvas-confetti";
 import StudyQuestPreviewTrail from "@/components/StudyQuestPreviewTrail";
 import {WANG_BUTTON,WANG_PRIMARY} from "@/components/wang/wangButtons.mjs";
@@ -25,10 +27,16 @@ function DraftDiagram({media,spec,...attrs}){
  return <aside className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm" role="note">Rajah draf belum dipasang.</aside>;
 }
 
-export default function StudioDraftJourney({lesson,onExit}){
+export default function StudioDraftJourney({lesson,onExit,onGuidedAttempt}){
  const parts=Object.fromEntries(lesson.blocks.map(b=>[b.block_type,b.content]));
  const media=parts.STORY_HOOK.suku_journey, all=parts.KNOWLEDGE_CHECK.questions;
  const isBentuk=media.diagrams==="bentuk-v1";
+ const guided=media.kind===guidedMission;
+ const trace=useRef([]);
+ function attempt(activity,correct,complete){
+  const record=recordGuidedAttempt(trace.current,activity,correct,complete);
+  trace.current.push(record);onGuidedAttempt?.(record);
+ }
  const [voice,setVoice]=useState(true),[phase,setPhase]=useState(0),[furthest,setFurthest]=useState(0);
  const [example,setExample]=useState(0),[taskIndex,setTask]=useState(0),[step,setStep]=useState(0),[taskWrong,setTaskWrong]=useState(false);
  const [memory,setMemory]=useState(0),[revealed,reveal]=useState(false);
@@ -38,6 +46,7 @@ export default function StudioDraftJourney({lesson,onExit}){
  const qIndex=page==="bonus"?index+5:index;
  const q=all[qIndex];
  const right=answer===q?.correct_index;
+ const transfer=guided&&phase===4&&page==="core"&&index===0;
  const task=media.practice[taskIndex], stepSpec=task.steps[step];
  const taskDone=step>=task.steps.length;
  const flash=media.cards[memory];
@@ -59,7 +68,7 @@ export default function StudioDraftJourney({lesson,onExit}){
  const partialAudio=isBentuk&&countAudio>0&&countAudio<Object.keys(media.scripts||{}).length;
  const goodCue=narrated?"ready":undefined;
  function choices(talking=null,ready=goodCue){
-  return <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right} active={answer===null} onChoose={setAnswer} onRestart={resetQuestion} groupCue={ready} externalTalking={talking} rate={.88}
+  return <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right} active={answer===null} onChoose={value=>{if(transfer)attempt("transfer",value===q.correct_index,value===q.correct_index);setAnswer(value);}} onRestart={resetQuestion} groupCue={ready} externalTalking={talking} rate={.88}
    renderChoice={!isBentuk?undefined:(name,i)=><span className="flex flex-col items-center">{q.visual?.type==="shape-choice-bank"&&name.split(", ").length>1?<span className="flex justify-center flex-wrap">{name.split(", ").map((v,j)=>shapeToken(v)&&<ShapeMark key={j} token={shapeToken(v)} width={34} tone={j}/>)}</span>:shapeToken(name)&&<ShapeMark token={shapeToken(name)} width={42} tone={i}/>}<span>{name}</span></span>}/>;
  }
  const resetQuestion=()=>{setAnswer(null);setReplay(x=>x+1);};
@@ -98,16 +107,16 @@ export default function StudioDraftJourney({lesson,onExit}){
  <h3 className={title}>Misi: {opening.title}</h3>{scene?.url?<img src={scene.url} alt={scene.alt||""} className="mx-auto aspect-[2/1] w-full rounded-xl object-cover" data-story-panel/>:isBentuk?<BentukStory flat={flatBentuk} missionId={media.kind}/>:<small>Ilustrasi misi belum dipasang.</small>}
  <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{action("Mulakan Pengembaraan",()=>go(1))}</>:
  phase===1?<><p className="text-sm font-bold">Teroka · {example+1} / {media.explore.length}</p><h3 className={title}>{media.explore[example].title}</h3>
- {focusPlan?<BentukLessonFocus key={focusKey} plan={focusPlan} spoken={voice&&focus?.key===focusKey?focus.target:null} allowManual={!voice||!media.clips?.[cue]?.endsWith("/"+focusPlan.clip)||clipStatus==="blocked"||clipStatus==="ended"}/>:<div className="rounded-xl">{diagram(media.explore[example].visual,{showRotation:media.kind==="kenali-bentuk-3d"&&example===0})}</div>}<p>{media.explore[example].say}</p>
+ {focusPlan?<BentukLessonFocus key={focusKey} plan={focusPlan} guided={guided&&example===1} onReplay={voice?()=>{setClipStatus("loading");setClipDone("");setFocus(null);setReplay(r=>r+1);}:null} spoken={voice&&focus?.key===focusKey?focus.target:null} allowManual={!voice||!media.clips?.[cue]?.endsWith("/"+focusPlan.clip)||clipStatus==="blocked"||clipStatus==="ended"}/>:<div className="rounded-xl">{diagram(media.explore[example].visual,{showRotation:media.kind==="kenali-bentuk-3d"&&example===0})}</div>}<p>{media.explore[example].say}</p>
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>setExample(i=>i-1)}>Contoh sebelumnya</button>}
  {example<media.explore.length-1?action("Lihat contoh seterusnya",()=>setExample(i=>i+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
- {isBentuk?<BentukPractice key={taskIndex} task={task} taskIndex={taskIndex} tapObjects={media.kind==="kenali-bentuk-3d"} clips={media.clips} groupedTakes={media.groupedTakes} onFinish={()=>setStep(task.steps.length)}/>:<><p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone})}
+ {guided&&taskIndex===1?<BentukGuidedPractice key={taskIndex} task={task} taskIndex={taskIndex} clips={media.clips} groupedTakes={media.groupedTakes} done={taskDone} onAttempt={(correct,complete)=>attempt("practice",correct,complete)} onFinish={()=>{setClipDone("");setStep(task.steps.length);}}/>:isBentuk?<BentukPractice key={taskIndex} task={task} taskIndex={taskIndex} tapObjects={media.kind==="kenali-bentuk-3d"} clips={media.clips} groupedTakes={media.groupedTakes} onFinish={()=>setStep(task.steps.length)}/>:<><p className="font-bold">{taskDone?task.feedback:stepSpec.say}</p>{diagram(task.visual,{phase:step,task,done:taskDone})}
  {!taskDone&&(taskPlan?<SpokenChoiceButtons key={"task-"+taskIndex+"-"+step} plan={taskPlan} choices={stepSpec.options} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>doTask(stepSpec.options[i])} rate={.88}/>:
  <div role="group" aria-label="Pilihan tindakan" className="grid gap-2 sm:grid-cols-2" data-suku-actions={goodCue}>
  {stepSpec.options.map(o=><button type="button" key={o} className={WANG_BUTTON+" leading-snug"} onClick={()=>doTask(o)}>{o}</button>)}</div>)}
  {taskWrong&&<p role="status">Cuba lagi. {task.hint}</p>}</>}
- {taskDone&&action(task===latestTask?"Pergi ke Ingat":"Cuba seterusnya",nextTask)}</>:
+ {taskDone&&(!(guided&&taskIndex===1)||narrated)&&action(task===latestTask?"Pergi ke Ingat":"Cuba seterusnya",nextTask)}</>:
  phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {media.cards.length}</h3><div className="rounded-xl">{diagram(flash.visual,{reviewed:revealed})}</div>
  <p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
