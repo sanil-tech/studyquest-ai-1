@@ -28,14 +28,14 @@ export function ShapeMark({token,tone=0,label,showCue=true,width=74}){
  {kind==="segi-tiga"&&<path d="M36 11L10 63h52Z" {...front}/>}
  {kind==="bulatan"&&<circle cx="37" cy="37" r="26" {...front} fill={tag==="biru"?"#8fd4ff":fill}/>}
  {showCue&&pos&&tag?.startsWith("bucu")&&<circle cx={pos[0]} cy={pos[1]} r="4.5" fill="#ed2870" stroke="white" strokeWidth="2"/>}
- {showCue&&tag?.startsWith("sisi")&&<path d={box?(tag==="sisi-kanan"?"M59 19v23":"M21 32h25"):kind==="segi-tiga"?"M10 63h52":tag==="sisi-atas"?"M13 13h48":tag==="sisi-kanan"?"M61 13v48":tag==="sisi-kiri"?"M13 13v48":"M13 61h48"} fill="none" stroke="#ed2870" strokeWidth="4" strokeLinecap="round"/>}
+ {showCue&&tag?.startsWith("sisi")&&<path d={box?(tag==="sisi-kanan"?"M59 19v23":"M21 32h25"):kind==="segi-tiga"?(tag==="sisi-semua"?"M36 11L10 63H62Z":"M10 63h52"):tag==="sisi-atas"?"M13 13h48":tag==="sisi-kanan"?"M61 13v48":tag==="sisi-kiri"?"M13 13v48":"M13 61h48"} fill="none" stroke="#ed2870" strokeWidth="4" strokeLinecap="round"/>}
  {showCue&&tag==="muka-atas"&&box&&<path d={cube?"M21 32l13-13h25l-13 13z":"M10 35l13-14h42L53 35z"} fill="#f59bc1" stroke="#b31354" strokeWidth="2"/>}
  {showCue&&tag==="muka-depan"&&box&&<path d={cube?"M21 32h25v26H21z":"M10 35h43v24H10z"} fill="#f59bc1" stroke="#b31354" strokeWidth="2"/>}
  {showCue&&tag==="muka-tengah"&&kind==="segi-tiga"&&<path d="M36 17L16 59h40z" fill="#f59bc1" stroke="#b31354" strokeWidth="2"/>}
  {showCue&&tag?.startsWith("tapak-")&&cylinder&&<ellipse cx="37" cy={tag==="tapak-atas"?20:56} rx="20" ry="8" fill={tag==="tapak-atas"?"#f59bc1":"none"} stroke="#b31354" strokeWidth="3" strokeDasharray={tag==="tapak-bawah"?"4 2":undefined}/>}
  {showCue&&tag==="lengkung"&&cylinder&&<path d="M17 26v25q21 15 40 0V26q-21 14-40 0" fill="#f59bc1" fillOpacity=".7" stroke="#b31354" strokeWidth="2"/>}
  {showCue&&tag==="tapak"&&pyramid&&<path d="M9 54l39 12 17-17-37-10Z" fill="#f59bc1" fillOpacity=".8" stroke="#b31354" strokeWidth="2"/>}
- {showCue&&tag==="lengkung"&&(sphere||kind==="bulatan")&&<path d="M37 11a26 26 0 0 1 26 26" fill="none" stroke="#ed2870" strokeWidth="4" strokeLinecap="round"/>}
+ {showCue&&tag==="lengkung"&&(sphere||kind==="bulatan")&&<path d={kind==="bulatan"?"M37 11a26 26 0 1 1 0 52a26 26 0 1 1 0-52":"M37 11a26 26 0 0 1 26 26"} fill="none" stroke="#ed2870" strokeWidth="4" strokeLinecap="round"/>}
  </g>}
  </svg>;
 }
