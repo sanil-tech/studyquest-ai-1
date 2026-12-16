@@ -31,6 +31,42 @@
     "ingat-1-teka": {
       "text": "Bentuk kotak kasut? Sentuh kad untuk semak.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eebaddcad51dc64fe11f4a225c9c27bc_speech_9f204213.audio"
+    },
+    "ingat-1-jawapan": {
+      "text": "Kuboid. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c19330fc53f6a0044dc00181a7763959_speech_bb7b7d08.audio"
+    },
+    "ingat-2-teka": {
+      "text": "Bentuk tin? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/24f94082cc43ab896551531f13c35dd4_speech_785ba646.audio"
+    },
+    "ingat-2-jawapan": {
+      "text": "Silinder. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f369cf697550a93076f320ce38a7905f_speech_958df6e0.audio"
+    },
+    "ingat-3-teka": {
+      "text": "Bentuk topi pesta yang tirus? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8ef3c3357982c09a8334a6573500580f_speech_e876d1b3.audio"
+    },
+    "ingat-3-jawapan": {
+      "text": "Kon. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b2a9c91f6b9612bd443c9c14cf34de71_speech_db08a687.audio"
+    },
+    "ingat-4-teka": {
+      "text": "Bentuk bola? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c3db1d21b0d6f6b9c0c4487632d86bd_speech_a7555af0.audio"
+    },
+    "ingat-4-jawapan": {
+      "text": "Sfera. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/acc71925bdcf09804defa93317f5e285_speech_ec395f6b.audio"
+    },
+    "ingat-5-teka": {
+      "text": "Tapak persegi dan muka tepi segi tiga. Bentuk apa? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ebfdcef73edf77c5bb6f8950a2c4a6ad_speech_00747900.audio"
+    },
+    "ingat-5-jawapan": {
+      "text": "Piramid tapak segi empat sama. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7633e1d3bc64ca20fc4c53a6259f5e7d_speech_32a053ae.audio"
     }
   },
   "ciri-bentuk-3d": {
@@ -69,6 +105,70 @@
     "teroka-6": {
       "text": "Kon ada satu tapak rata dan bahagian melengkung serta satu bucu. Silinder ada dua tapak rata dan bahagian melengkung. Sfera hanya ada permukaan melengkung. Tekan Pergi ke Cuba.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4b2628d397da7c2ecb1a5842b585086d_speech_0756bb6b.audio"
+    },
+    "ingat-0-teka": {
+      "text": "Bahagian leper pada blok? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/726ecb9f5ca9b127231712431c508c44_speech_0fb00573.audio"
+    },
+    "ingat-0-jawapan": {
+      "text": "Permukaan rata. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a8a13fa44fcb1b0cbd996183825df1f8_speech_682de775.audio"
+    },
+    "ingat-1-teka": {
+      "text": "Bahagian luar bola? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/503a1a4c47e4fbfc97e753bc40f84b25_speech_b7c4a451.audio"
+    },
+    "ingat-1-jawapan": {
+      "text": "Permukaan melengkung. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/85a256c8908146a60f675ee7d004eb54_speech_74ea21fa.audio"
+    },
+    "ingat-2-teka": {
+      "text": "Garisan tempat dua permukaan rata kubus bertemu? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f46e9c1a80f1fda9def9f959e9dc66ca_speech_504f5664.audio"
+    },
+    "ingat-2-jawapan": {
+      "text": "Sisi. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/445ecd93607588e1239eb08a9f71345f_speech_4ab96968.audio"
+    },
+    "ingat-3-teka": {
+      "text": "Penjuru kubus? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b38c4fe7cf91db098cc632cc38c1c096_speech_776e4bda.audio"
+    },
+    "ingat-3-jawapan": {
+      "text": "Bucu. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3fab776a36b2e2360287b21be9b90d7f_speech_9c170b9b.audio"
+    },
+    "ingat-4-teka": {
+      "text": "Berapa permukaan rata pada silinder? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f7a5f7d617ddb908798a278615ba94a_speech_8db2623f.audio"
+    },
+    "ingat-4-jawapan": {
+      "text": "Dua: satu di atas dan satu di bawah. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed1ebc4fc5956296a0ac8a846073871e_speech_00aaba1a.audio"
+    },
+    "ingat-5-teka": {
+      "text": "Berapa bucu kuboid dan kubus? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cca8b88ea34b923a8195b50c6704d0bb_speech_2070c1e4.audio"
+    },
+    "ingat-5-jawapan": {
+      "text": "Lapan bucu pada setiap bentuk. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7f629fd3afa72eff947a2d0057ad626c_speech_d8f5f2ff.audio"
+    },
+    "ingat-6-teka": {
+      "text": "Berapa bucu piramid tapak segi empat sama? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e33ef39c887b7f65b5373dd883c55e95_speech_df3aee85.audio"
+    },
+    "ingat-6-jawapan": {
+      "text": "Lima: empat di tapak dan satu di puncak. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ea1fecf458594fc1fd13215c273a4d5_speech_bbaed740.audio"
+    },
+    "ingat-7-teka": {
+      "text": "Berapa sisi lurus pada piramid ini? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e3625e5c08378f3cbc9e4a19543fe799_speech_85420719.audio"
+    },
+    "ingat-7-jawapan": {
+      "text": "Lapan. Empat di tapak dan empat menuju puncak. Tekan Pergi ke Pengukuhan.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/27a53766adabb0c3d97b3114dac619b0_speech_6a4ce9ee.audio"
     }
   },
   "pola-bentuk-3d": {
@@ -91,6 +191,18 @@
     "teroka-2": {
       "text": "Sebut nama bentuk dari kiri. Cari tempat yang sama dalam kumpulan sebelumnya. Tekan Pergi ke Cuba.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b31f7e20b32c2dd5cae309139d2f2928_speech_9801021d.audio"
+    },
+    "ingat-0-teka": {
+      "text": "Kubus, kon, kubus, kon. Apakah kumpulan yang berulang? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/429e732c6b20c57842e9dbbca8b64ddf_speech_a9a6c023.audio"
+    },
+    "ingat-0-jawapan": {
+      "text": "Satu kumpulan kubus, kon. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/42df8a51bba85b84c55bdf051a928734_speech_53fffb1f.audio"
+    },
+    "ingat-1-teka": {
+      "text": "Bahagian kosong di tengah pola. Apa patut dibuat? Sentuh kad untuk semak.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/117364a8411a8406732ecf038011f589_speech_2eaccfa9.audio"
     }
   },
   "bina-bentuk-3d": {
@@ -113,6 +225,10 @@
     "teroka-2": {
       "text": "Ini model Suku. Suku pilih dua blok. Satu di bawah dan satu di atas. Kamu boleh bina model lain di Cuba. Tekan Pergi ke Cuba.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dc763de99afe4c735cd127cb666efefb_speech_40c4c4ee.audio"
+    },
+    "ingat-1-jawapan": {
+      "text": "Kuboid. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c19330fc53f6a0044dc00181a7763959_speech_bb7b7d08.audio"
     }
   },
   "kenali-bentuk-2d": {
@@ -161,6 +277,10 @@
     "teroka-2": {
       "text": "Kira satu demi satu. Segi empat sama dan segi empat tepat masing-masing ada empat sisi lurus dan empat bucu. Tekan Pergi ke Cuba.",
       "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f47697f0ddc48beaa2ad0073dc272ac_speech_da6c48fe.audio"
+    },
+    "ingat-1-jawapan": {
+      "text": "Bucu. Tekan Kad seterusnya.",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3fab776a36b2e2360287b21be9b90d7f_speech_9c170b9b.audio"
     }
   },
   "pola-bentuk-2d": {

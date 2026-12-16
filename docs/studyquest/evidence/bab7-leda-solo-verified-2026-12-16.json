@@ -3,11 +3,11 @@
   "model": "gemini_3_8_flash_tts",
   "scope": "Draft; original approved singles and grouped takes unchanged. Exact authored text + successful download + PCM fingerprint; not listening review.",
   "summary": {
-    "captured": 52,
-    "checked": 52,
-    "appliedSlots": 52,
-    "addedThisRun": 8,
-    "credits": 26.150599999999994,
+    "captured": 80,
+    "checked": 80,
+    "appliedSlots": 82,
+    "addedThisRun": 30,
+    "credits": 31.722699999999993,
     "pendingFailures": {}
   },
   "verified": {
@@ -841,6 +841,462 @@
         "duration": 3,
         "peak": 32768,
         "wavSha256": "9e92436b3f3dc0c71f3bb9911f81b2b7f656883afbb2765af602d0edd5764d8c"
+      }
+    },
+    "52": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c19330fc53f6a0044dc00181a7763959_speech_bb7b7d08.audio",
+      "text": "Kuboid. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-1-jawapan"
+        ],
+        [
+          "bina-bentuk-3d",
+          "ingat-1-jawapan"
+        ]
+      ],
+      "credits": 0.1268,
+      "pcm": {
+        "duration": 2.8,
+        "peak": 32768,
+        "wavSha256": "e95c08d2a1c7bdec0af1467796d68c8b611bec3e1b308cea1d30448f5b86a21b"
+      }
+    },
+    "53": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/24f94082cc43ab896551531f13c35dd4_speech_785ba646.audio",
+      "text": "Bentuk tin? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-2-teka"
+        ]
+      ],
+      "credits": 0.1486,
+      "pcm": {
+        "duration": 3.28,
+        "peak": 32768,
+        "wavSha256": "95138c56f7935625d3529d54df794c2945a06e63af4bda41cd119f9f5f4ae565"
+      }
+    },
+    "54": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f369cf697550a93076f320ce38a7905f_speech_958df6e0.audio",
+      "text": "Silinder. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-2-jawapan"
+        ]
+      ],
+      "credits": 0.1358,
+      "pcm": {
+        "duration": 3,
+        "peak": 32768,
+        "wavSha256": "eebbbcce839cb273bed2d941a52e9bd39aef37055380a8dbb261edd522f21f4e"
+      }
+    },
+    "55": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8ef3c3357982c09a8334a6573500580f_speech_e876d1b3.audio",
+      "text": "Bentuk topi pesta yang tirus? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-3-teka"
+        ]
+      ],
+      "credits": 0.1779,
+      "pcm": {
+        "duration": 3.92,
+        "peak": 32768,
+        "wavSha256": "c8e462b075d335c9ee058060a10f1551ee33444e49076bf2153b1dd5ad420b91"
+      }
+    },
+    "56": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b2a9c91f6b9612bd443c9c14cf34de71_speech_db08a687.audio",
+      "text": "Kon. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-3-jawapan"
+        ]
+      ],
+      "credits": 0.14290000000000003,
+      "pcm": {
+        "duration": 3.16,
+        "peak": 32768,
+        "wavSha256": "238148177e2d239d86c29b8d59133c7e1f0ac7cc80f73d8e01299fe1dc4af30d"
+      }
+    },
+    "57": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c3db1d21b0d6f6b9c0c4487632d86bd_speech_a7555af0.audio",
+      "text": "Bentuk bola? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-4-teka"
+        ]
+      ],
+      "credits": 0.1396,
+      "pcm": {
+        "duration": 3.08,
+        "peak": 32768,
+        "wavSha256": "934b944497e13b362e9110eed83d7a8c85aa2e4b5b3d8df36af5edded9b8298e"
+      }
+    },
+    "58": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/acc71925bdcf09804defa93317f5e285_speech_ec395f6b.audio",
+      "text": "Sfera. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-4-jawapan"
+        ]
+      ],
+      "credits": 0.15739999999999998,
+      "pcm": {
+        "duration": 3.48,
+        "peak": 32768,
+        "wavSha256": "5d66ade6c7acc6b56d22e61533435b1e66ee401caeeb97d70382e328c0faae4e"
+      }
+    },
+    "59": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ebfdcef73edf77c5bb6f8950a2c4a6ad_speech_00747900.audio",
+      "text": "Tapak persegi dan muka tepi segi tiga. Bentuk apa? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-5-teka"
+        ]
+      ],
+      "credits": 0.28650000000000003,
+      "pcm": {
+        "duration": 6.32,
+        "peak": 32768,
+        "wavSha256": "f988cae2b0eef981c7205fe24c2b58d1261be63649778b3a620aa4e75ea3a65d"
+      }
+    },
+    "60": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7633e1d3bc64ca20fc4c53a6259f5e7d_speech_32a053ae.audio",
+      "text": "Piramid tapak segi empat sama. Tekan Pergi ke Pengukuhan.",
+      "bindings": [
+        [
+          "kenali-bentuk-3d",
+          "ingat-5-jawapan"
+        ]
+      ],
+      "credits": 0.2302,
+      "pcm": {
+        "duration": 5.08,
+        "peak": 32768,
+        "wavSha256": "110bd6cf735081158ab1f9f490f188b72b3b8ccd6fdf923ad56f7e2a352cc961"
+      }
+    },
+    "61": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/726ecb9f5ca9b127231712431c508c44_speech_0fb00573.audio",
+      "text": "Bahagian leper pada blok? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-0-teka"
+        ]
+      ],
+      "credits": 0.15619999999999998,
+      "pcm": {
+        "duration": 3.44,
+        "peak": 32768,
+        "wavSha256": "6312e0c96e085f7a671c0af1467b196a0152b220be0f7b371d9947bb0f3d5618"
+      }
+    },
+    "62": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a8a13fa44fcb1b0cbd996183825df1f8_speech_682de775.audio",
+      "text": "Permukaan rata. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-0-jawapan"
+        ]
+      ],
+      "credits": 0.1648,
+      "pcm": {
+        "duration": 3.64,
+        "peak": 32768,
+        "wavSha256": "1e6a91cf309e9713b17b9529b8360fef35659092da13021fa61154bb0e384dc7"
+      }
+    },
+    "63": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/503a1a4c47e4fbfc97e753bc40f84b25_speech_b7c4a451.audio",
+      "text": "Bahagian luar bola? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-1-teka"
+        ]
+      ],
+      "credits": 0.1704,
+      "pcm": {
+        "duration": 3.76,
+        "peak": 32768,
+        "wavSha256": "3635f58777981ea257d6a13822521d651066cdcea50e1f0075126d12df812b8b"
+      }
+    },
+    "64": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/85a256c8908146a60f675ee7d004eb54_speech_74ea21fa.audio",
+      "text": "Permukaan melengkung. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-1-jawapan"
+        ]
+      ],
+      "credits": 0.1668,
+      "pcm": {
+        "duration": 3.68,
+        "peak": 32768,
+        "wavSha256": "6bd02cf72a1ca7f74209ac02c413594de48d4597e2dbf91aabd868204309c552"
+      }
+    },
+    "65": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f46e9c1a80f1fda9def9f959e9dc66ca_speech_504f5664.audio",
+      "text": "Garisan tempat dua permukaan rata kubus bertemu? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-2-teka"
+        ]
+      ],
+      "credits": 0.2576,
+      "pcm": {
+        "duration": 5.68,
+        "peak": 32768,
+        "wavSha256": "0256ed60629924356d0ac77b66d517d38e222347ff5a669a757ae0f17f7ecfd4"
+      }
+    },
+    "66": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/445ecd93607588e1239eb08a9f71345f_speech_4ab96968.audio",
+      "text": "Sisi. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-2-jawapan"
+        ]
+      ],
+      "credits": 0.1087,
+      "pcm": {
+        "duration": 2.4,
+        "peak": 32768,
+        "wavSha256": "a0efdad85ab03e8da9a628312031aacc915266a34abbd2f6d234e37e39193cfb"
+      }
+    },
+    "67": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b38c4fe7cf91db098cc632cc38c1c096_speech_776e4bda.audio",
+      "text": "Penjuru kubus? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-3-teka"
+        ]
+      ],
+      "credits": 0.17029999999999998,
+      "pcm": {
+        "duration": 3.76,
+        "peak": 32768,
+        "wavSha256": "f83a4ca748839b263647a93e88b2b4ca6e8ba8fb54005a3cf94365ead8eb51b9"
+      }
+    },
+    "68": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3fab776a36b2e2360287b21be9b90d7f_speech_9c170b9b.audio",
+      "text": "Bucu. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-3-jawapan"
+        ],
+        [
+          "ciri-bentuk-2d",
+          "ingat-1-jawapan"
+        ]
+      ],
+      "credits": 0.1555,
+      "pcm": {
+        "duration": 3.44,
+        "peak": 32768,
+        "wavSha256": "bccf7ad4299e72079ef25501824aba1dca8b5efd2f2a30822fef56765dd27ba6"
+      }
+    },
+    "69": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f7a5f7d617ddb908798a278615ba94a_speech_8db2623f.audio",
+      "text": "Berapa permukaan rata pada silinder? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-4-teka"
+        ]
+      ],
+      "credits": 0.2141,
+      "pcm": {
+        "duration": 4.72,
+        "peak": 32768,
+        "wavSha256": "0242b7b8f892ce95f9640a98bb9f0b85437afdb93783ca3ecbe1caa2a27167a9"
+      }
+    },
+    "70": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ed1ebc4fc5956296a0ac8a846073871e_speech_00aaba1a.audio",
+      "text": "Dua: satu di atas dan satu di bawah. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-4-jawapan"
+        ]
+      ],
+      "credits": 0.2536,
+      "pcm": {
+        "duration": 5.6,
+        "peak": 32768,
+        "wavSha256": "a5ce2132c7b2691c3443c87574bb20afc94a6b7ec3a01d64b3e9b3ee04f10a30"
+      }
+    },
+    "71": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cca8b88ea34b923a8195b50c6704d0bb_speech_2070c1e4.audio",
+      "text": "Berapa bucu kuboid dan kubus? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-5-teka"
+        ]
+      ],
+      "credits": 0.1671,
+      "pcm": {
+        "duration": 3.68,
+        "peak": 32768,
+        "wavSha256": "09b060d223ec7ad1ae3402aa79ecdeb1a799abfeb453ab6d4459659fc44ad43e"
+      }
+    },
+    "72": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7f629fd3afa72eff947a2d0057ad626c_speech_d8f5f2ff.audio",
+      "text": "Lapan bucu pada setiap bentuk. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-5-jawapan"
+        ]
+      ],
+      "credits": 0.20309999999999997,
+      "pcm": {
+        "duration": 4.48,
+        "peak": 32768,
+        "wavSha256": "fba661a812030d3feebe17027f66a3d6d03a4bb1253f2eb1f9a55e65ee8ed1f3"
+      }
+    },
+    "73": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e33ef39c887b7f65b5373dd883c55e95_speech_df3aee85.audio",
+      "text": "Berapa bucu piramid tapak segi empat sama? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-6-teka"
+        ]
+      ],
+      "credits": 0.2395,
+      "pcm": {
+        "duration": 5.28,
+        "peak": 32768,
+        "wavSha256": "fd407c0afebc51660804c95f05fcc5294b02ca61537929f5e42d7264770752cc"
+      }
+    },
+    "74": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2ea1fecf458594fc1fd13215c273a4d5_speech_bbaed740.audio",
+      "text": "Lima: empat di tapak dan satu di puncak. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-6-jawapan"
+        ]
+      ],
+      "credits": 0.2663,
+      "pcm": {
+        "duration": 5.88,
+        "peak": 32768,
+        "wavSha256": "86a3d97482112b3d84074f147386aa4e873218bfe39de68498589e656ccd5b74"
+      }
+    },
+    "75": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e3625e5c08378f3cbc9e4a19543fe799_speech_85420719.audio",
+      "text": "Berapa sisi lurus pada piramid ini? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-7-teka"
+        ]
+      ],
+      "credits": 0.2195,
+      "pcm": {
+        "duration": 4.84,
+        "peak": 32768,
+        "wavSha256": "eeb793363d72a79fa92335fc251610900c6e02801a168394c05506d6f0af724c"
+      }
+    },
+    "76": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/27a53766adabb0c3d97b3114dac619b0_speech_6a4ce9ee.audio",
+      "text": "Lapan. Empat di tapak dan empat menuju puncak. Tekan Pergi ke Pengukuhan.",
+      "bindings": [
+        [
+          "ciri-bentuk-3d",
+          "ingat-7-jawapan"
+        ]
+      ],
+      "credits": 0.3027,
+      "pcm": {
+        "duration": 6.68,
+        "peak": 32768,
+        "wavSha256": "167978bc9d0a2920f523cf3aa8ead8e5df1f8507bd94ae53225cfdd0ffd80a11"
+      }
+    },
+    "77": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/429e732c6b20c57842e9dbbca8b64ddf_speech_a9a6c023.audio",
+      "text": "Kubus, kon, kubus, kon. Apakah kumpulan yang berulang? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "ingat-0-teka"
+        ]
+      ],
+      "credits": 0.3424,
+      "pcm": {
+        "duration": 7.56,
+        "peak": 32768,
+        "wavSha256": "5606ed960a05de23186729ac29eafa665cb39b501d76cc19ec63d4c1fea20f6b"
+      }
+    },
+    "78": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/42df8a51bba85b84c55bdf051a928734_speech_53fffb1f.audio",
+      "text": "Satu kumpulan kubus, kon. Tekan Kad seterusnya.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "ingat-0-jawapan"
+        ]
+      ],
+      "credits": 0.1975,
+      "pcm": {
+        "duration": 4.36,
+        "peak": 32768,
+        "wavSha256": "0be9872f1f3573a362ba19d57b721c9b6c6bd8f1b2e527172613bc6d04e563a4"
+      }
+    },
+    "79": {
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/117364a8411a8406732ecf038011f589_speech_2eaccfa9.audio",
+      "text": "Bahagian kosong di tengah pola. Apa patut dibuat? Sentuh kad untuk semak.",
+      "bindings": [
+        [
+          "pola-bentuk-3d",
+          "ingat-1-teka"
+        ]
+      ],
+      "credits": 0.2703,
+      "pcm": {
+        "duration": 5.96,
+        "peak": 32768,
+        "wavSha256": "b2ae561fcb1462a7286603c2fa81f7995d2589325e3b69c10ed705ceef66006e"
       }
     }
   }
