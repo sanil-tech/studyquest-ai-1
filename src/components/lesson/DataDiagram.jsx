@@ -15,7 +15,8 @@ function Objects({items,onPick,selected=[],talking}){
 function Tally({n,teacher}){
  const groups=Math.ceil(n/5),w=Math.max(60,groups*60);
  if(n===0)return <span className="text-sm">Tiada tanda</span>;
- return <svg role="img" aria-label={Array.from({length:groups},(_,g)=>Math.min(5,n-g*5)===5?"empat garis tegak dan satu garis silang":Array(Math.min(4,n-g*5)).fill("garis tegak").join(", ")).join("; ")} viewBox={`0 0 ${w} 28`} className="h-7 max-w-full">
+ const label=teacher&&teacher.progress<2?(teacher.progress===0?"Belum ada tanda":"empat garis tegak"):Array.from({length:groups},(_,g)=>Math.min(5,n-g*5)===5?"empat garis tegak dan satu garis silang":Array(Math.min(4,n-g*5)).fill("garis tegak").join(", ")).join("; ");
+ return <svg role="img" aria-label={label} viewBox={`0 0 ${w} 28`} className="h-7 max-w-full">
  {Array.from({length:groups},(_,g)=>{const c=Math.min(5,n-5*g),x=g*60;return <g key={g} data-data-teacher-focus={teacher?.focus==="five"?"five":undefined} stroke={teacher?.focus==="five"?"#1d4ed8":"#12304d"} strokeWidth={teacher?.focus==="five"?4:2.8} strokeLinecap="round">
  {(!teacher||teacher.progress>0)&&Array.from({length:Math.min(4,c)},(_,j)=><path key={j} data-data-teacher-focus={teacher?.focus==="four"?"four":undefined} stroke={teacher?.focus==="four"?"#1d4ed8":undefined} strokeWidth={teacher?.focus==="four"?4:undefined} d={`M${x+9+j*10} 4v20`}/>)}
  {c===5&&(!teacher||teacher.progress>=2)&&<path data-gundal-lima data-data-teacher-focus={teacher?.focus==="diagonal"?"diagonal":undefined} pathLength="1" stroke={teacher?.focus==="diagonal"?"#1d4ed8":undefined} strokeWidth={teacher?.focus==="diagonal"?4.2:undefined} d={`M${x+4} 23l40 -18`}/>}
