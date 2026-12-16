@@ -62,3 +62,13 @@ test("atlas buah digunakan pada label BM tanpa mengubah skop sentuhan",()=>{
   assert.match(svg,/pointer-events="none"/,label);
  }
 });
+
+test("kotak mangga dan kotak kosong menggunakan cangkerang sama; isi hanya pada kotak merah",()=>{
+ const red=draw(tag("Kotak merah berisi mangga",{showContents:true}));
+ const green=draw(tag("Kotak hijau kosong",{showContents:true}));
+ const paths=s=>Array.from(s.matchAll(/<path d="([^"]+)"/g),x=>x[1]);
+ assert.match(red,/data-jisim-visible-contents="mango"/);
+ assert.doesNotMatch(green,/data-jisim-visible-contents/);
+ assert.doesNotMatch(draw(tag("Kotak merah berisi mangga")),/data-jisim-visible-contents/);
+ for(const d of paths(green))assert.ok(paths(red).includes(d),d);
+});
