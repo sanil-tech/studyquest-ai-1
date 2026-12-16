@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {buildStudioDraftSpec} from "../src/data/kssr/draftStudioAdapter.mjs";
+import {prepareRibbonPracticePreview} from "../src/data/kssr/bab6RibbonPracticePreview.mjs";
+import {spokenChoicePlan} from "../src/lib/spokenChoicePlan.mjs";
+const data=n=>JSON.parse(fs.readFileSync(new URL("../src/data/kssr/"+n+".json",import.meta.url)));
+const id="kenali-panjang", d=data("draf-studio-bab6").find(x=>x.id===id), clips=data("sukatanLedaClips")[id];
+const media=buildStudioDraftSpec(d,{topicNumber:6,topic:"Panjang, Jisim dan Isi Padu Cecair",skTitle:"Unit bukan piawai",diagrams:"sukatan-v1",clips}).story.sukuJourney;
+test("after the first alignment, only the remaining yellow end is actionable/spoken in the draft",()=>{
+ const a=prepareRibbonPracticePreview({...media,choiceTakes:{"cuba-0-1":{obsolete:true}}});
+ const steps=a.practice[0].steps;
+ assert.equal(steps[0],media.practice[0].steps[0]);
+ assert.equal(steps[2],media.practice[0].steps[2]);
+ assert.deepEqual(steps[1].options,["Hujung kiri reben kuning"]);
+ assert.equal(steps[1].target,media.practice[0].steps[1].target);
+ assert.equal(steps[1].hint,media.practice[0].steps[1].hint);
+ assert.equal(a.practice[1],media.practice[1]);
+ assert.equal(a.choiceTakes["cuba-0-1"],undefined);
+ assert.equal(a.clips["cuba-0-1-pilihan-1"],undefined);
+ assert.equal(a.scripts["cuba-0-1-pilihan-1"],undefined);
+ assert.equal(a.clips["cuba-0-1-pilihan-0"],media.clips["cuba-0-1-pilihan-1"]);
+ assert.equal(a.scripts["cuba-0-1-pilihan-0"],"Hujung kiri reben kuning.");
+ const plan=spokenChoicePlan(a.clips,"cuba-0-1",steps[1].options,"cuba-0-1",{allowSingle:steps[1].guidedSingleAction});
+ assert.deepEqual(plan.map(x=>x.url),[clips["cuba-0-1"].url,clips["cuba-0-1-pilihan-1"].url]);
+ assert.equal(spokenChoicePlan(a.clips,"cuba-0-1",steps[1].options,"cuba-0-1"),null);
+});
+test("a saved release remains unchanged; missing yellow audio never substitutes the old blue clip",()=>{
+ assert.equal(prepareRibbonPracticePreview(media,true),media);
+ const released={...media,releaseReady:true};assert.equal(prepareRibbonPracticePreview(released),released);
+ const a=prepareRibbonPracticePreview({...media,clips:{...media.clips,"cuba-0-1-pilihan-1":"https://invalid.test/yellow.wav"}});
+ assert.equal(a.clips["cuba-0-1-pilihan-0"],undefined);
+ assert.equal(a.clips["cuba-0-1"],media.clips["cuba-0-1"]);
+});

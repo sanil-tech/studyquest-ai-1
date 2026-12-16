@@ -1,7 +1,7 @@
 import masterIndex from "../data/kssr/bab5ChoiceMasterIndex.json" with {type:"json"};
 
-export function spokenChoicePlan(clips,prefix,choices,stemKey=prefix+"-stem"){
- if(!prefix||!Array.isArray(choices)||choices.length<2)return null;
+export function spokenChoicePlan(clips,prefix,choices,stemKey=prefix+"-stem",{allowSingle=false}={}){
+ if(!prefix||!Array.isArray(choices)||choices.length<(allowSingle?1:2))return null;
  const steps=[{key:stemKey,option:null},...choices.map((_,option)=>({key:prefix+"-pilihan-"+option,option}))];
  if(!steps.every(s=>typeof clips?.[s.key]==="string"&&clips[s.key]))return null;
  return steps.map(s=>({...s,url:clips[s.key]}));
