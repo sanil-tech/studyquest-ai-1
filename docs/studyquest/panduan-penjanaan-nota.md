@@ -44,6 +44,7 @@ Status: panduan kerja untuk nota baharu dan pembaikan nota sedia ada. Asas ujian
 ```text
 Guna templat Studio Kandungan StudyQuest yang sedia ada. Jana draf untuk [TAHUN / BAB / SP / MUKA SURAT].
 Paparan murid: Misi, Teroka, Cuba, Ingat, Pengukuhan, Misi Berjaya. Gunakan Bahasa Melayu Malaysia, satu idea setiap langkah.
+Dalam Cuba, ucap satu pujian ringkas apabila murid menyelesaikan latihan dengan betul (contoh: Wah, pandainya! Wah, bijaknya! Betul!), kemudian jelaskan sebab yang berkaitan. Jangan puji jawapan salah atau ulang pujian pada setiap sentuhan panduan. Teks kekal tersedia apabila suara dimatikan.
 Sediakan cerita pembuka dan penutup yang berhubung, spesifikasi ilustrasi yang tepat, rajah pengajaran, latihan sentuh dengan maklum balas, kad selak, serta 5 soalan teras dan 5 bonus dengan skema.
 Untuk setiap rajah, nyatakan apa yang murid perlu lihat atau buat, bahagian sebenar yang ditunjuk, bila sorotan bermula mengikut sebutan/tindakan, keadaan akhir, dan alternatif tanpa audio/gerakan. Jangan dedah jawapan sebelum semakan.
 Gunakan kad peta bergambar dan satu tindakan utama; bab panjang memperlihatkan maksimum tiga misi pada satu masa tanpa menyembunyikan laluan ke misi lain.
