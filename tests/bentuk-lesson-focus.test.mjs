@@ -28,3 +28,15 @@ test("add short positive praise without doubling it",()=>{
  assert.equal(bentukCorrectFeedback("Dadu berbentuk kubus."),"Betul! Dadu berbentuk kubus.");
  assert.equal(bentukCorrectFeedback("Bagus. Bentuk itu ada tiga sisi."),"Bagus. Bentuk itu ada tiga sisi.");
 });
+test("four new cues target actual shape geometry rather than a guessed count",()=>{
+ const p=bentukFocusPlans;
+ const state=(key,t)=>bentukFocusAt(p[key],"https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/"+p[key].clip,t);
+ assert.equal(state("ciri-bentuk-3d:teroka-1",1).part,"sisi-depan");
+ assert.equal(state("ciri-bentuk-3d:teroka-2",1).part,"bucu-depan");
+ assert.equal(state("ciri-bentuk-3d:teroka-2",5).part,"bucu-puncak");
+ assert.equal(state("ciri-bentuk-3d:teroka-3",1).part,"tapak-kedua");
+ assert.equal(state("ciri-bentuk-3d:teroka-3",5).part,"lengkung");
+ assert.equal(state("ciri-bentuk-2d:teroka-1",2).part,"bucu-atas");
+ assert.equal(state("ciri-bentuk-2d:teroka-1",6).part,"bucu-semua");
+ assert.equal(state("ciri-bentuk-2d:teroka-1",9),null);
+});
