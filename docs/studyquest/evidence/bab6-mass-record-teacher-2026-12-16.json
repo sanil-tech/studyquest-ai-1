@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-16",
+  "scope": "Bab 6 Timbang dan Banding Jisim Objek → Teroka → Catat kedua-dua bilangan. Base44 Studio draf sahaja. Tiada perubahan fail audio, kredit, penerbitan atau data murid.",
+  "method": "Tetingkap local Whisper Tiny multilingual dan sampel RMS 10 ms daripada klip Leda sedia ada, kemudian semakan kedudukan audio asli melalui Chromium pada kadar 0.88. Tiada pengesahan loghat melalui telinga.",
+  "predictedAudioSeconds": {
+    "pengenalanMerah": 0.31,
+    "lima": 1.96,
+    "pengenalanHijau": 3.23,
+    "tiga": 4.76,
+    "bandingUnitSama": 6.01,
+    "kesimpulanHijau": 13.68
+  },
+  "notes": "Larian semakan pertama pada sandbox sibuk menunjukkan halangan paparan awal (penunjuk merah pertama muncul pada 0.919s), tidak memperlihatkan kesimpulan awal. Ulangan lengkap 390px/320px masuk ke setiap langkah kira-kira 4–36ms selepas sempadan. Toleransi realiti peranti harus disemak secara langsung sebelum terbit.",
+  "tests": {
+    "count": 54,
+    "vite": "exit 0"
+  },
+  "browser": {
+    "scope": "Actual draft renderer in Chromium only",
+    "sourceSha256": "0fa1f746e4e2e1b79e3e3b3c27b972bfa25f46eb5cfaf4aef86cda8a27240ce0",
+    "bundleSha256": "442c2f630fa1c6559f00576265066a3c5f3ff7562205aa15baf562314b560809",
+    "runs": [
+      {
+        "width": 390,
+        "motion": "no-preference",
+        "confirmed": [
+          {
+            "beat": "red-name",
+            "seconds": 0.31686,
+            "counts": 0,
+            "captions": 0,
+            "labels": [
+              "Kantung merah"
+            ],
+            "animation": [
+              "sq-ribbon-teacher-arrive"
+            ]
+          },
+          {
+            "beat": "red-count",
+            "seconds": 1.983218,
+            "counts": 1,
+            "captions": 1,
+            "labels": [
+              "Kantung merah"
+            ],
+            "animation": [
+              "sq-ribbon-teacher-arrive"
+            ]
+          },
+          {
+            "beat": "green-name",
+            "seconds": 3.23714,
+            "counts": 1,
+            "captions": 1,
+            "labels": [
+              "Kantung hijau"
+            ],
+            "animation": [
+              "sq-ribbon-teacher-arrive"
+            ]
+          },
+          {
+            "beat": "green-count",
+            "seconds": 4.769841,
+            "counts": 2,
+            "captions": 2,
+            "labels": [
+              "Kantung hijau"
+            ],
+            "animation": [
+              "sq-ribbon-teacher-arrive"
+            ]
+          },
+          {
+            "beat": "same-units",
+            "seconds": 6.018185,
+            "counts": 2,
+            "captions": 3,
+            "labels": [
+              "Kantung merah",
+              "Kantung hijau"
+            ],
+            "animation": [
+              "sq-ribbon-teacher-arrive",
+              "sq-ribbon-teacher-arrive"
+            ]
+          },
+          {
+            "beat": "green-result",
+            "seconds": 13.701804,
+            "counts": 2,
+            "captions": 4,
+            "labels": [
+              "Kantung hijau"
+            ],
+            "animation": [
+              "sq-ribbon-teacher-arrive"
+            ]
+          }
+        ],
+        "replayPass": true
+      },
+      {
+        "width": 320,
+        "motion": "reduce",
+        "confirmed": [
+          {
+            "beat": "red-name",
+            "seconds": 0.346066,
+            "counts": 0,
+            "captions": 0,
+            "labels": [
+              "Kantung merah"
+            ],
+            "animation": [
+              "none"
+            ]
+          },
+          {
+            "beat": "red-count",
+            "seconds": 1.964303,
+            "counts": 1,
+            "captions": 1,
+            "labels": [
+              "Kantung merah"
+            ],
+            "animation": [
+              "none"
+            ]
+          },
+          {
+            "beat": "green-name",
+            "seconds": 3.233715,
+            "counts": 1,
+            "captions": 1,
+            "labels": [
+              "Kantung hijau"
+            ],
+            "animation": [
+              "none"
+            ]
+          },
+          {
+            "beat": "green-count",
+            "seconds": 4.769105,
+            "counts": 2,
+            "captions": 2,
+            "labels": [
+              "Kantung hijau"
+            ],
+            "animation": [
+              "none"
+            ]
+          },
+          {
+            "beat": "same-units",
+            "seconds": 6.014251,
+            "counts": 2,
+            "captions": 3,
+            "labels": [
+              "Kantung merah",
+              "Kantung hijau"
+            ],
+            "animation": [
+              "none",
+              "none"
+            ]
+          },
+          {
+            "beat": "green-result",
+            "seconds": 13.688192,
+            "counts": 2,
+            "captions": 4,
+            "labels": [
+              "Kantung hijau"
+            ],
+            "animation": [
+              "none"
+            ]
+          }
+        ],
+        "replayPass": true
+      },
+      {
+        "blocked": false,
+        "muted": true,
+        "manualResetPass": true
+      },
+      {
+        "blocked": true,
+        "muted": false,
+        "manualResetPass": true
+      }
+    ]
+  }
+}
