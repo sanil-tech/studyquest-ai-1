@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {KALENDAR_DRAFT,SOLVE_TIME_DRAFT,moveCalendarCursor} from "../src/data/kssr/bab5KalendarDraf.mjs";
 import {applyBab5OwnerPreview,calendarPracticeDay} from "../src/lib/bab5OwnerPreview.mjs";
 import {spokenChoicePlan,spokenOptionsOnlyPlan} from "../src/lib/spokenChoicePlan.mjs";
+import recordings from "../src/data/kssr/bab5OwnerPreviewLeda.json" with {type:"json"};
 const parts=d=>({STORY_HOOK:{suku_journey:d.story.sukuJourney},INTERACTIVE_PRACTICE:d.practice,KNOWLEDGE_CHECK:{questions:d.questions}});
 test("preview only: Lusa stays hidden through wrong taps and appears only on arrival",()=>{
  const original=parts(KALENDAR_DRAFT), draft=applyBab5OwnerPreview(original,true);
@@ -22,7 +23,7 @@ test("preview only: Lusa stays hidden through wrong taps and appears only on arr
  assert.equal(original.INTERACTIVE_PRACTICE.seed_data.items[1].revealOnArrival,undefined);
 });
 test("distinct scenarios preserve clock answers and keep only matching audio in owner preview",()=>{
- const original=parts(SOLVE_TIME_DRAFT), draft=applyBab5OwnerPreview(original,true);
+ const original=parts(SOLVE_TIME_DRAFT), draft=applyBab5OwnerPreview(original,true,{});
  const media=draft.STORY_HOOK.suku_journey, old=original.STORY_HOOK.suku_journey;
  assert.equal(applyBab5OwnerPreview(original,false),original);
  assert.deepEqual(media.missionCards,old.missionCards);
