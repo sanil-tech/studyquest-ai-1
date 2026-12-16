@@ -1,30 +1,42 @@
 // Applies only to the current Bab 6 Studio draft, not saved pupil releases.
 export const JISIM_FRUIT_STORY=Object.freeze({
-  "intro": "Alamak, dua kotak ini sama saiz! Kotak merah ada mangga. Kotak hijau kosong. Kotak berisi mangga lebih berat. Jadi, saiz sama tak semestinya sama berat. Jom timbang betik dan mangga untuk misi kita.",
-  "equal": "Aina isi kotak hijau tadi dengan buah. Sekarang kedua-dua kotak ada di atas penimbang. Lihat, kedua-dua piring sama tinggi! Ini bermaksud dua kotak itu sama berat.",
-  "memoryFront": "Dua kotak sama saiz. Adakah beratnya mesti sama?",
-  "memoryBack": "Tidak semestinya. Kotak berisi mangga lebih berat daripada kotak kosong."
+  "intro": "Di meja pondok ada betik dan mangga. Buah mana lebih ringan untuk bakul kecil? Saiz sahaja tak cukup untuk kita tahu. Jom guna penimbang.",
+  "placed": "Kedua-dua buah sudah di atas penimbang. Perhatikan kedudukan kedua-dua piring.",
+  "principle": "Dalam rajah ini, satu piring turun dan satu lagi naik. Objek pada piring yang turun lebih berat. Objek pada piring yang naik lebih ringan. Nanti kamu cuba sendiri dengan betik dan mangga.",
+  "equal": "Di pondok juga ada dua kotak, merah dan hijau. Suku letak satu kotak pada setiap piring. Cuba perhatikan kedudukan kedua-dua piring.",
+  "equalReveal": "Lihat, kedua-dua piring sama tinggi. Jika piring sama tinggi, kedua-dua objek sama berat. Sekarang giliran kamu.",
+  "memoryFront": "Bolehkah kita tahu buah yang lebih berat hanya dengan melihat saiz?",
+  "memoryBack": "Tidak. Gunakan penimbang. Bandingkan kedudukan kedua-dua piring."
 });
+const story=JISIM_FRUIT_STORY;
+export const JISIM_BOX_RESULT_CUE="teroka-kotak-pemerhatian";
 export const JISIM_FRUIT_SCRIPTS=Object.freeze({
-  "teroka-0": "Alamak, dua kotak ini sama saiz! Kotak merah ada mangga. Kotak hijau kosong. Kotak berisi mangga lebih berat. Jadi, saiz sama tak semestinya sama berat. Jom timbang betik dan mangga untuk misi kita. Tekan Lihat contoh seterusnya.",
-  "teroka-3": "Aina isi kotak hijau tadi dengan buah. Sekarang kedua-dua kotak ada di atas penimbang. Lihat, kedua-dua piring sama tinggi! Ini bermaksud dua kotak itu sama berat. Tekan Pergi ke Cuba.",
-  "ingat-3-teka": "Dua kotak sama saiz. Adakah beratnya mesti sama? Sentuh kad untuk semak.",
-  "ingat-3-jawapan": "Tidak semestinya. Kotak berisi mangga lebih berat daripada kotak kosong. Tekan Pergi ke Pengukuhan."
+ "teroka-0":story.intro+" Tekan Lihat contoh seterusnya.",
+ "teroka-buah-diletak":story.placed,
+ "teroka-2":story.principle+" Tekan Lihat contoh seterusnya.",
+ "teroka-3":story.equal+" Tekan Semak kedudukan piring.",
+ [JISIM_BOX_RESULT_CUE]:story.equalReveal+" Tekan Pergi ke Cuba.",
+ "ingat-3-teka":story.memoryFront+" Sentuh kad untuk semak.",
+ "ingat-3-jawapan":story.memoryBack+" Tekan Pergi ke Pengukuhan."
 });
 export function prepareJisimFruitStudy(media,{live=false}={}){
  if(live||media?.kind!=="kenali-jisim"||media?.format!=="studio-suku-draft-v1"||media.diagrams!=="sukatan-v1"||media.releaseReady!==false||!media.scripts||
    media.explore?.length!==4||media.cards?.length!==4||media.explore[0].visual?.mode!=="lift"||
    media.explore[0].visual?.objects?.join("|")!=="Kotak berisi buku|Kotak kosong"||
    media.explore[1].visual?.left!=="Betik"||media.explore[1].visual?.right!=="Mangga"||
+   media.explore[2].visual?.left!=="Betik"||media.explore[2].visual?.right!=="Mangga"||
    media.explore[3].visual?.left!=="Beg merah"||media.explore[3].visual?.right!=="Beg biru")return media;
- const boxes=["Kotak merah berisi mangga","Kotak hijau kosong"];
- const compare={...media.explore[0].visual,objects:boxes,caption:JISIM_FRUIT_STORY.intro,showContents:true,storyFruitBoxes:true};
- const balanced={...media.explore[3].visual,left:"Kotak merah",right:"Kotak hijau",caption:JISIM_FRUIT_STORY.equal};
- const explore=media.explore.map((e,i)=>i===0?{...e,title:"Kotak sama saiz",say:JISIM_FRUIT_STORY.intro,visual:compare}:
-   i===3?{...e,title:"Dua kotak sama berat",say:JISIM_FRUIT_STORY.equal,visual:balanced}:e);
- const cards=media.cards.map((e,i)=>i===2?{...e,visual:balanced}:i===3?{...e,front:JISIM_FRUIT_STORY.memoryFront,back:JISIM_FRUIT_STORY.memoryBack,visual:{...compare,step:undefined}}:e);
+ const fruit={kind:"balance",mode:"object",objects:["Betik","Mangga"],caption:story.intro,step:1};
+ const position={...media.explore[2].visual,left:"Objek A",right:"Objek B",caption:story.principle,neutralMass:true};
+ const balanced={...media.explore[3].visual,left:"Kotak merah",right:"Kotak hijau",caption:story.equal};
+ const explore=media.explore.map((e,i)=>i===0?{...e,title:"Buah mana lebih ringan?",say:story.intro,visual:fruit}:
+  i===2?{...e,title:"Apa maksud piring turun dan naik?",say:story.principle,visual:position}:
+  i===3?{...e,title:"Lihat dua kotak di pondok",say:story.equal,visual:balanced}:e);
+ const cards=media.cards.map((e,i)=>i===2?{...e,visual:balanced}:i===3?{...e,front:story.memoryFront,back:story.memoryBack,visual:{...fruit,caption:story.memoryFront,step:undefined}}:e);
+ // Superseded questions/narration must not survive as a legacy fallback.
  const clips=Object.fromEntries(Object.entries(media.clips??{}).filter(([key])=>!Object.hasOwn(JISIM_FRUIT_SCRIPTS,key)));
- return {...media,explore,cards,scripts:{...media.scripts,...JISIM_FRUIT_SCRIPTS},clips,fruitStoryDraft:true};
+ const choiceTakes=Object.fromEntries(Object.entries(media.choiceTakes??{}).filter(([key])=>!Object.hasOwn(JISIM_FRUIT_SCRIPTS,key)));
+ return {...media,explore,cards,scripts:{...media.scripts,...JISIM_FRUIT_SCRIPTS},clips,choiceTakes,fruitStoryDraft:true};
 }
 
 const weighMoves=[["Betik","Mangga"],["Kotak merah","Kotak hijau"]];

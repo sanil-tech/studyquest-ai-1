@@ -1,3 +1,5 @@
+import {JISIM_FRUIT_STORY} from "./bab6JisimFruitStory.mjs";
+
 // Exact scripts and deterministic state-to-cue routing for draft interaction feedback.
 export const RIBBON_RECAP_CUE = "teroka-reben-rumusan";
 export const FRUIT_PLACED_CUE = "teroka-buah-diletak";
@@ -8,7 +10,7 @@ const partial = n => n + " kiub. Piring kantung masih lebih rendah.";
 const balance = n => "Berhenti. Piring sama tinggi. Kantung merah sama berat dengan " + n + " kiub.";
 export const BAB6_INTERACTION_SCRIPTS = Object.freeze({
  "kenali-panjang":Object.freeze({[RIBBON_RECAP_CUE]:"Mula sama. Banding hujung."}),
- "kenali-jisim":Object.freeze({[FRUIT_PLACED_CUE]:"Betik di piring kiri. Mangga di piring kanan. Lihat piring mana yang turun."}),
+ "kenali-jisim":Object.freeze({[FRUIT_PLACED_CUE]:JISIM_FRUIT_STORY.placed}),
  "ukur-jisim":Object.freeze({
   [BAG_PLACED_CUE]:"Piring kantung turun. Piring kiub masih kosong.",
   ...Object.fromEntries(numberWords.slice(1,5).map((word,i)=>["teroka-kiub-"+(i+1),partial(word)])),

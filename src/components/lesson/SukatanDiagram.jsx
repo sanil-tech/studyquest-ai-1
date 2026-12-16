@@ -252,10 +252,13 @@ function FruitShape({x,y,label}) {
  }
  return <text x={x} y={y+8} fontSize="25" textAnchor="middle">{sukatanIcon(label)||"◉"}</text>
 }
-function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgress,hideFocus,demoWeigh,demoWeight,visualTheme,showEmptyBaseline=false}){
+function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgress,hideFocus,demoWeigh,demoWeight,visualTheme,showEmptyBaseline=false,showEqualPanLine=false}){
  const rich=visualTheme==="kenali-jisim"||visualTheme==="ukur-jisim";
  const weighing=visualTheme==="ukur-jisim";
- const massProp=(x,y,label,illustration)=>illustration!==undefined?(illustration&&hasJisim3DProp(illustration)?<Jisim3DProp x={x} y={y} label={illustration}/>:null):rich&&hasJisim3DProp(label)?<Jisim3DProp x={x} y={y} label={label}/>:<FruitShape x={x} y={y} label={label}/>;
+ const massProp=(x,y,label,illustration)=>spec.neutralMass?<g transform={`translate(${x} ${y})`}>
+  <rect x="-16" y="-23" width="32" height="30" rx="5" fill="#e2e8f0" stroke="#334155" strokeWidth="2"/>
+  <text x="0" y="-3" textAnchor="middle" fontSize="13" fontWeight="700" fill="#1e293b">{label.endsWith("A")?"A":"B"}</text>
+ </g>:illustration!==undefined?(illustration&&hasJisim3DProp(illustration)?<Jisim3DProp x={x} y={y} label={illustration}/>:null):rich&&hasJisim3DProp(label)?<Jisim3DProp x={x} y={y} label={label}/>:<FruitShape x={x} y={y} label={label}/>;
  const defs=React.useId().replaceAll(":","")+"-scale";
  const unitsMode=spec.mode==="units";
  const count=task?.interaction==="add-weight"?Math.min(phase,spec.total):demoWeight?.count??spec.placed;
@@ -275,7 +278,7 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  const choices=[left,right];
  const named=(word,label)=>Boolean(word&&(word.toLowerCase()===label.toLowerCase()||word.toLowerCase().startsWith(label.toLowerCase()+" ")));
  return <div className="space-y-2" data-mass-scale={weighing||undefined}>
- <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={choices.some(choose)&&place>=2?"group":"img"} aria-label={showEmptyBaseline?(place===0?"Penimbang kosong. Kedua-dua piring sama tinggi.":"Piring betik turun. Piring mangga naik."):(teachingWeight?(placed?`${spec.object} dan ${floorCount} ${spec.unit}. ${tilt===0?"Kedua-dua piring sama tinggi.":"Piring kantung lebih rendah."}`:"Dua piring kosong sama tinggi."):"Penimbang dua piring")}>
+ <svg viewBox="0 0 340 160" className="mx-auto block max-h-52 w-full" role={choices.some(choose)&&place>=2?"group":"img"} aria-label={showEmptyBaseline?(place===0?"Penimbang kosong. Kedua-dua piring sama tinggi.":"Dua buah di atas penimbang. Perhatikan kedudukan kedua-dua piring."):(teachingWeight?(placed?`${spec.object} dan ${floorCount} ${spec.unit}. ${tilt===0?"Kedua-dua piring sama tinggi.":"Piring kantung lebih rendah."}`:"Dua piring kosong sama tinggi."):"Penimbang dua piring")}>
  <defs>
   <linearGradient id={defs+"-body"}><stop stopColor="#40877F"/><stop offset=".52" stopColor="#A1D1C0"/><stop offset="1" stopColor="#2D635E"/></linearGradient>
   {rich&&<linearGradient id={defs+"-arm"} gradientUnits="userSpaceOnUse" x1="0" y1="63" x2="0" y2="73"><stop stopColor="#6fc8ac"/><stop offset=".45" stopColor="#258f79"/><stop offset="1" stopColor="#125e56"/></linearGradient>}
@@ -285,7 +288,7 @@ function Pan({spec,phase=-1,task,done,onPick,options=[],spokenChoice,cueInProgre
  <path d="M170 67 L147 131 H193 Z" fill={`url(#${defs}-body)`} stroke="#164e63" strokeWidth="2.5"/>
  <rect x="133" y="130" width="74" height="8" rx="4" fill="#25776e"/>
  <path className="sq-sukatan-pivot" d="M85 68 H255" style={{transform:`rotate(${tilt*10}deg)`}} stroke={rich?`url(#${defs}-arm) #0f766e`:"#0f766e"} strokeWidth={rich?10:8} strokeLinecap="round"/>
- {teachingWeight&&tilt===0&&<path d="M31 101H309" stroke="#267264" strokeWidth="1.5" strokeDasharray="4 4" opacity=".7" data-balance-line/>}
+ {(teachingWeight||showEqualPanLine)&&tilt===0&&<path d="M31 101H309" stroke="#267264" strokeWidth="1.5" strokeDasharray="4 4" opacity=".7" data-balance-line/>}
  <circle cx="170" cy="68" r="9" fill="#fbc779" stroke="#634526" strokeWidth="2"/>
  {[{x:xL,y:yL,label:left,present:unitsMode?placed:place>=1},{x:xR,y:yR,label:right,present:place>=2&&!unitsMode}].map(({x,y,label,present},i)=>{
   const whole=Boolean(choose(label)&&place>=2);
