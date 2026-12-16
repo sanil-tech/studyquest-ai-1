@@ -6,6 +6,12 @@ export function spokenChoicePlan(clips,prefix,choices,stemKey=prefix+"-stem"){
  if(!steps.every(s=>typeof clips?.[s.key]==="string"&&clips[s.key]))return null;
  return steps.map(s=>({...s,url:clips[s.key]}));
 }
+// A draf can safely replay unchanged options while a revised stem awaits matching audio.
+export function spokenOptionsOnlyPlan(clips,prefix,choices){
+ if(!prefix||!Array.isArray(choices)||choices.length<2)return null;
+ const steps=choices.map((_,option)=>({key:prefix+"-pilihan-"+option,option}));
+ return steps.every(s=>typeof clips?.[s.key]==="string"&&clips[s.key])?steps.map(s=>({...s,url:clips[s.key]})):null;
+}
 // Only replace playback when every original part URL and visible label matches
 // the verified master. Never match on lesson / question IDs alone.
 export function spokenChoiceMaster(plan,choices){
