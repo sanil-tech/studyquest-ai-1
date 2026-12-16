@@ -1,3 +1,4 @@
+import {ribbonTeacherClipMatches,ribbonTeacherBeat,ribbonTextDepth,ribbonVisualFocus} from "@/data/kssr/bab6RibbonTeacherCue.mjs";
 import {BAB6_INTERACTION_SCRIPTS,RIBBON_RECAP_CUE,FRUIT_PLACED_CUE,BAG_PLACED_CUE,MASS_REMINDER_CUE,bab6CubeStatus,bab6InteractionCue} from "@/data/kssr/bab6InteractionAudio.mjs";
 import {applyBab6StudioAudioCorrections,RIBBON_ALIGNED_CUE,RIBBON_ALIGNED_SCRIPT} from "@/data/kssr/applyBab6StudioAudioCorrections.mjs";
 import {prepareMassPreview,prepareMassQuestions,equalMassState} from "@/lib/sukatanMassPreview.mjs";
@@ -39,18 +40,20 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const [voice,setVoice]=useState(true),[phase,setPhase]=useState(0),[furthest,setFurthest]=useState(0);
  const [example,setExample]=useState(0),[taskIndex,setTask]=useState(0),[step,setStep]=useState(0),[taskWrong,setTaskWrong]=useState(false);
  const [ribbonAligned,setRibbonAligned]=useState(false);
+ const [ribbonBeat,setRibbonBeat]=useState("idle"),[ribbonManualStep,setRibbonManualStep]=useState(0);
  const [fruitPlaced,setFruitPlaced]=useState(false);
  const [ribbonRecapReady,setRibbonRecapReady]=useState(false),[practiceReminderDone,setPracticeReminderDone]=useState(false);
  const [massObject,setMassObject]=useState(false),[massCubes,setMassCubes]=useState(0);
  const fruitIllustration=!live&&phase===1&&media.kind==="kenali-jisim"&&example===1;
  const ribbonStage=!live&&phase===1&&media.kind==="kenali-panjang"?media.explore[example]?.visual?.ribbonStage:null;
- const selectExample=i=>{setRibbonRecapReady(false);setRibbonAligned(false);setFruitPlaced(false);setMassObject(false);setMassCubes(0);setExample(i);};
+ const resetRibbonTeacher=()=>{setRibbonRecapReady(false);setRibbonBeat("idle");setRibbonManualStep(0);};
+ const selectExample=i=>{resetRibbonTeacher();setRibbonAligned(false);setFruitPlaced(false);setMassObject(false);setMassCubes(0);setExample(i);};
  const [memory,setMemory]=useState(0),[revealed,reveal]=useState(false);
  const [settlement,setSettlement]=useState({core:null,bonus:null});
  const [saving,setSaving]=useState(false),[serverError,setError]=useState(""),[checked,setChecked]=useState(null);
  const actionBusy=React.useRef(false), selections=React.useRef({});
  const [page,setPage]=useState("core"),[index,setQuestion]=useState(0),[answer,setAnswer]=useState(null),[replay,setReplay]=useState(0);
- const go=n=>{setRibbonRecapReady(false);setPracticeReminderDone(false);setRibbonAligned(false);setFruitPlaced(false);setMassObject(false);setMassCubes(0);setPhase(n);setFurthest(f=>Math.max(f,n));};
+ const go=n=>{resetRibbonTeacher();setPracticeReminderDone(false);setRibbonAligned(false);setFruitPlaced(false);setMassObject(false);setMassCubes(0);setPhase(n);setFurthest(f=>Math.max(f,n));};
  const pickPhase=n=>{if(page==="core"&&phase<5&&n<=furthest)go(n);};
  const qIndex=page==="bonus"?index+5:index;
  const q=all[qIndex];
@@ -84,6 +87,19 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  const [visualAudio,setVisualAudio]=useState({});
  const visualStatus=(key,status,option=null)=>setVisualAudio({key,status,option,seconds:0});
  const visualTime=(key,seconds)=>setVisualAudio(v=>v.key===key?{...v,seconds}:v);
+ const ribbonCompare=ribbonStage==="compare";
+ const ribbonPrimaryCue="teroka-"+example;
+ const ribbonCaption=ribbonCompare?media.explore[example].say:"";
+ const ribbonTimed=ribbonCompare&&ribbonTeacherClipMatches(media.clips?.[ribbonPrimaryCue],media.scripts?.[ribbonPrimaryCue],ribbonCaption);
+ const ribbonFrame=ribbonTimed&&cue===ribbonPrimaryCue;
+ const ribbonBlocked=visualAudio.key===ribbonPrimaryCue&&visualAudio.status==="blocked";
+ const ribbonManual=ribbonCompare&&(!voice||!ribbonTimed||ribbonBlocked);
+ const ribbonFocus=ribbonManual?[null,"start","ends","blue"][ribbonManualStep]:
+  ribbonFrame&&visualAudio.key===ribbonPrimaryCue&&visualAudio.status==="playing"?ribbonVisualFocus(ribbonBeat):null;
+ const ribbonDepth=ribbonManual?Math.max(1,ribbonManualStep):ribbonRecapReady?3:ribbonTextDepth(ribbonBeat);
+ const ribbonLines=(ribbonCaption.match(/[^.!?]+[.!?]*/gu)??[]).map(s=>s.trim()).filter(Boolean);
+ const replayRibbon=()=>{resetRibbonTeacher();setReplay(r=>r+1);};
+ const toggleVoice=()=>{if(ribbonCompare)replayRibbon();setVoice(x=>!x);};
  const narrated=clipDone===cue||!media.clips?.[cue]||!voice;
  const repeatedMeasure=phase===2&&!taskDone&&task.interaction==="measure-build-compare"&&step<task.visual.rows.length;
  const taskPlan=!practiceReminder&&phase===2&&!taskDone&&(!taskWrong||repeatedMeasure)?spokenChoicePlan(media.clips,"cuba-"+taskIndex+"-"+step,stepSpec.options,"cuba-"+taskIndex+"-"+step):null;
@@ -180,10 +196,11 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <section className="mx-auto max-w-2xl space-y-4" aria-label={sectionName}>
  <header className="flex flex-wrap items-center justify-center gap-3"><h2 className={title}>{lesson.meta?.title||lesson.metadata?.title}</h2>
  {!live&&<small className="rounded-lg bg-amber-100 px-2 py-1 font-semibold text-amber-950">Pratonton draf · Tidak menyimpan kemajuan</small>}
- {noAudio?<small>Draf · audio Suku belum dijana</small>:<button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={()=>setVoice(x=>!x)}>Suara Suku: {voice?"Hidup":"Mati"}</button>}</header>
+ {noAudio?<small>Draf · audio Suku belum dijana</small>:<button type="button" aria-pressed={voice} className={WANG_BUTTON} onClick={toggleVoice}>Suara Suku: {voice?"Hidup":"Mati"}</button>}</header>
  {page==="core"&&<StudyQuestPreviewTrail stage={Math.min(phase,4)} furthest={Math.min(furthest,4)} done={phase===5} onSelect={pickPhase}/>}
  <article className={card}>
  {!quizPlan&&!quizTake&&!taskTake&&(!taskPlan||repeatedMeasure&&taskWrong)&&media.clips?.[cue]&&<WangNarration key={cue+":"+replay} slot={cue} clipUrl={media.clips[cue]} playbackRate={.88} waitForArt={cue==="opening"||cue==="closing"}
+  onFrame={ribbonFrame?t=>setRibbonBeat(ribbonTeacherBeat(t)):undefined} reportPauses={ribbonFrame}
   onTime={demo||firstClipDemo||weighDemo||weightDemo||bodyDemo?seconds=>visualTime(cue,seconds):undefined} onStatus={x=>{visualStatus(cue,x);if(["ended","blocked","disabled"].includes(x))setClipDone(cue);else setClipDone("");
    if(x==="ended"&&ribbonStage==="compare"&&cue==="teroka-"+example&&media.clips?.[RIBBON_RECAP_CUE])setRibbonRecapReady(true);
    if(x==="ended"&&cue===MASS_REMINDER_CUE)setPracticeReminderDone(true);}}/>}
@@ -202,15 +219,20 @@ export default function StudioDraftJourney({lesson,onExit,onPreviewComplete,live
  <h3 className={title}>Misi: {opening.title}</h3>{hero}
  <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{media.massPreview&&!media.clips?.opening&&<small className="block text-slate-600">Audio Leda cerita pembukaan belum lengkap.</small>}{action("Mulakan Pengembaraan",()=>go(1))}</>:
  phase===1?<><p className="text-sm font-bold">Teroka · {example+1} / {media.explore.length}</p><h3 className={title}>{media.explore[example].title}</h3>
- {ribbonStage?<RibbonTeachingDiagram spec={media.explore[example].visual} aligned={ribbonAligned}/>:diagram(media.explore[example].visual,{key:example+":"+replay,demoMoved,demoUnits,demoWeigh,demoWeight,showEmptyBaseline:fruitIllustration})}
- <p>{fruitIllustration&&fruitPlaced?BAB6_INTERACTION_SCRIPTS["kenali-jisim"][FRUIT_PLACED_CUE]:media.explore[example].say}</p>
+ {ribbonStage?<RibbonTeachingDiagram spec={media.explore[example].visual} aligned={ribbonAligned} teacherFocus={ribbonFocus}/>:diagram(media.explore[example].visual,{key:example+":"+replay,demoMoved,demoUnits,demoWeigh,demoWeight,showEmptyBaseline:fruitIllustration})}
+ {ribbonCompare?<div className="space-y-2" data-ribbon-transcript>
+  {ribbonLines.slice(0,ribbonDepth).map((line,i)=><p key={i} data-ribbon-transcript-sentence={i+1}>{line}</p>)}
+  {ribbonManual&&<button type="button" className={WANG_BUTTON} data-ribbon-manual onClick={()=>setRibbonManualStep(n=>n>=3?0:n+1)}>
+   {["Tunjuk garisan mula","Tunjuk kedua-dua hujung kanan","Tunjuk reben yang lebih panjang","Ulang langkah tunjuk"][ribbonManualStep]}</button>}
+  {voice&&ribbonTimed&&!ribbonBlocked&&<button type="button" className={WANG_BUTTON} onClick={replayRibbon}>Ulang panduan reben</button>}
+ </div>:<p>{fruitIllustration&&fruitPlaced?BAB6_INTERACTION_SCRIPTS["kenali-jisim"][FRUIT_PLACED_CUE]:media.explore[example].say}</p>}
  {massSetup&&(!massObject?action("Letak kantung merah",()=>setMassObject(true)):<p role="status" className="font-bold">{BAB6_INTERACTION_SCRIPTS["ukur-jisim"][BAG_PLACED_CUE]}</p>)}
  {massBalance&&<div className="space-y-2">{massDemoState.balanced?<p role="status" className="font-bold">{bab6CubeStatus(massDemoState.count,massTotal)}</p>:<>{massDemoState.count>0&&<p role="status">{bab6CubeStatus(massDemoState.count,massTotal)}</p>}{action("Tambah satu kiub",()=>setMassCubes(n=>Math.min(massTotal,n+1)))}</>}<button type="button" className={WANG_BUTTON} onClick={()=>setMassCubes(0)}>Ulang timbangan</button></div>}
  {media.massPreview&&example===2&&<SameSizeWeightEvidence/>}
  {media.massPreview&&example<3&&!media.clips?.[cue]&&<small className="block text-slate-600">Audio Leda bagi penerangan baharu belum lengkap.</small>}
  {fruitIllustration&&<>{fruitPlaced?<button type="button" className={WANG_BUTTON} onClick={()=>{setFruitPlaced(false);setReplay(r=>r+1);}}>Lihat penimbang kosong</button>:action("Letak kedua-dua buah",()=>setFruitPlaced(true))}</>}
  {ribbonStage==="align"&&(ribbonAligned?<p role="status">{RIBBON_ALIGNED_SCRIPT}</p>:action("Rapatkan reben",()=>setRibbonAligned(true)))}
- {ribbonStage==="compare"&&<p className="font-bold text-emerald-900">{BAB6_INTERACTION_SCRIPTS["kenali-panjang"][RIBBON_RECAP_CUE]}</p>}
+ {ribbonCompare&&ribbonDepth===3&&<p className="font-bold text-emerald-900">{BAB6_INTERACTION_SCRIPTS["kenali-panjang"][RIBBON_RECAP_CUE]}</p>}
  {ribbonStage&&media.pendingRibbonAudio?.includes(cue)&&<small className="block text-slate-600">Audio contoh ini belum dikemas kini.</small>}
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>selectExample(example-1)}>Contoh sebelumnya</button>}
  {(ribbonStage==="align"&&!ribbonAligned)||(massSetup&&!massObject)||(massBalance&&!massDemoState.balanced)?null:example<media.explore.length-1?action("Lihat contoh seterusnya",()=>selectExample(example+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:

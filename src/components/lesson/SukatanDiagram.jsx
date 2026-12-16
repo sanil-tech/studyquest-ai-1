@@ -174,14 +174,27 @@ function Bars({spec,phase=-1,task,onPick,options=[],done=false,spokenChoice,cueI
   </div>;
  })}</div>;
 }
-export function RibbonTeachingDiagram({spec,aligned}){
+function RibbonTeacherPointer({x,y,mark,side=false}){
+ return <g data-ribbon-pointer={mark} className="sq-ribbon-teacher-point" pointerEvents="none">
+  {side?<path d={`M${x-16} ${y-14} h12 m-5 -4 5 4 -5 4`} fill="none" stroke="#14532d" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>:
+   <>
+    <circle cx={x} cy={y} r="10" fill="#f0fdf4" fillOpacity=".35" stroke="#14532d" strokeWidth="2.6"/>
+    <path d={`M${x} ${y-23} v11 m-4 -5 4 5 4-5`} fill="none" stroke="#14532d" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+   </>}
+ </g>;
+}
+export function RibbonTeachingDiagram({spec,aligned,teacherFocus=null}){
  const compare=spec.ribbonStage==="compare";
  const start=49, scale=38, lanes=[54,116];
  return <figure className={chart} aria-label={compare?"Kedua-dua reben bermula pada garisan yang sama. Banding hujung kanan.":aligned?"Kedua-dua reben kini bermula pada satu garisan.":"Reben belum bermula pada garisan yang sama."}>
-  <svg viewBox="0 0 358 162" className="mx-auto block w-full" aria-hidden="true" data-ribbon-aligned={aligned||compare?"yes":"no"}>
+  <svg viewBox="0 0 358 162" className="mx-auto block w-full" aria-hidden="true" data-ribbon-focus={compare?teacherFocus??"none":undefined} data-ribbon-aligned={aligned||compare?"yes":"no"}>
    <rect x="8" y="8" width="342" height="146" rx="13" fill="#fff" stroke="#d8e5df"/>
    <text x={start+2} y="23" textAnchor="start" fontSize="12" fontWeight="700" fill="#14532d">Garisan mula</text>
    <line data-ribbon-origin="shared" x1={start} x2={start} y1="28" y2="145" stroke={compare?"#607369":"#166534"} strokeWidth={compare?2.2:3.5} strokeDasharray="5 3" />
+   {compare&&teacherFocus==="start"&&<>
+    <line data-ribbon-origin-outline x1={start} x2={start} y1="30" y2="142" stroke="#166534" strokeWidth="4" strokeDasharray="5 3"/>
+    <RibbonTeacherPointer x={start} y={53} mark="start" side/>
+   </>}
    {spec.rows.map((r,i)=>{
     const y=lanes[i],len=r.amount*scale;
     const shift=compare||aligned?0:(spec.offsets?.[i]||0)*scale;
@@ -192,7 +205,11 @@ export function RibbonTeachingDiagram({spec,aligned}){
      <g className="sq-sukatan-shift" data-ribbon-piece={i+1} data-ribbon-length={len} data-ribbon-shift={shift} style={{transform:"translateX("+shift+"px)"}}>
       <PanjangBar3D x={start} y={y} length={len} height={20} label={r.label} tint={i===0?"#2563eb":"#d18d10"}/>
       {aligned&&!compare&&<circle cx={start} cy={y+10} r="4" fill="#fff" stroke="#166534" strokeWidth="2"/>}
-      {compare&&<g data-ribbon-end={i+1}><path d={`M${end} ${y-3} v28`} stroke={ink} strokeWidth="2.8"/><circle cx={end} cy={y+25} r="4.2" fill={ink}/></g>}
+      {compare&&<g data-ribbon-end={i+1}>
+       <path d={`M${end} ${y-3} v28`} stroke={ink} strokeWidth="2.8"/><circle cx={end} cy={y+25} r="4.2" fill={ink}/>
+       {(teacherFocus==="ends"||teacherFocus==="blue"&&/biru/i.test(r.label))&&
+        <RibbonTeacherPointer x={end} y={y+25} mark={r.label}/>}
+      </g>}
      </g>
     </g>;
    })}
