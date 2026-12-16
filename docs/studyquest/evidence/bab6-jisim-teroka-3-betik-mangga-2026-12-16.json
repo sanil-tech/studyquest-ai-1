@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-16",
+  "scope": "Pratonton draf Bab 6 → Kenali Jisim Objek → Teroka 3/4. Tiada penerbitan, rekod murid atau penggantian klip lain.",
+  "supersedesForTeroka3": "bab6-jisim-aliran-buah-tiada-jawapan-awal-2026-12-16.json (rajah neutral Objek A dan B hanya sejarah).",
+  "continuity": "Betik pada piring kiri dan mangga pada piring kanan, sama seperti selepas sentuhan Teroka 2. Panduan Leda menerangkan maksud piring turun/naik tanpa menyatakan hasil bernama. Pupil memilih dalam Cuba; pujian dan sebab selepas betul.",
+  "audio": {
+    "slot": "teroka-2",
+    "text": "Lihat betik dan mangga pada penimbang tadi. Bandingkan kedudukan kedua-dua piring. Buah pada piring yang turun lebih berat. Buah pada piring yang naik lebih ringan. Buah mana patut masuk ke dalam bakul kecil? Simpan jawapan kamu untuk Cuba. Tekan Lihat contoh seterusnya.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/004d46fe7c3f75c05deafda3369335b0_speech_719479ed.audio",
+    "credits": 0.8321999999999999,
+    "estimatedCredits": 0.8208,
+    "wavSha256": "071f6f46cddc5f0c339b77b3367b3ab66391c89ae92ccc362bf76bce8a918149",
+    "duration": 18.32,
+    "rms": 6554.17,
+    "fullScalePercent": 0.01683,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts"
+  },
+  "browser": {
+    "scope": "Chromium actual Studio draf only, not live",
+    "width": 390,
+    "fullJourney": [
+      "Misi",
+      "Teroka 1–4",
+      "Cuba 1–2",
+      "Ingat 1–4",
+      "Pengukuhan 5",
+      "Misi Berjaya",
+      "Bonus 5"
+    ],
+    "changedClipsHeard": [
+      "teroka-0",
+      "teroka-buah-diletak",
+      "teroka-2",
+      "teroka-3",
+      "teroka-kotak-pemerhatian",
+      "ingat-3-teka",
+      "ingat-3-jawapan"
+    ],
+    "noNamedAnswerInTextAriaOrMappedAudioBeforeCorrect": true,
+    "noStaleAudioRequested": true,
+    "wrongThenCorrect": true,
+    "praiseBeforeReason": true,
+    "boxObservationGated": true,
+    "sameFruitAndPanPositionsTeroka2And3": true,
+    "penutupUntouched": true,
+    "bundleSha256": "df6e51652fcf7f5767c4a0ba253c49c1f28d476d6c8ef9db2486e5ff6d395e1b"
+  }
+}
