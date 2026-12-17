@@ -1038,10 +1038,11 @@
         "type": "shape-grid",
         "rows": [
           [
-            "segi-tiga"
+            "segi-tiga@sisi-semua"
           ]
         ],
-        "accessibleBrief": "Rajah segi tiga",
+        "accessibleBrief": "Segi tiga dengan ketiga-tiga sisi lurus disorot",
+        "answerDiagramOnly": true,
         "showResult": "on-feedback"
       },
       {
