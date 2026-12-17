@@ -6,7 +6,7 @@ import { useParams, useSearchParams, useLocation, Link } from "react-router-dom"
 import { numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
 import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../base44/shared/reviewedNumberRelease.mjs";
 import NumberAdventureTrail, { AdventureIslandPicker } from "@/components/student/NumberAdventureTrail";
-import { adventureChapterKey,isFirstIsland,timeIslandCatalog,sukatanIslandCatalog,bentukIslandCatalog,TIME_ISLAND_TOPIC } from "@/lib/adventureIslandMaps.mjs";
+import { adventureChapterKey,isFirstIsland,timeIslandCatalog,sukatanIslandCatalog,bentukIslandCatalog,bentukMapVisible,TIME_ISLAND_TOPIC } from "@/lib/adventureIslandMaps.mjs";
 import {STUDIO_SUKATAN_TOPIC} from "../../base44/shared/studioVerifiedContracts.mjs";
 import { matchingMissionMapChapter, missionMapPath } from "@/lib/missionMapNavigation.mjs";
 import { getStudentEducationLevel } from "@/lib/childUtils";
@@ -531,7 +531,7 @@ export default function StudyPage() {
   const worldConfig = getWorldConfig(selectedSubject);
   const bentukTopics=filteredTopics.filter(({name})=>name==="Bentuk");
   const bentukTopicId=bentukTopics.length===1?bentukTopics[0].id:null;
-  const bentukAvailable=bentukIslandCatalog(publishedLessonsByTopic[bentukTopicId],bentukTopicId).length===1;
+  const bentukAvailable=bentukMapVisible(selectedSubject?.id,studentId)&&bentukIslandCatalog(publishedLessonsByTopic[bentukTopicId],bentukTopicId).length===1;
   const chapterFor=id=>bentukAvailable&&id===bentukTopicId?"bentuk":adventureChapterKey(id);
   const adventureChapters = filteredTopics.filter(({ id }) =>
     id===bentukTopicId ? bentukAvailable :

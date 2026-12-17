@@ -11,7 +11,9 @@ const idValid=id=>typeof id==="string"&&/^[a-z0-9_-]{1,80}$/i.test(id);
 export default function Bentuk3dStudent(){
  const nav=useNavigate();const [params]=useSearchParams(),topic=params.get("topicId"),lesson=params.get("lessonId");
  const token=getChildSessionToken();
- const back=idValid(topic)?missionMapPath(subject,topic):"/study/"+subject;
+ const requestedSubject=params.get("subjectId");
+ const mapSubject=idValid(requestedSubject)?requestedSubject:subject;
+ const back=idValid(topic)?missionMapPath(mapSubject,topic):"/study/"+mapSubject;
  const [state,setState]=useState({status:"loading"});
  useEffect(()=>{
   let active=true;setState({status:"loading"});

@@ -10,11 +10,11 @@ export const isBentukReleaseRecord=lesson=>lesson?.topic_name===BENTUK_DISPLAY||
 const TEST_ANCHOR="6b1e0226738336d3a97a6083", TEST_SUBJECT="6b151e90593edb261e84dc83";
 export const BENTUK_TEST_PUPIL="6b1a33b9f2b0ef04d316906d";
 export async function bentukReleaseEnvironment(db){
- const anchor=async id=>db.Topic.get(id).catch(err=>{
-  const code=err?.status??err?.response?.status;
-  if(code===404)return null;
-  throw err;
- });
+ const anchor=async id=>{
+  const rows=await db.Topic.filter({id},undefined,2);
+  if(!Array.isArray(rows)||rows.length>1||rows.some(x=>x?.id!==id))throw Error("Ambiguous environment anchor.");
+  return rows[0]??null;
+ };
  const [prod,test]=await Promise.all([anchor(BENTUK_ANCHOR_YEAR_TOPIC),anchor(TEST_ANCHOR)]);
  const normal=(x,id,sid)=>x?.id===id&&x.subject_id===sid&&x.name==="Masa dan Waktu"&&x.form_level==="Tahun 1";
  if(prod&&!test&&normal(prod,BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_SUBJECT))return {mode:"production",anchor:prod};

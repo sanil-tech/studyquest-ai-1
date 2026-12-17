@@ -32,7 +32,7 @@ test("approved Bentuk 3D seed preserves three Teroka, four Cuba, 5+5 questions a
  assert.match(c.packageHash,/^[a-f0-9]{64}$/);
 });
 
-import {bentukIslandCatalog, BENTUK_RELEASE_MARKER, islandMissionAction} from "../src/lib/adventureIslandMaps.mjs";
+import {bentukIslandCatalog, BENTUK_RELEASE_MARKER, bentukMapVisible, islandMissionAction} from "../src/lib/adventureIslandMaps.mjs";
 test("Pulau Bentuk shows only a single, marked, published SP 7.1.1 mission",()=>{
  const v={id:"lesson11",topic_id:"bab7",topic_name:"Bentuk — Bentuk 3D",sp_code:"7.1.1",subject_name:"Matematik",content_status:"published",published_version_id:"v11",source_textbook_version:BENTUK_RELEASE_MARKER};
  const rows=bentukIslandCatalog([{...v,sp_code:"7.1.2"},{...v,id:"draft",content_status:"draft"},v],"bab7");
@@ -40,11 +40,11 @@ test("Pulau Bentuk shows only a single, marked, published SP 7.1.1 mission",()=>
  assert.deepEqual(bentukIslandCatalog([v],"bab6"),[]);
  assert.deepEqual(bentukIslandCatalog([v,{...v,id:"duplicate"}],"bab7"),[]);
  assert.deepEqual(bentukIslandCatalog([{...v,source_textbook_version:"legacy"}],"bab7"),[]);
- assert.equal(islandMissionAction("math","bab7",rows[0].lesson.id,"not_started","bentuk").to,"/study/bentuk?topicId=bab7&lessonId=lesson11");
+ assert.equal(islandMissionAction("math","bab7",rows[0].lesson.id,"not_started","bentuk").to,"/study/bentuk?topicId=bab7&lessonId=lesson11&subjectId=math");
 });
 import {studioCoreProofSigner,studioVerifiedProgressOperation} from "../base44/shared/studioVerifiedProgress.mjs";
 import {bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks,
- BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SUBJECT} from "../base44/shared/bentuk3dReleaseAuthority.mjs";
+ bentukReleaseEnvironment,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SUBJECT} from "../base44/shared/bentuk3dReleaseAuthority.mjs";
 
 test("Bentuk release binds the exact version and withholds quiz answers, success clips and reveal rows",async()=>{
  const staged=bentukExpectedBlocks().map(x=>({...x,status:"draft",lesson_version_id:"v-3d"}));
@@ -117,4 +117,18 @@ test("synthetic Tahun 1 journey grades only server answers, blocks early bonus a
  assert.equal(table.CoinTransaction.length,2);
  table.LessonBlock[0].payload.package_hash="tampered";
  assert.equal((await run("read")).status,404);
+});
+
+test("test and production anchors cannot be interchanged and the Test map is limited to the exact QA pupil",async()=>{
+ const p={id:"6a67751abb108f8219842e86",name:"Masa dan Waktu",subject_id:BENTUK_SUBJECT,form_level:"Tahun 1"};
+ const t={...p,id:"6b1e0226738336d3a97a6083",subject_id:"6b151e90593edb261e84dc83"};
+ const records=(rows)=>({Topic:{filter:async ({id})=>rows.filter(x=>x.id===id)}});
+ assert.equal((await bentukReleaseEnvironment(records([p]))).mode,"production");
+ assert.equal((await bentukReleaseEnvironment(records([t]))).mode,"test");
+ assert.equal(await bentukReleaseEnvironment(records([p,t])),null);
+ assert.equal(await bentukReleaseEnvironment(records([{...t,subject_id:BENTUK_SUBJECT}])),null);
+ assert.equal(await bentukReleaseEnvironment(records([])),null);
+ assert.equal(bentukMapVisible(t.subject_id,"another-pupil"),false);
+ assert.equal(bentukMapVisible(t.subject_id,"6b1a33b9f2b0ef04d316906d"),true);
+ assert.equal(bentukMapVisible(p.subject_id,"any"),true);
 });

@@ -24,6 +24,9 @@ export function sukatanIslandCatalog(lessons=[]){
   return row?[{mission:key,name,stop:i+1,lesson:row}]:[];
  });
 }
+const BENTUK_TEST_SUBJECT="6b151e90593edb261e84dc83", BENTUK_TEST_PUPIL="6b1a33b9f2b0ef04d316906d";
+export const bentukMapVisible=(subject,pupil)=>subject==="6a3f275441dc4ee0d0d5abe9"||
+ (subject===BENTUK_TEST_SUBJECT&&pupil===BENTUK_TEST_PUPIL);
 export const BENTUK_RELEASE_MARKER="bentuk-3d-reviewed-v1";
 export const BENTUK_APPROVED_COVER="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/001efb6f22cd3f2ff3cd1ac2f747591d_bab7-bentuk-3d-pondok-pembukaan-penutup.png";
 export function bentukIslandCatalog(lessons=[],topicId){
@@ -60,6 +63,6 @@ export function islandMissionAction(subjectId, topicId, lessonId, status, chapte
     state: done ? "done" : resume ? "resume" : unknown ? "unknown" : "new",
     label: done ? "Selesai" : resume ? "Sedang belajar" : unknown ? "Status belum tersedia" : "Belum mula",
     verb: done ? (chapter === "add-sub" ? "Ulang kaji" : "Buka semula") : resume ? "Sambung misi" : unknown ? "Buka misi" : "Mula misi",
-    to: chapter==="bentuk"?"/study/bentuk?topicId="+encodeURIComponent(topicId)+"&lessonId="+encodeURIComponent(lessonId):"/study/"+encodeURIComponent(subjectId)+"/"+encodeURIComponent(topicId)+"?lessonId="+encodeURIComponent(lessonId)+(chapter === "add-sub" && done ? "&ulang=1" : ""),
+    to: chapter==="bentuk"?"/study/bentuk?topicId="+encodeURIComponent(topicId)+"&lessonId="+encodeURIComponent(lessonId)+"&subjectId="+encodeURIComponent(subjectId):"/study/"+encodeURIComponent(subjectId)+"/"+encodeURIComponent(topicId)+"?lessonId="+encodeURIComponent(lessonId)+(chapter === "add-sub" && done ? "&ulang=1" : ""),
   };
 }
