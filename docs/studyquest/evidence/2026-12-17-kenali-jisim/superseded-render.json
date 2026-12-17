@@ -1,0 +1,411 @@
+{
+  "version": "a94602f63a761f5f88ddff2a9d9b95d5e923b030cc9a1ae8488d78bb935ddee0",
+  "artifact": "chromium-isolated-studio-draft-successor:3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+  "engine": "browser",
+  "suite": "browser/successor.mjs",
+  "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+  "buildHash": "ed24b71b4af883575c3c89faada0868d777ed6c8206450f45bc24172ca8fd32f",
+  "buildFiles": [
+    "art/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
+    "art/45cf7a91e7ead1bf7277f9a63203a1e1_jisim3d.webp",
+    "art/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+    "site/badges-HKNOPZ3S.mp3",
+    "site/build-files.sha",
+    "site/draft-commit.txt",
+    "site/fixture.css",
+    "site/fixture.js",
+    "site/hint-7SWM3XGE.mp3",
+    "site/index.html",
+    "site/langkah-pertama-DNO4BQAT.webp",
+    "site/lesson-PPA7KDAI.mp3",
+    "site/main.css",
+    "site/round-GZAKOSQP.mp3",
+    "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg",
+    "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg",
+    "site/rpg_mascot_rimau_tiger_1796126331413-BE25N5YO.jpg",
+    "site/rpg_mascot_shelldon_turtle_1796126331012-P7CFU55O.jpg",
+    "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg",
+    "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg",
+    "site/story-LQZ5GSO4.mp3",
+    "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+    "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+    "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+    "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+    "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+    "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+    "site/studyquest-numerix-menetas-F426KWR6.wav",
+    "site/studyquest-sambutan-ceria-S3I2JSBW.mp3",
+    "site/studyquest-syiling-ting-D5WHYM5S.wav",
+    "site/sukatan-depa-realistik-COMQOMDT.jpg",
+    "site/sukatan-jengkal-realistik-K67F3SMI.jpg",
+    "site/sukatan-langkah-realistik-GPO35VXC.jpg",
+    "site/suku_penyu_mascot_1785919182374-GWZ2BXJO.jpg",
+    "site/wallet-QV3LT2BJ.mp3",
+    "site/welcome-RDJCBTZ7.mp3"
+  ],
+  "screens": [
+    {
+      "width": 320,
+      "observedWidth": 320,
+      "scrollWidth": 320,
+      "motion": "normal",
+      "mediaMatches": false,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-320-no-preference-real/bab6-3-akhir.png",
+      "screenshotSha256": "411d5755ceec88de37139e004e7fc1f481a0e7836127d3533a4f2669321654b4"
+    },
+    {
+      "width": 320,
+      "observedWidth": 320,
+      "scrollWidth": 320,
+      "motion": "reduce",
+      "mediaMatches": true,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-320-reduce-real/bab6-3-akhir.png",
+      "screenshotSha256": "4bb847458c7f7e4db2374d5fc5c61aa2bc2aa9eefff754cb3c3171cb62f0efea"
+    },
+    {
+      "width": 390,
+      "observedWidth": 390,
+      "scrollWidth": 390,
+      "motion": "normal",
+      "mediaMatches": false,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-390-no-preference-real/bab6-3-akhir.png",
+      "screenshotSha256": "3a362cde7f3b19ae62da2639fa3dc9fd0ef03ec13a1fb171db88d016a933a87f"
+    },
+    {
+      "width": 390,
+      "observedWidth": 390,
+      "scrollWidth": 390,
+      "motion": "reduce",
+      "mediaMatches": true,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-390-reduce-real/bab6-3-akhir.png",
+      "screenshotSha256": "70f7c3c2b76d0cf753e5a4f3ce8f409aa197e0dd124fbafc2bd906f633763a6a"
+    },
+    {
+      "width": 768,
+      "observedWidth": 768,
+      "scrollWidth": 768,
+      "motion": "normal",
+      "mediaMatches": false,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-768-no-preference-real/bab6-3-akhir.png",
+      "screenshotSha256": "5778eba7edbbafb93ca53f99a62726cd0055798377050b32806b351eb630c7fd"
+    },
+    {
+      "width": 768,
+      "observedWidth": 768,
+      "scrollWidth": 768,
+      "motion": "reduce",
+      "mediaMatches": true,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-768-reduce-real/bab6-3-akhir.png",
+      "screenshotSha256": "112edf47c77b8f1f5014e5ac761d3440222f9231865a2c4b8364100f8f2d45b6"
+    },
+    {
+      "width": 1024,
+      "observedWidth": 1024,
+      "scrollWidth": 1024,
+      "motion": "normal",
+      "mediaMatches": false,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-1024-no-preference-real/bab6-3-akhir.png",
+      "screenshotSha256": "93ab671f4530148189234b20efd9c5a85fe0b136f307bb143f9c0f4d2ed152bd"
+    },
+    {
+      "width": 1024,
+      "observedWidth": 1024,
+      "scrollWidth": 1024,
+      "motion": "reduce",
+      "mediaMatches": true,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-1024-reduce-real/bab6-3-akhir.png",
+      "screenshotSha256": "ec72a729edc3238cd4e78560f905084c0ab4387204394236176bca237dd976c0"
+    }
+  ],
+  "geometry": [
+    {
+      "name": "pan-empty-load-reset",
+      "expected": 2,
+      "observed": 2,
+      "unique": 2,
+      "inBounds": 2,
+      "maxOffsetPx": 0,
+      "empty": [
+        {
+          "rim": 539.5594482421875,
+          "objects": []
+        },
+        {
+          "rim": 539.5594482421875,
+          "objects": []
+        }
+      ],
+      "loaded": [
+        {
+          "rim": 550.5003662109375,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 35.01093750000001,
+              "h": 22.611230468750023,
+              "centerInPan": true,
+              "gap": 0.7293701171875,
+              "inFigure": true
+            }
+          ]
+        },
+        {
+          "rim": 528.6185302734375,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 35.01093750000001,
+              "h": 22.611230468750023,
+              "centerInPan": true,
+              "gap": 0.7293701171875,
+              "inFigure": true
+            }
+          ]
+        }
+      ],
+      "reset": [
+        {
+          "rim": 539.5594482421875,
+          "objects": []
+        },
+        {
+          "rim": 539.5594482421875,
+          "objects": []
+        }
+      ],
+      "width": 320,
+      "mode": "reduce"
+    },
+    {
+      "name": "pan-empty-load-reset",
+      "expected": 2,
+      "observed": 2,
+      "unique": 2,
+      "inBounds": 2,
+      "maxOffsetPx": 0,
+      "empty": [
+        {
+          "rim": 529.1637573242188,
+          "objects": []
+        },
+        {
+          "rim": 529.1637573242188,
+          "objects": []
+        }
+      ],
+      "loaded": [
+        {
+          "rim": 543.1925659179688,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 44.89218749999999,
+              "h": 28.992871093750068,
+              "centerInPan": true,
+              "gap": 0.93524169921875,
+              "inFigure": true
+            }
+          ]
+        },
+        {
+          "rim": 515.1349487304688,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 44.89218749999998,
+              "h": 28.99287109375001,
+              "centerInPan": true,
+              "gap": 0.93524169921875,
+              "inFigure": true
+            }
+          ]
+        }
+      ],
+      "reset": [
+        {
+          "rim": 529.1637573242188,
+          "objects": []
+        },
+        {
+          "rim": 529.1637573242188,
+          "objects": []
+        }
+      ],
+      "width": 390,
+      "mode": "no-preference"
+    },
+    {
+      "name": "pan-empty-load-reset",
+      "expected": 2,
+      "observed": 2,
+      "unique": 2,
+      "inBounds": 2,
+      "maxOffsetPx": 0,
+      "empty": [
+        {
+          "rim": 490.45623779296875,
+          "objects": []
+        },
+        {
+          "rim": 490.45623779296875,
+          "objects": []
+        }
+      ],
+      "loaded": [
+        {
+          "rim": 509.95623779296875,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 62.39999999999998,
+              "h": 40.30000000000001,
+              "centerInPan": true,
+              "gap": 1.29998779296875,
+              "inFigure": true
+            }
+          ]
+        },
+        {
+          "rim": 470.95623779296875,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 62.400000000000034,
+              "h": 40.30000000000001,
+              "centerInPan": true,
+              "gap": 1.29998779296875,
+              "inFigure": true
+            }
+          ]
+        }
+      ],
+      "reset": [
+        {
+          "rim": 490.45623779296875,
+          "objects": []
+        },
+        {
+          "rim": 490.45623779296875,
+          "objects": []
+        }
+      ],
+      "width": 768,
+      "mode": "reduce"
+    },
+    {
+      "name": "pan-empty-load-reset",
+      "expected": 2,
+      "observed": 2,
+      "unique": 2,
+      "inBounds": 2,
+      "maxOffsetPx": 0,
+      "empty": [
+        {
+          "rim": 491.73748779296875,
+          "objects": []
+        },
+        {
+          "rim": 491.73748779296875,
+          "objects": []
+        }
+      ],
+      "loaded": [
+        {
+          "rim": 511.03460693359375,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 62.39999999999998,
+              "h": 40.30000000000001,
+              "centerInPan": true,
+              "gap": 1.3000025749206543,
+              "inFigure": true
+            }
+          ]
+        },
+        {
+          "rim": 472.4403991699219,
+          "objects": [
+            {
+              "raster": "ready",
+              "w": 62.40000000000009,
+              "h": 40.30000000000001,
+              "centerInPan": true,
+              "gap": 1.3000035285949707,
+              "inFigure": true
+            }
+          ]
+        }
+      ],
+      "reset": [
+        {
+          "rim": 491.73748779296875,
+          "objects": []
+        },
+        {
+          "rim": 491.73748779296875,
+          "objects": []
+        }
+      ],
+      "width": 1024,
+      "mode": "no-preference"
+    }
+  ],
+  "cases": {
+    "story-pair": {
+      "pass": true,
+      "evidence": "evidence/kenali-jisim-successor-case.json",
+      "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+    },
+    "diagram-counts": {
+      "pass": true,
+      "evidence": "evidence/kenali-jisim-successor-case.json",
+      "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+    },
+    "wrong-retry": {
+      "pass": true,
+      "evidence": "evidence/kenali-jisim-successor-case.json",
+      "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+    },
+    "reset": {
+      "pass": true,
+      "evidence": "evidence/kenali-jisim-successor-case.json",
+      "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+    },
+    "no-early-reveal": {
+      "pass": true,
+      "evidence": "evidence/kenali-jisim-successor-case.json",
+      "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+    },
+    "quiz-and-bonus": {
+      "pass": true,
+      "evidence": "evidence/kenali-jisim-successor-case.json",
+      "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+    },
+    "asset-fallback": {
+      "pass": true,
+      "evidence": "evidence/kenali-jisim-successor-case.json",
+      "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
+    }
+  },
+  "assets": {
+    "kenali-jisim:opening": {
+      "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+      "file": "art/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+      "sha256": "8ba650e2ce0c8b51ca31c356e6b7a967de10173a6e552e536f61e03cc7e4d7eb"
+    },
+    "kenali-jisim:ending": {
+      "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
+      "file": "art/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
+      "sha256": "dcc655b8f7382445f17b33639d76858a5d42f130eebe2f506131f683712b0f3e"
+    }
+  }
+}

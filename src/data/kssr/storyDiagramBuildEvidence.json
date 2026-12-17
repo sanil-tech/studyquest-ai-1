@@ -27,13 +27,12 @@
     "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
   },
   "6/kenali-jisim": {
-    "buildHash": "ed24b71b4af883575c3c89faada0868d777ed6c8206450f45bc24172ca8fd32f",
-    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "buildHash": "23deb4cb48a46e9bd473f399761d7a6237cb977a525ab154d8ddbbb44e3ba1c8",
+    "suiteHash": "d77d6228d4becf774af9ab9d5af7213511dbdd6e4ed5c1facfcc69452d0d502d",
     "assets": {
       "kenali-jisim:opening": "8ba650e2ce0c8b51ca31c356e6b7a967de10173a6e552e536f61e03cc7e4d7eb",
       "kenali-jisim:ending": "dcc655b8f7382445f17b33639d76858a5d42f130eebe2f506131f683712b0f3e"
-    },
-    "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
+    }
   },
   "6/kenali-cecair": {
     "buildHash": "ed9df8d3ca6ccbcbefb788ff967b20642b189937440ae01dc22bf9a899f46bdf",

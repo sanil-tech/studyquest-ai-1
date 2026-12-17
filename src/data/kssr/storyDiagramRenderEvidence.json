@@ -1173,26 +1173,29 @@
     }
   },
   "6/kenali-jisim": {
-    "version": "a94602f63a761f5f88ddff2a9d9b95d5e923b030cc9a1ae8488d78bb935ddee0",
-    "artifact": "chromium-isolated-studio-draft-successor:3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+    "source": "3d39a8e842094402090eef5ba09906404154cc7e",
+    "version": "ab5e47c39178e34eea316a1ff8e9980995785d5c18a3e858af1e0647ce8d7348",
+    "artifact": "docs/studyquest/evidence/2026-12-17-kenali-jisim/visual-receipt-and-captures.tar.gz",
     "engine": "browser",
-    "suite": "browser/successor.mjs",
-    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
-    "buildHash": "ed24b71b4af883575c3c89faada0868d777ed6c8206450f45bc24172ca8fd32f",
+    "suite": "suite.mjs",
+    "suiteHash": "d77d6228d4becf774af9ab9d5af7213511dbdd6e4ed5c1facfcc69452d0d502d",
     "buildFiles": [
-      "art/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
-      "art/45cf7a91e7ead1bf7277f9a63203a1e1_jisim3d.webp",
-      "art/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
+      "site/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGGInHEVA.woff2",
+      "site/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGHInHEVA.woff2",
+      "site/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2",
+      "site/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+      "site/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yyygA.woff2",
+      "site/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko50yyygA.woff2",
+      "site/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko70yyygA.woff2",
+      "site/app.css",
       "site/badges-HKNOPZ3S.mp3",
-      "site/build-files.sha",
-      "site/draft-commit.txt",
       "site/fixture.css",
       "site/fixture.js",
+      "site/google-fonts.css",
       "site/hint-7SWM3XGE.mp3",
       "site/index.html",
       "site/langkah-pertama-DNO4BQAT.webp",
       "site/lesson-PPA7KDAI.mp3",
-      "site/main.css",
       "site/round-GZAKOSQP.mp3",
       "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg",
       "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg",
@@ -1201,12 +1204,6 @@
       "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg",
       "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg",
       "site/story-LQZ5GSO4.mp3",
-      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
-      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
-      "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
-      "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
-      "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
-      "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
       "site/studyquest-numerix-menetas-F426KWR6.wav",
       "site/studyquest-sambutan-ceria-S3I2JSBW.mp3",
       "site/studyquest-syiling-ting-D5WHYM5S.wav",
@@ -1214,362 +1211,16 @@
       "site/sukatan-jengkal-realistik-K67F3SMI.jpg",
       "site/sukatan-langkah-realistik-GPO35VXC.jpg",
       "site/suku_penyu_mascot_1785919182374-GWZ2BXJO.jpg",
+      "site/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2",
+      "site/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2",
+      "site/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2",
+      "site/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2",
+      "site/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2",
+      "site/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2",
       "site/wallet-QV3LT2BJ.mp3",
       "site/welcome-RDJCBTZ7.mp3"
     ],
-    "screens": [
-      {
-        "width": 320,
-        "observedWidth": 320,
-        "scrollWidth": 320,
-        "motion": "normal",
-        "mediaMatches": false,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-320-no-preference-real/bab6-3-akhir.png",
-        "screenshotSha256": "411d5755ceec88de37139e004e7fc1f481a0e7836127d3533a4f2669321654b4"
-      },
-      {
-        "width": 320,
-        "observedWidth": 320,
-        "scrollWidth": 320,
-        "motion": "reduce",
-        "mediaMatches": true,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-320-reduce-real/bab6-3-akhir.png",
-        "screenshotSha256": "4bb847458c7f7e4db2374d5fc5c61aa2bc2aa9eefff754cb3c3171cb62f0efea"
-      },
-      {
-        "width": 390,
-        "observedWidth": 390,
-        "scrollWidth": 390,
-        "motion": "normal",
-        "mediaMatches": false,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-390-no-preference-real/bab6-3-akhir.png",
-        "screenshotSha256": "3a362cde7f3b19ae62da2639fa3dc9fd0ef03ec13a1fb171db88d016a933a87f"
-      },
-      {
-        "width": 390,
-        "observedWidth": 390,
-        "scrollWidth": 390,
-        "motion": "reduce",
-        "mediaMatches": true,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-390-reduce-real/bab6-3-akhir.png",
-        "screenshotSha256": "70f7c3c2b76d0cf753e5a4f3ce8f409aa197e0dd124fbafc2bd906f633763a6a"
-      },
-      {
-        "width": 768,
-        "observedWidth": 768,
-        "scrollWidth": 768,
-        "motion": "normal",
-        "mediaMatches": false,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-768-no-preference-real/bab6-3-akhir.png",
-        "screenshotSha256": "5778eba7edbbafb93ca53f99a62726cd0055798377050b32806b351eb630c7fd"
-      },
-      {
-        "width": 768,
-        "observedWidth": 768,
-        "scrollWidth": 768,
-        "motion": "reduce",
-        "mediaMatches": true,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-768-reduce-real/bab6-3-akhir.png",
-        "screenshotSha256": "112edf47c77b8f1f5014e5ac761d3440222f9231865a2c4b8364100f8f2d45b6"
-      },
-      {
-        "width": 1024,
-        "observedWidth": 1024,
-        "scrollWidth": 1024,
-        "motion": "normal",
-        "mediaMatches": false,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-1024-no-preference-real/bab6-3-akhir.png",
-        "screenshotSha256": "93ab671f4530148189234b20efd9c5a85fe0b136f307bb143f9c0f4d2ed152bd"
-      },
-      {
-        "width": 1024,
-        "observedWidth": 1024,
-        "scrollWidth": 1024,
-        "motion": "reduce",
-        "mediaMatches": true,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-1024-reduce-real/bab6-3-akhir.png",
-        "screenshotSha256": "ec72a729edc3238cd4e78560f905084c0ab4387204394236176bca237dd976c0"
-      }
-    ],
-    "geometry": [
-      {
-        "name": "pan-empty-load-reset",
-        "expected": 2,
-        "observed": 2,
-        "unique": 2,
-        "inBounds": 2,
-        "maxOffsetPx": 0,
-        "empty": [
-          {
-            "rim": 539.5594482421875,
-            "objects": []
-          },
-          {
-            "rim": 539.5594482421875,
-            "objects": []
-          }
-        ],
-        "loaded": [
-          {
-            "rim": 550.5003662109375,
-            "objects": [
-              {
-                "raster": "ready",
-                "w": 35.01093750000001,
-                "h": 22.611230468750023,
-                "centerInPan": true,
-                "gap": 0.7293701171875,
-                "inFigure": true
-              }
-            ]
-          },
-          {
-            "rim": 528.6185302734375,
-            "objects": [
-              {
-                "raster": "ready",
-                "w": 35.01093750000001,
-                "h": 22.611230468750023,
-                "centerInPan": true,
-                "gap": 0.7293701171875,
-                "inFigure": true
-              }
-            ]
-          }
-        ],
-        "reset": [
-          {
-            "rim": 539.5594482421875,
-            "objects": []
-          },
-          {
-            "rim": 539.5594482421875,
-            "objects": []
-          }
-        ],
-        "width": 320,
-        "mode": "reduce"
-      },
-      {
-        "name": "pan-empty-load-reset",
-        "expected": 2,
-        "observed": 2,
-        "unique": 2,
-        "inBounds": 2,
-        "maxOffsetPx": 0,
-        "empty": [
-          {
-            "rim": 529.1637573242188,
-            "objects": []
-          },
-          {
-            "rim": 529.1637573242188,
-            "objects": []
-          }
-        ],
-        "loaded": [
-          {
-            "rim": 543.1925659179688,
-            "objects": [
-              {
-                "raster": "ready",
-                "w": 44.89218749999999,
-                "h": 28.992871093750068,
-                "centerInPan": true,
-                "gap": 0.93524169921875,
-                "inFigure": true
-              }
-            ]
-          },
-          {
-            "rim": 515.1349487304688,
-            "objects": [
-              {
-                "raster": "ready",
-                "w": 44.89218749999998,
-                "h": 28.99287109375001,
-                "centerInPan": true,
-                "gap": 0.93524169921875,
-                "inFigure": true
-              }
-            ]
-          }
-        ],
-        "reset": [
-          {
-            "rim": 529.1637573242188,
-            "objects": []
-          },
-          {
-            "rim": 529.1637573242188,
-            "objects": []
-          }
-        ],
-        "width": 390,
-        "mode": "no-preference"
-      },
-      {
-        "name": "pan-empty-load-reset",
-        "expected": 2,
-        "observed": 2,
-        "unique": 2,
-        "inBounds": 2,
-        "maxOffsetPx": 0,
-        "empty": [
-          {
-            "rim": 490.45623779296875,
-            "objects": []
-          },
-          {
-            "rim": 490.45623779296875,
-            "objects": []
-          }
-        ],
-        "loaded": [
-          {
-            "rim": 509.95623779296875,
-            "objects": [
-              {
-                "raster": "ready",
-                "w": 62.39999999999998,
-                "h": 40.30000000000001,
-                "centerInPan": true,
-                "gap": 1.29998779296875,
-                "inFigure": true
-              }
-            ]
-          },
-          {
-            "rim": 470.95623779296875,
-            "objects": [
-              {
-                "raster": "ready",
-                "w": 62.400000000000034,
-                "h": 40.30000000000001,
-                "centerInPan": true,
-                "gap": 1.29998779296875,
-                "inFigure": true
-              }
-            ]
-          }
-        ],
-        "reset": [
-          {
-            "rim": 490.45623779296875,
-            "objects": []
-          },
-          {
-            "rim": 490.45623779296875,
-            "objects": []
-          }
-        ],
-        "width": 768,
-        "mode": "reduce"
-      },
-      {
-        "name": "pan-empty-load-reset",
-        "expected": 2,
-        "observed": 2,
-        "unique": 2,
-        "inBounds": 2,
-        "maxOffsetPx": 0,
-        "empty": [
-          {
-            "rim": 491.73748779296875,
-            "objects": []
-          },
-          {
-            "rim": 491.73748779296875,
-            "objects": []
-          }
-        ],
-        "loaded": [
-          {
-            "rim": 511.03460693359375,
-            "objects": [
-              {
-                "raster": "ready",
-                "w": 62.39999999999998,
-                "h": 40.30000000000001,
-                "centerInPan": true,
-                "gap": 1.3000025749206543,
-                "inFigure": true
-              }
-            ]
-          },
-          {
-            "rim": 472.4403991699219,
-            "objects": [
-              {
-                "raster": "ready",
-                "w": 62.40000000000009,
-                "h": 40.30000000000001,
-                "centerInPan": true,
-                "gap": 1.3000035285949707,
-                "inFigure": true
-              }
-            ]
-          }
-        ],
-        "reset": [
-          {
-            "rim": 491.73748779296875,
-            "objects": []
-          },
-          {
-            "rim": 491.73748779296875,
-            "objects": []
-          }
-        ],
-        "width": 1024,
-        "mode": "no-preference"
-      }
-    ],
-    "cases": {
-      "story-pair": {
-        "pass": true,
-        "evidence": "evidence/kenali-jisim-successor-case.json",
-        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
-      },
-      "diagram-counts": {
-        "pass": true,
-        "evidence": "evidence/kenali-jisim-successor-case.json",
-        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
-      },
-      "wrong-retry": {
-        "pass": true,
-        "evidence": "evidence/kenali-jisim-successor-case.json",
-        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
-      },
-      "reset": {
-        "pass": true,
-        "evidence": "evidence/kenali-jisim-successor-case.json",
-        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
-      },
-      "no-early-reveal": {
-        "pass": true,
-        "evidence": "evidence/kenali-jisim-successor-case.json",
-        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
-      },
-      "quiz-and-bonus": {
-        "pass": true,
-        "evidence": "evidence/kenali-jisim-successor-case.json",
-        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
-      },
-      "asset-fallback": {
-        "pass": true,
-        "evidence": "evidence/kenali-jisim-successor-case.json",
-        "evidenceSha256": "a43be5898d588d409fcd44fd9b37d0d5fd268c40e29fe39c5627a908c06ce458"
-      }
-    },
+    "buildHash": "23deb4cb48a46e9bd473f399761d7a6237cb977a525ab154d8ddbbb44e3ba1c8",
     "assets": {
       "kenali-jisim:opening": {
         "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/acdeade70b8e4b8f57257e52e6750737_generated_c9724509.jpg",
@@ -1581,7 +1232,848 @@
         "file": "art/090842a996bf36453f547e6073509617_generated_b1b7471b.jpg",
         "sha256": "dcc655b8f7382445f17b33639d76858a5d42f130eebe2f506131f683712b0f3e"
       }
-    }
+    },
+    "cases": {
+      "story-pair": {
+        "pass": true,
+        "evidence": "cases/story-pair.json",
+        "evidenceSha256": "d5e4e6e476864c8e300b1ce9a337f3965edd4ed7131453f507f4da803a315c23"
+      },
+      "diagram-counts": {
+        "pass": true,
+        "evidence": "cases/diagram-counts.json",
+        "evidenceSha256": "d5e4e6e476864c8e300b1ce9a337f3965edd4ed7131453f507f4da803a315c23"
+      },
+      "wrong-retry": {
+        "pass": true,
+        "evidence": "cases/wrong-retry.json",
+        "evidenceSha256": "d5e4e6e476864c8e300b1ce9a337f3965edd4ed7131453f507f4da803a315c23"
+      },
+      "reset": {
+        "pass": true,
+        "evidence": "cases/reset.json",
+        "evidenceSha256": "d5e4e6e476864c8e300b1ce9a337f3965edd4ed7131453f507f4da803a315c23"
+      },
+      "no-early-reveal": {
+        "pass": true,
+        "evidence": "cases/no-early-reveal.json",
+        "evidenceSha256": "d5e4e6e476864c8e300b1ce9a337f3965edd4ed7131453f507f4da803a315c23"
+      },
+      "quiz-and-bonus": {
+        "pass": true,
+        "evidence": "cases/quiz-and-bonus.json",
+        "evidenceSha256": "d5e4e6e476864c8e300b1ce9a337f3965edd4ed7131453f507f4da803a315c23"
+      },
+      "asset-fallback": {
+        "pass": true,
+        "evidence": "cases/asset-fallback.json",
+        "evidenceSha256": "1f193a018b403b0b1dd46915acc6944162b2365292b6f29495bcf45f2c5bb207"
+      }
+    },
+    "screens": [
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "screens/320-no-preference.png",
+        "screenshotSha256": "9a0ef3732dfe3bc252e984008b23104d893c988c8f6c47087ddd63b6fa70f11e"
+      },
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "screens/320-reduce.png",
+        "screenshotSha256": "9a0ef3732dfe3bc252e984008b23104d893c988c8f6c47087ddd63b6fa70f11e"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "screens/390-no-preference.png",
+        "screenshotSha256": "2931e056aee174642ed12feea2585895ab246e45377c2821996e9e1cafbb5d1f"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "screens/390-reduce.png",
+        "screenshotSha256": "2931e056aee174642ed12feea2585895ab246e45377c2821996e9e1cafbb5d1f"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "screens/768-no-preference.png",
+        "screenshotSha256": "2e74c870e0697c7f3d17cd1f8b5f31815fc3acc1104a22ab5a4dfea6d0a9b31c"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "screens/768-reduce.png",
+        "screenshotSha256": "2e74c870e0697c7f3d17cd1f8b5f31815fc3acc1104a22ab5a4dfea6d0a9b31c"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "screens/1024-no-preference.png",
+        "screenshotSha256": "5149bec118262eb049e5fe971fd260b77bb1baa097bfc5504aba57a88d999fe5"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "screens/1024-reduce.png",
+        "screenshotSha256": "5149bec118262eb049e5fe971fd260b77bb1baa097bfc5504aba57a88d999fe5"
+      }
+    ],
+    "geometry": [
+      {
+        "name": "betik-dan-mangga-sepusat-dengan-piring",
+        "width": 320,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0.00000762939453125,
+        "coords": [
+          {
+            "fruit": "papaya",
+            "x": 98.00146484375,
+            "y": 575.277880859375,
+            "fruitRect": {
+              "x": 80.49599609375,
+              "y": 563.972265625,
+              "width": 35.01093750000001,
+              "height": 22.611230468750023,
+              "top": 563.972265625,
+              "right": 115.50693359375,
+              "bottom": 586.58349609375,
+              "left": 80.49599609375
+            },
+            "figureRect": {
+              "x": 25,
+              "y": 491.703125,
+              "width": 270,
+              "height": 138.703125,
+              "top": 491.703125,
+              "right": 295,
+              "bottom": 630.40625,
+              "left": 25
+            },
+            "panRect": {
+              "x": 60.07294845581055,
+              "y": 587.3128662109375,
+              "width": 75.85702514648438,
+              "height": 9.482177734375,
+              "top": 587.3128662109375,
+              "right": 135.92997360229492,
+              "bottom": 596.7950439453125,
+              "left": 60.07294845581055
+            },
+            "inBounds": true,
+            "offset": 0.000003814697265625,
+            "rimY": 587.3128662109375,
+            "gap": 0.7293701171875
+          },
+          {
+            "fruit": "mango",
+            "x": 221.99853515625,
+            "y": 553.396044921875,
+            "fruitRect": {
+              "x": 204.49306640625,
+              "y": 542.0904296875,
+              "width": 35.01093750000001,
+              "height": 22.611230468750023,
+              "top": 542.0904296875,
+              "right": 239.50400390625,
+              "bottom": 564.70166015625,
+              "left": 204.49306640625
+            },
+            "figureRect": {
+              "x": 25,
+              "y": 491.703125,
+              "width": 270,
+              "height": 138.703125,
+              "top": 491.703125,
+              "right": 295,
+              "bottom": 630.40625,
+              "left": 25
+            },
+            "panRect": {
+              "x": 184.0700225830078,
+              "y": 565.4310302734375,
+              "width": 75.85704040527344,
+              "height": 9.482177734375,
+              "top": 565.4310302734375,
+              "right": 259.92706298828125,
+              "bottom": 574.9132080078125,
+              "left": 184.0700225830078
+            },
+            "inBounds": true,
+            "offset": 0.00000762939453125,
+            "rimY": 565.4310302734375,
+            "gap": 0.7293701171875
+          }
+        ]
+      },
+      {
+        "name": "betik-dan-mangga-sepusat-dengan-piring",
+        "width": 320,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0.00000762939453125,
+        "coords": [
+          {
+            "fruit": "papaya",
+            "x": 98.00146484375,
+            "y": 575.277880859375,
+            "fruitRect": {
+              "x": 80.49599609375,
+              "y": 563.972265625,
+              "width": 35.01093750000001,
+              "height": 22.611230468750023,
+              "top": 563.972265625,
+              "right": 115.50693359375,
+              "bottom": 586.58349609375,
+              "left": 80.49599609375
+            },
+            "figureRect": {
+              "x": 25,
+              "y": 491.703125,
+              "width": 270,
+              "height": 138.703125,
+              "top": 491.703125,
+              "right": 295,
+              "bottom": 630.40625,
+              "left": 25
+            },
+            "panRect": {
+              "x": 60.07294845581055,
+              "y": 587.3128662109375,
+              "width": 75.85702514648438,
+              "height": 9.482177734375,
+              "top": 587.3128662109375,
+              "right": 135.92997360229492,
+              "bottom": 596.7950439453125,
+              "left": 60.07294845581055
+            },
+            "inBounds": true,
+            "offset": 0.000003814697265625,
+            "rimY": 587.3128662109375,
+            "gap": 0.7293701171875
+          },
+          {
+            "fruit": "mango",
+            "x": 221.99853515625,
+            "y": 553.396044921875,
+            "fruitRect": {
+              "x": 204.49306640625,
+              "y": 542.0904296875,
+              "width": 35.01093750000001,
+              "height": 22.611230468750023,
+              "top": 542.0904296875,
+              "right": 239.50400390625,
+              "bottom": 564.70166015625,
+              "left": 204.49306640625
+            },
+            "figureRect": {
+              "x": 25,
+              "y": 491.703125,
+              "width": 270,
+              "height": 138.703125,
+              "top": 491.703125,
+              "right": 295,
+              "bottom": 630.40625,
+              "left": 25
+            },
+            "panRect": {
+              "x": 184.0700225830078,
+              "y": 565.4310302734375,
+              "width": 75.85704040527344,
+              "height": 9.482177734375,
+              "top": 565.4310302734375,
+              "right": 259.92706298828125,
+              "bottom": 574.9132080078125,
+              "left": 184.0700225830078
+            },
+            "inBounds": true,
+            "offset": 0.00000762939453125,
+            "rimY": 565.4310302734375,
+            "gap": 0.7293701171875
+          }
+        ]
+      },
+      {
+        "name": "betik-dan-mangga-sepusat-dengan-piring",
+        "width": 390,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0.000003814697265625,
+        "coords": [
+          {
+            "fruit": "papaya",
+            "x": 115.50341796875,
+            "y": 595.7608886718749,
+            "fruitRect": {
+              "x": 93.05732421875,
+              "y": 581.2644531249999,
+              "width": 44.89218749999999,
+              "height": 28.992871093750068,
+              "top": 581.2644531249999,
+              "right": 137.94951171875,
+              "bottom": 610.25732421875,
+              "left": 93.05732421875
+            },
+            "figureRect": {
+              "x": 25,
+              "y": 491.703125,
+              "width": 340,
+              "height": 171.640625,
+              "top": 491.703125,
+              "right": 365,
+              "bottom": 663.34375,
+              "left": 25
+            },
+            "panRect": {
+              "x": 66.8702163696289,
+              "y": 611.1925659179688,
+              "width": 97.26641082763672,
+              "height": 12.1583251953125,
+              "top": 611.1925659179688,
+              "right": 164.13662719726562,
+              "bottom": 623.3508911132812,
+              "left": 66.8702163696289
+            },
+            "inBounds": true,
+            "offset": 0.000003814697265625,
+            "rimY": 611.1925659179688,
+            "gap": 0.93524169921875
+          },
+          {
+            "fruit": "mango",
+            "x": 274.49658203125,
+            "y": 567.7032714843749,
+            "fruitRect": {
+              "x": 252.05048828125,
+              "y": 553.2068359374999,
+              "width": 44.89218749999998,
+              "height": 28.992871093750068,
+              "top": 553.2068359374999,
+              "right": 296.94267578125,
+              "bottom": 582.19970703125,
+              "left": 252.05048828125
+            },
+            "figureRect": {
+              "x": 25,
+              "y": 491.703125,
+              "width": 340,
+              "height": 171.640625,
+              "top": 491.703125,
+              "right": 365,
+              "bottom": 663.34375,
+              "left": 25
+            },
+            "panRect": {
+              "x": 225.86337280273438,
+              "y": 583.1349487304688,
+              "width": 97.26641845703125,
+              "height": 12.1583251953125,
+              "top": 583.1349487304688,
+              "right": 323.1297912597656,
+              "bottom": 595.2932739257812,
+              "left": 225.86337280273438
+            },
+            "inBounds": true,
+            "offset": 0,
+            "rimY": 583.1349487304688,
+            "gap": 0.93524169921875
+          }
+        ]
+      },
+      {
+        "name": "betik-dan-mangga-sepusat-dengan-piring",
+        "width": 390,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0.000003814697265625,
+        "coords": [
+          {
+            "fruit": "papaya",
+            "x": 115.50341796875,
+            "y": 595.7608886718749,
+            "fruitRect": {
+              "x": 93.05732421875,
+              "y": 581.2644531249999,
+              "width": 44.89218749999999,
+              "height": 28.992871093750068,
+              "top": 581.2644531249999,
+              "right": 137.94951171875,
+              "bottom": 610.25732421875,
+              "left": 93.05732421875
+            },
+            "figureRect": {
+              "x": 25,
+              "y": 491.703125,
+              "width": 340,
+              "height": 171.640625,
+              "top": 491.703125,
+              "right": 365,
+              "bottom": 663.34375,
+              "left": 25
+            },
+            "panRect": {
+              "x": 66.8702163696289,
+              "y": 611.1925659179688,
+              "width": 97.26641082763672,
+              "height": 12.1583251953125,
+              "top": 611.1925659179688,
+              "right": 164.13662719726562,
+              "bottom": 623.3508911132812,
+              "left": 66.8702163696289
+            },
+            "inBounds": true,
+            "offset": 0.000003814697265625,
+            "rimY": 611.1925659179688,
+            "gap": 0.93524169921875
+          },
+          {
+            "fruit": "mango",
+            "x": 274.49658203125,
+            "y": 567.7032714843749,
+            "fruitRect": {
+              "x": 252.05048828125,
+              "y": 553.2068359374999,
+              "width": 44.89218749999998,
+              "height": 28.992871093750068,
+              "top": 553.2068359374999,
+              "right": 296.94267578125,
+              "bottom": 582.19970703125,
+              "left": 252.05048828125
+            },
+            "figureRect": {
+              "x": 25,
+              "y": 491.703125,
+              "width": 340,
+              "height": 171.640625,
+              "top": 491.703125,
+              "right": 365,
+              "bottom": 663.34375,
+              "left": 25
+            },
+            "panRect": {
+              "x": 225.86337280273438,
+              "y": 583.1349487304688,
+              "width": 97.26641845703125,
+              "height": 12.1583251953125,
+              "top": 583.1349487304688,
+              "right": 323.1297912597656,
+              "bottom": 595.2932739257812,
+              "left": 225.86337280273438
+            },
+            "inBounds": true,
+            "offset": 0,
+            "rimY": 583.1349487304688,
+            "gap": 0.93524169921875
+          }
+        ]
+      },
+      {
+        "name": "betik-dan-mangga-sepusat-dengan-piring",
+        "width": 768,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0.0000152587890625,
+        "coords": [
+          {
+            "fruit": "papaya",
+            "x": 273.5,
+            "y": 532.5062499999999,
+            "fruitRect": {
+              "x": 242.3,
+              "y": 512.3562499999999,
+              "width": 62.39999999999998,
+              "height": 40.30000000000007,
+              "top": 512.3562499999999,
+              "right": 304.7,
+              "bottom": 552.65625,
+              "left": 242.3
+            },
+            "figureRect": {
+              "x": 128,
+              "y": 386.15625,
+              "width": 512,
+              "height": 242,
+              "top": 386.15625,
+              "right": 640,
+              "bottom": 628.15625,
+              "left": 128
+            },
+            "panRect": {
+              "x": 205.89999389648438,
+              "y": 553.9562377929688,
+              "width": 135.20001220703125,
+              "height": 16.9000244140625,
+              "top": 553.9562377929688,
+              "right": 341.1000061035156,
+              "bottom": 570.8562622070312,
+              "left": 205.89999389648438
+            },
+            "inBounds": true,
+            "offset": 0,
+            "rimY": 553.9562377929688,
+            "gap": 1.29998779296875
+          },
+          {
+            "fruit": "mango",
+            "x": 494.5,
+            "y": 493.50625,
+            "fruitRect": {
+              "x": 463.3,
+              "y": 473.35625,
+              "width": 62.400000000000034,
+              "height": 40.30000000000001,
+              "top": 473.35625,
+              "right": 525.7,
+              "bottom": 513.65625,
+              "left": 463.3
+            },
+            "figureRect": {
+              "x": 128,
+              "y": 386.15625,
+              "width": 512,
+              "height": 242,
+              "top": 386.15625,
+              "right": 640,
+              "bottom": 628.15625,
+              "left": 128
+            },
+            "panRect": {
+              "x": 426.8999938964844,
+              "y": 514.9562377929688,
+              "width": 135.19998168945312,
+              "height": 16.9000244140625,
+              "top": 514.9562377929688,
+              "right": 562.0999755859375,
+              "bottom": 531.8562622070312,
+              "left": 426.8999938964844
+            },
+            "inBounds": true,
+            "offset": 0.0000152587890625,
+            "rimY": 514.9562377929688,
+            "gap": 1.29998779296875
+          }
+        ]
+      },
+      {
+        "name": "betik-dan-mangga-sepusat-dengan-piring",
+        "width": 768,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0.0000152587890625,
+        "coords": [
+          {
+            "fruit": "papaya",
+            "x": 273.5,
+            "y": 532.5062499999999,
+            "fruitRect": {
+              "x": 242.3,
+              "y": 512.3562499999999,
+              "width": 62.39999999999998,
+              "height": 40.30000000000007,
+              "top": 512.3562499999999,
+              "right": 304.7,
+              "bottom": 552.65625,
+              "left": 242.3
+            },
+            "figureRect": {
+              "x": 128,
+              "y": 386.15625,
+              "width": 512,
+              "height": 242,
+              "top": 386.15625,
+              "right": 640,
+              "bottom": 628.15625,
+              "left": 128
+            },
+            "panRect": {
+              "x": 205.89999389648438,
+              "y": 553.9562377929688,
+              "width": 135.20001220703125,
+              "height": 16.9000244140625,
+              "top": 553.9562377929688,
+              "right": 341.1000061035156,
+              "bottom": 570.8562622070312,
+              "left": 205.89999389648438
+            },
+            "inBounds": true,
+            "offset": 0,
+            "rimY": 553.9562377929688,
+            "gap": 1.29998779296875
+          },
+          {
+            "fruit": "mango",
+            "x": 494.5,
+            "y": 493.50625,
+            "fruitRect": {
+              "x": 463.3,
+              "y": 473.35625,
+              "width": 62.400000000000034,
+              "height": 40.30000000000001,
+              "top": 473.35625,
+              "right": 525.7,
+              "bottom": 513.65625,
+              "left": 463.3
+            },
+            "figureRect": {
+              "x": 128,
+              "y": 386.15625,
+              "width": 512,
+              "height": 242,
+              "top": 386.15625,
+              "right": 640,
+              "bottom": 628.15625,
+              "left": 128
+            },
+            "panRect": {
+              "x": 426.8999938964844,
+              "y": 514.9562377929688,
+              "width": 135.19998168945312,
+              "height": 16.9000244140625,
+              "top": 514.9562377929688,
+              "right": 562.0999755859375,
+              "bottom": 531.8562622070312,
+              "left": 426.8999938964844
+            },
+            "inBounds": true,
+            "offset": 0.0000152587890625,
+            "rimY": 514.9562377929688,
+            "gap": 1.29998779296875
+          }
+        ]
+      },
+      {
+        "name": "betik-dan-mangga-sepusat-dengan-piring",
+        "width": 1024,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0,
+        "coords": [
+          {
+            "fruit": "papaya",
+            "x": 401.5,
+            "y": 533.7874999999999,
+            "fruitRect": {
+              "x": 370.3,
+              "y": 513.6374999999999,
+              "width": 62.39999999999998,
+              "height": 40.30000000000007,
+              "top": 513.6374999999999,
+              "right": 432.7,
+              "bottom": 553.9375,
+              "left": 370.3
+            },
+            "figureRect": {
+              "x": 256,
+              "y": 387.4375,
+              "width": 512,
+              "height": 242,
+              "top": 387.4375,
+              "right": 768,
+              "bottom": 629.4375,
+              "left": 256
+            },
+            "panRect": {
+              "x": 333.8999938964844,
+              "y": 555.2374877929688,
+              "width": 135.20001220703125,
+              "height": 16.9000244140625,
+              "top": 555.2374877929688,
+              "right": 469.1000061035156,
+              "bottom": 572.1375122070312,
+              "left": 333.8999938964844
+            },
+            "inBounds": true,
+            "offset": 0,
+            "rimY": 555.2374877929688,
+            "gap": 1.29998779296875
+          },
+          {
+            "fruit": "mango",
+            "x": 622.5,
+            "y": 494.7875,
+            "fruitRect": {
+              "x": 591.3,
+              "y": 474.6375,
+              "width": 62.40000000000009,
+              "height": 40.30000000000001,
+              "top": 474.6375,
+              "right": 653.7,
+              "bottom": 514.9375,
+              "left": 591.3
+            },
+            "figureRect": {
+              "x": 256,
+              "y": 387.4375,
+              "width": 512,
+              "height": 242,
+              "top": 387.4375,
+              "right": 768,
+              "bottom": 629.4375,
+              "left": 256
+            },
+            "panRect": {
+              "x": 554.9000244140625,
+              "y": 516.2374877929688,
+              "width": 135.199951171875,
+              "height": 16.9000244140625,
+              "top": 516.2374877929688,
+              "right": 690.0999755859375,
+              "bottom": 533.1375122070312,
+              "left": 554.9000244140625
+            },
+            "inBounds": true,
+            "offset": 0,
+            "rimY": 516.2374877929688,
+            "gap": 1.29998779296875
+          }
+        ]
+      },
+      {
+        "name": "betik-dan-mangga-sepusat-dengan-piring",
+        "width": 1024,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0,
+        "coords": [
+          {
+            "fruit": "papaya",
+            "x": 401.5,
+            "y": 533.7874999999999,
+            "fruitRect": {
+              "x": 370.3,
+              "y": 513.6374999999999,
+              "width": 62.39999999999998,
+              "height": 40.30000000000007,
+              "top": 513.6374999999999,
+              "right": 432.7,
+              "bottom": 553.9375,
+              "left": 370.3
+            },
+            "figureRect": {
+              "x": 256,
+              "y": 387.4375,
+              "width": 512,
+              "height": 242,
+              "top": 387.4375,
+              "right": 768,
+              "bottom": 629.4375,
+              "left": 256
+            },
+            "panRect": {
+              "x": 333.8999938964844,
+              "y": 555.2374877929688,
+              "width": 135.20001220703125,
+              "height": 16.9000244140625,
+              "top": 555.2374877929688,
+              "right": 469.1000061035156,
+              "bottom": 572.1375122070312,
+              "left": 333.8999938964844
+            },
+            "inBounds": true,
+            "offset": 0,
+            "rimY": 555.2374877929688,
+            "gap": 1.29998779296875
+          },
+          {
+            "fruit": "mango",
+            "x": 622.5,
+            "y": 494.7875,
+            "fruitRect": {
+              "x": 591.3,
+              "y": 474.6375,
+              "width": 62.40000000000009,
+              "height": 40.30000000000001,
+              "top": 474.6375,
+              "right": 653.7,
+              "bottom": 514.9375,
+              "left": 591.3
+            },
+            "figureRect": {
+              "x": 256,
+              "y": 387.4375,
+              "width": 512,
+              "height": 242,
+              "top": 387.4375,
+              "right": 768,
+              "bottom": 629.4375,
+              "left": 256
+            },
+            "panRect": {
+              "x": 554.9000244140625,
+              "y": 516.2374877929688,
+              "width": 135.199951171875,
+              "height": 16.9000244140625,
+              "top": 516.2374877929688,
+              "right": 690.0999755859375,
+              "bottom": 533.1375122070312,
+              "left": 554.9000244140625
+            },
+            "inBounds": true,
+            "offset": 0,
+            "rimY": 516.2374877929688,
+            "gap": 1.29998779296875
+          }
+        ]
+      }
+    ]
   },
   "6/kenali-cecair": {
     "version": "b0e3292089f226d7f3700fa26678f626b724b31f42e3d044ce9c94a10a02e375",
