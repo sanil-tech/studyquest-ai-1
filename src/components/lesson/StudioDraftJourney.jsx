@@ -73,9 +73,14 @@ export default function StudioDraftJourney({lesson,onExit,onGuidedAttempt}){
  const noAudio=countAudio===0;
  const partialAudio=isBentuk&&countAudio>0&&countAudio<Object.keys(media.scripts||{}).length;
  const goodCue=narrated?"ready":undefined;
+ const spokenTargets=isBentuk&&q?.visual?.type==="shape-grid"?q.visual.spokenOptionTargets:null;
+ function renderQuestionChoices(talking=null,ready=goodCue){
+  const spokenShape=answer===null&&Number.isInteger(talking)?spokenTargets?.[talking]??null:null;
+  return <>{spokenTargets&&diagram(q.visual,{reviewed:right,spokenShape})}{choices(talking,ready)}</>;
+ }
  function choices(talking=null,ready=goodCue){
   return <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right} active={answer===null} onChoose={value=>{if(transfer)logGuided({activity:"transfer",type:"response",correct:value===q.correct_index});setAnswer(value);}} onRestart={resetQuestion} groupCue={ready} externalTalking={talking} rate={.88}
-   renderChoice={!isBentuk?undefined:(name,i)=><span className="flex flex-col items-center">{q.visual?.type==="shape-choice-bank"&&name.split(", ").length>1?<span className="flex justify-center flex-wrap">{name.split(", ").map((v,j)=>shapeToken(v)&&<ShapeMark key={j} token={shapeToken(v)} width={34} tone={j}/>)}</span>:shapeToken(name)&&<ShapeMark token={shapeToken(name)} width={42} tone={i}/>}<span>{name}</span></span>}/>;
+   renderChoice={!isBentuk?undefined:(name,i)=><span className="flex flex-col items-center">{q.visual?.type==="shape-choice-bank"&&name.split(", ").length>1?<span className="flex justify-center flex-wrap">{name.split(", ").map((v,j)=>shapeToken(v)&&<ShapeMark key={j} token={shapeToken(v)} width={34} tone={j}/>)}</span>:(spokenTargets?.[i]??shapeToken(name))&&<ShapeMark token={spokenTargets?.[i]??shapeToken(name)} width={42} tone={i}/>}<span>{name}</span></span>}/>;
  }
  const resetQuestion=()=>{setAnswer(null);setReplay(x=>x+1);};
  function startBonus(){setQuestion(0);resetQuestion();setPage("bonus");}
@@ -127,8 +132,8 @@ export default function StudioDraftJourney({lesson,onExit,onGuidedAttempt}){
  <p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
- <p className="font-bold">{q.stem}</p>{diagram(q.visual,{reviewed:right})}
- {quizTake?<><DataTakeNarrator key={qIndex+":"+replay} take={quizTake} active={answer===null} replayLabel="Dengar soalan dan pilihan semula">{({talking,groupCue})=>choices(talking,groupCue)}</DataTakeNarrator>{answer!==null&&!right&&voice&&<button type="button" className={WANG_BUTTON} onClick={resetQuestion}>Dengar soalan dan pilihan semula</button>}</>:choices()}
+ <p className="font-bold">{q.stem}</p>{!spokenTargets&&diagram(q.visual,{reviewed:right})}
+ {quizTake?<><DataTakeNarrator key={qIndex+":"+replay} take={quizTake} active={answer===null} replayLabel="Dengar soalan dan pilihan semula">{({talking,groupCue})=>renderQuestionChoices(talking,groupCue)}</DataTakeNarrator>{answer!==null&&!right&&voice&&<button type="button" className={WANG_BUTTON} onClick={resetQuestion}>Dengar soalan dan pilihan semula</button>}</>:renderQuestionChoices()}
 
  {answer!==null&&<p role="status">{(right?"Betul! "+q.explanation:"Cuba lagi. "+(q.retry||"Lihat rajah."))}</p>}
  {right&&action(index<4?"Soalan seterusnya":page==="bonus"?"Selesai Bonus":"Selesai",nextQuestion)}</>}

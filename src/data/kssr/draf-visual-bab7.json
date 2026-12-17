@@ -1063,6 +1063,7 @@
             "bulatan"
           ]
         ],
+        "spokenOptionTargets": ["segi-tiga", "segi-empat-tepat", "bulatan"],
         "accessibleBrief": "Tiga papan seperti pilihan",
         "showResult": "on-feedback"
       },

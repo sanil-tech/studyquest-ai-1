@@ -73,13 +73,13 @@ function Composite({spec,placed,targetChoices,onPick}){
  }
  return <div className="mx-auto grid max-w-xs grid-cols-3 grid-rows-3 justify-items-center rounded-xl border border-slate-200 bg-slate-50 p-2" aria-label={"Pelan "+spec.name.replaceAll("-"," ")}>{points.map(({token,x,y},i)=><div key={i} className="grid place-items-center" style={{gridColumn:x+1,gridRow:y+1}}><ShapeMark token={token} label={descriptor(token)} tone={i} width={58}/></div>)}</div>;
 }
-export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],story=false,showRotation=false,touch,traceGuide}){
+export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],story=false,showRotation=false,touch,traceGuide,spokenShape=null}){
  const [trace,setTrace]=useState(0),[showBase,setShowBase]=useState(false);
  if(!spec)return null;
  const reveal=spec.showResult!=="on-feedback"||reviewed||done;
  const s=spec.type;
  const feedbackGrid=s==="shape-grid"&&done&&Array.isArray(spec.feedbackRows);
- if(s==="shape-grid")return <div className="space-y-2">{showRotation&&<button type="button" aria-pressed={showBase} onClick={()=>setShowBase(v=>!v)} className="rounded-lg border border-emerald-700 px-3 py-2 font-bold">Lihat dari sudut lain</button>}{(feedbackGrid?spec.feedbackRows:spec.rows).map((row,i)=><div key={i} className={group} data-bentuk-feedback-grid={feedbackGrid?"true":undefined}>{row.map((t,j)=><ShapeMark key={j} token={showRotation&&showBase?t+"@sisi-lain":t} label={feedbackGrid?t.replaceAll("-"," ").replace("@"," "):spec.labels?.[j]??descriptor(t)} tone={feedbackGrid?0:j}/>)}</div>)}</div>;
+ if(s==="shape-grid")return <div className="space-y-2">{showRotation&&<button type="button" aria-pressed={showBase} onClick={()=>setShowBase(v=>!v)} className="rounded-lg border border-emerald-700 px-3 py-2 font-bold">Lihat dari sudut lain</button>}{(feedbackGrid?spec.feedbackRows:spec.rows).map((row,i)=><div key={i} className={group} data-bentuk-feedback-grid={feedbackGrid?"true":undefined}>{row.map((t,j)=>{const focus=!feedbackGrid&&spokenShape===t;const mark=<ShapeMark key={j} token={showRotation&&showBase?t+"@sisi-lain":t} label={feedbackGrid?t.replaceAll("-"," ").replace("@"," "):spec.labels?.[j]??descriptor(t)} tone={feedbackGrid?0:j}/>;return spec.spokenOptionTargets?<span key={j} data-bentuk-quiz-shape={t} data-bentuk-quiz-speaking={focus?"true":undefined} className={"max-w-full rounded-lg p-0.5 "+(focus?"outline outline-2 outline-sky-700":"")}>{mark}</span>:mark;})}</div>)}</div>;
  if(s==="shape-sequence")return <Sequence spec={spec} placed={placed}/>;
  if(s==="shape-pairs")return <div className={group}>{spec.pairs.map((pair,i)=><div key={i} className="flex items-center rounded-lg border bg-white p-1" aria-label={"Pasangan "+(i+1)}>{afterLabels(pair,reveal)}</div>)}</div>;
  if(s==="shape-zones"){
