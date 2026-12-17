@@ -3,7 +3,7 @@ import {requireRole,verifyChildSessionToken} from "../../shared/authGuard.ts";
 import {studioCoreProofSigner,studioVerifiedProgressOperation} from "../../shared/studioVerifiedProgress.mjs";
 import {lessonMatchesStudioScope,versionMatchesStudioScope,exactId} from "../../shared/studioVerifiedAuthority.mjs";
 import {BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SP,BENTUK_SUBJECT,
- bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks,bentukReleaseEnvironment,BENTUK_TEST_PUPIL} from "../../shared/bentuk3dReleaseAuthority.mjs";
+ bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks,bentukReleaseEnvironment,bentukReleaseOpen,BENTUK_TEST_PUPIL} from "../../shared/bentuk3dReleaseAuthority.mjs";
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-StudyQuest-Revision":BENTUK_MARKER}});
 const fail=(error:string,status=422)=>reply({success:false,error},status);
 const normal=(x:unknown)=>String(x??"").trim().toLowerCase();
@@ -27,6 +27,7 @@ async function stage(base44:any,body:any) {
  const db=base44.asServiceRole.entities;
  const environment=await bentukReleaseEnvironment(db);
  if(!environment||body.confirm_environment!==environment.mode)return fail("Persekitaran data tidak disahkan.",409);
+ if(!bentukReleaseOpen(environment))return fail("Penyediaan Bentuk 3D Production belum dibuka.",409);
  const {anchor}=environment;
  let topicRows=await db.Topic.filter({name:"Bentuk",subject_id:anchor.subject_id,form_level:"Tahun 1"},undefined,2);
  if(!Array.isArray(topicRows)||topicRows.length>1)return fail("Bab Bentuk bertindih.",409);
@@ -107,7 +108,8 @@ Deno.serve(async req=>{
   const [topic,lesson,pupil]=await Promise.all([db.Topic.get(body.topic_id),db.Lesson.get(body.lesson_id),db.User.get(auth.sub)]);
   const environment=await bentukReleaseEnvironment(db);
   if(!environment)return fail("Persekitaran misi belum sah.",503);
-  if(environment.mode==="test"&&auth.sub!==BENTUK_TEST_PUPIL)return fail("Misi ujian ini terhad kepada akaun QA Tahun 1.",403);
+  if(!bentukReleaseOpen(environment))return fail("Misi Bentuk 3D belum tersedia.",404);
+  if(auth.sub!==BENTUK_TEST_PUPIL)return fail("Misi ujian ini terhad kepada akaun QA Tahun 1.",403);
   const scope=bentukScopeFor(topic,environment);
   if(pupil?.id!==auth.sub||pupil.is_child_account!==true||normal(pupil.app_role)!=="student"||pupil.account_locked||
     ["inactive","disabled","suspended"].includes(normal(pupil.status))||
