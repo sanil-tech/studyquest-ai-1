@@ -4,7 +4,10 @@ import {studioCoreProofSigner,studioVerifiedProgressOperation} from "../../share
 import {lessonMatchesStudioScope,versionMatchesStudioScope,exactId} from "../../shared/studioVerifiedAuthority.mjs";
 import {BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SP,BENTUK_SUBJECT,
  bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks,bentukReleaseEnvironment,bentukReleaseOpen,BENTUK_TEST_PUPIL} from "../../shared/bentuk3dReleaseAuthority.mjs";
-import {bentukProgressRoomId} from "../../shared/bentukFirstProgress.mjs";
+// Test Data pilot only. These are the verified Test Data records, never Production IDs.
+const TEST_PILOT_PIN=Object.freeze({
+ topic:"6b23ec52689a2b216c5864b5",lesson:"6b23ec52e8cc8e95bd2e3acf",version:"6b23ec538de1933ffc41bb02",
+});
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-StudyQuest-Revision":BENTUK_MARKER}});
 const fail=(error:string,status=422)=>reply({success:false,error},status);
 const normal=(x:unknown)=>String(x??"").trim().toLowerCase();
@@ -117,6 +120,8 @@ Deno.serve(async req=>{
     !["1","tahun 1","year 1","standard 1","darjah 1"].includes(normal(pupil.school_year||pupil.education_level||pupil.year_level||pupil.form_level)))
    return fail("Gunakan profil murid Tahun 1 yang aktif.",403);
   const versionId=lesson?.published_version_id;
+  if(topic?.id!==TEST_PILOT_PIN.topic||lesson?.id!==TEST_PILOT_PIN.lesson||versionId!==TEST_PILOT_PIN.version)
+   return fail("Versi pilot Bentuk 3D tidak sepadan.",404);
   if(!scope||topic.id!==body.topic_id||lesson?.id!==body.lesson_id||!lessonMatchesStudioScope(lesson,scope)||
     lesson.source_textbook_version!==BENTUK_MARKER||lesson.content_status!=="published"||!exactId(versionId)||
     (body.mode!=="lesson"&&body.lesson_version_id!==versionId))
@@ -133,14 +138,9 @@ Deno.serve(async req=>{
   const input={mode:body.mode,lesson_id:lesson.id,lesson_version_id:versionId,mission_key:BENTUK_KEY,
     index:body.index,choice:body.choice,answers:body.answers};
   const authority=bentukAssessmentAuthority(scope,versionId);
-  const first={mode:environment.mode,studentId:auth.sub,topicId:topic.id,lessonId:lesson.id,versionId};
-  const roomId=bentukProgressRoomId(first);
-  const prepareProgress=async()=>{
-   if(!roomId)return null;
-   const result=await base44.asServiceRole.actors.BentukFirstProgress(roomId).ensure(first);
-   if(result?.status!=="ready"||!exactId(result.rowId))return null;
-   return await db.LessonProgress.get(result.rowId);
-  };
+  // The pilot requires a record provisioned ahead of access by a single authorized
+  // operator. Never create on the pupil path, even after an ambiguous or empty read.
+  const prepareProgress=async()=>null;
   const result=await studioVerifiedProgressOperation(db,auth.sub,input,proof,{...authority,prepareProgress});
   return reply(result.body,result.status);
  } catch {return fail("Misi atau kemajuan belum dapat disahkan.",503);}
