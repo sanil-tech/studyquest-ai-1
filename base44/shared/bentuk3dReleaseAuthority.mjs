@@ -8,7 +8,7 @@ export const isBentukReleaseRecord=lesson=>lesson?.topic_name===BENTUK_DISPLAY||
 // Observed in Base44 Test Data via a read-only admin call. The runtime resolves the
 // actual database anchors itself; neither client headers nor body choose the environment.
 const TEST_ANCHOR="6b1e0226738336d3a97a6083", TEST_SUBJECT="6b151e90593edb261e84dc83";
-export const BENTUK_TEST_PUPIL="6b1a33b9f2b0ef04d316906d";
+export const BENTUK_TEST_PUPIL="6b1a31d3238548efccc56988";
 export async function bentukReleaseEnvironment(db){
  const anchor=async id=>{
   const rows=await db.Topic.filter({id},undefined,2);
