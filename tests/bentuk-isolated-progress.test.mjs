@@ -110,3 +110,15 @@ test("before-write uncertainty stops later attempts; after-write uncertainty is 
   assert.equal(table.BentukVerifiedProgress.length,committed?1:0);
  }
 });
+
+test("isolated learner QA is gated by verified Test Data and cannot submit or earn again",async()=>{
+ const route=await readFile(new URL("../base44/functions/bentuk3dRelease/entry.ts",import.meta.url),"utf8");
+ const ui=await readFile(new URL("../src/pages/Bentuk3dStudent.jsx",import.meta.url),"utf8");
+ const env=route.indexOf("if(!bentukReleaseOpen(environment))");
+ const guard=route.indexOf('if(pupil.status!=="active"||!["lesson","read"].includes(body.mode))');
+ const award=route.indexOf("await studioVerifiedProgressOperation");
+ assert.ok(env>=0 && guard>env && award>guard);
+ assert.match(route,/const isolatedQA=auth\.sub===ISOLATED_READ_QA/);
+ assert.match(route,/Rekod kemajuan murid QA belum disediakan/);
+ assert.match(ui,/state\.pack\.qa_read_only/);
+});
