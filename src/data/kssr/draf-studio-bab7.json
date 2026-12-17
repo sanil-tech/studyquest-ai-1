@@ -71,16 +71,16 @@
       {
         "prompt": "Sentuh kon dahulu. Kemudian, sentuh silinder.",
         "items": [
-          "Tin lurus",
-          "Topi pesta berbentuk kon",
+          "Tin",
+          "Topi pesta",
           "Dadu"
         ],
-        "answer": "Topi pesta berbentuk kon, Tin lurus",
+        "answer": "Topi pesta, Tin",
         "hint": "Cari yang tirus dahulu. Kemudian cari yang mempunyai dua hujung bulat.",
         "feedback": "Topi pesta menyerupai kon. Tin menyerupai silinder.",
         "tapOrder": [
-          "Topi pesta berbentuk kon",
-          "Tin lurus"
+          "Topi pesta",
+          "Tin"
         ]
       },
       {

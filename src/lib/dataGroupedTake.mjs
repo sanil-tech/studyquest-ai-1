@@ -8,10 +8,10 @@ export function dataTakeParts(prefix,scripts){
  if(typeof scripts[stem]!=="string"||opts.length<2||!opts.every(([s],i)=>s===prefix+"-pilihan-"+i))return null;
  return [scripts[stem],...opts.map(([,v])=>v)];
 }
-export function validateDataTakes(source,scripts){
+export function validateDataTakes(source,scripts,models=["gemini_2_5_flash_tts"]){
  return Object.fromEntries(Object.entries(source??{}).filter(([prefix,t])=>{
   const parts=dataTakeParts(prefix,scripts);
-  return parts&&t&&t.model==="gemini_2_5_flash_tts"&&t.voice==="Leda"&&publicWav.test(t.url)
+  return parts&&t&&models.includes(t.model)&&t.voice==="Leda"&&publicWav.test(t.url)
    && /^[a-f\d]{64}$/.test(t.sha256??"")&&Number.isFinite(t.duration)&&t.duration>1&&t.duration<=35
    && Array.isArray(t.parts)&&t.parts.length===parts.length&&parts.every((s,i)=>s===t.parts[i])
    && Array.isArray(t.windows)&&t.windows.length===parts.length-1&&t.windows.every((win,i)=>

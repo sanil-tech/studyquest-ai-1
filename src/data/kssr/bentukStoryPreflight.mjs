@@ -150,7 +150,7 @@ const extraRules={
  "corak-bentuk-2d":[v=>asLabel(part(v,"layar")),v=>asLabel(part(v,"slot-tingkap")),v=>asLabel(part(v,"kepala")),v=>String(v.parts.filter(x=>x?.startsWith("bulatan@tingkap-")).length),v=>asLabel(part(v,"slot-badan")),v=>new Set(all(v)).size===1?asLabel(first(v)):null,v=>3-all(v).filter(x=>x==="bulatan").length===1?"Satu bulatan":null,v=>v.parts.length===5&&!v.parts.some(x=>base(x)==="segi-empat-sama")?"Segi empat sama":null,v=>[part(v,"slot-layar"),part(v,"slot-tingkap")].every(Boolean)?[asLabel(part(v,"slot-layar")),label(part(v,"slot-tingkap"))].join(" dan "):null,v=>new Set(all(v)).size===4?"Susun semula kepingan":null],
 };
 const semanticChoices={
- "kenali-bentuk-3d":[["Dadu"],["Kotak kasut"],["Topi pesta berbentuk kon","Tin lurus"],["Bola","Piramid bertapak segi empat sama"]],
+ "kenali-bentuk-3d":[["Dadu"],["Kotak kasut"],["Topi pesta","Tin"],["Bola","Piramid bertapak segi empat sama"]],
  "ciri-bentuk-3d":[["Muka atas"],["Bahagian sekeliling silinder"],["Sisi depan","Bucu depan"],["Permukaan atas","Permukaan bawah"]],
  "bina-bentuk-3d":[["Kuboid bertapak persegi","Piramid tapak segi empat sama"],["Kuboid panjang","Kubus"],["Kon","Sfera"]],
  "kenali-bentuk-2d":[["Bulatan"],["Segi tiga besar","Segi tiga kecil"],["Segi empat tepat","Segi empat sama"],["Segi tiga"]],

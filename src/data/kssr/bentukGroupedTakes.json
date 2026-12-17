@@ -69,66 +69,66 @@
     "cuba-2-0": {
       "parts": [
         "Sentuh kon dahulu. Kemudian, sentuh silinder.",
-        "Tin lurus.",
-        "Topi pesta berbentuk kon.",
+        "Tin.",
+        "Topi pesta.",
         "Dadu."
       ],
-      "model": "gemini_2_5_flash_tts",
+      "model": "gemini_3_8_flash_tts",
       "voice": "Leda",
-      "duration": 8.32,
-      "sha256": "d4608a6f9fec884a9c60526ce9e0bc488641b87661cb2a2fcfb344b5207b703d",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/871d63896b11a4574a761f2f3f3c5fdd_speech_bf640ede.audio",
+      "duration": 9.32,
+      "sha256": "dad4394e256deda46a795411db3557d5e55a80310538a86625f91d01e0928f19",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/69abeec6e0e545e3b86f8bce7634b99b_speech_6b6839a7.audio",
       "windows": [
         [
-          3.735,
-          4.085,
-          4.93,
-          5.23
+          5.05,
+          5.53,
+          5.96,
+          6.3
         ],
         [
-          5.23,
-          5.565,
-          7.16,
-          7.42
+          6.3,
+          6.71,
+          7.6,
+          8
         ],
         [
-          7.42,
-          7.715,
-          8.32,
-          8.32
+          8,
+          8.43,
+          8.98,
+          9.32
         ]
       ]
     },
     "cuba-2-1": {
       "parts": [
         "Pilih satu lagi.",
-        "Tin lurus.",
-        "Topi pesta berbentuk kon.",
+        "Tin.",
+        "Topi pesta.",
         "Dadu."
       ],
-      "model": "gemini_2_5_flash_tts",
+      "model": "gemini_3_8_flash_tts",
       "voice": "Leda",
-      "duration": 6.8,
-      "sha256": "e09920a8d57a1fae77e59e09570527f6c7ab518c6008674f550222822896ed19",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3339a1603a2f2822643c8d37467833ee_speech_3f90d743.audio",
+      "duration": 6.08,
+      "sha256": "9b27377411019640e559fd7694b42609ea92431b1daccb6d39a62a5fe9bb911a",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/518561f33b0645390aa31e34e70cd5eb_speech_8a83ca7b.audio",
       "windows": [
         [
-          1.845,
-          2.215,
-          3.14,
-          3.395
+          1.85,
+          2.57,
+          2.89,
+          3.34
         ],
         [
-          3.395,
-          3.685,
-          5.44,
-          5.71
+          3.34,
+          3.77,
+          4.56,
+          4.96
         ],
         [
-          5.71,
-          6.015,
-          6.8,
-          6.8
+          4.96,
+          5.39,
+          5.82,
+          6.08
         ]
       ]
     },

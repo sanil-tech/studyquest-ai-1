@@ -72,6 +72,6 @@ export function buildBentukStudioSpec(draft,visual,records={},masters={}){
  spec.questions.forEach((q,i)=>{scripts["soalan-"+i+"-cuba"]="Cuba lagi. "+q.retry;});
  j.scripts=Object.fromEntries(Object.entries(scripts).map(([key,text])=>[key,bentukSpeech(text)]));
  j.clips=exactBentukDraftClips(j.scripts,records);
- j.groupedTakes=validateDataTakes(masters,j.scripts);
+ j.groupedTakes=validateDataTakes(masters,j.scripts,["gemini_2_5_flash_tts","gemini_3_8_flash_tts"]);
  return spec;
 }
