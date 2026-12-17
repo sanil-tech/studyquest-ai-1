@@ -40,10 +40,13 @@ export default function BentukLessonFocus({plan,spoken,allowManual,guided=false,
       className={"rounded-lg p-1 "+(target?"outline outline-2 outline-offset-0 outline-emerald-700":"")}>
      <div key={motion?"putar-"+manualTurn:"statik"} data-bentuk-motion={motion?"putar-kad":undefined} className={motion?"motion-safe:animate-[bentuk-rotate-card_.9s_ease-in-out]":undefined}>
       <ShapeMark token={part?model+"@"+part:token} rotation={part&&token.endsWith("@pusing")?31:undefined} label={model.replaceAll("-"," ")} tone={rotationLesson?0:i} width={94}/>
-     </div></div>;
+     </div>{focus?.part==="rata"&&<svg className="mx-auto mt-1 block" width="74" height="14" viewBox="0 0 74 14" role="img"
+      data-bentuk-side-profile={model} aria-label={"Tepi nipis kad "+model.replaceAll("-"," ")}>
+      <rect x="6" y="5" width="62" height="4" rx="1" fill={i===0?"#f9aa66":"#69d5c3"} stroke="#17384c" strokeWidth="1.5"/>
+     </svg>}</div>;
    })}
   </div>
-  {focus?.part==="rata"&&<div className="mx-auto flex w-fit items-center gap-3 rounded-lg border bg-white px-3 py-2 text-sm font-semibold"><svg width="88" height="34" viewBox="0 0 88 34" role="img" aria-label="Tepi kad nipis dan blok yang tebal"><rect x="3" y="26" width="38" height="4" rx="1" fill="#047857"/><rect x="55" y="4" width="29" height="26" rx="1" fill="#f9aa66" stroke="#17384c" strokeWidth="2"/></svg><span>Tepi kad nipis</span></div>}
+  {focus?.part==="rata"&&<p className="text-sm font-semibold">Dilihat dari sisi, kedua-dua kad nipis.</p>}
   {allowManual&&<div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Panduan rajah tanpa suara">
    {manualOptions.map((item,i)=><button type="button" key={item.index+":"+item.part} aria-pressed={i===manual} className="min-h-11 rounded-lg border border-emerald-800 bg-white px-3 font-semibold" onClick={()=>{setManual(i);if(item.part==="putar-kad")replayTurn(n=>n+1);}}>{item.part==="putar-kad"?"Pusing kad segi tiga":"Lihat "+item.label.toLowerCase()}</button>)}
    {named&&onReplay&&<button type="button" className="min-h-11 rounded-lg border border-emerald-800 px-3 font-semibold" onClick={()=>{setManual(null);onReplay();}}>Dengar panduan semula</button>}
