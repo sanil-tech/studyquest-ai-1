@@ -31,3 +31,14 @@ test("approved Bentuk 3D seed preserves three Teroka, four Cuba, 5+5 questions a
  assert.deepEqual(c.privateBank[9].afterRows,[["kotak-pensel"]]);
  assert.match(c.packageHash,/^[a-f0-9]{64}$/);
 });
+
+import {bentukIslandCatalog, BENTUK_RELEASE_MARKER, islandMissionAction} from "../src/lib/adventureIslandMaps.mjs";
+test("Pulau Bentuk shows only a single, marked, published SP 7.1.1 mission",()=>{
+ const v={id:"lesson11",topic_id:"bab7",topic_name:"Bentuk — Bentuk 3D",sp_code:"7.1.1",subject_name:"Matematik",content_status:"published",published_version_id:"v11",source_textbook_version:BENTUK_RELEASE_MARKER};
+ const rows=bentukIslandCatalog([{...v,sp_code:"7.1.2"},{...v,id:"draft",content_status:"draft"},v],"bab7");
+ assert.deepEqual(rows.map(x=>x.lesson.id),["lesson11"]);
+ assert.deepEqual(bentukIslandCatalog([v],"bab6"),[]);
+ assert.deepEqual(bentukIslandCatalog([v,{...v,id:"duplicate"}],"bab7"),[]);
+ assert.deepEqual(bentukIslandCatalog([{...v,source_textbook_version:"legacy"}],"bab7"),[]);
+ assert.equal(islandMissionAction("math","bab7",rows[0].lesson.id,"not_started","bentuk").to,"/study/math/bab7?lessonId=lesson11");
+});

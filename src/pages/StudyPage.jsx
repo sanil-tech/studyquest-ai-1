@@ -6,7 +6,7 @@ import { useParams, useSearchParams, useLocation, Link } from "react-router-dom"
 import { numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
 import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../base44/shared/reviewedNumberRelease.mjs";
 import NumberAdventureTrail, { AdventureIslandPicker } from "@/components/student/NumberAdventureTrail";
-import { adventureChapterKey,isFirstIsland,timeIslandCatalog,sukatanIslandCatalog,TIME_ISLAND_TOPIC } from "@/lib/adventureIslandMaps.mjs";
+import { adventureChapterKey,isFirstIsland,timeIslandCatalog,sukatanIslandCatalog,bentukIslandCatalog,TIME_ISLAND_TOPIC } from "@/lib/adventureIslandMaps.mjs";
 import {STUDIO_SUKATAN_TOPIC} from "../../base44/shared/studioVerifiedContracts.mjs";
 import { matchingMissionMapChapter, missionMapPath } from "@/lib/missionMapNavigation.mjs";
 import { getStudentEducationLevel } from "@/lib/childUtils";
@@ -511,7 +511,12 @@ export default function StudyPage() {
   // VIEW 2: CHAPTER ROADMAP FOR STUDENT'S YEAR LEVEL
   // =====================================================================
   const worldConfig = getWorldConfig(selectedSubject);
+  const bentukTopics=filteredTopics.filter(({name})=>name==="Bentuk");
+  const bentukTopicId=bentukTopics.length===1?bentukTopics[0].id:null;
+  const bentukAvailable=bentukIslandCatalog(publishedLessonsByTopic[bentukTopicId],bentukTopicId).length===1;
+  const chapterFor=id=>bentukAvailable&&id===bentukTopicId?"bentuk":adventureChapterKey(id);
   const adventureChapters = filteredTopics.filter(({ id }) =>
+    id===bentukTopicId ? bentukAvailable :
     id===STUDIO_SUKATAN_TOPIC ? sukatanVersions.length>0 : id===TIME_ISLAND_TOPIC ? timeIslandCatalog(publishedLessonsByTopic[id]).length>0 :
     isFirstIsland(id) && (publishedLessonsByTopic[id]?.length ?? 0) > 0
   );
@@ -526,16 +531,16 @@ export default function StudyPage() {
     const islandTopic=adventureChapters.find(({id})=>id===mapChapter);
     if (islandTopic) return <section ref={returnMarker} tabIndex={-1} data-map-chapter="current"
       className="pb-8 scroll-mt-20 rounded-xl focus-visible:outline focus-visible:outline-emerald-700">
-      <NumberAdventureTrail chapter={adventureChapterKey(islandTopic.id)}
+      <NumberAdventureTrail chapter={chapterFor(islandTopic.id)}
         lessons={publishedLessonsByTopic[islandTopic.id]} subjectId={selectedSubject.id}
         topicId={islandTopic.id} statusForLesson={statusForLesson} />
     </section>;
 
     const links={fraction:"/study/pecahan"};
-    for (const {id} of adventureChapters) links[adventureChapterKey(id)]=missionMapPath(selectedSubject.id,id);
+    for (const {id} of adventureChapters) links[chapterFor(id)]=missionMapPath(selectedSubject.id,id);
     if (showWangChapter) links.money="/study/wang";
     // Keep any separately published topic reachable without repeating the main chapter maps.
-    const extra=filteredTopics.filter(({id})=>!isFirstIsland(id)&&!(id===TIME_ISLAND_TOPIC&&links.time)&&!(id===STUDIO_SUKATAN_TOPIC&&links.sukatan)&&id!==wangTopicId&&(publishedLessonsByTopic[id]?.length??0)>0);
+    const extra=filteredTopics.filter(({id,name})=>name!=="Bentuk"&&!isFirstIsland(id)&&!(id===TIME_ISLAND_TOPIC&&links.time)&&!(id===STUDIO_SUKATAN_TOPIC&&links.sukatan)&&id!==wangTopicId&&(publishedLessonsByTopic[id]?.length??0)>0);
     return <div className="max-w-5xl mx-auto space-y-3 pb-8">
       <Link to="/study" className="inline-flex min-h-11 items-center gap-2 font-bold text-[#245541]">
         <ArrowLeft size={18} aria-hidden="true"/> Peta Dunia

@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Clock3, Compass, Ruler, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Box, Clock3, Compass, Ruler, Sparkles } from "lucide-react";
 import SukatanStoryHero,{SUKATAN_STORY} from "@/components/lesson/SukatanStoryHero";
-import { islandMissionAction, islandMissionStops } from "@/lib/adventureIslandMaps.mjs";
+import { BENTUK_APPROVED_COVER, islandMissionAction, islandMissionStops } from "@/lib/adventureIslandMaps.mjs";
 import { ISLAND_SECRETS } from "@/data/islandSecrets.mjs";
 import { ADD_SUB_STORY_MEDIA } from "@/data/kssr/tambahTolakCeritaMedia.mjs";
 import { ADD_SUB_STORIES } from "@/data/kssr/tambahTolakCeritaTahun1.mjs";
@@ -52,6 +52,7 @@ const TIME_ART = {
 };
 const CLOCK_MARK=<Clock3 size={20} aria-hidden="true"/>;
 const GROUPS = {
+  bentuk: [[1,"Jejak Bentuk 3D"]],
   sukatan: [[2,"Jejak Panjang"],[4,"Jejak Jisim"],[7,"Jejak Isi Padu Cecair"]],
   time: [[2,"Jejak Waktu"],[5,"Pengembaraan Masa"]],
   number: [[5,"Jejak Nombor"],[10,"Jambatan Nombor"],[14,"Puncak Nombor"]],
@@ -66,6 +67,7 @@ const ISLANDS = [
   ["Pulau Wang","Wang",pulauSapi,"RM","money"],
   ["Pulau Masa dan Waktu","Masa dan Waktu",pulauSulug,CLOCK_MARK,"time"],
   ["Pulau Sukatan","Panjang, Jisim dan Isi Padu Cecair",pulauSukatan,<Ruler size={20} aria-hidden="true"/>,"sukatan"],
+  ["Pulau Bentuk","Bentuk",BENTUK_APPROVED_COVER,<Box size={20} aria-hidden="true"/>,"bentuk"],
 ];
 const chapterInfo = chapter => ISLANDS.find(row=>row[4]===chapter)||ISLANDS[0];
 
@@ -128,20 +130,20 @@ function MissionPicture({src}) {
 }
 
 export default function NumberAdventureTrail({lessons,subjectId,topicId,statusForLesson,chapter="number",mapTo,previewDestination}) {
-  const addSub=chapter==="add-sub", time=chapter==="time", sukatan=chapter==="sukatan";
+  const addSub=chapter==="add-sub", time=chapter==="time", sukatan=chapter==="sukatan", bentuk=chapter==="bentuk";
   const [island,title]=chapterInfo(chapter);
-  const stops=islandMissionStops(lessons,chapter).map(s=>({...s,status:statusForLesson(s.lesson)}));
+  const stops=islandMissionStops(lessons,chapter,topicId).map(s=>({...s,status:statusForLesson(s.lesson)}));
   const complete=stops.filter(s=>s.status==="completed").length;
   const loading=stops.length>0&&stops.every(s=>s.status==null||s.status==="loading"||s.status==="unknown");
   return <div className="ai-chapter" data-chapter={chapter}>
     <div className="ai-topbar">
       <Link to={mapTo||`/study/${subjectId}`}><ArrowLeft size={18} aria-hidden="true"/> Peta Pengembaraan</Link>
-      <span>Bab {sukatan?6:time?5:addSub?2:1} · Tahun 1</span>
+      <span>Bab {bentuk?7:sukatan?6:time?5:addSub?2:1} · Tahun 1</span>
     </div>
     <header className="ai-chapter-hero">
       <div><p><Compass size={17} aria-hidden="true"/>{island} · Matematik</p>
       <h1>{title}</h1>
-      <div>{sukatan?"Mari ukur, timbang dan sukat bersama Suku.":time?"Ikut Suku kenal waktu dalam sehari dan teroka muka jam.":addSub?"Bantu Suku cari jumlah dan baki.":"Ikut Suku kenal nombor dari 0 hingga 100."}</div></div>
+      <div>{bentuk?"Teroka bentuk 3D di Pondok Bentuk bersama Suku.":sukatan?"Mari ukur, timbang dan sukat bersama Suku.":time?"Ikut Suku kenal waktu dalam sehari dan teroka muka jam.":addSub?"Bantu Suku cari jumlah dan baki.":"Ikut Suku kenal nombor dari 0 hingga 100."}</div></div>
       <img src={sukuPortrait} alt="Suku Penyu" width="104" height="104" />
     </header>
     <section className="pm-missions ai-missions" aria-labelledby="ai-missions-title">
@@ -157,7 +159,7 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
           <h3 id={`ai-jejak-${index}`} data-tone={TONES[index]}>{group}</h3>
           <ol className="pm-mission-grid" start={start+1}>
             {segment.map(({lesson,stop,name,mission,status})=>{
-              const [art,hint,mark] = sukatan?[null,SUKATAN_STORY[mission]?.opening,<Ruler size={18} aria-hidden="true"/>]:time?[...TIME_ART[mission],CLOCK_MARK]:addSub
+              const [art,hint,mark] = bentuk?[BENTUK_APPROVED_COVER,"Padankan objek dengan nama bentuknya.",<Box size={18} aria-hidden="true"/>]:sukatan?[null,SUKATAN_STORY[mission]?.opening,<Ruler size={18} aria-hidden="true"/>]:time?[...TIME_ART[mission],CLOCK_MARK]:addSub
                 ? [ADD_SUB_STORY_MEDIA[mission].opening,ADD_SUB_STORIES[mission].title,index===0?"+":index===1?"−":"+ −"]
                 : NUMBER_ART[stop-1];
               const action=islandMissionAction(subjectId,topicId,lesson.id,status,chapter);
