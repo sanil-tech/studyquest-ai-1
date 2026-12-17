@@ -2,8 +2,6 @@ import {exactId, lessonMatchesStudioScope, versionMatchesStudioScope} from "./st
 import {BENTUK_MARKER,BENTUK_SP,BENTUK_TEST_PUPIL,bentukReleaseEnvironment,bentukReleaseOpen,bentukScopeFor} from "./bentuk3dReleaseAuthority.mjs";
 
 const pending=()=>({status:"pending_review"});
-// Existing synthetic account for the isolated branch-only admin fixture.
-export const BENTUK_ATOMIC_QA_PUPIL="6b1a33b9f2b0ef04d316906d";
 const normalized=x=>String(x??"").trim().toLowerCase();
 const validInput=x=>x?.mode==="test"&&[x.studentId,x.topicId,x.lessonId,x.versionId].every(exactId);
 export const bentukProgressRoomId=x=>validInput(x)?"bentuk-first:"+x.mode+":"+x.lessonId+":"+x.studentId:null;
@@ -14,7 +12,7 @@ export const bentukProgressRoomId=x=>validInput(x)?"bentuk-first:"+x.mode+":"+x.
 export function serialBentukProvisioner(storage){
  let queued=Promise.resolve();
  const provision=async (x,db)=>{
-  if(!validInput(x)||![BENTUK_TEST_PUPIL,BENTUK_ATOMIC_QA_PUPIL].includes(x.studentId))return {status:"denied"};
+  if(!validInput(x)||x.studentId!==BENTUK_TEST_PUPIL)return {status:"denied"};
   const env=await bentukReleaseEnvironment(db);
   if(!bentukReleaseOpen(env)||env.mode!==x.mode)return {status:"denied"};
   const [pupil,topic,lesson,version]=await Promise.all([db.User.get(x.studentId),db.Topic.get(x.topicId),
