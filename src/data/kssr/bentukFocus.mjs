@@ -1,5 +1,195 @@
 // Bound to the audited WAVs; do not apply these windows to replacements.
 export const bentukFocusPlans={
+ ...{
+  "kenali-bentuk-2d:teroka-0": {
+    "clip": "b77483b46fab9b9fa759aadb827d75f4_speech_c3fbb25b.audio",
+    "sha256": "68e81fd7b248f6d6e91bfde9c15385bdfdd12c569e86967b11eb48af4f9d64ce",
+    "duration": 13.8,
+    "tokens": [
+      "kubus",
+      "tin"
+    ],
+    "windows": [
+      {
+        "start": 0.2,
+        "end": 4.17,
+        "index": 0,
+        "part": "jejak",
+        "label": "Ikut tepi muka kubus",
+        "phrase": "Lihat Suku surih tepi satu permukaan rata pada blok."
+      },
+      {
+        "start": 4.87,
+        "end": 6.34,
+        "index": 0,
+        "part": "jejak",
+        "label": "Ikut tepi muka kubus",
+        "phrase": "Surihan muka kubus"
+      },
+      {
+        "start": 6.35,
+        "end": 7.58,
+        "index": 0,
+        "part": "hasil",
+        "label": "Surihan segi empat sama",
+        "phrase": "ialah segi empat sama."
+      },
+      {
+        "start": 8.32,
+        "end": 9.82,
+        "index": 1,
+        "part": "jejak",
+        "label": "Ikut tepi tapak tin",
+        "phrase": "Surihan tapak tin"
+      },
+      {
+        "start": 9.83,
+        "end": 10.76,
+        "index": 1,
+        "part": "hasil",
+        "label": "Surihan bulatan",
+        "phrase": "ialah bulatan."
+      }
+    ]
+  },
+  "kenali-bentuk-2d:teroka-1": {
+    "clip": "c88a2ed47ccdd7b848026b08f07f95ba_speech_ead08edf.audio",
+    "sha256": "42e28d4963761bab46bc1fbda986035c16a606b517db5c5157993f027f15b7d1",
+    "duration": 10.16,
+    "tokens": [
+      "bulatan",
+      "segi-tiga"
+    ],
+    "windows": [
+      {
+        "start": 0.17,
+        "end": 1.45,
+        "index": 0,
+        "part": "kad",
+        "label": "Kad bulatan",
+        "phrase": "Ini kad bulatan."
+      },
+      {
+        "start": 2.06,
+        "end": 3.38,
+        "index": 1,
+        "part": "kad",
+        "label": "Kad segi tiga",
+        "phrase": "Ini kad segi tiga."
+      },
+      {
+        "start": 3.9,
+        "end": 4.92,
+        "index": 0,
+        "indices": [
+          0,
+          1
+        ],
+        "part": "rata",
+        "label": "Kedua-dua kad rata",
+        "phrase": "Kad ini rata."
+      },
+      {
+        "start": 5.39,
+        "end": 7.53,
+        "index": 0,
+        "indices": [
+          0,
+          1
+        ],
+        "part": "rata",
+        "label": "Kedua-dua kad rata",
+        "phrase": "Bentuknya tidak tebal seperti blok."
+      }
+    ]
+  },
+  "kenali-bentuk-2d:teroka-2": {
+    "clip": "6ac534a620da158079fd54c07209d5c2_speech_bab04fa5.audio",
+    "sha256": "e426437dfc38b0200c2b08299ee88ed851dee95d5aeb7c3c1276cc88309459a1",
+    "duration": 11.72,
+    "tokens": [
+      "segi-empat-sama",
+      "segi-empat-tepat"
+    ],
+    "windows": [
+      {
+        "start": 0.21,
+        "end": 1.37,
+        "index": 0,
+        "part": "kad",
+        "label": "Kad segi empat sama",
+        "phrase": "Lihat tanda petak."
+      },
+      {
+        "start": 1.76,
+        "end": 3.16,
+        "index": 0,
+        "part": "kad",
+        "label": "Kad segi empat sama",
+        "phrase": "Ini segi empat sama"
+      },
+      {
+        "start": 3.8,
+        "end": 5.61,
+        "index": 0,
+        "part": "sisi-semua",
+        "label": "Empat sisi sama panjang",
+        "phrase": "semua sisinya sama panjang."
+      },
+      {
+        "start": 6.06,
+        "end": 9.2,
+        "index": 1,
+        "part": "kad",
+        "label": "Kad segi empat tepat yang memanjang",
+        "phrase": "Papan tanda ini segi empat tepat yang memanjang."
+      }
+    ]
+  },
+  "kenali-bentuk-2d:teroka-3": {
+    "clip": "872da70cf65523082de5fe2414d402ef_speech_2c951ef7.audio",
+    "sha256": "a11e775c03e4c4c1cccb29cb39492cd42e5456d3bf96534790bdbde18798ecfd",
+    "duration": 7.92,
+    "tokens": [
+      "segi-tiga",
+      "segi-tiga@pusing"
+    ],
+    "windows": [
+      {
+        "start": 0.15,
+        "end": 1.59,
+        "index": 1,
+        "part": "putar-kad",
+        "label": "Kad segi tiga dipusing",
+        "phrase": "Pusing kad segi tiga."
+      },
+      {
+        "start": 2.06,
+        "end": 3.29,
+        "index": 0,
+        "indices": [
+          0,
+          1
+        ],
+        "part": "kad",
+        "label": "Kedua-duanya segi tiga",
+        "phrase": "Ia masih segi tiga."
+      },
+      {
+        "start": 3.76,
+        "end": 5.49,
+        "index": 0,
+        "indices": [
+          0,
+          1
+        ],
+        "part": "sisi-semua",
+        "label": "Tiga sisi pada kedua-dua kad",
+        "phrase": "Bilangan sisinya tidak berubah."
+      }
+    ]
+  }
+},
  "ciri-bentuk-3d:teroka-0":{
   clip:"37d190b50bf942a4bda161da2ccaebce_speech_675d6e0b.audio",
   sha256:"c6b6b2dbce0216c11a0b026994e07719d4ad643ccff58ba04505d173ccce1cf2",
