@@ -38,6 +38,7 @@ const PremiumPage = React.lazy(() => import('@/pages/PremiumPage'));
 const StudentDashboard = React.lazy(() => import('@/pages/StudentDashboard'));
 const PecahanStudent = React.lazy(() => import("@/pages/PecahanStudent"));
 const WangStudent = React.lazy(() => import("@/pages/WangStudent"));
+const Bentuk3dStudent = React.lazy(() => import("@/pages/Bentuk3dStudent"));
 const AdminWangPreview = React.lazy(() => import("@/pages/AdminWangPreview"));
 const StudyPage = React.lazy(() => import('@/pages/StudyPage'));
 const LessonPage = React.lazy(() => import('@/pages/LessonPage'));
@@ -155,6 +156,7 @@ const AuthenticatedApp = () => {
                 <Route path="/study" element={<StudyPage />} />
                 <Route path="/study/pecahan" element={<SukuActionGuide><PecahanStudent /></SukuActionGuide>} />
                 <Route path="/study/wang" element={<SukuActionGuide><WangStudent /></SukuActionGuide>} />
+                <Route path="/study/bentuk" element={<SukuActionGuide><Bentuk3dStudent /></SukuActionGuide>} />
                 <Route path="/study/:subjectId" element={<StudyPage />} />
                 <Route path="/study/:subjectId/:topicId" element={<SukuActionGuide><LessonPage /></SukuActionGuide>} />
 

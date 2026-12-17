@@ -1,0 +1,42 @@
+import React,{useEffect,useState} from "react";
+import {Link,useNavigate,useSearchParams} from "react-router-dom";
+import {base44} from "@/api/base44Client";
+import {getChildSessionToken} from "@/lib/childSessionToken";
+import {missionMapPath} from "@/lib/missionMapNavigation.mjs";
+import BentukReleaseJourney from "@/components/lesson/BentukReleaseJourney";
+
+const subject="6a3f275441dc4ee0d0d5abe9";
+const idValid=id=>typeof id==="string"&&/^[a-z0-9_-]{1,80}$/i.test(id);
+
+export default function Bentuk3dStudent(){
+ const nav=useNavigate();const [params]=useSearchParams(),topic=params.get("topicId"),lesson=params.get("lessonId");
+ const token=getChildSessionToken();
+ const back=idValid(topic)?missionMapPath(subject,topic):"/study/"+subject;
+ const [state,setState]=useState({status:"loading"});
+ useEffect(()=>{
+  let active=true;setState({status:"loading"});
+  if(!token||!idValid(topic)||!idValid(lesson)){setState({status:"unavailable"});return;}
+  void base44.functions.invoke("bentuk3dRelease",{mode:"lesson",topic_id:topic,lesson_id:lesson,child_session_token:token})
+   .then(({data})=>{
+    if(!active)return;
+    const ok=data?.success===true&&idValid(data.lesson_version_id)&&data.media?.kind==="kenali-bentuk-3d"&&Array.isArray(data.questions)&&data.questions.length===10;
+    setState(ok?{status:"ready",key:topic+":"+lesson,pack:data}:{status:"unavailable"});
+   }).catch(()=>{if(active)setState({status:"unavailable"});});
+  return ()=>{active=false;};
+ },[topic,lesson,token]);
+ const invoke=async(mode,body)=>{
+  const {data}=await base44.functions.invoke("bentuk3dRelease",{mode,...body,topic_id:topic,lesson_id:lesson,
+   lesson_version_id:state.pack.lesson_version_id,child_session_token:getChildSessionToken()});
+  if(data?.success!==true||mode==="complete"&&data.completed!==true)throw Error("Kemajuan belum disahkan.");
+  return mode==="check"?data:data.reward?{...data.reward,celebration:data.celebration}:null;
+ };
+ return <main className="mx-auto max-w-2xl space-y-3 px-4 py-3">
+  <Link to={back} className="inline-flex min-h-11 items-center font-bold text-emerald-900">Kembali ke Pulau Bentuk</Link>
+  {state.status==="ready"&&state.key===topic+":"+lesson?
+   <BentukReleaseJourney key={state.pack.lesson_version_id} media={state.pack.media} questions={state.pack.questions}
+    onMap={()=>nav(back)}
+    rewardActions={{onCheck:(index,choice)=>invoke("check",{index,choice}),onCoreComplete:answers=>invoke("complete",{answers}),
+     onBonusComplete:answers=>invoke("bonus",{answers})}}/>:
+   <p role="status">{state.status==="loading"?"Memuatkan misi Bentuk 3D…":token?"Misi Bentuk 3D belum tersedia.":"Masuk semula melalui Portal Murid untuk memulakan misi."}</p>}
+ </main>;
+}

@@ -40,5 +40,5 @@ test("Pulau Bentuk shows only a single, marked, published SP 7.1.1 mission",()=>
  assert.deepEqual(bentukIslandCatalog([v],"bab6"),[]);
  assert.deepEqual(bentukIslandCatalog([v,{...v,id:"duplicate"}],"bab7"),[]);
  assert.deepEqual(bentukIslandCatalog([{...v,source_textbook_version:"legacy"}],"bab7"),[]);
- assert.equal(islandMissionAction("math","bab7",rows[0].lesson.id,"not_started","bentuk").to,"/study/math/bab7?lessonId=lesson11");
+ assert.equal(islandMissionAction("math","bab7",rows[0].lesson.id,"not_started","bentuk").to,"/study/bentuk?topicId=bab7&lessonId=lesson11");
 });

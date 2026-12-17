@@ -307,7 +307,25 @@ export default function StudyPage() {
     void read();
     return()=>{active=false;};
   },[childToken,sukatanVersions,studentId]);
+  const bentukPublished=useMemo(()=>(topics||[]).filter(t=>t?.name==="Bentuk"&&t?.subject_id===selectedSubject?.id)
+    .flatMap(t=>bentukIslandCatalog(publishedLessonsByTopic[t.id],t.id)),[topics,selectedSubject?.id,publishedLessonsByTopic]);
+  const [bentukStatus,setBentukStatus]=useState(null);
+  useEffect(()=>{
+    if(!childToken||bentukPublished.length!==1)return;
+    let active=true;
+    const {lesson}=bentukPublished[0];
+    void base44.functions.invoke("bentuk3dRelease",{mode:"read",child_session_token:childToken,topic_id:lesson.topic_id,
+      lesson_id:lesson.id,lesson_version_id:lesson.published_version_id})
+      .then(({data})=>{if(active)setBentukStatus({studentId,token:childToken,version:lesson.published_version_id,value:data?.success?data.lesson_status:"unknown"});})
+      .catch(()=>{if(active)setBentukStatus({studentId,token:childToken,version:lesson.published_version_id,value:"unknown"});});
+    return ()=>{active=false;};
+  },[bentukPublished,childToken,studentId]);
   const statusForLesson = (lesson) => {
+    if(lesson&&bentukPublished[0]?.lesson.id===lesson.id){
+      if(!childToken)return "unknown";
+      if(bentukStatus?.studentId!==studentId||bentukStatus?.token!==childToken||bentukStatus?.version!==lesson.published_version_id)return "loading";
+      return bentukStatus.value;
+    }
     if(lesson?.topic_id===STUDIO_SUKATAN_TOPIC){
       if(!childToken)return "unknown";
       if(sukatanStatus?.studentId!==studentId||sukatanStatus?.token!==childToken)return "loading";

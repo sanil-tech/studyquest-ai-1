@@ -60,6 +60,6 @@ export function islandMissionAction(subjectId, topicId, lessonId, status, chapte
     state: done ? "done" : resume ? "resume" : unknown ? "unknown" : "new",
     label: done ? "Selesai" : resume ? "Sedang belajar" : unknown ? "Status belum tersedia" : "Belum mula",
     verb: done ? (chapter === "add-sub" ? "Ulang kaji" : "Buka semula") : resume ? "Sambung misi" : unknown ? "Buka misi" : "Mula misi",
-    to: "/study/"+encodeURIComponent(subjectId)+"/"+encodeURIComponent(topicId)+"?lessonId="+encodeURIComponent(lessonId)+(chapter === "add-sub" && done ? "&ulang=1" : ""),
+    to: chapter==="bentuk"?"/study/bentuk?topicId="+encodeURIComponent(topicId)+"&lessonId="+encodeURIComponent(lessonId):"/study/"+encodeURIComponent(subjectId)+"/"+encodeURIComponent(topicId)+"?lessonId="+encodeURIComponent(lessonId)+(chapter === "add-sub" && done ? "&ulang=1" : ""),
   };
 }
