@@ -45,7 +45,13 @@ export default function StudioDraftJourney({lesson,onExit,onGuidedAttempt}){
  const [example,setExample]=useState(0),[taskIndex,setTask]=useState(0),[step,setStep]=useState(0),[taskWrong,setTaskWrong]=useState(false);
  const [memory,setMemory]=useState(0),[revealed,reveal]=useState(false);
  const [page,setPage]=useState("core"),[index,setQuestion]=useState(0),[answer,setAnswer]=useState(null),[replay,setReplay]=useState(0);
- const go=n=>{setPhase(n);setFurthest(f=>Math.max(f,n));};
+ const go=n=>{
+  if(n!==phase)speechChannel.stop();
+  // Reset the parent completion flag to match the child's fresh state on re-entry.
+  // Otherwise the prior success clip mounts beside the new practice instruction.
+  if(isBentuk&&n===2&&phase!==2){setStep(0);setTaskWrong(false);setClipDone("");}
+  setPhase(n);setFurthest(f=>Math.max(f,n));
+ };
  const pickPhase=n=>{
   if(page!=="core"||phase>=5||n>furthest||n===phase)return;
   if(guided&&phase===2&&taskIndex===1)logGuided({activity:"practice",type:"reset",reason:"leave-card"});
