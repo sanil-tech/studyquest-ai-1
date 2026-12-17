@@ -38,7 +38,7 @@ test("returning from a mission keeps that island open, with independent Year 1 g
 
 test("each island has a separate geography fact and opening it is not a navigation",async()=>{
   const {ISLAND_SECRETS}=await import("../src/data/islandSecrets.mjs");
-  assert.deepEqual(Object.values(ISLAND_SECRETS).map(row=>row.name),["Pulau Gaya","Pulau Manukan","Pulau Mamutik","Pulau Sapi","Pulau Sulug","Pulau Sepanggar"]);
+  assert.deepEqual(Object.values(ISLAND_SECRETS).map(row=>row.name),["Pulau Gaya","Pulau Manukan","Pulau Mamutik","Pulau Sapi","Pulau Sulug","Pulau Sepanggar","Pulau Tiga"]);
   const component=readFileSync(new URL("../src/components/student/NumberAdventureTrail.jsx",import.meta.url),"utf8");
   assert.match(component,/<button type="button" className="ai-secret-trigger"/);
   assert.match(component,/\.showModal\(\)/);

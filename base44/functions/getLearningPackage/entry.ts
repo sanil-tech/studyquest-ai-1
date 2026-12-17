@@ -136,6 +136,9 @@ Deno.serve(async (req) => {
       );
     }
 
+    // The marked Bentuk 3D release always uses its own child-session route.
+    if(lesson?.source_textbook_version==="bentuk-3d-reviewed-v1"||lesson?.topic_name==="Bentuk — Bentuk 3D")
+      return Response.json({success:false,error:"Buka Bentuk 3D daripada Pulau Bentuk.",code:"bentuk_route_required"},{status:409});
     const lessonId = lesson?.id || targetVersionObj?.lesson_id;
     const topicId = lesson?.topic_id;
     if (topicIdParam && lesson?.topic_id && topicIdParam !== lesson.topic_id && (lessonIdToFetch || lessonVersionIdParam)) {

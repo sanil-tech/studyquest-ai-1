@@ -13,6 +13,7 @@ import { zeroAudioPlan, readZeroAudioManifest, validZeroAudioAsset } from "../..
 import { reviewedNumberMissionForLesson, reviewedNumberPublishProblems } from "../../shared/reviewedNumberRelease.mjs";
 import { requireRole } from "../../shared/authGuard.ts";
 import {lessonMatchesStudioScope,validateStudioPublishedBlocks,verifiedRule,verifiedScopeByDisplay,versionMatchesStudioScope} from "../../shared/studioVerifiedAuthority.mjs";
+import {isBentukReleaseRecord,bentukScopeFor,validateBentukBlocks,BENTUK_MARKER,bentukReleaseEnvironment,bentukReleaseOpen} from "../../shared/bentuk3dReleaseAuthority.mjs";
 import {STUDIO_VERIFIED_COMPLETION} from "../../shared/studioVerifiedContracts.mjs";
 import { TWENTY_NAME, readTwentyJourney } from "../../shared/kenaliTwentyLearning.mjs";
 import { twentyAudioPlan, twentyAsset } from "../../shared/kenaliTwentyAudio.mjs";
@@ -152,7 +153,14 @@ export default async function(req: Request): Promise<Response> {
       }
     }
     const parent = !strictZero ? await base44.asServiceRole.entities.Lesson.get(lessonId).catch(() => null) : null;
-    const strictStudio = verifiedScopeByDisplay(parent?.topic_name);
+    const isBentuk=isBentukReleaseRecord(parent);
+    const bentukTopic=isBentuk&&parent?.topic_id?await base44.asServiceRole.entities.Topic.get(parent.topic_id).catch(()=>null):null;
+    const bentukEnvironment=isBentuk?await bentukReleaseEnvironment(base44.asServiceRole.entities):null;
+    const strictStudio=isBentuk&&bentukEnvironment?bentukScopeFor(bentukTopic,bentukEnvironment):verifiedScopeByDisplay(parent?.topic_name);
+    if(isBentuk&&(!bentukReleaseOpen(bentukEnvironment)||!strictStudio||parent?.source_textbook_version!==BENTUK_MARKER||body.force_publish||body.confirm_environment!==bentukEnvironment?.mode))
+      return Response.json({success:false,error:"Penerbitan Bentuk 3D memerlukan laluan semakan rasmi."},{status:422});
+    const validStudio=(rows:any[],status:"draft"|"published")=>isBentuk?
+      validateBentukBlocks(rows,lesson_version_id,status):validateStudioPublishedBlocks(rows,strictStudio,verifiedRule(strictStudio?.key));
     if (strictStudio) {
       const publishedId=parent?.published_version_id;
       if (!user?.id || (user?.role!=="admin"&&user?.app_role!=="admin") ||
@@ -166,7 +174,7 @@ export default async function(req: Request): Promise<Response> {
         db.LessonBlock.filter({lesson_version_id,status:"draft"}),
         db.QuestionBank.filter({lesson_version_id}),
       ]);
-      if(exposedBank.length!==0||!await validateStudioPublishedBlocks(blocks,strictStudio,verifiedRule(strictStudio.key))) {
+      if(exposedBank.length!==0||!await validStudio(blocks,"draft")) {
         return Response.json({success:false,error:"Skrip, rajah, audio atau soalan misi tidak sepadan."},{status:422});
       }
     }
@@ -449,7 +457,7 @@ export default async function(req: Request): Promise<Response> {
         content_status: "published",
         published_version_id: lesson_version_id,
         published_version: lessonVersion.version_number,
-        ...(strictStudio ? {source_textbook_version:STUDIO_VERIFIED_COMPLETION} : {}),
+        ...(strictStudio ? {source_textbook_version:isBentuk?BENTUK_MARKER:STUDIO_VERIFIED_COMPLETION} : {}),
         video_url: lessonVersion.video_url || "",
       }).catch((err: any) => console.warn("Error updating parent Lesson:", err));
     }
@@ -458,7 +466,7 @@ export default async function(req: Request): Promise<Response> {
       const db=base44.asServiceRole.entities;
       const [current,blocks]=await Promise.all([db.Lesson.get(lessonId),db.LessonBlock.filter({lesson_version_id,status:"published"})]);
       if(current?.published_version_id!==lesson_version_id||current?.content_status!=="published"||
-        !await validateStudioPublishedBlocks(blocks,strictStudio,verifiedRule(strictStudio.key))) {
+        !await validStudio(blocks,"published")) {
         return Response.json({success:false,error:"Versi tidak dapat disahkan pada paparan murid."},{status:503});
       }
     }

@@ -13,4 +13,11 @@ export const ISLAND_SECRETS = Object.freeze({
     fact:"Pulau Sepanggar dekat dengan Kota Kinabalu. Laluan berjalan kaki di pulau ini dinamakan Trail of Life. Kalau Suku mahu ukur panjang laluan, lebih mudah guna klip kertas atau langkah?",
     artNote:"Gambar Pulau Sukatan ialah ilustrasi rekaan yang diilhamkan oleh pulau-pulau Sabah."
   },
+  // Sumber: Sabah Parks, Taman Pulau Tiga.
+  // https://www.sabahparks.org.my/pulau-tiga-park
+  bentuk: {
+    name:"Pulau Tiga",
+    fact:"Pulau Tiga di Sabah ada gunung berapi lumpur. Lihat model kita. Bentuk manakah yang semakin tirus ke atas?",
+    artNote:"Ilustrasi Pulau Bentuk ialah rekaan untuk misi Suku, bukan peta Pulau Tiga."
+  },
 });

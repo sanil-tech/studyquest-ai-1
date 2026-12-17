@@ -1,0 +1,137 @@
+import {createClientFromRequest} from "npm:@base44/sdk@0.8.65";
+import {requireRole,verifyChildSessionToken} from "../../shared/authGuard.ts";
+import {studioCoreProofSigner,studioVerifiedProgressOperation} from "../../shared/studioVerifiedProgress.mjs";
+import {lessonMatchesStudioScope,versionMatchesStudioScope,exactId} from "../../shared/studioVerifiedAuthority.mjs";
+import {BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SP,BENTUK_SUBJECT,
+ bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks,bentukReleaseEnvironment,bentukReleaseOpen,BENTUK_TEST_PUPIL} from "../../shared/bentuk3dReleaseAuthority.mjs";
+const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-StudyQuest-Revision":BENTUK_MARKER}});
+const fail=(error:string,status=422)=>reply({success:false,error},status);
+const normal=(x:unknown)=>String(x??"").trim().toLowerCase();
+async function inspectStageEnvironment(base44:any,body:any){
+ const {user,errorResponse}=await requireRole(base44,["admin"]);
+ if(errorResponse)return errorResponse;
+ if(!user?.id||body.source!==bentukManifest.approved.source||body.package_hash!==bentukManifest.packageHash)
+  return fail("Versi pemilik tidak sepadan.");
+ const db=base44.asServiceRole.entities;
+ const rows=await db.Topic.filter({name:"Masa dan Waktu",form_level:"Tahun 1"},undefined,4);
+ const anchors=rows.filter((x:any)=>exactId(x?.id)&&exactId(x?.subject_id)).map((x:any)=>({id:x.id,subject_id:x.subject_id,level_id:x.level_id??null}));
+ const prod=await db.Topic.get(BENTUK_ANCHOR_YEAR_TOPIC).catch(()=>null);
+ return reply({success:true,source:bentukManifest.approved.source,package_hash:bentukManifest.packageHash,
+  production_anchor_present:prod?.id===BENTUK_ANCHOR_YEAR_TOPIC,year_one_time_anchors:anchors});
+}
+async function stage(base44:any,body:any) {
+ const {user,errorResponse}=await requireRole(base44,["admin"]);
+ if(errorResponse)return errorResponse;
+ if(!user?.id||body.source!==bentukManifest.approved.source||body.package_hash!==bentukManifest.packageHash)
+  return fail("Versi pemilik tidak sepadan.");
+ const db=base44.asServiceRole.entities;
+ const environment=await bentukReleaseEnvironment(db);
+ if(!environment||body.confirm_environment!==environment.mode)return fail("Persekitaran data tidak disahkan.",409);
+ if(!bentukReleaseOpen(environment))return fail("Penyediaan Bentuk 3D Production belum dibuka.",409);
+ const {anchor}=environment;
+ let topicRows=await db.Topic.filter({name:"Bentuk",subject_id:anchor.subject_id,form_level:"Tahun 1"},undefined,2);
+ if(!Array.isArray(topicRows)||topicRows.length>1)return fail("Bab Bentuk bertindih.",409);
+ if(!topicRows.length){
+  if(body.provision_topic!==true)return fail("Bab Bentuk belum disediakan.",409);
+  await db.Topic.create({name:"Bentuk",subject_id:anchor.subject_id,form_level:"Tahun 1",...(anchor.level_id?{level_id:anchor.level_id}:{})});
+  topicRows=await db.Topic.filter({name:"Bentuk",subject_id:anchor.subject_id,form_level:"Tahun 1"},undefined,2);
+ }
+ const scope=topicRows.length===1?bentukScopeFor(topicRows[0],environment):null;
+ if(!scope)return fail("Bab Bentuk belum dapat disahkan.",409);
+ const matches=await db.Lesson.filter({topic_id:scope.topicId,topic_name:BENTUK_DISPLAY},undefined,2);
+ if(matches.length>1||matches[0]&&(!lessonMatchesStudioScope(matches[0],scope)||matches[0].source_textbook_version!==BENTUK_MARKER))
+  return fail("Rekod misi sedia ada tidak sepadan.",409);
+ const lesson=matches[0]||await db.Lesson.create({topic_id:scope.topicId,topic_name:BENTUK_DISPLAY,
+  sp_code:BENTUK_SP,subject_name:"Matematik",content_status:"draft",version:1,generated_by:user.id,source_textbook_version:BENTUK_MARKER});
+ if(!exactId(lesson?.id))return fail("Rekod misi belum dapat disahkan.",503);
+ const versions=await db.LessonVersion.filter({lesson_id:lesson.id},"-version_number",2);
+ const newest=versions[0];
+ const pack=(v:any,status:string)=>({success:true,topic_id:scope.topicId,lesson_id:lesson.id,lesson_version_id:v.id,status,environment:environment.mode});
+ if(newest){
+  if(!["draft","published"].includes(newest.status)||!versionMatchesStudioScope(newest,scope,newest.status,lesson.id)||
+    (newest.status==="published"&&(lesson.published_version_id!==newest.id||lesson.content_status!=="published")))
+   return fail("Versi sedia ada tidak sepadan. Jangan timpa.",409);
+  const rows=await db.LessonBlock.filter({lesson_version_id:newest.id,status:newest.status});
+  if(!validateBentukBlocks(rows,newest.id,newest.status))return fail("Versi sedia ada bukan salinan tepat.",409);
+  return reply(pack(newest,newest.status));
+ }
+ const version=await db.LessonVersion.create({lesson_id:lesson.id,version_number:1,status:"draft",review_status:"draft",
+  curriculum_type:"KSSR_SEMAKAN",education_stage:"PRIMARY",year_level:"Tahun 1",sk_code:"7.1",sp_code:BENTUK_SP,
+  quality_score:98,preview_status:"NOT_VIEWED",created_by:user.id});
+ if(!exactId(version?.id))return fail("Versi draf belum tersedia.",503);
+ const phases=["INDUCTION","CONCEPT","CONCEPT","WORKED_EXAMPLE","CONCEPT","PBD_ASSESSMENT","REFLECTION","REFLECTION"];
+ for(const block of bentukExpectedBlocks()){
+  await db.LessonBlock.create({...block,title:block.block_type,lesson_version_id:version.id,sp_code:BENTUK_SP,
+   pedagogical_phase:phases[block.order_number-1],cognitive_level:"understand",status:"draft"});
+ }
+ const rows=await db.LessonBlock.filter({lesson_version_id:version.id,status:"draft"});
+ if(!validateBentukBlocks(rows,version.id,"draft"))return fail("Salinan draf tidak dapat disahkan. Jangan ulang tanpa semakan.",503);
+ return reply(pack(version,"draft"));
+}
+// Test-only authorization to use the real published path with the one QA pupil.
+async function approveTestDraft(base44:any,body:any){
+ const {user,errorResponse}=await requireRole(base44,["admin"]);
+ if(errorResponse)return errorResponse;
+ if(!user?.id||body.confirm_environment!=="test"||body.source!==bentukManifest.approved.source||
+  body.package_hash!==bentukManifest.packageHash||![body.topic_id,body.lesson_id,body.lesson_version_id].every(exactId))
+  return fail("Identiti semakan ujian tidak sah.");
+ const db=base44.asServiceRole.entities,environment=await bentukReleaseEnvironment(db);
+ if(environment?.mode!=="test")return fail("Semakan ini terhad kepada Test Data.",409);
+ const [topic,lesson,version,rows,bank]=await Promise.all([db.Topic.get(body.topic_id),db.Lesson.get(body.lesson_id),
+  db.LessonVersion.get(body.lesson_version_id),db.LessonBlock.filter({lesson_version_id:body.lesson_version_id,status:"draft"}),
+  db.QuestionBank.filter({lesson_version_id:body.lesson_version_id})]);
+ const scope=bentukScopeFor(topic,environment);
+ if(!scope||!lessonMatchesStudioScope(lesson,scope)||lesson.id!==body.lesson_id||lesson.content_status!=="draft"||
+  lesson.published_version_id||lesson.source_textbook_version!==BENTUK_MARKER||version?.id!==body.lesson_version_id||
+  !versionMatchesStudioScope(version,scope,"draft",lesson.id)||!validateBentukBlocks(rows,version.id,"draft")||bank.length!==0)
+  return fail("Versi draf ujian bukan salinan tepat.",409);
+ const saved=await db.LessonVersion.update(version.id,{preview_status:"APPROVED",preview_checklist_completed:true,
+  review_status:"approved",previewed_by:user.id,previewed_at:new Date().toISOString()});
+ return saved?.id===version.id&&saved.preview_status==="APPROVED"?reply({success:true,environment:"test",lesson_version_id:version.id}):
+  fail("Kelulusan ujian belum dapat disahkan.",503);
+}
+Deno.serve(async req=>{
+ if(req.method!=="POST")return fail("Kaedah tidak sah.",405);
+ try {
+  const raw=await req.text();if(raw.length>2500)return fail("Permintaan tidak sah.",413);
+  const body=JSON.parse(raw);
+  const base44=createClientFromRequest(req);
+  if(body.mode==="inspect-stage-environment")return await inspectStageEnvironment(base44,body);
+  if(body.mode==="stage")return await stage(base44,body);
+  if(body.mode==="approve-test-draft")return await approveTestDraft(base44,body);
+  if(!["lesson","read","check","complete","bonus"].includes(body.mode)||!exactId(body.topic_id)||!exactId(body.lesson_id))
+   return fail("Identiti misi diperlukan.",400);
+  if(typeof body.child_session_token!=="string"||body.child_session_token.length>1024)return fail("Sahkan sesi murid.",401);
+  const auth=await verifyChildSessionToken(body.child_session_token);
+  if(auth?.role!=="student"||!exactId(auth.sub))return fail("Sahkan sesi murid.",401);
+  const db=base44.asServiceRole.entities;
+  const [topic,lesson,pupil]=await Promise.all([db.Topic.get(body.topic_id),db.Lesson.get(body.lesson_id),db.User.get(auth.sub)]);
+  const environment=await bentukReleaseEnvironment(db);
+  if(!environment)return fail("Persekitaran misi belum sah.",503);
+  if(!bentukReleaseOpen(environment))return fail("Misi Bentuk 3D belum tersedia.",404);
+  if(auth.sub!==BENTUK_TEST_PUPIL)return fail("Misi ujian ini terhad kepada akaun QA Tahun 1.",403);
+  const scope=bentukScopeFor(topic,environment);
+  if(pupil?.id!==auth.sub||pupil.is_child_account!==true||normal(pupil.app_role)!=="student"||pupil.account_locked||
+    ["inactive","disabled","suspended"].includes(normal(pupil.status))||
+    !["1","tahun 1","year 1","standard 1","darjah 1"].includes(normal(pupil.school_year||pupil.education_level||pupil.year_level||pupil.form_level)))
+   return fail("Gunakan profil murid Tahun 1 yang aktif.",403);
+  const versionId=lesson?.published_version_id;
+  if(!scope||topic.id!==body.topic_id||lesson?.id!==body.lesson_id||!lessonMatchesStudioScope(lesson,scope)||
+    lesson.source_textbook_version!==BENTUK_MARKER||lesson.content_status!=="published"||!exactId(versionId)||
+    (body.mode!=="lesson"&&body.lesson_version_id!==versionId))
+   return fail("Misi Bentuk 3D belum tersedia.",404);
+  if(body.mode==="lesson"){
+   const [version,rows]=await Promise.all([db.LessonVersion.get(versionId),db.LessonBlock.filter({lesson_version_id:versionId,status:"published"})]);
+   if(version?.id!==versionId||!versionMatchesStudioScope(version,scope,"published",lesson.id)||!validateBentukBlocks(rows,version.id,"published"))return fail("Versi misi belum disahkan.",404);
+   const {media,questions}=bentukManifest.approved;
+   return reply({success:true,lesson_version_id:versionId,media,questions});
+  }
+  const secret=Deno.env.get("CHILD_SESSION_SECRET");
+  if((secret?.trim().length??0)<32)return fail("Sesi murid belum tersedia.",503);
+  const proof=await studioCoreProofSigner(secret);
+  const input={mode:body.mode,lesson_id:lesson.id,lesson_version_id:versionId,mission_key:BENTUK_KEY,
+    index:body.index,choice:body.choice,answers:body.answers};
+  const result=await studioVerifiedProgressOperation(db,auth.sub,input,proof,bentukAssessmentAuthority(scope,versionId));
+  return reply(result.body,result.status);
+ } catch {return fail("Misi atau kemajuan belum dapat disahkan.",503);}
+});

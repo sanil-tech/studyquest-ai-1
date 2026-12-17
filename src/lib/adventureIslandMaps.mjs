@@ -24,11 +24,22 @@ export function sukatanIslandCatalog(lessons=[]){
   return row?[{mission:key,name,stop:i+1,lesson:row}]:[];
  });
 }
+const BENTUK_TEST_SUBJECT="6b151e90593edb261e84dc83", BENTUK_TEST_PUPIL="6b1a31d3238548efccc56988";
+export const bentukMapVisible=(subject,pupil)=>subject===BENTUK_TEST_SUBJECT&&pupil===BENTUK_TEST_PUPIL;
+export const BENTUK_RELEASE_MARKER="bentuk-3d-reviewed-v1";
+export const BENTUK_APPROVED_COVER="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/001efb6f22cd3f2ff3cd1ac2f747591d_bab7-bentuk-3d-pondok-pembukaan-penutup.png";
+export function bentukIslandCatalog(lessons=[],topicId){
+ const rows=lessons.filter(x=>topicId&&x?.topic_id===topicId&&x.id&&x.content_status==="published"&&
+  x.published_version_id&&x.subject_name==="Matematik"&&x.topic_name==="Bentuk — Bentuk 3D"&&
+  x.sp_code==="7.1.1"&&x.source_textbook_version===BENTUK_RELEASE_MARKER);
+ return rows.length===1?[{mission:"kenali-bentuk-3d",name:"Bentuk 3D",stop:1,lesson:rows[0]}]:[];
+}
 export const adventureChapterKey=id=>id===ADD_SUB_TOPIC?"add-sub":id===TIME_ISLAND_TOPIC?"time":id===STUDIO_SUKATAN_TOPIC?"sukatan":"number";
 
 export const isFirstIsland = id => id === NUMBER_PRODUCTION_TOPIC || id === ADD_SUB_TOPIC;
 
-export function islandMissionStops(lessons, chapter) {
+export function islandMissionStops(lessons, chapter, topicId) {
+  if(chapter==="bentuk")return bentukIslandCatalog(lessons,topicId);
   if(chapter==="time")return timeIslandCatalog(lessons);
   if(chapter==="sukatan")return sukatanIslandCatalog(lessons);
   return lessons.flatMap(lesson => {
@@ -51,6 +62,6 @@ export function islandMissionAction(subjectId, topicId, lessonId, status, chapte
     state: done ? "done" : resume ? "resume" : unknown ? "unknown" : "new",
     label: done ? "Selesai" : resume ? "Sedang belajar" : unknown ? "Status belum tersedia" : "Belum mula",
     verb: done ? (chapter === "add-sub" ? "Ulang kaji" : "Buka semula") : resume ? "Sambung misi" : unknown ? "Buka misi" : "Mula misi",
-    to: "/study/"+encodeURIComponent(subjectId)+"/"+encodeURIComponent(topicId)+"?lessonId="+encodeURIComponent(lessonId)+(chapter === "add-sub" && done ? "&ulang=1" : ""),
+    to: chapter==="bentuk"?"/study/bentuk?topicId="+encodeURIComponent(topicId)+"&lessonId="+encodeURIComponent(lessonId)+"&subjectId="+encodeURIComponent(subjectId):"/study/"+encodeURIComponent(subjectId)+"/"+encodeURIComponent(topicId)+"?lessonId="+encodeURIComponent(lessonId)+(chapter === "add-sub" && done ? "&ulang=1" : ""),
   };
 }

@@ -28,13 +28,13 @@ export async function studioCoreProofSigner(secret){
   },
  };
 }
-export async function studioVerifiedProgressOperation(db,studentId,input,proof){
+export async function studioVerifiedProgressOperation(db,studentId,input,proof,authority=null){
  if(!proof?.sign||!proof?.verify)return failure(503,"Kemajuan belum dapat disahkan.");
- return withSubtopicPupilLock("studio-operation:"+studentId,()=>runVerifiedStudio(db,studentId,input,proof));
+ return withSubtopicPupilLock("studio-operation:"+studentId,()=>runVerifiedStudio(db,studentId,input,proof,authority));
 }
-async function runVerifiedStudio(db,studentId,input,proof){
+async function runVerifiedStudio(db,studentId,input,proof,authority){
  const {mode,lesson_version_id:versionId,lesson_id:lessonId,mission_key:key,answers,index,choice}=input;
- const scope=verifiedScope(key), rule=verifiedRule(key);
+ const scope=authority?authority.scope(key):verifiedScope(key), rule=authority?authority.rule(key):verifiedRule(key);
  if(!scope||!rule||!["check","complete","bonus","read"].includes(mode)||!exactId(versionId)||!exactId(lessonId))
   return failure(400,"Permintaan misi tidak sah.");
  const [pupil,version,lesson]=await Promise.all([db.User.get(studentId),db.LessonVersion.get(versionId),db.Lesson.get(lessonId)]);
@@ -43,14 +43,14 @@ async function runVerifiedStudio(db,studentId,input,proof){
     !["1","tahun 1","year 1","standard 1","darjah 1"].includes(normalize(pupil.school_year||pupil.education_level||pupil.year_level||pupil.form_level)))
    return failure(403,"Gunakan profil murid Tahun 1 yang aktif.");
  if(lesson?.id!==lessonId||version?.id!==versionId||lesson.published_version_id!==versionId||lesson.content_status!=="published"||
- !lessonMatchesStudioScope(lesson,scope)||!versionMatchesStudioScope(version,scope,"published",lessonId))
+ !lessonMatchesStudioScope(lesson,scope)||(authority&&!authority.validLesson(lesson))||!versionMatchesStudioScope(version,scope,"published",lessonId))
    return failure(404,"Versi misi ini tidak tersedia.");
  const blocks=await db.LessonBlock.filter({lesson_version_id:versionId,status:"published"});
  // The currently pinned old version keeps working during rollout. New publications
  // still require the latest trusted digest. Never accept an old ID after the pointer moves.
  const previousHash=rule.previousPublishedVersions?.[versionId];
  const pinnedRule=previousHash?{...rule,packageHash:previousHash}:rule;
- if(!await validateStudioPublishedBlocks(blocks,scope,pinnedRule))return failure(404,"Versi misi ini tidak tersedia.");
+ if(!(authority?await authority.validate(blocks):await validateStudioPublishedBlocks(blocks,scope,pinnedRule)))return failure(404,"Versi misi ini tidak tersedia.");
  const load=()=>db.LessonProgress.filter({student_id:studentId,lesson_id:lessonId},undefined,2);
  const validRows=rows=>Array.isArray(rows)&&rows.length<=1&&rows.every(row=>row.id&&row.student_id===studentId&&row.lesson_id===lessonId);
  const receiptScope=row=>[studentId,lessonId,scope.key,row?.id];
@@ -70,7 +70,9 @@ async function runVerifiedStudio(db,studentId,input,proof){
   }
   const right=checkedStudioSelection(rule,index,choice);
   if(right===null)return failure(400,"Pilihan jawapan tidak sah.");
-  return success(right?{correct:true,feedback:rule.bank[index].feedback}:{correct:false});
+  if(!right)return success({correct:false});
+  const row=rule.bank[index];
+  return success({correct:true,feedback:row.feedback,...(authority?{successAudio:row.successAudio,afterRows:row.afterRows}:{} )});
  }
  if(!validStudioAnswers(rule,mode,answers))return failure(422,"Jawab kelima-lima soalan dengan betul dahulu.");
  if(mode==="bonus"){

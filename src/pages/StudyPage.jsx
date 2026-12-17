@@ -6,7 +6,7 @@ import { useParams, useSearchParams, useLocation, Link } from "react-router-dom"
 import { numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
 import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../base44/shared/reviewedNumberRelease.mjs";
 import NumberAdventureTrail, { AdventureIslandPicker } from "@/components/student/NumberAdventureTrail";
-import { adventureChapterKey,isFirstIsland,timeIslandCatalog,sukatanIslandCatalog,TIME_ISLAND_TOPIC } from "@/lib/adventureIslandMaps.mjs";
+import { adventureChapterKey,isFirstIsland,timeIslandCatalog,sukatanIslandCatalog,bentukIslandCatalog,bentukMapVisible,TIME_ISLAND_TOPIC } from "@/lib/adventureIslandMaps.mjs";
 import {STUDIO_SUKATAN_TOPIC} from "../../base44/shared/studioVerifiedContracts.mjs";
 import { matchingMissionMapChapter, missionMapPath } from "@/lib/missionMapNavigation.mjs";
 import { getStudentEducationLevel } from "@/lib/childUtils";
@@ -307,7 +307,25 @@ export default function StudyPage() {
     void read();
     return()=>{active=false;};
   },[childToken,sukatanVersions,studentId]);
+  const bentukPublished=useMemo(()=>(topics||[]).filter(t=>t?.name==="Bentuk"&&t?.subject_id===selectedSubject?.id)
+    .flatMap(t=>bentukIslandCatalog(publishedLessonsByTopic[t.id],t.id)),[topics,selectedSubject?.id,publishedLessonsByTopic]);
+  const [bentukStatus,setBentukStatus]=useState(null);
+  useEffect(()=>{
+    if(!childToken||bentukPublished.length!==1)return;
+    let active=true;
+    const {lesson}=bentukPublished[0];
+    void base44.functions.invoke("bentuk3dRelease",{mode:"read",child_session_token:childToken,topic_id:lesson.topic_id,
+      lesson_id:lesson.id,lesson_version_id:lesson.published_version_id})
+      .then(({data})=>{if(active)setBentukStatus({studentId,token:childToken,version:lesson.published_version_id,value:data?.success?data.lesson_status:"unknown"});})
+      .catch(()=>{if(active)setBentukStatus({studentId,token:childToken,version:lesson.published_version_id,value:"unknown"});});
+    return ()=>{active=false;};
+  },[bentukPublished,childToken,studentId]);
   const statusForLesson = (lesson) => {
+    if(lesson&&bentukPublished[0]?.lesson.id===lesson.id){
+      if(!childToken)return "unknown";
+      if(bentukStatus?.studentId!==studentId||bentukStatus?.token!==childToken||bentukStatus?.version!==lesson.published_version_id)return "loading";
+      return bentukStatus.value;
+    }
     if(lesson?.topic_id===STUDIO_SUKATAN_TOPIC){
       if(!childToken)return "unknown";
       if(sukatanStatus?.studentId!==studentId||sukatanStatus?.token!==childToken)return "loading";
@@ -511,7 +529,12 @@ export default function StudyPage() {
   // VIEW 2: CHAPTER ROADMAP FOR STUDENT'S YEAR LEVEL
   // =====================================================================
   const worldConfig = getWorldConfig(selectedSubject);
+  const bentukTopics=filteredTopics.filter(({name})=>name==="Bentuk");
+  const bentukTopicId=bentukTopics.length===1?bentukTopics[0].id:null;
+  const bentukAvailable=bentukMapVisible(selectedSubject?.id,studentId)&&bentukIslandCatalog(publishedLessonsByTopic[bentukTopicId],bentukTopicId).length===1;
+  const chapterFor=id=>bentukAvailable&&id===bentukTopicId?"bentuk":adventureChapterKey(id);
   const adventureChapters = filteredTopics.filter(({ id }) =>
+    id===bentukTopicId ? bentukAvailable :
     id===STUDIO_SUKATAN_TOPIC ? sukatanVersions.length>0 : id===TIME_ISLAND_TOPIC ? timeIslandCatalog(publishedLessonsByTopic[id]).length>0 :
     isFirstIsland(id) && (publishedLessonsByTopic[id]?.length ?? 0) > 0
   );
@@ -526,16 +549,16 @@ export default function StudyPage() {
     const islandTopic=adventureChapters.find(({id})=>id===mapChapter);
     if (islandTopic) return <section ref={returnMarker} tabIndex={-1} data-map-chapter="current"
       className="pb-8 scroll-mt-20 rounded-xl focus-visible:outline focus-visible:outline-emerald-700">
-      <NumberAdventureTrail chapter={adventureChapterKey(islandTopic.id)}
+      <NumberAdventureTrail chapter={chapterFor(islandTopic.id)}
         lessons={publishedLessonsByTopic[islandTopic.id]} subjectId={selectedSubject.id}
         topicId={islandTopic.id} statusForLesson={statusForLesson} />
     </section>;
 
     const links={fraction:"/study/pecahan"};
-    for (const {id} of adventureChapters) links[adventureChapterKey(id)]=missionMapPath(selectedSubject.id,id);
+    for (const {id} of adventureChapters) links[chapterFor(id)]=missionMapPath(selectedSubject.id,id);
     if (showWangChapter) links.money="/study/wang";
     // Keep any separately published topic reachable without repeating the main chapter maps.
-    const extra=filteredTopics.filter(({id})=>!isFirstIsland(id)&&!(id===TIME_ISLAND_TOPIC&&links.time)&&!(id===STUDIO_SUKATAN_TOPIC&&links.sukatan)&&id!==wangTopicId&&(publishedLessonsByTopic[id]?.length??0)>0);
+    const extra=filteredTopics.filter(({id,name})=>name!=="Bentuk"&&!isFirstIsland(id)&&!(id===TIME_ISLAND_TOPIC&&links.time)&&!(id===STUDIO_SUKATAN_TOPIC&&links.sukatan)&&id!==wangTopicId&&(publishedLessonsByTopic[id]?.length??0)>0);
     return <div className="max-w-5xl mx-auto space-y-3 pb-8">
       <Link to="/study" className="inline-flex min-h-11 items-center gap-2 font-bold text-[#245541]">
         <ArrowLeft size={18} aria-hidden="true"/> Peta Dunia

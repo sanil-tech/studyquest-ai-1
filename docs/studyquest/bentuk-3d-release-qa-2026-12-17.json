@@ -1,0 +1,97 @@
+{
+  "candidate": "ec67fd8147e103794d618ab1f2d5d984034f0e25",
+  "source": "8f79f66b3f16aa4b9f3083f71d5b621e32f892e8",
+  "version_date": "2026-12-17",
+  "scope": "Pulau Bentuk / SP 7.1.1 only",
+  "runtime": "Chromium, loopback fixture using actual candidate UI and server progress module; synthetic pupil and in-memory records",
+  "browser": {
+    "status": "pass",
+    "viewport": 390,
+    "reducedMotion": true,
+    "core": 5,
+    "bonus": 5,
+    "coins": 10,
+    "xp": 15,
+    "sent": [
+      [
+        "check",
+        200,
+        false
+      ],
+      [
+        "check",
+        200,
+        true
+      ],
+      [
+        "check",
+        200,
+        true
+      ],
+      [
+        "check",
+        200,
+        true
+      ],
+      [
+        "check",
+        200,
+        true
+      ],
+      [
+        "check",
+        200,
+        true
+      ],
+      [
+        "complete",
+        200,
+        "awarded"
+      ],
+      [
+        "check",
+        200,
+        true
+      ],
+      [
+        "check",
+        200,
+        true
+      ],
+      [
+        "check",
+        200,
+        true
+      ],
+      [
+        "check",
+        200,
+        true
+      ],
+      [
+        "check",
+        200,
+        true
+      ],
+      [
+        "bonus",
+        200,
+        "awarded"
+      ]
+    ],
+    "sha": "1eeaf9b0ad331b4c0a96be5e1714f35a9dfe969113c43d02e31483c55e98f6bd"
+  },
+  "node_tests_passed": 35,
+  "vite_build": "pass",
+  "function_bundles": [
+    "bentuk3dRelease",
+    "getLearningPackage",
+    "publishLessonVersion"
+  ],
+  "limitations": [
+    "No signed-in QA pupil session; QA app dashboard is admin-only in current session.",
+    "The private QA app does not have the candidate source or functions installed.",
+    "Browser fixture text used DOM state assertions; visual typography and Leda playback were not verified in this run.",
+    "No Production stage, publication, changes to pupil records or TTS."
+  ]
+}
