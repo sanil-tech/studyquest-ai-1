@@ -3,7 +3,7 @@ import {requireRole,verifyChildSessionToken} from "../../shared/authGuard.ts";
 import {studioCoreProofSigner,studioVerifiedProgressOperation} from "../../shared/studioVerifiedProgress.mjs";
 import {lessonMatchesStudioScope,versionMatchesStudioScope,exactId} from "../../shared/studioVerifiedAuthority.mjs";
 import {BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SP,BENTUK_SUBJECT,
- bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks} from "../../shared/bentuk3dReleaseAuthority.mjs";
+ bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks,bentukReleaseEnvironment,BENTUK_TEST_PUPIL} from "../../shared/bentuk3dReleaseAuthority.mjs";
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-StudyQuest-Revision":BENTUK_MARKER}});
 const fail=(error:string,status=422)=>reply({success:false,error},status);
 const normal=(x:unknown)=>String(x??"").trim().toLowerCase();
@@ -25,17 +25,17 @@ async function stage(base44:any,body:any) {
  if(!user?.id||body.source!==bentukManifest.approved.source||body.package_hash!==bentukManifest.packageHash)
   return fail("Versi pemilik tidak sepadan.");
  const db=base44.asServiceRole.entities;
- const anchor=await db.Topic.get(BENTUK_ANCHOR_YEAR_TOPIC);
- if(anchor?.id!==BENTUK_ANCHOR_YEAR_TOPIC||anchor.subject_id!==BENTUK_SUBJECT||anchor.form_level!=="Tahun 1")
-  return fail("Bab rujukan Tahun 1 tidak sepadan.");
- let topicRows=await db.Topic.filter({name:"Bentuk",subject_id:BENTUK_SUBJECT,form_level:"Tahun 1"},undefined,2);
+ const environment=await bentukReleaseEnvironment(db);
+ if(!environment||body.confirm_environment!==environment.mode)return fail("Persekitaran data tidak disahkan.",409);
+ const {anchor}=environment;
+ let topicRows=await db.Topic.filter({name:"Bentuk",subject_id:anchor.subject_id,form_level:"Tahun 1"},undefined,2);
  if(!Array.isArray(topicRows)||topicRows.length>1)return fail("Bab Bentuk bertindih.",409);
  if(!topicRows.length){
   if(body.provision_topic!==true)return fail("Bab Bentuk belum disediakan.",409);
-  await db.Topic.create({name:"Bentuk",subject_id:BENTUK_SUBJECT,form_level:"Tahun 1",...(anchor.level_id?{level_id:anchor.level_id}:{})});
-  topicRows=await db.Topic.filter({name:"Bentuk",subject_id:BENTUK_SUBJECT,form_level:"Tahun 1"},undefined,2);
+  await db.Topic.create({name:"Bentuk",subject_id:anchor.subject_id,form_level:"Tahun 1",...(anchor.level_id?{level_id:anchor.level_id}:{})});
+  topicRows=await db.Topic.filter({name:"Bentuk",subject_id:anchor.subject_id,form_level:"Tahun 1"},undefined,2);
  }
- const scope=topicRows.length===1?bentukScopeFor(topicRows[0]):null;
+ const scope=topicRows.length===1?bentukScopeFor(topicRows[0],environment):null;
  if(!scope)return fail("Bab Bentuk belum dapat disahkan.",409);
  const matches=await db.Lesson.filter({topic_id:scope.topicId,topic_name:BENTUK_DISPLAY},undefined,2);
  if(matches.length>1||matches[0]&&(!lessonMatchesStudioScope(matches[0],scope)||matches[0].source_textbook_version!==BENTUK_MARKER))
@@ -45,7 +45,7 @@ async function stage(base44:any,body:any) {
  if(!exactId(lesson?.id))return fail("Rekod misi belum dapat disahkan.",503);
  const versions=await db.LessonVersion.filter({lesson_id:lesson.id},"-version_number",2);
  const newest=versions[0];
- const pack=(v:any,status:string)=>({success:true,topic_id:scope.topicId,lesson_id:lesson.id,lesson_version_id:v.id,status});
+ const pack=(v:any,status:string)=>({success:true,topic_id:scope.topicId,lesson_id:lesson.id,lesson_version_id:v.id,status,environment:environment.mode});
  if(newest){
   if(!["draft","published"].includes(newest.status)||!versionMatchesStudioScope(newest,scope,newest.status,lesson.id)||
     (newest.status==="published"&&(lesson.published_version_id!==newest.id||lesson.content_status!=="published")))
@@ -82,7 +82,10 @@ Deno.serve(async req=>{
   if(auth?.role!=="student"||!exactId(auth.sub))return fail("Sahkan sesi murid.",401);
   const db=base44.asServiceRole.entities;
   const [topic,lesson,pupil]=await Promise.all([db.Topic.get(body.topic_id),db.Lesson.get(body.lesson_id),db.User.get(auth.sub)]);
-  const scope=bentukScopeFor(topic);
+  const environment=await bentukReleaseEnvironment(db);
+  if(!environment)return fail("Persekitaran misi belum sah.",503);
+  if(environment.mode==="test"&&auth.sub!==BENTUK_TEST_PUPIL)return fail("Misi ujian ini terhad kepada akaun QA Tahun 1.",403);
+  const scope=bentukScopeFor(topic,environment);
   if(pupil?.id!==auth.sub||pupil.is_child_account!==true||normal(pupil.app_role)!=="student"||pupil.account_locked||
     ["inactive","disabled","suspended"].includes(normal(pupil.status))||
     !["1","tahun 1","year 1","standard 1","darjah 1"].includes(normal(pupil.school_year||pupil.education_level||pupil.year_level||pupil.form_level)))

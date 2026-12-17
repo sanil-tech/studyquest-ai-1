@@ -5,8 +5,25 @@ export const BENTUK_KEY="kenali-bentuk-3d", BENTUK_MARKER="bentuk-3d-reviewed-v1
 export const BENTUK_DISPLAY="Bentuk — Bentuk 3D", BENTUK_SUBJECT="6a3f275441dc4ee0d0d5abe9";
 export const BENTUK_SP="7.1.1", BENTUK_ANCHOR_YEAR_TOPIC="6a67751abb108f8219842e86";
 export const isBentukReleaseRecord=lesson=>lesson?.topic_name===BENTUK_DISPLAY||lesson?.source_textbook_version===BENTUK_MARKER;
-export function bentukScopeFor(topic){
- if(!exactId(topic?.id)||topic.name!=="Bentuk"||topic.subject_id!==BENTUK_SUBJECT||topic.form_level!=="Tahun 1")return null;
+// Observed in Base44 Test Data via a read-only admin call. The runtime resolves the
+// actual database anchors itself; neither client headers nor body choose the environment.
+const TEST_ANCHOR="6b1e0226738336d3a97a6083", TEST_SUBJECT="6b151e90593edb261e84dc83";
+export const BENTUK_TEST_PUPIL="6b1a33b9f2b0ef04d316906d";
+export async function bentukReleaseEnvironment(db){
+ const anchor=async id=>db.Topic.get(id).catch(err=>{
+  const code=err?.status??err?.response?.status;
+  if(code===404)return null;
+  throw err;
+ });
+ const [prod,test]=await Promise.all([anchor(BENTUK_ANCHOR_YEAR_TOPIC),anchor(TEST_ANCHOR)]);
+ const normal=(x,id,sid)=>x?.id===id&&x.subject_id===sid&&x.name==="Masa dan Waktu"&&x.form_level==="Tahun 1";
+ if(prod&&!test&&normal(prod,BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_SUBJECT))return {mode:"production",anchor:prod};
+ if(test&&!prod&&normal(test,TEST_ANCHOR,TEST_SUBJECT))return {mode:"test",anchor:test};
+ return null;
+}
+export function bentukScopeFor(topic,environment){
+ const subject=environment?.mode==="test"?TEST_SUBJECT:BENTUK_SUBJECT;
+ if(!exactId(topic?.id)||topic.name!=="Bentuk"||topic.subject_id!==subject||topic.form_level!=="Tahun 1")return null;
  return {key:BENTUK_KEY,title:"Bentuk 3D",sp:BENTUK_SP,topic:"Bentuk",topicId:topic.id,displayName:BENTUK_DISPLAY,diagrams:"bentuk-v1"};
 }
 export const bentukRule=Object.freeze({bank:manifest.privateBank});
