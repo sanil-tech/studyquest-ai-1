@@ -91,3 +91,50 @@ test("existing in-progress row survives; wrong pupil, year, version, lesson and 
  assert.notEqual(bentukProgressRoomId({...first,lessonId:"other-lesson"}),bentukProgressRoomId(first));
  assert.equal(creates(),0);
 });
+
+test("pre-provisioned row: independent workers contest core and bonus; no runtime row creation",async()=>{
+ const {db,table,creates}=fixture({firstWorkerBarrier:true});
+ table.LessonProgress.push({id:"provisioned-by-admin",student_id:first.studentId,lesson_id:first.lessonId,sp_code:"7.1.1",completion_status:"in_progress"});
+ const scope=bentukScopeFor(testTopic,await bentukReleaseEnvironment(db));
+ const authority={...bentukAssessmentAuthority(scope,first.versionId),prepareProgress:async()=>null};
+ const [a,b]=await Promise.all([isolatedWorker("fallback-A"),isolatedWorker("fallback-B")]);
+ const proof=await a.studioCoreProofSigner("fallback-test-not-a-real-credential-0000");
+ const all=bentukManifest.privateBank.map(q=>q.answer);
+ const run=(w,mode,forced)=>w.studioVerifiedProgressOperation(db,first.studentId,{mode,lesson_id:first.lessonId,
+ lesson_version_id:first.versionId,mission_key:BENTUK_KEY,answers:forced??(mode==="bonus"?all.slice(5):all.slice(0,5))},proof,authority);
+ const core=await Promise.allSettled([run(a,"complete"),run(b,"complete")]);
+ assert.equal(core.filter(v=>v.status==="fulfilled"&&v.value.body?.reward?.status==="awarded").length,1);
+ const bonus=await Promise.allSettled([run(a,"bonus"),run(b,"bonus")]);
+ assert.equal(bonus.filter(v=>v.status==="fulfilled"&&v.value.body?.reward?.status==="awarded").length,1);
+ assert.equal((await run(a,"complete")).body.reward.xp,0);
+ assert.equal((await run(b,"bonus")).body.reward.coins,0);
+ assert.equal(creates(),0);
+ assert.equal(table.LessonProgress.length,1);
+ assert.equal(table.Progress[0].total_xp,15);
+ assert.equal(table.Wallet[0].balance,10);
+ assert.deepEqual(table.CoinTransaction.map(x=>x.reference_id).sort(),["subtopic-bonus:provisioned-by-admin","subtopic-core:provisioned-by-admin"]);
+});
+test("pre-provisioned fallback rejects missing or duplicate row without any awards or creates",async()=>{
+ for(const count of [0,2]){
+  const {db,table,creates}=fixture();
+  for(let i=0;i<count;i++)table.LessonProgress.push({id:"fixture-"+i,student_id:first.studentId,lesson_id:first.lessonId,completion_status:"in_progress"});
+  const scope=bentukScopeFor(testTopic,await bentukReleaseEnvironment(db));
+  const authority={...bentukAssessmentAuthority(scope,first.versionId),prepareProgress:async()=>null};
+  const w=await isolatedWorker("fallback-closed-"+count);
+  const proof=await w.studioCoreProofSigner("fallback-test-not-a-real-credential-0000");
+  const r=await w.studioVerifiedProgressOperation(db,first.studentId,{mode:"complete",lesson_id:first.lessonId,
+   lesson_version_id:first.versionId,mission_key:BENTUK_KEY,answers:bentukManifest.privateBank.slice(0,5).map(q=>q.answer)},proof,authority);
+  assert.equal(r.status,409);
+  assert.equal(creates(),0);
+  assert.equal(table.CoinTransaction.length+table.Progress.length+table.Wallet.length,0);
+ }
+});
+test("Test Data pilot route pins exact published package and never calls Actor or creates first progress",async()=>{
+ const route=await readFile(new URL("../base44/functions/bentuk3dRelease/entry.ts",import.meta.url),"utf8");
+ assert.match(route,/if\(!bentukReleaseOpen\(environment\)\)return fail/);
+ assert.match(route,/if\(auth\.sub!==BENTUK_TEST_PUPIL\)return fail/);
+ assert.match(route,/topic\?\.id!==TEST_PILOT_PIN\.topic\|\|lesson\?\.id!==TEST_PILOT_PIN\.lesson\|\|versionId!==TEST_PILOT_PIN\.version/);
+ assert.match(route,/const prepareProgress=async\(\)=>null;/);
+ assert.match(route,/\.\.\.authority,prepareProgress/);
+ assert.doesNotMatch(route,/\.actors\.|LessonProgress\.create/);
+});
