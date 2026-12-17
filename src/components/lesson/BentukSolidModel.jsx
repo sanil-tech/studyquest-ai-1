@@ -16,8 +16,8 @@ function makeSolid(kind){
  const box=(x,y,z,mat,cy=0)=>add(new THREE.BoxGeometry(x,y,z),mat,0,cy);
  let baseMark=null;
  if(kind==="dadu"){
-  const orange=material(0xf9aa66,.32),pip=material(0x273047,.5);
-  box(1.32,1.32,1.32,orange);
+  const ivory=material(0xffedcf,.37),pip=material(0x201d21,.56);
+  box(1.32,1.32,1.32,ivory);
   const half=.662;
   const faces=[
    [[0,0,half],0,[[-.27,.27],[.27,-.27]]],
@@ -34,18 +34,18 @@ function makeSolid(kind){
   const bottom=new THREE.Group();bottom.position.set(0,-half,0);bottom.rotation.x=Math.PI/2;group.add(bottom);
   for(const x of [-.26,.26])for(const y of [-.28,0,.28])add(new THREE.CircleGeometry(.086,20),pip,x,y,0,bottom);
  }else if(kind==="kotak-kasut"){
-  box(1.9,.78,1.18,material(0x319f90,.74),-.13);
-  box(1.95,.22,1.22,material(0x77d6bb,.65),.37);
+  box(1.9,.78,1.18,material(0x007f82,.62),-.13);
+  box(1.95,.22,1.22,material(0x1cbdba,.58),.37);
  }else if(kind==="tin"){
-  const steel=material(0xc8d7e1,.30,.35),teal=material(0x319fb8,.38,.12);
-  add(new THREE.CylinderGeometry(.59,.59,1.49,32),[teal,steel,steel]);
+  const steel=material(0xd6a29a,.26,.4),red=material(0xb32229,.28,.25);
+  add(new THREE.CylinderGeometry(.59,.59,1.49,32),[red,steel,steel]);
   for(const y of [-.731,.731]){
    const rim=add(new THREE.TorusGeometry(.579,.027,6,32),steel,0,y);rim.rotation.x=Math.PI/2;
   }
  }else if(kind==="topi-pesta"){
-  add(new THREE.ConeGeometry(.72,1.58,32),material(0xf5ad53,.46));
+  add(new THREE.ConeGeometry(.72,1.58,32),material(0xf77718,.45));
  }else if(kind==="bola"){
-  add(new THREE.SphereGeometry(.77,30,23),material(0x72bdf1,.28));
+  add(new THREE.SphereGeometry(.77,30,23),material(0x0f4abf,.30));
  }else if(kind==="piramid-persegi"){
   const q=.85,bottom=-.58,peak=.96;
   const pts=[[-q,bottom,-q],[-q,bottom,q],[q,bottom,q],[q,bottom,-q]];
@@ -55,7 +55,7 @@ function makeSolid(kind){
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute("position",new THREE.Float32BufferAttribute(triangles,3));
   geometry.computeVertexNormals();
-  add(geometry,material(0x69bfae,.53));
+  add(geometry,material(0xe8b724,.48));
   const square=add(new THREE.PlaneGeometry(q*2,q*2),new THREE.MeshBasicMaterial({color:0xffe18b,side:THREE.DoubleSide}),0,bottom-.01);
   square.rotation.x=Math.PI/2;
   const outline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts.map(([x,y,z])=>new THREE.Vector3(x,y-.014,z))),new THREE.LineBasicMaterial({color:0x70400a}));
@@ -102,7 +102,7 @@ function softwareSolidRenderer(){
       at(C,pos,indices?indices.getX(i+2):i+2,m);
       N.subVectors(B,A).cross(L.subVectors(C,A)).normalize();
       if(N.dot(cameraForward)<=0&&mat.side!==THREE.DoubleSide)continue;
-      const strength=mat.isMeshBasicMaterial?1:.58+.52*Math.max(0,N.dot(light));
+      const strength=mat.isMeshBasicMaterial?1:.49+.67*Math.max(0,N.dot(light));
       const fill=color.copy(mat.color).multiplyScalar(strength).getStyle();
       A.project(camera);B.project(camera);C.project(camera);
       faces.push({z:(A.z+B.z+C.z)/3,d:"M"+coord(A)+"L"+coord(B)+"L"+coord(C)+"Z",fill,stroke:fill,sw:".24"});
