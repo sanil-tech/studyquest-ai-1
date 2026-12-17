@@ -55,3 +55,19 @@ test("Cuba 3 keeps visual options neutral and does not replay the selected hat",
  assert.deepEqual(dataTakeFrame(second,second.windows[1][0],[1]),{option:null,jump:second.windows[1][3]});
  assert.deepEqual(dataTakeFrame(second,second.windows[2][1],[1]),{option:2,jump:null});
 });
+
+test("Bentuk 3D uses distinct visual and spoken praise only on completion",()=>{
+ const draft=readBentuk("draf-studio-bab7").find(x=>x.id===id);
+ const j=buildBentukStudioSpec(draft,all[id],readBentuk("bentukLedaClips")[id],readBentuk("bentukGroupedTakes")[id]).story.sukuJourney;
+ for(const [i,task] of j.practice.entries()){
+  const key="cuba-"+i, prefix=["Wah, pandainya!","Bagus!","Wah, bijak!","Syabas!"][i];
+  assert.ok(task.feedback.startsWith(prefix));
+  assert.equal(j.scripts[key+"-betul"],task.feedback+(i===3?" Tekan Pergi ke Ingat.":" Tekan Cuba seterusnya."));
+  assert.match(j.clips[key+"-betul"],/^https:/);
+  assert.ok(!j.scripts[key+"-cuba"].includes(prefix));
+  let state=emptyBentukTask();
+  for(const pick of task.tapOrder){assert.equal(state.done,false);state=bentukTaskReducer(task,state,{type:"pick",value:pick});}
+  assert.equal(state.done,true);
+ }
+ assert.deepEqual(all[id].cuba[0].feedbackRows,[["dadu"]]);
+});

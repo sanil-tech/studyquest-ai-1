@@ -49,7 +49,7 @@
         ],
         "answer": "Dadu",
         "hint": "Cari objek seperti kotak kecil. Mukanya segi empat sama.",
-        "feedback": "Dadu berbentuk kubus.",
+        "feedback": "Wah, pandainya! Dadu berbentuk kubus.",
         "tapOrder": [
           "Dadu"
         ]
@@ -63,7 +63,7 @@
         ],
         "answer": "Kotak kasut",
         "hint": "Cari kotak yang memanjang.",
-        "feedback": "Kotak kasut berbentuk kuboid.",
+        "feedback": "Bagus! Kotak kasut berbentuk kuboid.",
         "tapOrder": [
           "Kotak kasut"
         ]
@@ -77,7 +77,7 @@
         ],
         "answer": "Topi pesta, Tin",
         "hint": "Cari yang tirus dahulu. Kemudian cari yang mempunyai dua hujung bulat.",
-        "feedback": "Topi pesta menyerupai kon. Tin menyerupai silinder.",
+        "feedback": "Wah, bijak! Topi pesta berbentuk kon. Tin berbentuk silinder.",
         "tapOrder": [
           "Topi pesta",
           "Tin"
@@ -92,7 +92,7 @@
         ],
         "answer": "Bola, Piramid bertapak segi empat sama",
         "hint": "Cari bola yang membulat dan piramid yang berhujung runcing.",
-        "feedback": "Bola ialah contoh sfera. Lihat tapak empat sisi pada piramid.",
+        "feedback": "Syabas! Bola berbentuk sfera. Tapak piramid ini berbentuk segi empat sama.",
         "tapOrder": [
           "Bola",
           "Piramid bertapak segi empat sama"
