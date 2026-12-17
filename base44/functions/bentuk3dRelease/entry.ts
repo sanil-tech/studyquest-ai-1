@@ -7,6 +7,18 @@ import {BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-StudyQuest-Revision":BENTUK_MARKER}});
 const fail=(error:string,status=422)=>reply({success:false,error},status);
 const normal=(x:unknown)=>String(x??"").trim().toLowerCase();
+async function inspectStageEnvironment(base44:any,body:any){
+ const {user,errorResponse}=await requireRole(base44,["admin"]);
+ if(errorResponse)return errorResponse;
+ if(!user?.id||body.source!==bentukManifest.approved.source||body.package_hash!==bentukManifest.packageHash)
+  return fail("Versi pemilik tidak sepadan.");
+ const db=base44.asServiceRole.entities;
+ const rows=await db.Topic.filter({name:"Masa dan Waktu",form_level:"Tahun 1"},undefined,4);
+ const anchors=rows.filter((x:any)=>exactId(x?.id)&&exactId(x?.subject_id)).map((x:any)=>({id:x.id,subject_id:x.subject_id,level_id:x.level_id??null}));
+ const prod=await db.Topic.get(BENTUK_ANCHOR_YEAR_TOPIC).catch(()=>null);
+ return reply({success:true,source:bentukManifest.approved.source,package_hash:bentukManifest.packageHash,
+  production_anchor_present:prod?.id===BENTUK_ANCHOR_YEAR_TOPIC,year_one_time_anchors:anchors});
+}
 async function stage(base44:any,body:any) {
  const {user,errorResponse}=await requireRole(base44,["admin"]);
  if(errorResponse)return errorResponse;
@@ -61,6 +73,7 @@ Deno.serve(async req=>{
   const raw=await req.text();if(raw.length>2500)return fail("Permintaan tidak sah.",413);
   const body=JSON.parse(raw);
   const base44=createClientFromRequest(req);
+  if(body.mode==="inspect-stage-environment")return await inspectStageEnvironment(base44,body);
   if(body.mode==="stage")return await stage(base44,body);
   if(!["lesson","read","check","complete","bonus"].includes(body.mode)||!exactId(body.topic_id)||!exactId(body.lesson_id))
    return fail("Identiti misi diperlukan.",400);
