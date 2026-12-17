@@ -148,4 +148,16 @@
 
 @keyframes bentuk-trace-line { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 
+/* A brief change of viewpoint, with the same solid and outline kept in view. */
+@keyframes bentuk-turn-object {
+  0%, 100% { transform: perspective(180px) rotateY(0deg); opacity: 1; }
+  25%, 75% { transform: perspective(180px) rotateY(68deg); opacity: 1; }
+  26%, 74% { opacity: 0; }
+  50% { transform: perspective(180px) rotateY(88deg); opacity: 0; }
+}
+@keyframes bentuk-turn-other {
+  0%, 25%, 75%, 100% { transform: perspective(180px) rotateY(-68deg); opacity: 0; }
+  26%, 74% { opacity: 1; }
+  50% { transform: perspective(180px) rotateY(0deg); opacity: 1; }
+}
 @keyframes bentuk-rotate-card { from { transform: rotate(-31deg); } to { transform: rotate(0deg); } }

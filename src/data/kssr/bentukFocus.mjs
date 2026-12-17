@@ -1,5 +1,37 @@
 // Bound to the audited WAVs; do not apply these windows to replacements.
 export const bentukFocusPlans={
+ // Bentuk 3D: word alignment and acoustic pauses from these exact three WAVs.
+ "kenali-bentuk-3d:teroka-0":{
+  clip:"57d229ab52f4c3e9c9016c38e3e49cfd_speech_e639b4b3.audio", sha256:"7b0a467f5d8d5a769754739907fd1631d9fa01d5097190a1a19c836b5b2be8f8",duration:10.24,
+  tokens:["dadu","kotak-kasut"],windows:[
+   {start:1.52,end:2.40,index:0,part:"putar-objek",label:"Dadu",phrase:"Pusing dadu"},
+   {start:2.51,end:3.22,index:1,part:"putar-objek",label:"Kotak kasut",phrase:"Kotak kasut"},
+   {start:4.00,end:4.94,index:0,part:"objek",label:"Dadu",phrase:"Dadu berbentuk",manual:false},
+   {start:4.95,end:5.60,index:0,part:"nama",label:"Dadu berbentuk kubus",caption:"Kubus",phrase:"kubus"},
+   {start:5.98,end:7.22,index:1,part:"objek",label:"Kotak kasut",phrase:"Kotak kasut berbentuk",manual:false},
+   {start:7.23,end:7.66,index:1,part:"nama",label:"Kotak kasut berbentuk kuboid",caption:"Kuboid",phrase:"kuboid"},
+  ],
+ },
+ "kenali-bentuk-3d:teroka-1":{
+  clip:"ba3baab2702e02d6f8dda19d4b2a62b2_speech_d95c3998.audio",sha256:"1a1921bf36b9d8836f7656cd342c59f0e26139d3eaaa0f742437f22920925716",duration:6.8,
+  tokens:["tin","topi-pesta"],windows:[
+   {start:.18,end:1.11,index:0,part:"objek",label:"Tin",phrase:"Tin berbentuk",manual:false},
+   {start:1.12,end:1.84,index:0,part:"nama",label:"Tin berbentuk silinder",caption:"Silinder",phrase:"silinder"},
+   {start:2.19,end:3.69,index:1,part:"objek",label:"Topi pesta",phrase:"Topi pesta ini berbentuk",manual:false},
+   {start:3.70,end:4.08,index:1,part:"nama",label:"Topi pesta berbentuk kon",caption:"Kon",phrase:"kon"},
+  ],
+ },
+ "kenali-bentuk-3d:teroka-2":{
+  clip:"ab1a1b421abd354bc38f8c28f80f76d2_speech_057390e0.audio",sha256:"13dd8b329fdc22fe4eb2ec381ae3f67f666499ab4dee0e5c151536b0c26733c1",duration:8.64,
+  tokens:["bola","piramid-persegi"],windows:[
+   {start:.16,end:1.29,index:0,part:"objek",label:"Bola",phrase:"Bola berbentuk",manual:false},
+   {start:1.30,end:1.95,index:0,part:"nama",label:"Bola berbentuk sfera",caption:"Sfera",phrase:"sfera"},
+   {start:2.48,end:3.32,index:1,part:"nama",label:"Piramid",caption:"Piramid",phrase:"Ini piramid"},
+   {start:3.71,end:4.94,index:1,part:"tapak",label:"Tapak piramid",phrase:"Lihat tapaknya",manual:false},
+   {start:4.95,end:6.27,index:1,part:"tapak",label:"Tapak piramid: segi empat sama",caption:"Tapak segi empat sama",phrase:"segi empat sama"},
+  ],
+ },
+
  ...{
   "kenali-bentuk-2d:teroka-0": {
     "clip": "b77483b46fab9b9fa759aadb827d75f4_speech_c3fbb25b.audio",
