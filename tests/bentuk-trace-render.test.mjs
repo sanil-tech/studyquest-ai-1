@@ -36,3 +36,13 @@ test("actual BentukDiagram markup does not reveal the traced circle until Cuba s
  assert.match(answerOnly(true),/M36 11L10 63H62Z/);
  assert.match(pair(true),/segi tiga kecil.*scale\(\.72\)/);
 });
+
+test("Bentuk 3D feedback has only the objects pupils were asked to select",()=>{
+ const draft=JSON.parse(readFileSync(new URL("../src/data/kssr/draf-visual-bab7.json",import.meta.url),"utf8"))["kenali-bentuk-3d"];
+ assert.deepEqual(draft.cuba.map(spec=>spec.feedbackRows),[[["dadu"]],[["kotak-kasut"]],[["topi-pesta","tin"]],[["bola","piramid-persegi"]]]);
+ for(const spec of draft.cuba){
+  assert.ok(spec.solidModels);
+  assert.equal(spec.rows.flat().length,3);
+  assert.ok(spec.feedbackRows.flat().every(token=>spec.rows.flat().includes(token)));
+ }
+});

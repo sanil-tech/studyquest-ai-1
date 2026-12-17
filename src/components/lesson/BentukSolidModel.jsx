@@ -120,7 +120,7 @@ function softwareSolidRenderer(){
  };
 }
 let hasWebGL=true;
-export default function BentukSolidModel({kind,label,tone,turnSignal,showBase}){
+export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,size=width}){
  const host=useRef(null),model=useRef(null);
  const [engine,setEngine]=useState("fallback"),[alternate,setAlternate]=useState(false);
  useEffect(()=>{
@@ -204,8 +204,8 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase}){
   setAlternate(a=>!a);
  },[turnSignal]);
  useEffect(()=>{model.current?.base(Boolean(showBase));},[showBase]);
- return <div className="relative size-[116px] max-w-full" role="img" aria-label={label} data-solid-engine={engine}>
+ return <div className="relative max-w-full shrink-0" style={{width:size,height:size}} role={label?"img":undefined} aria-label={label} aria-hidden={label?undefined:true} data-solid-engine={engine}>
   <div ref={host} className={"absolute inset-0 "+(engine==="fallback"?"invisible":"")} aria-hidden="true"/>
-  {engine==="fallback"&&<ShapeMark token={showBase?kind+"@tapak":alternate?kind+"@sisi-lain":kind} width={width} tone={tone}/>}
+  {engine==="fallback"&&<ShapeMark token={showBase?kind+"@tapak":alternate?kind+"@sisi-lain":kind} width={size} tone={tone}/>}
  </div>;
 }

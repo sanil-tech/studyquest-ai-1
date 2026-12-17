@@ -1,4 +1,4 @@
-import React,{useContext,useState} from "react";
+import React,{lazy,Suspense,useContext,useState} from "react";
 import {WangNarration,WangVoice} from "@/components/wang/WangNarration";
 import {spokenChoicePlan} from "@/lib/spokenChoicePlan.mjs";
 import DataTakeNarrator from "./DataTakeNarrator";
@@ -8,6 +8,7 @@ import {WANG_BUTTON} from "@/components/wang/wangButtons.mjs";
 import BentukDiagram from "./BentukDiagram";
 import ShapeMark,{shapeToken} from "./BentukShapeMark";
 import {bentukTaskReducer,emptyBentukTask,isCreativeBentuk,bentukChoiceIndices,bentukCorrectFeedback} from "@/data/kssr/bentukTask.mjs";
+const SolidModel=lazy(()=>import("./BentukSolidModel"));
 const btn=WANG_BUTTON+" flex min-h-14 flex-col items-center justify-center leading-tight";
 const markers={"Muka atas":"muka-atas","Sisi kanan bertanda":"sisi-kanan","Bucu depan bertanda":"bucu-depan","Tapak atas":"tapak-atas","Tapak bawah":"tapak-bawah","Bahagian sekeliling silinder":"lengkung","Sisi depan":"sisi-depan","Bucu depan":"bucu-depan","Muka depan":"muka-depan","Permukaan atas":"tapak-atas","Bahagian melengkung":"lengkung","Permukaan bawah":"tapak-bawah","Lengkung bulatan":"lengkung","Sisi segi tiga":"sisi-bawah","Sisi segi empat sama":"sisi-kanan","Bucu atas":"bucu-atas","Bucu kiri bawah":"bucu-kiri","Bucu kanan bawah":"bucu-kanan","Sisi atas":"sisi-atas","Sisi kanan":"sisi-kanan","Sisi bawah":"sisi-bawah","Sisi kiri":"sisi-kiri","Garisan bawah":"sisi-bawah","Titik atas":"bucu-atas","Bahagian tengah":"muka-tengah"};
 function optionToken(task,o){
@@ -32,7 +33,11 @@ export default function BentukPractice({task,onFinish,clips={},groupedTakes={},t
  const focused=!spoken||completion===stem+":"+replay;
  const creativeCount=Object.keys(state.placed).length;
  const highlight=(active)=>active&&focused?"ready":undefined;
- const renderOption=(o,i)=><span className="flex items-center justify-center gap-1">{optionToken(task,o)&&<ShapeMark token={optionToken(task,o)} width={48} tone={i}/>}<span>{o}</span></span>;
+ const renderOption=(o,i)=>{
+  const token=optionToken(task,o);
+  const mark=token&&<ShapeMark token={token} width={48} tone={i}/>;
+  return <span className="flex items-center justify-center gap-1">{token&&task.visual?.solidModels?<Suspense fallback={mark}><SolidModel kind={token} size={48} tone={i}/></Suspense>:mark}<span>{o}</span></span>;
+ };
  const instruction=state.done?bentukCorrectFeedback(task.feedback):state.wrong?bentukRetry(task):creative&&state.held?bentukPlacePrompt:
   creative&&creativeCount>=task.completion.minPlaced?bentukSavePrompt:bentukStepPrompt(task,creative?creativeCount:state.picked.length);
  function act(type,value){
