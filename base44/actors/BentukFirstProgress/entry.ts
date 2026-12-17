@@ -7,10 +7,7 @@ export default class BentukFirstProgress extends Actor {
  async ensure(input,{identity,request}){
   if(identity?.type!=="service")throw new ActorError(403,"Server call only");
   // Use the real caller's SDK data context. The provisioner checks database anchors again.
-  this.ensureFirst??=serialBentukProvisioner({
-   storage:this.storage,
-   db:createClientFromRequest(request).asServiceRole.entities,
-  });
-  return await this.ensureFirst(input);
+  this.ensureFirst??=serialBentukProvisioner(this.storage);
+  return await this.ensureFirst(input,createClientFromRequest(request).asServiceRole.entities);
  }
 }
