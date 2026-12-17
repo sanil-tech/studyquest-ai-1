@@ -1,0 +1,24 @@
+{
+ "name":"BentukVerifiedProgress",
+ "type":"object",
+ "description":"Server-only verified progress for Bentuk 3D (SP7.1.1).",
+ "properties":{
+  "student_id":{"type":"string"},
+  "lesson_id":{"type":"string"},
+  "lesson_version_id":{"type":"string"},
+  "sp_code":{"type":"string","enum":["7.1.1"]},
+  "completion_status":{"type":"string","enum":["in_progress","completed"]},
+  "completion_reward_state":{"type":"string","enum":["processing","settled","needs_review"]},
+  "bonus_reward_state":{"type":"string","enum":["processing","settled","needs_review"]},
+  "journey_checkpoint_version":{"type":"string"},
+  "journey_checkpoint_json":{"type":"string"},
+  "completed_at":{"type":"string"}
+ },
+ "required":["student_id","lesson_id","lesson_version_id","sp_code","completion_status"],
+ "rls":{
+  "read":false,
+  "create":{"$and":[{"user_condition":{"role":"admin"}},{"user_condition":{"role":"user"}}]},
+  "update":{"$and":[{"user_condition":{"role":"admin"}},{"user_condition":{"role":"user"}}]},
+  "delete":false
+ }
+}
