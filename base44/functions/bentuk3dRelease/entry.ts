@@ -67,6 +67,28 @@ async function stage(base44:any,body:any) {
  if(!validateBentukBlocks(rows,version.id,"draft"))return fail("Salinan draf tidak dapat disahkan. Jangan ulang tanpa semakan.",503);
  return reply(pack(version,"draft"));
 }
+// Test-only authorization to use the real published path with the one QA pupil.
+async function approveTestDraft(base44:any,body:any){
+ const {user,errorResponse}=await requireRole(base44,["admin"]);
+ if(errorResponse)return errorResponse;
+ if(!user?.id||body.confirm_environment!=="test"||body.source!==bentukManifest.approved.source||
+  body.package_hash!==bentukManifest.packageHash||![body.topic_id,body.lesson_id,body.lesson_version_id].every(exactId))
+  return fail("Identiti semakan ujian tidak sah.");
+ const db=base44.asServiceRole.entities,environment=await bentukReleaseEnvironment(db);
+ if(environment?.mode!=="test")return fail("Semakan ini terhad kepada Test Data.",409);
+ const [topic,lesson,version,rows,bank]=await Promise.all([db.Topic.get(body.topic_id),db.Lesson.get(body.lesson_id),
+  db.LessonVersion.get(body.lesson_version_id),db.LessonBlock.filter({lesson_version_id:body.lesson_version_id,status:"draft"}),
+  db.QuestionBank.filter({lesson_version_id:body.lesson_version_id})]);
+ const scope=bentukScopeFor(topic,environment);
+ if(!scope||!lessonMatchesStudioScope(lesson,scope)||lesson.id!==body.lesson_id||lesson.content_status!=="draft"||
+  lesson.published_version_id||lesson.source_textbook_version!==BENTUK_MARKER||version?.id!==body.lesson_version_id||
+  !versionMatchesStudioScope(version,scope,"draft",lesson.id)||!validateBentukBlocks(rows,version.id,"draft")||bank.length!==0)
+  return fail("Versi draf ujian bukan salinan tepat.",409);
+ const saved=await db.LessonVersion.update(version.id,{preview_status:"APPROVED",preview_checklist_completed:true,
+  review_status:"approved",previewed_by:user.id,previewed_at:new Date().toISOString()});
+ return saved?.id===version.id&&saved.preview_status==="APPROVED"?reply({success:true,environment:"test",lesson_version_id:version.id}):
+  fail("Kelulusan ujian belum dapat disahkan.",503);
+}
 Deno.serve(async req=>{
  if(req.method!=="POST")return fail("Kaedah tidak sah.",405);
  try {
@@ -75,6 +97,7 @@ Deno.serve(async req=>{
   const base44=createClientFromRequest(req);
   if(body.mode==="inspect-stage-environment")return await inspectStageEnvironment(base44,body);
   if(body.mode==="stage")return await stage(base44,body);
+  if(body.mode==="approve-test-draft")return await approveTestDraft(base44,body);
   if(!["lesson","read","check","complete","bonus"].includes(body.mode)||!exactId(body.topic_id)||!exactId(body.lesson_id))
    return fail("Identiti misi diperlukan.",400);
   if(typeof body.child_session_token!=="string"||body.child_session_token.length>1024)return fail("Sahkan sesi murid.",401);
