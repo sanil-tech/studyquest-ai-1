@@ -42,3 +42,79 @@ test("Pulau Bentuk shows only a single, marked, published SP 7.1.1 mission",()=>
  assert.deepEqual(bentukIslandCatalog([{...v,source_textbook_version:"legacy"}],"bab7"),[]);
  assert.equal(islandMissionAction("math","bab7",rows[0].lesson.id,"not_started","bentuk").to,"/study/bentuk?topicId=bab7&lessonId=lesson11");
 });
+import {studioCoreProofSigner,studioVerifiedProgressOperation} from "../base44/shared/studioVerifiedProgress.mjs";
+import {bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks,
+ BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SUBJECT} from "../base44/shared/bentuk3dReleaseAuthority.mjs";
+
+test("Bentuk release binds the exact version and withholds quiz answers, success clips and reveal rows",async()=>{
+ const staged=bentukExpectedBlocks().map(x=>({...x,status:"draft",lesson_version_id:"v-3d"}));
+ assert.ok(validateBentukBlocks(staged,"v-3d","draft"));
+ assert.equal(validateBentukBlocks(staged,"v-other","draft"),false);
+ const leaked=structuredClone(staged);leaked[5].payload.questions[0].correct_index=0;
+ assert.equal(validateBentukBlocks(leaked,"v-3d","draft"),false);
+ const changed=structuredClone(staged);changed[0].payload.suku_journey.clips.opening="https://example.com/other.wav";
+ assert.equal(validateBentukBlocks(changed,"v-3d","draft"),false);
+ const rebuilt=await buildBentukReleaseCandidate();
+ assert.deepEqual(bentukManifest.approved,rebuilt.approved);
+ assert.deepEqual(bentukManifest.privateBank,rebuilt.privateBank);
+ assert.equal(bentukManifest.packageHash,rebuilt.packageHash);
+});
+
+function testDb(seed){
+ let seq=0;
+ const db={},table={};
+ const match=(row,q)=>Object.entries(q).every(([k,v])=>v==null?row[k]==null:row[k]===v);
+ for(const name of ["User","Lesson","LessonVersion","LessonBlock","LessonProgress","Wallet","Progress","CoinTransaction"]){
+  const rows=table[name]=structuredClone(seed[name]??[]);
+  db[name]={
+   get:async id=>structuredClone(rows.find(r=>r.id===id)),
+   filter:async(q,_sort,limit)=>structuredClone(rows.filter(r=>match(r,q)).slice(0,limit??rows.length)),
+   create:async body=>{const row={id:name+"-"+(++seq),...structuredClone(body)};rows.push(row);return structuredClone(row);},
+   update:async(id,body)=>{const row=rows.find(x=>x.id===id);return row?structuredClone(Object.assign(row,body)):null;},
+   updateMany:async(q,body)=>{const hit=rows.filter(x=>match(x,q));for(const row of hit){
+    Object.assign(row,body.$set??{});
+    for(const [k,v] of Object.entries(body.$inc??{}))row[k]=Number(row[k]??0)+v;
+   }return {success:true,updated:hit.length};},
+  };
+ }
+ return {db,table};
+}
+test("synthetic Tahun 1 journey grades only server answers, blocks early bonus and awards each reward once",async()=>{
+ const topic={id:"t-3d",subject_id:BENTUK_SUBJECT,name:"Bentuk",form_level:"Tahun 1"};
+ const scope=bentukScopeFor(topic);assert.ok(scope);
+ assert.equal(bentukScopeFor({...topic,form_level:"Tahun 2"}),null);
+ const lesson={id:"l-3d",topic_id:topic.id,topic_name:BENTUK_DISPLAY,subject_name:"Matematik",sp_code:"7.1.1",
+  published_version_id:"v-3d",content_status:"published",source_textbook_version:BENTUK_MARKER};
+ const {db,table}=testDb({User:[{id:"qa-child",is_child_account:true,app_role:"student",year_level:"Tahun 1"},
+ {id:"qa-other",is_child_account:true,app_role:"student",year_level:"Tahun 2"}],Lesson:[lesson],
+ LessonVersion:[{id:"v-3d",lesson_id:lesson.id,status:"published",sp_code:"7.1.1",year_level:"Tahun 1"}],
+ LessonBlock:bentukExpectedBlocks().map(x=>({...x,status:"published",lesson_version_id:"v-3d"}))});
+ const proof=await studioCoreProofSigner("test-only-local-fixture-secret-never-production-1234");
+ const pin=bentukAssessmentAuthority(scope,"v-3d");
+ const run=(mode,data={},pupil="qa-child")=>studioVerifiedProgressOperation(db,pupil,
+  {mode,lesson_id:lesson.id,lesson_version_id:"v-3d",mission_key:BENTUK_KEY,...data},proof,pin);
+ const all=bentukManifest.privateBank.map(x=>x.answer);
+ assert.equal((await run("read")).body.lesson_status,"not_started");
+ assert.equal((await run("check",{index:0,choice:all[0]},"qa-other")).status,403);
+ assert.equal((await run("check",{index:0,choice:all[0],lesson_version_id:"old-version"})).status,404);
+ assert.deepEqual((await run("check",{index:0,choice:(all[0]+1)%3})).body,{success:true,correct:false});
+ assert.equal((await run("check",{index:5,choice:all[5]})).status,409);
+ assert.equal((await run("bonus",{answers:all.slice(5)})).status,409);
+ const correct=await run("check",{index:0,choice:all[0]});
+ assert.equal(correct.body.correct,true);assert.match(correct.body.successAudio,/^https:\/\/media\.base44\.com/);
+ const bad=all.slice(0,5);bad[0]=(bad[0]+1)%3;
+ assert.equal((await run("complete",{answers:bad})).status,422);
+ assert.equal(table.CoinTransaction.length,0);
+ const core=await Promise.all([run("complete",{answers:all.slice(0,5)}),run("complete",{answers:all.slice(0,5)})]);
+ assert.deepEqual(core.map(x=>x.body.reward.status),["awarded","already_completed"]);
+ assert.equal((await run("read")).body.lesson_status,"completed");
+ const last=await run("check",{index:9,choice:all[9]});
+ assert.deepEqual(last.body.afterRows,[["kotak-pensel"]]);
+ const bonus=await Promise.all([run("bonus",{answers:all.slice(5)}),run("bonus",{answers:all.slice(5)})]);
+ assert.deepEqual(bonus.map(x=>x.body.reward.status),["awarded","already_claimed"]);
+ assert.equal(table.Wallet[0].balance,10);
+ assert.equal(table.Progress[0].total_xp,15);
+ assert.equal(table.CoinTransaction.length,2);
+ table.LessonBlock[0].payload.package_hash="tampered";
+ assert.equal((await run("read")).status,404);
+});
