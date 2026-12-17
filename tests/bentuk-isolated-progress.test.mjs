@@ -81,3 +81,32 @@ test("candidate table requires binding fields and does not grant an application 
  }
  assert.ok(schema.required.includes("lesson_version_id"));
 });
+
+import {prepareBentukFromQueue} from "../base44/shared/bentukIsolatedProgress.mjs";
+const testJournal=()=>{
+ const durable=new Map();
+ return {claimOnce:async(k,v)=>{if(durable.has(k))return false;durable.set(k,v);return true;}};
+};
+test("two admin jobs for a new pupil publish at most one record; an existing record is reused",async()=>{
+ const {table,db}=fixture();
+ const journal=testJournal();
+ const results=await Promise.all([prepareBentukFromQueue(db,scope,journal),prepareBentukFromQueue(db,scope,journal)]);
+ assert.equal(table.BentukVerifiedProgress.length,1);
+ assert.ok(results.some(x=>x.state==="ready"));
+ assert.equal((await prepareBentukFromQueue(db,scope,journal)).rowId,table.BentukVerifiedProgress[0].id);
+});
+test("before-write uncertainty stops later attempts; after-write uncertainty is reconciled read-only",async()=>{
+ for(const committed of [false,true]){
+  const {table,db}=fixture(),journal=testJournal();
+  const original=db.BentukVerifiedProgress.create;
+  let attempts=0;
+  db.BentukVerifiedProgress.create=async data=>{
+   attempts++;if(committed)await original(data);
+   throw Error("uncertain write");
+  };
+  assert.equal((await prepareBentukFromQueue(db,scope,journal)).state,"pending_review");
+  assert.equal((await prepareBentukFromQueue(db,scope,journal)).state,committed?"ready":"pending_review");
+  assert.equal(attempts,1);
+  assert.equal(table.BentukVerifiedProgress.length,committed?1:0);
+ }
+});

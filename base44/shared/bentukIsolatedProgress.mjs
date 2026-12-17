@@ -71,3 +71,22 @@ export function isolateBentukProgress(db,scope){
  return {User:db.User,LessonVersion:db.LessonVersion,Lesson:db.Lesson,LessonBlock:db.LessonBlock,Wallet:db.Wallet,
   Progress:db.Progress,CoinTransaction:db.CoinTransaction,LessonProgress:progress};
 }
+
+// Admin queue only. The caller must confirm environment, exact release and
+// pupil eligibility first. The queue owns a durable once-only intent by scope;
+// an uncertain intent is reconciled by observation, never cleared on timeout.
+export async function prepareBentukFromQueue(db,scope,journal){
+ const identity=bentukProgressIdentity(scope);
+ if(!identity||typeof journal?.claimOnce!=="function")return {state:"blocked"};
+ const key=[identity.student_id,identity.lesson_id].join(":");
+ const read=async()=>await isolateBentukProgress(db,scope).LessonProgress.filter(
+  {student_id:identity.student_id,lesson_id:identity.lesson_id});
+ try{
+  const before=await read();
+  if(before.length===1)return {state:"ready",rowId:before[0].id};
+  if(await journal.claimOnce(key,identity.lesson_version_id)!==true)return {state:"pending_review"};
+  const built=await db.BentukVerifiedProgress.create({...identity,completion_status:"in_progress"});
+  const after=await read();
+  return after.length===1&&same(after[0],built?.id)?{state:"ready",rowId:after[0].id}:{state:"pending_review"};
+ }catch{return {state:"pending_review"};}
+}
