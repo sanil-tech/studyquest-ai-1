@@ -112,6 +112,7 @@ function verifyTask(task,i,profile,id){
  } else if(i===0)expected=task.visual.showResult==="on-feedback"&&trace[task.visual.form]===task.visual.result&&[task.visual.result];
  else if(i===1) expected=task.visual.rows.flat().filter(x=>facts[x]?.every(n=>n===1));
  else if(i===2) expected=periodResult(task.visual.tokens,2)?.missing;
+ if(id==="kenali-bentuk-2d"&&i===1&&!same(task.visual?.feedbackRows,[["segi-tiga@besar","segi-tiga@kecil"]]))return false;
  if(!expected?.length||!list(task.tapOrder)||JSON.stringify(expected)!==JSON.stringify(task.tapOrder.map(slug)))return false;
  let s=emptyBentukTask();
  for(const [i,value] of task.tapOrder.entries()){

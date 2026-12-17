@@ -6,7 +6,8 @@ import {readFileSync} from "node:fs";
 import React from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {build} from "esbuild";
-const spec=JSON.parse(readFileSync(new URL("../src/data/kssr/draf-visual-bab7.json",import.meta.url),"utf8"))["kenali-bentuk-2d"].cuba[0];
+const cuba=JSON.parse(readFileSync(new URL("../src/data/kssr/draf-visual-bab7.json",import.meta.url),"utf8"))["kenali-bentuk-2d"].cuba;
+const spec=cuba[0];
 test("actual BentukDiagram markup does not reveal the traced circle until Cuba succeeds",async ()=>{
  const root=fileURLToPath(new URL("..",import.meta.url));
  const {outputFiles}=await build({
@@ -22,4 +23,11 @@ test("actual BentukDiagram markup does not reveal the traced circle until Cuba s
  assert.doesNotMatch(blank,/Kad bulat/);
  assert.match(resolved,/Kad bulat/);
  assert.doesNotMatch(resolved,/Kertas untuk surihan/);
+ const pair=done=>renderToStaticMarkup(React.createElement(component,{spec:cuba[1],done}));
+ assert.match(pair(false),/Kad bulat/);
+ assert.doesNotMatch(pair(false),/data-bentuk-feedback-grid/);
+ assert.doesNotMatch(pair(true),/Kad bulat/);
+ assert.equal((pair(true).match(/<polygon/g)??[]).length,2);
+ assert.equal((pair(true).match(/fill="#f9aa66"/g)??[]).length,2);
+ assert.match(pair(true),/segi tiga kecil.*scale\(\.72\)/);
 });

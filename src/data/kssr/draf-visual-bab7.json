@@ -1000,7 +1000,8 @@
             "bulatan@kecil",
             "segi-tiga@kecil"
           ]
-        ]
+        ],
+        "feedbackRows": [["segi-tiga@besar", "segi-tiga@kecil"]]
       },
       {
         "type": "shape-grid",

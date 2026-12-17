@@ -53,7 +53,7 @@ export default function BentukPractice({task,onFinish,clips={},groupedTakes={},t
    return <button type="button" className={btn} key={i} disabled={state.done||!item&&!state.held} data-suku-next={highlight(!item&&Boolean(state.held))} aria-label={label} onClick={()=>act(item?"remove":"place",i)}>
    <ShapeMark width={58} token={item?shapeToken(item):null}/><span>{item||"Tempat "+(i+1)}</span></button>;
   })}</div>
- </div>:state.picked.length>0&&<p role="status">Dipilih: {state.picked.join(" · ")}</p>}
+ </div>:state.picked.length>0&&!(state.done&&task.visual?.feedbackRows)&&<p role="status">Dipilih: {state.picked.join(" · ")}</p>}
  {!state.done&&(take?<DataTakeNarrator key={stem+":"+replay} take={take} skipping={skipped}>{({talking,groupCue})=><SpokenChoiceButtons choices={choices} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>act("pick",choices[i])} renderChoice={renderOption} groupCue={groupCue} externalTalking={visibleOption(talking)}/>}</DataTakeNarrator>:plan?<SpokenChoiceButtons key={stem+":"+replay} plan={plan} choices={choices} label="Pilihan tindakan" active locked={false} selected={null} onChoose={i=>act("pick",choices[i])} renderChoice={renderOption} replayLabel="Dengar arahan dan pilihan semula" rate={.88}/>:<div role="group" aria-label="Pilihan tindakan" className="grid grid-cols-2 gap-2 sm:grid-cols-3" data-suku-actions={highlight(!state.held)}>
  {choices.map((o,i)=><button type="button" key={o} className={btn} aria-pressed={creative?state.held===o:undefined} onClick={()=>act("pick",o)}>
  {renderOption(o,i)}</button>)}
