@@ -9,9 +9,9 @@ export const bentukProgressRoomId=x=>validInput(x)?"bentuk-first:"+x.mode+":"+x.
 // This queue only serializes calls inside one platform Actor instance. Different backend
 // workers must address the same durable room. The persistent intent fences uncertain writes
 // across wakes/crashes and is never expired or cleared automatically.
-export function serialBentukProvisioner({db,storage}){
+export function serialBentukProvisioner(storage){
  let queued=Promise.resolve();
- const provision=async x=>{
+ const provision=async (x,db)=>{
   if(!validInput(x)||x.studentId!==BENTUK_TEST_PUPIL)return {status:"denied"};
   const env=await bentukReleaseEnvironment(db);
   if(!bentukReleaseOpen(env)||env.mode!==x.mode)return {status:"denied"};
@@ -39,8 +39,8 @@ export function serialBentukProvisioner({db,storage}){
   const rowId=one(await read());
   return rowId?{status:"ready",rowId}:pending();
  };
- return x=>{
-  const task=queued.then(()=>provision(x)).catch(pending);
+ return (x,db)=>{
+  const task=queued.then(()=>provision(x,db)).catch(pending);
   queued=task.then(()=>{});
   return task;
  };
