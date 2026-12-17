@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import * as THREE from "three";
+import { SVGRenderer } from "three/addons/renderers/SVGRenderer.js";
 import ShapeMark from "./BentukShapeMark";
 
 const width=116;
@@ -38,14 +39,14 @@ function makeSolid(kind){
   box(1.95,.22,1.22,material(0x77d6bb,.65),.37);
  }else if(kind==="tin"){
   const steel=material(0xc8d7e1,.30,.35),teal=material(0x319fb8,.38,.12);
-  add(new THREE.CylinderGeometry(.59,.59,1.49,56),[teal,steel,steel]);
+  add(new THREE.CylinderGeometry(.59,.59,1.49,32),[teal,steel,steel]);
   for(const y of [-.731,.731]){
-   const rim=add(new THREE.TorusGeometry(.579,.027,12,56),steel,0,y);rim.rotation.x=Math.PI/2;
+   const rim=add(new THREE.TorusGeometry(.579,.027,6,32),steel,0,y);rim.rotation.x=Math.PI/2;
   }
  }else if(kind==="topi-pesta"){
-  add(new THREE.ConeGeometry(.72,1.58,56),material(0xf5ad53,.46));
+  add(new THREE.ConeGeometry(.72,1.58,32),material(0xf5ad53,.46));
  }else if(kind==="bola"){
-  add(new THREE.SphereGeometry(.77,56,32),material(0x72bdf1,.28));
+  add(new THREE.SphereGeometry(.77,30,23),material(0x72bdf1,.28));
  }else if(kind==="piramid-persegi"){
   const q=.85,bottom=-.58,peak=.96;
   const pts=[[-q,bottom,-q],[-q,bottom,q],[q,bottom,q],[q,bottom,-q]];
@@ -66,19 +67,22 @@ function makeSolid(kind){
 }
 export default function BentukSolidModel({kind,label,tone,turnSignal,showBase}){
  const host=useRef(null),model=useRef(null);
- const [ready,setReady]=useState(false),[alternate,setAlternate]=useState(false);
+ const [engine,setEngine]=useState("fallback"),[alternate,setAlternate]=useState(false);
  useEffect(()=>{
   if(!supported.has(kind))return undefined;
   const node=host.current,videoQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let renderer;
+  let renderer,renderMode="webgl";
   try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});}
-  catch{return undefined;}
-  renderer.setSize(width,width,false);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.setClearColor(0,0);
-  renderer.domElement.setAttribute("aria-hidden","true");
-  renderer.domElement.className="block size-full";
-  node.appendChild(renderer.domElement);
+  catch{renderMode="svg-3d";renderer=new SVGRenderer();}
+  function configure(){
+   renderer.setSize(width,width,false);
+   renderer.setPixelRatio?.(Math.min(window.devicePixelRatio||1,2));
+   renderer.setClearColor(0,0);
+   renderer.domElement.setAttribute("aria-hidden","true");
+   renderer.domElement.setAttribute("class","block size-full");
+   node.appendChild(renderer.domElement);
+  }
+  configure();
   const scene=new THREE.Scene();
   const camera=new THREE.OrthographicCamera(-1.53,1.53,1.53,-1.53,.1,20);
   const {group,baseMark}=makeSolid(kind);
@@ -92,6 +96,7 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase}){
    camera.position.set(0,state.tilt,5);camera.lookAt(0,0,0);
    baseMark?.(state.base);
    renderer.render(scene,camera);
+   if(renderMode==="svg-3d")renderer.domElement.style.backgroundColor="transparent";
    node.dataset.solidYaw=state.yaw.toFixed(3);
   }
   function frame(t){
@@ -111,7 +116,7 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase}){
    state.raf=requestAnimationFrame(frame);
   }
   model.current={
-   turn:()=>{state.alt=!state.alt;move(state.alt?.59:-.49,1.75,TURN_MS,true);},
+   turn:manual=>{state.alt=!state.alt;move(state.alt ? .59 : -.49,1.75,manual?1600:TURN_MS,true);},
    base:show=>{
     if(!baseMark||state.base===show)return;
     state.base=show;
@@ -119,27 +124,32 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase}){
    },
   };
   const reduce=()=>{if(animation&&videoQuery.matches)move(animation.endYaw,animation.endTilt,0);};
-  const contextLost=e=>{e.preventDefault();cancelAnimationFrame(state.raf);setReady(false);};
+  const contextLost=e=>{
+   e.preventDefault();
+   renderer.domElement.remove();
+   renderer.dispose();
+   renderMode="svg-3d";renderer=new SVGRenderer();configure();draw();setEngine(renderMode);
+  };
   videoQuery.addEventListener("change",reduce);
   renderer.domElement.addEventListener("webglcontextlost",contextLost);
-  draw();setReady(true);
+  draw();setEngine(renderMode);
   return ()=>{
    cancelAnimationFrame(state.raf);model.current=null;delete node.dataset.solidTurning;
    videoQuery.removeEventListener("change",reduce);
    renderer.domElement.removeEventListener("webglcontextlost",contextLost);
    const disposed=new Set();
    group.traverse(obj=>{for(const a of [obj.geometry,...[obj.material].flat()])if(a&&!disposed.has(a)){a.dispose();disposed.add(a);}});
-   renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();
+   renderer.dispose?.();renderer.forceContextLoss?.();renderer.domElement.remove();
   };
  },[kind]);
  useEffect(()=>{
   if(!turnSignal)return;
-  model.current?.turn();
+  model.current?.turn(turnSignal!=="speech");
   setAlternate(a=>!a);
  },[turnSignal]);
  useEffect(()=>{model.current?.base(Boolean(showBase));},[showBase]);
- return <div className="relative size-[116px] max-w-full" role="img" aria-label={label} data-solid-engine={ready?"webgl":"fallback"}>
-  <div ref={host} className={"absolute inset-0 "+(ready?"":"invisible")} aria-hidden="true"/>
-  {!ready&&<ShapeMark token={showBase?kind+"@tapak":alternate?kind+"@sisi-lain":kind} width={width} tone={tone}/>}
+ return <div className="relative size-[116px] max-w-full" role="img" aria-label={label} data-solid-engine={engine}>
+  <div ref={host} className={"absolute inset-0 "+(engine==="fallback"?"invisible":"")} aria-hidden="true"/>
+  {engine==="fallback"&&<ShapeMark token={showBase?kind+"@tapak":alternate?kind+"@sisi-lain":kind} width={width} tone={tone}/>}
  </div>;
 }
