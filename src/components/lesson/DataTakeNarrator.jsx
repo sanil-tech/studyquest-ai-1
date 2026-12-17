@@ -4,7 +4,7 @@ import {WANG_BUTTON} from "@/components/wang/wangButtons.mjs";
 import {dataTakeFrame} from "@/lib/dataGroupedTake.mjs";
 
 export default function DataTakeNarrator({take,active=true,skipping=[],stemOnly=false,replayLabel="Dengar arahan dan pilihan semula",children}){
- const {enabled}=useContext(WangVoice);
+ const {enabled,speechChannel}=useContext(WangVoice);
  const audio=useRef(null), skip=useRef(skipping);
  const [status,setStatus]=useState("loading"),[option,setOption]=useState(null);
  skip.current=skipping;
@@ -30,12 +30,12 @@ export default function DataTakeNarrator({take,active=true,skipping=[],stemOnly=
   function bad(){stop();setStatus("blocked");}
   const handlers={playing:play,seeked:()=>{if(!a.paused&&!a.ended)play();},pause:stop,waiting:stop,seeking:stop,ended,error:bad};
   for(const [name,fn] of Object.entries(handlers))a.addEventListener(name,fn);
-  a.play().catch(()=>{if(!cancelled)bad();});
+  (speechChannel?speechChannel.play(a):a.play()).catch(()=>{if(!cancelled&&(!speechChannel||speechChannel.current(a)))bad();});
   let timeout=window.setTimeout(()=>{if(a.paused&&!a.ended&&a.currentTime===0)bad();},6500);
-  return ()=>{cancelled=true;clearTimeout(timeout);for(const [name,fn] of Object.entries(handlers))a.removeEventListener(name,fn);cancelAnimationFrame(frame);a.pause();};
- },[take,active,enabled,stemOnly]);
+  return ()=>{cancelled=true;clearTimeout(timeout);for(const [name,fn] of Object.entries(handlers))a.removeEventListener(name,fn);cancelAnimationFrame(frame);if(speechChannel)speechChannel.release(a);else a.pause();};
+ },[take,active,enabled,stemOnly,speechChannel]);
  const reading=Boolean(take&&active&&enabled);
- function replay(){const a=audio.current;if(!a)return;a.currentTime=0;a.play().catch(()=>setStatus("blocked"));}
+ function replay(){const a=audio.current;if(!a)return;a.currentTime=0;(speechChannel?speechChannel.play(a):a.play()).catch(()=>{if(!speechChannel||speechChannel.current(a))setStatus("blocked");});}
  return <>
  {reading&&<audio data-suku-voice src={stemOnly?take.url+"#t=0,"+take.windows[0][0]:take.url} preload="auto" ref={audio}/>}
  {children({talking:reading&&status==="playing"?option:null,groupCue:!reading||status==="ended"||status==="blocked"?"ready":undefined})}

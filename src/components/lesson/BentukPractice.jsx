@@ -18,7 +18,7 @@ function optionToken(task,o){
 export default function BentukPractice({task,onFinish,clips={},groupedTakes={},taskIndex=0,tapObjects=false}){
  const [state,set]=useState(emptyBentukTask);
  const creative=isCreativeBentuk(task);
- const {enabled:voice}=useContext(WangVoice);
+ const {enabled:voice,speechChannel}=useContext(WangVoice);
  const [replay,setReplay]=useState(0),[completion,setCompletion]=useState("");
  const key="cuba-"+taskIndex;
  const {stem,optionsPrefix}=bentukTaskAudioState(task,state,key);
@@ -41,7 +41,7 @@ export default function BentukPractice({task,onFinish,clips={},groupedTakes={},t
  const instruction=state.done?bentukCorrectFeedback(task.feedback):state.wrong?bentukRetry(task):creative&&state.held?bentukPlacePrompt:
   creative&&creativeCount>=task.completion.minPlaced?bentukSavePrompt:bentukStepPrompt(task,creative?creativeCount:state.picked.length);
  function act(type,value){
-  const next=bentukTaskReducer(task,state,{type,value});set(next);if(next!==state)setReplay(v=>v+1);
+  const next=bentukTaskReducer(task,state,{type,value});if(next!==state){speechChannel?.stop();set(next);setReplay(v=>v+1);}
   if(next.done&&!state.done)onFinish();
  }
  const pieces=state.picked.map(shapeToken).filter(Boolean);
