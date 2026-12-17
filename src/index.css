@@ -145,3 +145,5 @@
   }
 }
 @keyframes guided-marker { from { opacity: .25; } to { opacity: 1; } }
+
+@keyframes bentuk-trace-line { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }

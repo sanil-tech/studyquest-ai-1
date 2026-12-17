@@ -20,6 +20,41 @@ function Sequence({spec,placed}){
 function Trace({form,result,reveal}){
  return <div className={group} aria-label="Surihan dari model ke atas kertas"><ShapeMark token={form} label={descriptor(form)}/><span aria-hidden="true">→</span><div className="rounded border border-slate-300 bg-white p-3"><ShapeMark token={reveal?result:null} label={reveal?descriptor(result):"Kertas untuk surihan"}/></div></div>;
 }
+function GuidedTraceGallery({spec,spoken,allowManual,onReplay}){
+ const [manual,setManual]=useState(null),[extra,setExtra]=useState(false);
+ const focus=spoken??(allowManual?manual:null);
+ const names=[["Muka kubus","Segi empat sama"],["Tapak tin","Bulatan"]];
+ return <div className="space-y-3" data-guided-trace-gallery>
+  {spec.examples.slice(0,2).map(({form,result},i)=>{
+   const active=focus?.index===i, tracing=active&&focus.part==="jejak";
+   const model=i===1?"tin":form, part=i===1?"tapak-bawah":"muka-depan";
+   const showPaper=active&&focus.part==="hasil";
+   return <figure key={form} data-trace-pair={model} data-trace-focus={active?focus.part:undefined}
+    className={"m-0 rounded-xl border p-2 "+(active?"border-emerald-700 bg-emerald-50":"border-slate-200 bg-slate-50")}>
+    <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+     <div className="flex min-w-0 flex-col items-center gap-1"><ShapeMark token={tracing?model+"@"+part:model} label={names[i][0]} width={70}/><figcaption className="text-sm font-bold">{names[i][0]}</figcaption></div>
+     <span aria-hidden="true">→</span>
+     <div className="flex min-w-0 flex-col items-center gap-1 rounded-lg bg-white p-1"><div className="relative size-[70px] max-w-full">
+      <ShapeMark token={result} label={names[i][1]} width={70}/>
+      {showPaper&&<svg aria-hidden="true" viewBox="0 0 74 74" className="pointer-events-none absolute inset-0 size-full" key={i+":hasil"}>
+       <path d={i===0?"M13 13h48v48H13Z":"M37 11a26 26 0 1 1 0 52a26 26 0 1 1 0-52Z"}
+        pathLength="1" fill="none" stroke="#047857" strokeWidth="4" className="motion-safe:animate-[bentuk-trace-line_.65s_ease-out]"/>
+      </svg>}
+     </div><span className="text-sm font-bold">{names[i][1]}</span></div>
+    </div>
+   </figure>;
+  })}
+  {allowManual&&<div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Panduan surihan tanpa suara">
+   {names.map(([label],i)=><button type="button" key={label} aria-pressed={manual?.index===i} className="min-h-11 rounded-lg border border-emerald-800 px-3 text-sm font-semibold"
+    onClick={()=>setManual({index:i,part:manual?.index===i&&manual.part==="jejak"?"hasil":"jejak"})}>{manual?.index===i&&manual.part==="jejak"?"Lihat hasil ":"Ikut tepi "}{label.toLowerCase()}</button>)}
+   {onReplay&&<button type="button" className="min-h-11 rounded-lg border border-emerald-800 px-3 text-sm font-semibold" onClick={()=>{setManual(null);onReplay();}}>Dengar surihan semula</button>}
+  </div>}
+  <button type="button" aria-expanded={extra} className="min-h-11 rounded-lg border border-emerald-800 px-3 text-sm font-semibold" onClick={()=>setExtra(x=>!x)}>
+   {extra?"Sembunyikan dua contoh lain":"Lihat dua contoh lain"}
+  </button>
+  {extra&&spec.examples.slice(2).map(example=><Trace key={example.form} {...example} reveal/>)}
+ </div>;
+}
 function Composite({spec,placed,targetChoices,onPick}){
  let fill=0;
  const points=spec.parts.map((token,i)=>{
@@ -38,7 +73,7 @@ function Composite({spec,placed,targetChoices,onPick}){
  }
  return <div className="mx-auto grid max-w-xs grid-cols-3 grid-rows-3 justify-items-center rounded-xl border border-slate-200 bg-slate-50 p-2" aria-label={"Pelan "+spec.name.replaceAll("-"," ")}>{points.map(({token,x,y},i)=><div key={i} className="grid place-items-center" style={{gridColumn:x+1,gridRow:y+1}}><ShapeMark token={token} label={descriptor(token)} tone={i} width={58}/></div>)}</div>;
 }
-export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],story=false,showRotation=false,touch}){
+export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],story=false,showRotation=false,touch,traceGuide}){
  const [trace,setTrace]=useState(0),[showBase,setShowBase]=useState(false);
  if(!spec)return null;
  const reveal=spec.showResult!=="on-feedback"||reviewed||done;
@@ -54,6 +89,7 @@ export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],
   {turns&&underside&&<button type="button" aria-pressed={showBase} onClick={()=>setShowBase(v=>!v)} className="rounded-lg border border-emerald-700 px-3 py-2 font-bold">{showBase?"Sembunyikan pandangan bawah":"Lihat dari bawah"}</button>}</div>;
  }
  if(s==="shape-trace")return <Trace {...spec} reveal={reveal&&(done||spec.stage!=="setup"||reviewed)}/>;
+ if(s==="shape-trace-gallery"&&traceGuide)return <GuidedTraceGallery spec={spec} {...traceGuide}/>;
  if(s==="shape-trace-gallery")return <div className="space-y-2"><Trace {...spec.examples[trace]} reveal/><button type="button" className="rounded-lg border border-emerald-600 px-4 py-2 font-bold" onClick={()=>setTrace((trace+1)%spec.examples.length)}>Lihat surihan lain ({trace+1}/{spec.examples.length})</button></div>;
  if(s==="shape-composition")return <Composite spec={spec} placed={placed}/>;
  return null;

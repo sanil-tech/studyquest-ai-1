@@ -59,6 +59,7 @@ export default function StudioDraftJourney({lesson,onExit,onGuidedAttempt}){
  const [clipDone,setClipDone]=useState(""),[focus,setFocus]=useState(null),[clipStatus,setClipStatus]=useState("loading");
  const focusKey=media.kind+":"+cue;
  const focusPlan=isBentuk&&phase===1?bentukFocusPlans[focusKey]:null;
+ const traceGuide=media.kind==="kenali-bentuk-2d"&&phase===1&&example===0;
  function focusClock(time){
   const target=bentukFocusAt(focusPlan,media.clips?.[cue],time);
   setFocus(old=>old?.key===focusKey&&old.target===target?old:{key:focusKey,target});
@@ -112,7 +113,7 @@ export default function StudioDraftJourney({lesson,onExit,onGuidedAttempt}){
  <h3 className={title}>Misi: {opening.title}</h3>{scene?.url?<img src={scene.url} alt={scene.alt||""} className="mx-auto aspect-[2/1] w-full rounded-xl object-cover" data-story-panel/>:isBentuk?<BentukStory flat={flatBentuk} missionId={media.kind}/>:<small>Ilustrasi misi belum dipasang.</small>}
  <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{action("Mulakan Pengembaraan",()=>go(1))}</>:
  phase===1?<><p className="text-sm font-bold">Teroka · {example+1} / {media.explore.length}</p><h3 className={title}>{media.explore[example].title}</h3>
- {focusPlan?<BentukLessonFocus key={focusKey} plan={focusPlan} guided={guided&&example===1} onReplay={voice?()=>{setClipStatus("loading");setClipDone("");setFocus(null);setReplay(r=>r+1);}:null} spoken={voice&&focus?.key===focusKey?focus.target:null} allowManual={!voice||!media.clips?.[cue]?.endsWith("/"+focusPlan.clip)||clipStatus==="blocked"||clipStatus==="ended"}/>:<div className="rounded-xl">{diagram(media.explore[example].visual,{showRotation:media.kind==="kenali-bentuk-3d"&&example===0})}</div>}<p>{media.explore[example].say}</p>
+ {traceGuide?diagram(media.explore[example].visual,{traceGuide:{spoken:voice&&focus?.key===focusKey?focus.target:null,allowManual:!voice||!media.clips?.[cue]?.endsWith("/"+focusPlan?.clip)||clipStatus==="blocked"||clipStatus==="ended",onReplay:voice&&focusPlan?()=>{setClipStatus("loading");setClipDone("");setFocus(null);setReplay(r=>r+1);}:null}}):focusPlan?<BentukLessonFocus key={focusKey} plan={focusPlan} guided={guided&&example===1} onReplay={voice?()=>{setClipStatus("loading");setClipDone("");setFocus(null);setReplay(r=>r+1);}:null} spoken={voice&&focus?.key===focusKey?focus.target:null} allowManual={!voice||!media.clips?.[cue]?.endsWith("/"+focusPlan.clip)||clipStatus==="blocked"||clipStatus==="ended"}/>:<div className="rounded-xl">{diagram(media.explore[example].visual,{showRotation:media.kind==="kenali-bentuk-3d"&&example===0})}</div>}<p>{media.explore[example].say}</p>
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>setExample(i=>i-1)}>Contoh sebelumnya</button>}
  {example<media.explore.length-1?action("Lihat contoh seterusnya",()=>setExample(i=>i+1)):action("Pergi ke Cuba",()=>go(2))}</div></>:
  phase===2?<><h3 className={title}>Cuba · {taskIndex+1} / {media.practice.length}</h3>
