@@ -9,6 +9,10 @@ export const isBentukReleaseRecord=lesson=>lesson?.topic_name===BENTUK_DISPLAY||
 // actual database anchors itself; neither client headers nor body choose the environment.
 const TEST_ANCHOR="6b1e0226738336d3a97a6083", TEST_SUBJECT="6b151e90593edb261e84dc83";
 export const BENTUK_TEST_PUPIL="6b1a31d3238548efccc56988";
+// Production cannot be activated until draft storage and all learner reads are isolated.
+// Do not use a caller/environment flag as a substitute for that storage guarantee.
+export const bentukReleaseOpen = environment => environment?.mode === "test" &&
+ environment.anchor?.id === TEST_ANCHOR && environment.anchor?.subject_id === TEST_SUBJECT;
 export async function bentukReleaseEnvironment(db){
  const anchor=async id=>{
   const rows=await db.Topic.filter({id},undefined,2);
