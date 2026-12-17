@@ -1,6 +1,5 @@
 import React,{useEffect,useRef,useState} from "react";
 import * as THREE from "three";
-import { SVGRenderer } from "three/addons/renderers/SVGRenderer.js";
 import ShapeMark from "./BentukShapeMark";
 
 const width=116;
@@ -65,6 +64,62 @@ function makeSolid(kind){
  }
  return {group,baseMark};
 }
+// Software projection of the same 3D vertices for devices without WebGL.
+function softwareSolidRenderer(){
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ const A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),N=new THREE.Vector3(),L=new THREE.Vector3(),eye=new THREE.Vector3();
+ const light=new THREE.Vector3(-.42,.82,.68).normalize();
+ const color=new THREE.Color();
+ let size=width,items=[];
+ function path(){const p=document.createElementNS(svg.namespaceURI,"path");svg.appendChild(p);return p;}
+ return {
+  domElement:svg,
+  setSize:w=>{size=w;svg.setAttribute("viewBox",[-w/2,-w/2,w,w].join(" "));},
+  setClearColor:()=>{},
+  render(scene,camera){
+   camera.updateMatrixWorld();scene.updateMatrixWorld();
+   const faces=[],lines=[], coord=p=>`${(p.x*size/2).toFixed(2)},${(-p.y*size/2).toFixed(2)}`;
+   const at=(v,positions,i,m)=>v.fromBufferAttribute(positions,i).applyMatrix4(m);
+   scene.traverseVisible(obj=>{
+    const geom=obj.geometry;
+    if(!geom)return;
+    const pos=geom.attributes.position,indices=geom.index,m=obj.matrixWorld;
+    if(!pos)return;
+    if(obj.isLineLoop){
+     const pts=[];
+     for(let i=0;i<pos.count;i++)pts.push(coord(at(A,pos,i,m).project(camera)));
+     lines.push({d:"M"+pts.join("L")+"Z",stroke:obj.material.color.getStyle(),fill:"none",sw:"1.6"});
+     return;
+    }
+    if(!obj.isMesh)return;
+    const cameraForward=camera.getWorldDirection(eye).negate();
+    const range=Array.isArray(obj.material)?geom.groups:[{start:0,count:indices?.count??pos.count,materialIndex:0}];
+    for(const {start,count,materialIndex} of range){
+     const mat=Array.isArray(obj.material)?obj.material[materialIndex]:obj.material;
+     for(let i=start;i+2<start+count;i+=3){
+      at(A,pos,indices?indices.getX(i):i,m);
+      at(B,pos,indices?indices.getX(i+1):i+1,m);
+      at(C,pos,indices?indices.getX(i+2):i+2,m);
+      N.subVectors(B,A).cross(L.subVectors(C,A)).normalize();
+      if(N.dot(cameraForward)<=0&&mat.side!==THREE.DoubleSide)continue;
+      const strength=mat.isMeshBasicMaterial?1:.58+.52*Math.max(0,N.dot(light));
+      const fill=color.copy(mat.color).multiplyScalar(strength).getStyle();
+      A.project(camera);B.project(camera);C.project(camera);
+      faces.push({z:(A.z+B.z+C.z)/3,d:"M"+coord(A)+"L"+coord(B)+"L"+coord(C)+"Z",fill,stroke:fill,sw:".24"});
+     }
+    }
+   });
+   faces.sort((a,b)=>b.z-a.z);
+   const display=[...faces,...lines];
+   display.forEach(({d,fill,stroke,sw},i)=>{
+    const el=items[i]??(items[i]=path());
+    el.setAttribute("d",d);el.setAttribute("fill",fill);el.setAttribute("stroke",stroke);el.setAttribute("stroke-width",sw);el.setAttribute("stroke-linejoin","round");
+   });
+   while(items.length>display.length)items.pop().remove();
+  },
+ };
+}
+let hasWebGL=true;
 export default function BentukSolidModel({kind,label,tone,turnSignal,showBase}){
  const host=useRef(null),model=useRef(null);
  const [engine,setEngine]=useState("fallback"),[alternate,setAlternate]=useState(false);
@@ -72,8 +127,9 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase}){
   if(!supported.has(kind))return undefined;
   const node=host.current,videoQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
   let renderer,renderMode="webgl";
-  try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});}
-  catch{renderMode="svg-3d";renderer=new SVGRenderer();}
+  if(hasWebGL)try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});}
+  catch{hasWebGL=false;}
+  if(!renderer){renderMode="svg-3d";renderer=softwareSolidRenderer();}
   function configure(){
    renderer.setSize(width,width,false);
    renderer.setPixelRatio?.(Math.min(window.devicePixelRatio||1,2));
@@ -128,7 +184,7 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase}){
    e.preventDefault();
    renderer.domElement.remove();
    renderer.dispose();
-   renderMode="svg-3d";renderer=new SVGRenderer();configure();draw();setEngine(renderMode);
+   renderMode="svg-3d";renderer=softwareSolidRenderer();configure();draw();setEngine(renderMode);
   };
   videoQuery.addEventListener("change",reduce);
   renderer.domElement.addEventListener("webglcontextlost",contextLost);
