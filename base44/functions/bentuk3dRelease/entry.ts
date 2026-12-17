@@ -4,6 +4,7 @@ import {studioCoreProofSigner,studioVerifiedProgressOperation} from "../../share
 import {lessonMatchesStudioScope,versionMatchesStudioScope,exactId} from "../../shared/studioVerifiedAuthority.mjs";
 import {BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SP,BENTUK_SUBJECT,
  bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks,bentukReleaseEnvironment,bentukReleaseOpen,BENTUK_TEST_PUPIL} from "../../shared/bentuk3dReleaseAuthority.mjs";
+import {bentukProgressRoomId} from "../../shared/bentukFirstProgress.mjs";
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-StudyQuest-Revision":BENTUK_MARKER}});
 const fail=(error:string,status=422)=>reply({success:false,error},status);
 const normal=(x:unknown)=>String(x??"").trim().toLowerCase();
@@ -131,7 +132,16 @@ Deno.serve(async req=>{
   const proof=await studioCoreProofSigner(secret);
   const input={mode:body.mode,lesson_id:lesson.id,lesson_version_id:versionId,mission_key:BENTUK_KEY,
     index:body.index,choice:body.choice,answers:body.answers};
-  const result=await studioVerifiedProgressOperation(db,auth.sub,input,proof,bentukAssessmentAuthority(scope,versionId));
+  const authority=bentukAssessmentAuthority(scope,versionId);
+  const first={mode:environment.mode,studentId:auth.sub,topicId:topic.id,lessonId:lesson.id,versionId};
+  const roomId=bentukProgressRoomId(first);
+  const prepareProgress=async()=>{
+   if(!roomId)return null;
+   const result=await base44.asServiceRole.actors.BentukFirstProgress(roomId).ensure(first);
+   if(result?.status!=="ready"||!exactId(result.rowId))return null;
+   return await db.LessonProgress.get(result.rowId);
+  };
+  const result=await studioVerifiedProgressOperation(db,auth.sub,input,proof,{...authority,prepareProgress});
   return reply(result.body,result.status);
  } catch {return fail("Misi atau kemajuan belum dapat disahkan.",503);}
 });

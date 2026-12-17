@@ -89,8 +89,11 @@ async function runVerifiedStudio(db,studentId,input,proof,authority){
   if(!validRows(rows))return false;
   if(rows[0]?.completion_status==="completed")return hasCoreReceipt(rows[0]);
   if(rows[0]&&(rows[0].completion_status!=="in_progress"||rows[0].completion_reward_state))return false;
-  const row=rows[0]||await db.LessonProgress.create({student_id:studentId,lesson_id:lessonId,sp_code:scope.sp,completion_status:"in_progress"});
+  const row=rows[0]||(authority?.prepareProgress ? await authority.prepareProgress() :
+    await db.LessonProgress.create({student_id:studentId,lesson_id:lessonId,sp_code:scope.sp,completion_status:"in_progress"}));
   if(!row?.id||row.student_id!==studentId||row.lesson_id!==lessonId)return false;
+  if(row.completion_status==="completed")return hasCoreReceipt(row);
+  if(row.completion_status!=="in_progress"||row.completion_reward_state)return false;
   if(row.journey_checkpoint_version===STUDIO_VERIFIED_COMPLETION&&await proof.verify(receiptScope(row),row.journey_checkpoint_json))return true;
   const seal=await proof.sign(receiptScope(row));
   const saved=await db.LessonProgress.update(row.id,{journey_checkpoint_version:STUDIO_VERIFIED_COMPLETION,journey_checkpoint_json:seal});
