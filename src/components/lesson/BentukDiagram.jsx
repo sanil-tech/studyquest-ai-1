@@ -1,9 +1,9 @@
-import React,{lazy,Suspense,useState} from "react";
+import React,{useState} from "react";
 import ShapeMark from "./BentukShapeMark";
 import BentukTriangleTouch from "./BentukTriangleTouch";
 import storyMedia from "@/data/kssr/bentukStoryMedia.json";
 import { bentukStoryPattern } from "@/data/kssr/bentukStoryPattern.mjs";
-const SolidModel=lazy(()=>import("./BentukSolidModel"));
+import BentukSolidMark from "./BentukSolidMark";
 const names={kubus:"Blok dengan muka-muka persegi",kuboid:"Blok memanjang",kon:"Model dengan tapak bulat dan hujung tirus",silinder:"Model dengan dua hujung bulat dan rata",sfera:"Model bulat seperti bola","piramid-persegi":"Model dengan tapak persegi dan puncak runcing",bulatan:"Kad bulat", "segi-tiga":"Kad tiga sisi","segi-empat-sama":"Kad empat sisi sama panjang","segi-empat-tepat":"Kad memanjang empat sisi",dadu:"Dadu",tin:"Tin",bola:"Bola","kotak-kasut":"Kotak kasut",kapur:"Kapur","topi-pesta":"Topi pesta",manik:"Manik","kotak-pensel":"Kotak pensel"};
 const base=x=>x?.split("@")[0];
 const descriptor=x=>!x?"Ruang kosong":names[base(x)]??"Kepingan atau blok";
@@ -80,12 +80,28 @@ export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],
  const reveal=spec.showResult!=="on-feedback"||reviewed||done;
  const s=spec.type;
  if(s==="shape-grid"&&spec.answerDiagramOnly===true&&!reviewed&&!done)return null;
- const feedbackGrid=s==="shape-grid"&&done&&Array.isArray(spec.feedbackRows);
- if(s==="shape-grid")return <div className="space-y-2">{showRotation&&<button type="button" aria-pressed={showBase} onClick={()=>setShowBase(v=>!v)} className="rounded-lg border border-emerald-700 px-3 py-2 font-bold">Lihat dari sudut lain</button>}{(feedbackGrid?spec.feedbackRows:spec.rows).map((row,i)=><div key={i} className={group} data-bentuk-feedback-grid={feedbackGrid?"true":undefined}>{row.map((t,j)=>{const focus=!feedbackGrid&&spokenShape===t;const mark=<ShapeMark key={j} token={showRotation&&showBase?t+"@sisi-lain":t} label={feedbackGrid?t.replaceAll("-"," ").replace("@"," "):spec.answerDiagramOnly?spec.accessibleBrief:spec.labels?.[j]??descriptor(t)} tone={feedbackGrid?0:j}/>;return feedbackGrid&&spec.solidModels?<Suspense key={j} fallback={mark}><SolidModel kind={t} label={descriptor(t)} size={112}/></Suspense>:spec.spokenOptionTargets?<span key={j} data-bentuk-quiz-shape={t} data-bentuk-quiz-speaking={focus?"true":undefined} className={"max-w-full rounded-lg p-0.5 "+(focus?"outline outline-2 outline-sky-700":"")}>{mark}</span>:mark;})}</div>)}</div>;
+ const feedbackGrid=s==="shape-grid"&&(done||reviewed)&&Array.isArray(spec.feedbackRows);
+ if(s==="shape-grid")return <div className="space-y-2">
+  {showRotation&&<button type="button" aria-pressed={showBase} onClick={()=>setShowBase(v=>!v)} className="rounded-lg border border-emerald-700 px-3 py-2 font-bold">Lihat dari sudut lain</button>}
+  {(feedbackGrid?spec.feedbackRows:spec.rows).map((row,i)=><div key={i} className={group} data-bentuk-feedback-grid={feedbackGrid?"true":undefined}>
+   {row.map((t,j)=>{
+    const focus=!feedbackGrid&&spokenShape===t;
+    const token=showRotation&&showBase?t+"@sisi-lain":t;
+    const label=spec.solidModels?(t.endsWith("@pusing")?descriptor(t)+" dari sudut lain":descriptor(t)):
+     feedbackGrid?t.replaceAll("-"," ").replace("@"," "):spec.answerDiagramOnly?spec.accessibleBrief:spec.labels?.[j]??descriptor(t);
+    const mark=spec.solidModels?<BentukSolidMark key={t+":"+j} token={token} label={label} tone={j} size={row.length>2?84:112}/>:
+     <ShapeMark key={j} token={token} label={label} tone={feedbackGrid?0:j}/>;
+    return spec.spokenOptionTargets?<span key={j} data-bentuk-quiz-shape={t} data-bentuk-quiz-speaking={focus?"true":undefined} className={"max-w-full rounded-lg p-0.5 "+(focus?"outline outline-2 outline-sky-700":"")}>{mark}</span>:mark;
+   })}
+  </div>)}
+ </div>;
  if(s==="shape-sequence")return <Sequence spec={spec} placed={placed}/>;
  if(s==="shape-pairs")return <div className={group}>{spec.pairs.map((pair,i)=><div key={i} className="flex items-center rounded-lg border bg-white p-1" aria-label={"Pasangan "+(i+1)}>{afterLabels(pair,reveal)}</div>)}</div>;
  if(s==="shape-zones"){
   if(touch&&spec.form==="segi-tiga")return <BentukTriangleTouch {...touch}/>;
+  if(spec.solidModels)return <div className={group}>
+   <BentukSolidMark token={spec.form} label={reviewed?"Piramid dengan tapak segi empat sama":"Model dari sudut bawah"} size={130} bottomView showBase={reviewed||done}/>
+  </div>;
   const turns=spec.targets?.some(t=>t.startsWith("putar"));
   const underside=({kubus:"segi-empat-sama",kuboid:"segi-empat-tepat",kon:"bulatan",silinder:"bulatan","piramid-persegi":"segi-empat-sama"})[spec.form];
   return <div className="space-y-2"><div className={group}><ShapeMark token={spec.form+(spec.targets?.length===1?"@"+spec.targets[0]:"")} label={spec.markPremise?spec.accessibleBrief:descriptor(spec.form)} rotation={spec.rotation} width={130}/>{showBase&&underside&&<div className="flex flex-col items-center rounded-lg bg-white p-2"><ShapeMark token={underside} label="Pandangan bawah model" width={72}/><small>Pandangan bawah</small></div>}</div>

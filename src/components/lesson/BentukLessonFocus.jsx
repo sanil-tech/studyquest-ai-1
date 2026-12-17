@@ -1,7 +1,7 @@
-import React,{lazy,Suspense,useState} from "react";
+import React,{useState} from "react";
 import ShapeMark from "./BentukShapeMark";
 import BentukDiagram from "./BentukDiagram";
-const SolidModel=lazy(()=>import("./BentukSolidModel"));
+import BentukSolidMark from "./BentukSolidMark";
 
 export default function BentukLessonFocus({plan,spoken,allowManual,guided=false,onReplay}){
  const [manual,setManual]=useState(null),[picked,setPicked]=useState([]);
@@ -44,9 +44,7 @@ export default function BentukLessonFocus({plan,spoken,allowManual,guided=false,
     return <div key={i} data-bentuk-card={token} data-bentuk-card-focused={target?"true":undefined}
       className={"rounded-lg p-1 "+(labels3D?"self-start min-w-0 max-w-full ":"")+(target?"outline outline-2 outline-offset-0 outline-emerald-700":"")}>
      <div key={motion?"putar-"+manualTurn:"statik"} data-bentuk-motion={motion?"putar-kad":undefined} className={motion?"motion-safe:animate-[bentuk-rotate-card_.9s_ease-in-out]":undefined}>
-      {labels3D?<Suspense fallback={<ShapeMark token={part?model+"@"+part:token} label={label} tone={tone} width={116}/>}>
-       <SolidModel kind={model} label={label} tone={tone} showBase={part==="tapak"} turnSignal={turn?(spoken?"speech":"manual-"+manualTurn):null}/>
-      </Suspense>:<ShapeMark token={part?model+"@"+part:token} rotation={part&&token.endsWith("@pusing")?31:undefined} label={label} tone={tone} width={94}/>}
+      {labels3D?<BentukSolidMark token={model} label={label} tone={tone} showBase={part==="tapak"} turnSignal={turn?(spoken?"speech":"manual-"+manualTurn):null}/>:<ShapeMark token={part?model+"@"+part:token} rotation={part&&token.endsWith("@pusing")?31:undefined} label={label} tone={tone} width={94}/>}
      </div>{labels3D&&<div className="min-h-10 max-w-[116px] text-center text-sm font-bold text-emerald-900">{target&&focus?.caption&&<span data-bentuk-name>{focus.caption}</span>}</div>}{focus?.part==="rata"&&<svg className="mx-auto mt-1 block" width="74" height="14" viewBox="0 0 74 14" role="img"
       data-bentuk-side-profile={model} aria-label={"Tepi nipis kad "+model.replaceAll("-"," ")}>
       <rect x="6" y="5" width="62" height="4" rx="1" fill={i===0?"#f9aa66":"#69d5c3"} stroke="#17384c" strokeWidth="1.5"/>

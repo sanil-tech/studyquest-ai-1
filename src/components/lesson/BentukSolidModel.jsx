@@ -1,19 +1,21 @@
 import React,{useEffect,useRef,useState} from "react";
 import * as THREE from "three";
 import ShapeMark from "./BentukShapeMark";
+import {bentukSolidKinds} from "@/data/kssr/bentukSolidTokens.mjs";
 
 const width=116;
 const TURN_MS=1110;
 const BASE_MS=620;
 const ease=t=>t*t*(3-2*t);
 const material=(color,roughness=.44,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-const supported=new Set(["dadu","kotak-kasut","tin","topi-pesta","bola","piramid-persegi"]);
+const supported=new Set(bentukSolidKinds);
 function makeSolid(kind){
  const group=new THREE.Group();
  const add=(geometry,mat,x=0,y=0,z=0,parent=group)=>{
   const mesh=new THREE.Mesh(geometry,mat);mesh.position.set(x,y,z);parent.add(mesh);return mesh;
  };
  const box=(x,y,z,mat,cy=0)=>add(new THREE.BoxGeometry(x,y,z),mat,0,cy);
+ const neutral=()=>material(0x91a2b3,.54);
  let baseMark=null;
  if(kind==="dadu"){
   const ivory=material(0xffedcf,.37),pip=material(0x201d21,.56);
@@ -33,6 +35,13 @@ function makeSolid(kind){
   add(new THREE.CircleGeometry(.088,20),pip,0,0,0,top);
   const bottom=new THREE.Group();bottom.position.set(0,-half,0);bottom.rotation.x=Math.PI/2;group.add(bottom);
   for(const x of [-.26,.26])for(const y of [-.28,0,.28])add(new THREE.CircleGeometry(.086,20),pip,x,y,0,bottom);
+ }else if(kind==="kubus"){
+  box(1.45,1.45,1.45,neutral());
+ }else if(kind==="kuboid"){
+  box(1.94,.93,1.2,neutral());
+ }else if(kind==="kotak-pensel"){
+  box(2.06,.57,.84,material(0x735aa3,.6),-.10);
+  box(2.09,.19,.87,material(0x9f86c2,.47),.28);
  }else if(kind==="kotak-kasut"){
   box(1.9,.78,1.18,material(0x007f82,.62),-.13);
   box(1.95,.22,1.22,material(0x1cbdba,.58),.37);
@@ -42,11 +51,19 @@ function makeSolid(kind){
   for(const y of [-.731,.731]){
    const rim=add(new THREE.TorusGeometry(.579,.027,6,32),steel,0,y);rim.rotation.x=Math.PI/2;
   }
+ }else if(kind==="silinder"){
+  add(new THREE.CylinderGeometry(.62,.62,1.54,32),neutral());
+ }else if(kind==="kapur"){
+  add(new THREE.CylinderGeometry(.25,.25,1.83,32),material(0xd7e2c2,.88)).rotation.z=-.28;
+ }else if(kind==="kon"){
+  add(new THREE.ConeGeometry(.72,1.58,32),neutral());
  }else if(kind==="topi-pesta"){
   add(new THREE.ConeGeometry(.72,1.58,32),material(0xf77718,.45));
  }else if(kind==="bola"){
   add(new THREE.SphereGeometry(.77,30,23),material(0x0f4abf,.30));
- }else if(kind==="piramid-persegi"){
+ }else if(kind==="sfera"||kind==="manik"){
+  add(new THREE.SphereGeometry(.77,30,23),kind==="sfera"?neutral():material(0x9f64d1,.34));
+ }else if(kind==="piramid-persegi"||kind==="piramid-model"){
   const q=.85,bottom=-.58,peak=.96;
   const pts=[[-q,bottom,-q],[-q,bottom,q],[q,bottom,q],[q,bottom,-q]];
   const triangles=[];
@@ -55,7 +72,7 @@ function makeSolid(kind){
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute("position",new THREE.Float32BufferAttribute(triangles,3));
   geometry.computeVertexNormals();
-  add(geometry,material(0xe8b724,.48));
+  add(geometry,kind==="piramid-model"?neutral():material(0xe8b724,.48));
   const square=add(new THREE.PlaneGeometry(q*2,q*2),new THREE.MeshBasicMaterial({color:0xffe18b,side:THREE.DoubleSide}),0,bottom-.01);
   square.rotation.x=Math.PI/2;
   const outline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts.map(([x,y,z])=>new THREE.Vector3(x,y-.014,z))),new THREE.LineBasicMaterial({color:0x70400a}));
@@ -120,7 +137,7 @@ function softwareSolidRenderer(){
  };
 }
 let hasWebGL=true;
-export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,size=width}){
+export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,bottomView=false,alternateView=false,size=width}){
  const host=useRef(null),model=useRef(null);
  const [engine,setEngine]=useState("fallback"),[alternate,setAlternate]=useState(false);
  useEffect(()=>{
@@ -145,7 +162,8 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,si
   scene.add(group,new THREE.HemisphereLight(0xfffaf1,0x738799,2.25));
   const key=new THREE.DirectionalLight(0xfff3df,2.1);key.position.set(-3,5,4);scene.add(key);
   const rim=new THREE.DirectionalLight(0xdeecff,.65);rim.position.set(3,1,-4);scene.add(rim);
-  const state={yaw:kind==="piramid-persegi"?-.43:-.49,tilt:1.75,base:false,raf:0,alt:false};
+  const defaultYaw=baseMark?-.43:-.49;
+  const state={yaw:alternateView ? .59 :defaultYaw,tilt:bottomView?-2.78:1.75,base:false,raf:0,alt:alternateView};
   let animation=null;
   function draw(){
    group.rotation.y=state.yaw;
@@ -176,7 +194,7 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,si
    base:show=>{
     if(!baseMark||state.base===show)return;
     state.base=show;
-    move(show?-.30:-.43,show?-2.78:1.75,BASE_MS);
+    move(show?-.30:defaultYaw,show||bottomView?-2.78:1.75,BASE_MS);
    },
   };
   const reduce=()=>{if(animation&&videoQuery.matches)move(animation.endYaw,animation.endTilt,0);};
@@ -197,15 +215,15 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,si
    group.traverse(obj=>{for(const a of [obj.geometry,...[obj.material].flat()])if(a&&!disposed.has(a)){a.dispose();disposed.add(a);}});
    renderer.dispose?.();renderer.forceContextLoss?.();renderer.domElement.remove();
   };
- },[kind]);
+ },[kind,bottomView,alternateView]);
  useEffect(()=>{
   if(!turnSignal)return;
   model.current?.turn(turnSignal!=="speech");
   setAlternate(a=>!a);
  },[turnSignal]);
- useEffect(()=>{model.current?.base(Boolean(showBase));},[showBase]);
+ useEffect(()=>{model.current?.base(Boolean(showBase));},[showBase,kind,bottomView,alternateView]);
  return <div className="relative max-w-full shrink-0" style={{width:size,height:size}} role={label?"img":undefined} aria-label={label} aria-hidden={label?undefined:true} data-solid-engine={engine}>
   <div ref={host} className={"absolute inset-0 "+(engine==="fallback"?"invisible":"")} aria-hidden="true"/>
-  {engine==="fallback"&&<ShapeMark token={showBase?kind+"@tapak":alternate?kind+"@sisi-lain":kind} width={size} tone={tone}/>}
+  {engine==="fallback"&&<ShapeMark token={showBase?kind+"@tapak":(alternate||alternateView)?kind+"@sisi-lain":kind} width={size} tone={tone}/>}
  </div>;
 }

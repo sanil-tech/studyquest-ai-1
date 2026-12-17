@@ -3,6 +3,7 @@
     "teroka": [
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "dadu",
@@ -12,6 +13,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "tin",
@@ -21,6 +23,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "bola",
@@ -82,6 +85,7 @@
     "core": [
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "dadu"
@@ -92,6 +96,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "kotak-kasut"
@@ -102,6 +107,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "tin"
@@ -112,6 +118,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "bola"
@@ -122,6 +129,7 @@
       },
       {
         "type": "shape-zones",
+        "solidModels": true,
         "form": "piramid-persegi",
         "targets": [
           "tapak"
@@ -133,6 +141,7 @@
     "bonus": [
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "topi-pesta"
@@ -143,6 +152,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "kapur"
@@ -153,6 +163,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "manik"
@@ -163,6 +174,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "dadu",
@@ -174,6 +186,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "kotak-pensel",
@@ -181,6 +194,7 @@
             "tin"
           ]
         ],
+        "feedbackRows": [["kotak-pensel"]],
         "accessibleBrief": "Kotak pensel segi empat memanjang, bola dan tin",
         "showResult": "on-feedback"
       }
@@ -188,6 +202,7 @@
     "ingat": [
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "dadu"
@@ -196,6 +211,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "kotak-kasut"
@@ -204,6 +220,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "tin"
@@ -212,6 +229,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "topi-pesta"
@@ -220,6 +238,7 @@
       },
       {
         "type": "shape-grid",
+        "solidModels": true,
         "rows": [
           [
             "bola"
@@ -228,6 +247,7 @@
       },
       {
         "type": "shape-zones",
+        "solidModels": true,
         "form": "piramid-persegi",
         "targets": [
           "tapak"

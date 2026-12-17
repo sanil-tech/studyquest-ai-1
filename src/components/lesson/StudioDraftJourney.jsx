@@ -11,6 +11,7 @@ import portrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import BentukDiagram,{BentukStory} from "./BentukDiagram";
 import BentukPractice from "./BentukPractice";
 import ShapeMark,{shapeToken} from "./BentukShapeMark";
+import BentukSolidMark from "./BentukSolidMark";
 import DataTakeNarrator from "./DataTakeNarrator";
 import SpokenChoiceButtons from "./SpokenChoiceButtons";
 import MissionEndReward from "./MissionEndReward";
@@ -78,9 +79,20 @@ export default function StudioDraftJourney({lesson,onExit,onGuidedAttempt}){
   const spokenShape=answer===null&&Number.isInteger(talking)?spokenTargets?.[talking]??null:null;
   return <>{spokenTargets&&diagram(q.visual,{reviewed:right,spokenShape})}{choices(talking,ready)}</>;
  }
+ function renderQuizOption(name,i){
+  const token=spokenTargets?.[i]??shapeToken(name);
+  if(media.kind==="kenali-bentuk-3d"&&token){
+   const typeToken=token==="piramid-persegi"?"piramid-model":token;
+   // Compare named solids in matching neutral colours; keep the 2D distractor genuinely flat.
+   const mark=typeToken==="bulatan"?<svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="13" fill="#91a2b3" stroke="#536779" strokeWidth="1.4"/></svg>:
+    <BentukSolidMark token={typeToken} size={48} tone={i}/>;
+   return <span className="flex flex-col items-center">{mark}<span>{name}</span></span>;
+  }
+  return <span className="flex flex-col items-center">{q.visual?.type==="shape-choice-bank"&&name.split(", ").length>1?<span className="flex justify-center flex-wrap">{name.split(", ").map((v,j)=>shapeToken(v)&&<ShapeMark key={j} token={shapeToken(v)} width={34} tone={j}/>)}</span>:token&&<ShapeMark token={token} width={42} tone={i}/>}<span>{name}</span></span>;
+ }
  function choices(talking=null,ready=goodCue){
   return <SpokenChoiceButtons key={qIndex+":"+replay} plan={quizPlan} choices={q.options} label="Pilihan jawapan" selected={answer} locked={right} active={answer===null} onChoose={value=>{if(transfer)logGuided({activity:"transfer",type:"response",correct:value===q.correct_index});setAnswer(value);}} onRestart={resetQuestion} groupCue={ready} externalTalking={talking} rate={.88}
-   renderChoice={!isBentuk?undefined:(name,i)=><span className="flex flex-col items-center">{q.visual?.type==="shape-choice-bank"&&name.split(", ").length>1?<span className="flex justify-center flex-wrap">{name.split(", ").map((v,j)=>shapeToken(v)&&<ShapeMark key={j} token={shapeToken(v)} width={34} tone={j}/>)}</span>:(spokenTargets?.[i]??shapeToken(name))&&<ShapeMark token={spokenTargets?.[i]??shapeToken(name)} width={42} tone={i}/>}<span>{name}</span></span>}/>;
+   renderChoice={!isBentuk?undefined:renderQuizOption}/>;
  }
  const resetQuestion=()=>{setAnswer(null);setReplay(x=>x+1);};
  function startBonus(){setQuestion(0);resetQuestion();setPage("bonus");}
