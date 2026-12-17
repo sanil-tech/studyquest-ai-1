@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
 import {buildBentukReleaseCandidate} from "../scripts/studyquest/prepare-bentuk-3d-release.mjs";
 import {ISLAND_SECRETS} from "../src/data/islandSecrets.mjs";
 test("Pulau Bentuk uses a distinct Sabah island secret without changing Pulau Masa",()=>{
@@ -44,7 +45,7 @@ test("Pulau Bentuk shows only a single, marked, published SP 7.1.1 mission",()=>
 });
 import {studioCoreProofSigner,studioVerifiedProgressOperation} from "../base44/shared/studioVerifiedProgress.mjs";
 import {bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks,
- bentukReleaseEnvironment,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SUBJECT} from "../base44/shared/bentuk3dReleaseAuthority.mjs";
+ bentukReleaseEnvironment,bentukReleaseOpen,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SUBJECT} from "../base44/shared/bentuk3dReleaseAuthority.mjs";
 
 test("Bentuk release binds the exact version and withholds quiz answers, success clips and reveal rows",async()=>{
  const staged=bentukExpectedBlocks().map(x=>({...x,status:"draft",lesson_version_id:"v-3d"}));
@@ -131,5 +132,18 @@ test("test and production anchors cannot be interchanged and the Test map is lim
  assert.equal(bentukMapVisible(t.subject_id,"another-pupil"),false);
  assert.equal(bentukMapVisible(t.subject_id,"6b1a33b9f2b0ef04d316906d"),false);
  assert.equal(bentukMapVisible(t.subject_id,"6b1a31d3238548efccc56988"),true);
- assert.equal(bentukMapVisible(p.subject_id,"any"),true);
+ assert.equal(bentukMapVisible(p.subject_id,"any"),false);
+ assert.equal(bentukMapVisible(p.subject_id,"6b1a31d3238548efccc56988"),false);
+ assert.equal(bentukReleaseOpen(await bentukReleaseEnvironment(records([p]))),false);
+ assert.equal(bentukReleaseOpen(await bentukReleaseEnvironment(records([t]))),true);
+ assert.equal(bentukReleaseOpen({mode:"test",anchor:p}),false);
+ assert.equal(bentukReleaseOpen(null),false);
+});
+
+test("Production hold precedes stage writes and official publish, and guards pupil entry",async()=>{
+ const read=name=>readFile(new URL(`../base44/functions/${name}/entry.ts`,import.meta.url),"utf8");
+ const [release,publish]=await Promise.all([read("bentuk3dRelease"),read("publishLessonVersion")]);
+ assert.match(release,/if\(!bentukReleaseOpen\(environment\)\)return fail\("Penyediaan Bentuk 3D Production belum dibuka\.",409\);[\s\S]*?db\.Topic\.create/);
+ assert.match(release,/if\(!bentukReleaseOpen\(environment\)\)return fail\("Misi Bentuk 3D belum tersedia\.",404\);[\s\S]*?studioVerifiedProgressOperation\(db,auth\.sub/);
+ assert.match(publish,/if\(isBentuk&&\(!bentukReleaseOpen\(bentukEnvironment\)\|\|!strictStudio/);
 });
