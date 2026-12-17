@@ -132,7 +132,7 @@ export const bentukFocusPlans={
         "start": 3.8,
         "end": 5.61,
         "index": 0,
-        "part": "sisi-semua",
+        "part": "sisi-sama",
         "label": "Empat sisi sama panjang",
         "phrase": "semua sisinya sama panjang."
       },
@@ -140,7 +140,7 @@ export const bentukFocusPlans={
         "start": 6.06,
         "end": 9.2,
         "index": 1,
-        "part": "kad",
+        "part": "panjang-kad",
         "label": "Kad segi empat tepat yang memanjang",
         "phrase": "Papan tanda ini segi empat tepat yang memanjang."
       }

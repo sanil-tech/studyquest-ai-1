@@ -30,7 +30,12 @@ export function ShapeMark({token,tone=0,label,showCue=true,width=74,rotation}){
  {kind==="bulatan"&&<circle cx="37" cy="37" r="26" {...front} fill={tag==="biru"?"#8fd4ff":fill}/>}
  {showCue&&kind==="segi-tiga"&&tag==="bucu-semua"&&triangleVertices.map(([cx,cy])=><circle key={cx} cx={cx} cy={cy} r="4.5" fill="#ed2870" stroke="white" strokeWidth="2" data-bentuk-corner/>)}
  {showCue&&pos&&tag?.startsWith("bucu")&&<circle cx={pos[0]} cy={pos[1]} r="4.5" fill="#ed2870" stroke="white" strokeWidth="2"/>}
- {showCue&&tag?.startsWith("sisi")&&<path d={box?(tag==="sisi-kanan"?"M59 19v23":"M21 32h25"):kind==="segi-tiga"?(tag==="sisi-semua"?"M36 11L10 63H62Z":"M10 63h52"):tag==="sisi-atas"?"M13 13h48":tag==="sisi-kanan"?"M61 13v48":tag==="sisi-kiri"?"M13 13v48":"M13 61h48"} fill="none" stroke="#ed2870" strokeWidth="4" strokeLinecap="round"/>}
+ {showCue&&tag==="sisi-sama"&&kind==="segi-empat-sama"&&<g data-bentuk-equal-edge>
+  <path d="M13 13h48v48H13Z" fill="none" stroke="#047857" strokeWidth="3"/>
+  <path d="M37 9v8 M37 57v8 M9 37h8 M57 37h8" fill="none" stroke="#047857" strokeWidth="3" strokeLinecap="round"/>
+ </g>}
+ {showCue&&tag==="panjang-kad"&&kind==="segi-empat-tepat"&&<path data-bentuk-long-edge d="M7 20h60M7 56h60" fill="none" stroke="#047857" strokeWidth="4" strokeLinecap="round"/>}
+ {showCue&&tag!=="sisi-sama"&&tag?.startsWith("sisi")&&<path d={box?(tag==="sisi-kanan"?"M59 19v23":"M21 32h25"):kind==="segi-tiga"?(tag==="sisi-semua"?"M36 11L10 63H62Z":"M10 63h52"):tag==="sisi-atas"?"M13 13h48":tag==="sisi-kanan"?"M61 13v48":tag==="sisi-kiri"?"M13 13v48":"M13 61h48"} fill="none" stroke="#ed2870" strokeWidth="4" strokeLinecap="round"/>}
  {showCue&&tag==="muka-atas"&&box&&<path d={cube?"M21 32l13-13h25l-13 13z":"M10 35l13-14h42L53 35z"} fill="#f59bc1" stroke="#b31354" strokeWidth="2"/>}
  {showCue&&tag==="muka-depan"&&box&&<path d={cube?"M21 32h25v26H21z":"M10 35h43v24H10z"} fill="#f59bc1" stroke="#b31354" strokeWidth="2"/>}
  {showCue&&tag==="muka-tengah"&&kind==="segi-tiga"&&<path d="M36 17L16 59h40z" fill="#f59bc1" stroke="#b31354" strokeWidth="2"/>}
