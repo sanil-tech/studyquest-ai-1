@@ -129,6 +129,7 @@ test("test and production anchors cannot be interchanged and the Test map is lim
  assert.equal(await bentukReleaseEnvironment(records([{...t,subject_id:BENTUK_SUBJECT}])),null);
  assert.equal(await bentukReleaseEnvironment(records([])),null);
  assert.equal(bentukMapVisible(t.subject_id,"another-pupil"),false);
- assert.equal(bentukMapVisible(t.subject_id,"6b1a33b9f2b0ef04d316906d"),true);
+ assert.equal(bentukMapVisible(t.subject_id,"6b1a33b9f2b0ef04d316906d"),false);
+ assert.equal(bentukMapVisible(t.subject_id,"6b1a31d3238548efccc56988"),true);
  assert.equal(bentukMapVisible(p.subject_id,"any"),true);
 });
