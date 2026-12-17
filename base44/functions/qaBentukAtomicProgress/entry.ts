@@ -47,5 +47,10 @@ Deno.serve(async req=>{
   const ok=wallet2.length===1&&xp2.length===1&&delta.xp===15&&delta.coins===10&&refs.every(x=>x.length===1)&&
    awards.join(",")==="awarded,awarded,already_claimed";
   return reply({success:ok,environment:"test",version:ids.versionId,rows:created.length,delta,transactions:refs.map(x=>x.length),awards},ok?200:409);
- }catch(e){return reply({success:false,phase,actorStatus:Number(e?.status??e?.response?.status)||null},503);}
+ }catch(e){
+  const msg=[e?.message,e?.response?.data?.message,e?.response?.data?.detail,e?.response?.data?.error].map(v=>typeof v==="string"?v:"").join(" ");
+  const reason=/Server call only/i.test(msg)?"actor_identity":/unpublished|draft|editor|preview|branch/i.test(msg)?"deployment_access":/actor.+(disabled|entitlement|plan|not enabled)/i.test(msg)?"actor_entitlement":"unknown";
+  const v=req.headers.get("Base44-Functions-Version")||"";
+  return reply({success:false,phase,actorStatus:Number(e?.status??e?.response?.status)||null,reason,functionVersion:v.startsWith("branch:")?"branch":v==="preview"?"preview":"other"},503);
+ }
 });
