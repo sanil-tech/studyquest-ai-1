@@ -657,25 +657,29 @@
     ]
   },
   "6/kenali-panjang": {
-    "version": "995e247c7f167955477a9f5d6281b91d2d44a0c9c4258e9aab46a005b171c8e1",
-    "artifact": "chromium-isolated-studio-draft-successor:3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+    "source": "0ff0745dc8663cecf03ad6a4735ab865bb68cbb2",
+    "version": "de9c476b88600b1a8d735e43e1e276f2a7dba8fccc9bc347d421ed61f750fc67",
+    "artifact": "docs/studyquest/evidence/2026-12-17-kenali-panjang/visual-receipt-and-captures.tar.gz",
     "engine": "browser",
-    "suite": "browser/successor.mjs",
-    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
-    "buildHash": "b558db5096460e91fb084eadb098e9ffe76d713ca12936266817eabb03ad345a",
+    "suite": "suite.mjs",
+    "suiteHash": "3e64b77c5128ccf4c0c7df67ebcb34f25667aac75392c57203effe8c96051baf",
     "buildFiles": [
-      "art/2bfcec3a6b439d81411b20cacbbe8ae3_generated_4b83df61.jpg",
-      "art/d4dccc42aa561908cc6041eaa641ee7b_generated_08c40c6e.jpg",
+      "site/3y9H6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiawA1Xp.woff2",
+      "site/3y9H6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiawDFXplDs.woff2",
+      "site/3y9H6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiawDVXplDs.woff2",
+      "site/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+      "site/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yyygA.woff2",
+      "site/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko50yyygA.woff2",
+      "site/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko70yyygA.woff2",
+      "site/app.css",
       "site/badges-HKNOPZ3S.mp3",
-      "site/build-files.sha",
-      "site/draft-commit.txt",
       "site/fixture.css",
       "site/fixture.js",
+      "site/google-fonts.css",
       "site/hint-7SWM3XGE.mp3",
       "site/index.html",
       "site/langkah-pertama-DNO4BQAT.webp",
       "site/lesson-PPA7KDAI.mp3",
-      "site/main.css",
       "site/round-GZAKOSQP.mp3",
       "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg",
       "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg",
@@ -684,12 +688,6 @@
       "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg",
       "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg",
       "site/story-LQZ5GSO4.mp3",
-      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
-      "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
-      "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
-      "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
-      "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
-      "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
       "site/studyquest-numerix-menetas-F426KWR6.wav",
       "site/studyquest-sambutan-ceria-S3I2JSBW.mp3",
       "site/studyquest-syiling-ting-D5WHYM5S.wav",
@@ -700,207 +698,7 @@
       "site/wallet-QV3LT2BJ.mp3",
       "site/welcome-RDJCBTZ7.mp3"
     ],
-    "screens": [
-      {
-        "width": 320,
-        "observedWidth": 320,
-        "scrollWidth": 320,
-        "motion": "normal",
-        "mediaMatches": false,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-320-no-preference-real/bab6-1-akhir.png",
-        "screenshotSha256": "a6b4c267858e3e366720eb99103c795f650138e3d703ec08f6baae5a4abced6d"
-      },
-      {
-        "width": 320,
-        "observedWidth": 320,
-        "scrollWidth": 320,
-        "motion": "reduce",
-        "mediaMatches": true,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-320-reduce-real/bab6-1-akhir.png",
-        "screenshotSha256": "5731d17f6bc048dcfdf42505533c5032c3df1144f59eac1363c37a1aa4d92202"
-      },
-      {
-        "width": 390,
-        "observedWidth": 390,
-        "scrollWidth": 390,
-        "motion": "normal",
-        "mediaMatches": false,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-390-no-preference-real/bab6-1-akhir.png",
-        "screenshotSha256": "f20273aa4952af02a9839685b81d6ff711d13d0d5b31e8e00a4ac1b0f8ea4f2f"
-      },
-      {
-        "width": 390,
-        "observedWidth": 390,
-        "scrollWidth": 390,
-        "motion": "reduce",
-        "mediaMatches": true,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-390-reduce-real/bab6-1-akhir.png",
-        "screenshotSha256": "d148712d51c1dcef073f862794d9960aebb00858cd292d486d1ebd05dd88b6c2"
-      },
-      {
-        "width": 768,
-        "observedWidth": 768,
-        "scrollWidth": 768,
-        "motion": "normal",
-        "mediaMatches": false,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-768-no-preference-real/bab6-1-akhir.png",
-        "screenshotSha256": "2d48da1005acba0a851a93b49abd6a825fbea4fb1b3ccd251d9b2c085726d17f"
-      },
-      {
-        "width": 768,
-        "observedWidth": 768,
-        "scrollWidth": 768,
-        "motion": "reduce",
-        "mediaMatches": true,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-768-reduce-real/bab6-1-akhir.png",
-        "screenshotSha256": "7ffb424e692ddfa130e8abe285060443e68009813cca087f987a6b2e38f94bbb"
-      },
-      {
-        "width": 1024,
-        "observedWidth": 1024,
-        "scrollWidth": 1024,
-        "motion": "normal",
-        "mediaMatches": false,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-1024-no-preference-real/bab6-1-akhir.png",
-        "screenshotSha256": "4fa439427d16ee2ab7949134f9186818cc8ce7b368461d09bfa5c7a42d6bca9f"
-      },
-      {
-        "width": 1024,
-        "observedWidth": 1024,
-        "scrollWidth": 1024,
-        "motion": "reduce",
-        "mediaMatches": true,
-        "cssOverride": false,
-        "screenshot": "evidence/successor-1024-reduce-real/bab6-1-akhir.png",
-        "screenshotSha256": "d1810d61b98b6ace41dd6b0d15e13030bbc7d7b3d3f9ad34b56e8bfe219ef2de"
-      }
-    ],
-    "geometry": [
-      {
-        "name": "two-ribbons-share-one-origin",
-        "width": 320,
-        "mode": "reduce",
-        "expected": 2,
-        "observed": 2,
-        "inBounds": 2,
-        "unique": 2,
-        "maxOffsetPx": 0
-      },
-      {
-        "name": "two-ribbons-share-one-origin",
-        "width": 320,
-        "mode": "no-preference",
-        "expected": 2,
-        "observed": 2,
-        "inBounds": 2,
-        "unique": 2,
-        "maxOffsetPx": 0
-      },
-      {
-        "name": "two-ribbons-share-one-origin",
-        "width": 390,
-        "mode": "reduce",
-        "expected": 2,
-        "observed": 2,
-        "inBounds": 2,
-        "unique": 2,
-        "maxOffsetPx": 0
-      },
-      {
-        "name": "two-ribbons-share-one-origin",
-        "width": 390,
-        "mode": "no-preference",
-        "expected": 2,
-        "observed": 2,
-        "inBounds": 2,
-        "unique": 2,
-        "maxOffsetPx": 0
-      },
-      {
-        "name": "two-ribbons-share-one-origin",
-        "width": 768,
-        "mode": "reduce",
-        "expected": 2,
-        "observed": 2,
-        "inBounds": 2,
-        "unique": 2,
-        "maxOffsetPx": 0
-      },
-      {
-        "name": "two-ribbons-share-one-origin",
-        "width": 768,
-        "mode": "no-preference",
-        "expected": 2,
-        "observed": 2,
-        "inBounds": 2,
-        "unique": 2,
-        "maxOffsetPx": 0
-      },
-      {
-        "name": "two-ribbons-share-one-origin",
-        "width": 1024,
-        "mode": "reduce",
-        "expected": 2,
-        "observed": 2,
-        "inBounds": 2,
-        "unique": 2,
-        "maxOffsetPx": 0
-      },
-      {
-        "name": "two-ribbons-share-one-origin",
-        "width": 1024,
-        "mode": "no-preference",
-        "expected": 2,
-        "observed": 2,
-        "inBounds": 2,
-        "unique": 2,
-        "maxOffsetPx": 0
-      }
-    ],
-    "cases": {
-      "story-pair": {
-        "pass": true,
-        "evidence": "evidence/kenali-panjang-successor-case.json",
-        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
-      },
-      "diagram-counts": {
-        "pass": true,
-        "evidence": "evidence/kenali-panjang-successor-case.json",
-        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
-      },
-      "wrong-retry": {
-        "pass": true,
-        "evidence": "evidence/kenali-panjang-successor-case.json",
-        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
-      },
-      "reset": {
-        "pass": true,
-        "evidence": "evidence/kenali-panjang-successor-case.json",
-        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
-      },
-      "no-early-reveal": {
-        "pass": true,
-        "evidence": "evidence/kenali-panjang-successor-case.json",
-        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
-      },
-      "quiz-and-bonus": {
-        "pass": true,
-        "evidence": "evidence/kenali-panjang-successor-case.json",
-        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
-      },
-      "asset-fallback": {
-        "pass": true,
-        "evidence": "evidence/kenali-panjang-successor-case.json",
-        "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
-      }
-    },
+    "buildHash": "bf1a3023f23175c22e35684caaae1656334c125045760821a20f5a3b0a6fb927",
     "assets": {
       "kenali-panjang:opening": {
         "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d4dccc42aa561908cc6041eaa641ee7b_generated_08c40c6e.jpg",
@@ -912,7 +710,592 @@
         "file": "art/2bfcec3a6b439d81411b20cacbbe8ae3_generated_4b83df61.jpg",
         "sha256": "9ea008731734de6bc1040a622349996a6e3d1c6ad6a054340158da40b56bca62"
       }
-    }
+    },
+    "cases": {
+      "story-pair": {
+        "pass": true,
+        "evidence": "cases/story-pair.json",
+        "evidenceSha256": "b92979973dd12e81f2146d84a80a960bc6009e117581a6b3f141a069c28d61d0"
+      },
+      "diagram-counts": {
+        "pass": true,
+        "evidence": "cases/diagram-counts.json",
+        "evidenceSha256": "b92979973dd12e81f2146d84a80a960bc6009e117581a6b3f141a069c28d61d0"
+      },
+      "wrong-retry": {
+        "pass": true,
+        "evidence": "cases/wrong-retry.json",
+        "evidenceSha256": "b92979973dd12e81f2146d84a80a960bc6009e117581a6b3f141a069c28d61d0"
+      },
+      "reset": {
+        "pass": true,
+        "evidence": "cases/reset.json",
+        "evidenceSha256": "b92979973dd12e81f2146d84a80a960bc6009e117581a6b3f141a069c28d61d0"
+      },
+      "no-early-reveal": {
+        "pass": true,
+        "evidence": "cases/no-early-reveal.json",
+        "evidenceSha256": "b92979973dd12e81f2146d84a80a960bc6009e117581a6b3f141a069c28d61d0"
+      },
+      "quiz-and-bonus": {
+        "pass": true,
+        "evidence": "cases/quiz-and-bonus.json",
+        "evidenceSha256": "b92979973dd12e81f2146d84a80a960bc6009e117581a6b3f141a069c28d61d0"
+      },
+      "asset-fallback": {
+        "pass": true,
+        "evidence": "cases/asset-fallback.json",
+        "evidenceSha256": "9f7c314459307b3b51d01692b4052ef375c965acd2488d54c22f0188a76a02ac"
+      }
+    },
+    "screens": [
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "screens/320-no-preference.png",
+        "screenshotSha256": "4ce30ef36d740be93a810c660be86eebfac4cb38e3e1de58577309bceca9156c"
+      },
+      {
+        "width": 320,
+        "observedWidth": 320,
+        "scrollWidth": 320,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "screens/320-reduce.png",
+        "screenshotSha256": "4ce30ef36d740be93a810c660be86eebfac4cb38e3e1de58577309bceca9156c"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "screens/390-no-preference.png",
+        "screenshotSha256": "d7a786532cd9365b19b7606a0d1c66d623be653d275d26467513634eaf34f86e"
+      },
+      {
+        "width": 390,
+        "observedWidth": 390,
+        "scrollWidth": 390,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "screens/390-reduce.png",
+        "screenshotSha256": "d7a786532cd9365b19b7606a0d1c66d623be653d275d26467513634eaf34f86e"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "screens/768-no-preference.png",
+        "screenshotSha256": "6c5e529275b5f77e55fdb4cb757c80827db35980c449d8005d75e0a45742a9dd"
+      },
+      {
+        "width": 768,
+        "observedWidth": 768,
+        "scrollWidth": 768,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "screens/768-reduce.png",
+        "screenshotSha256": "6c5e529275b5f77e55fdb4cb757c80827db35980c449d8005d75e0a45742a9dd"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "normal",
+        "mediaMatches": false,
+        "cssOverride": false,
+        "screenshot": "screens/1024-no-preference.png",
+        "screenshotSha256": "8dab73dffc1dd4292d2e00aa224245b5c96cb56fefaaf7d24a3c61a35c0e095b"
+      },
+      {
+        "width": 1024,
+        "observedWidth": 1024,
+        "scrollWidth": 1024,
+        "motion": "reduce",
+        "mediaMatches": true,
+        "cssOverride": false,
+        "screenshot": "screens/1024-reduce.png",
+        "screenshotSha256": "8dab73dffc1dd4292d2e00aa224245b5c96cb56fefaaf7d24a3c61a35c0e095b"
+      }
+    ],
+    "geometry": [
+      {
+        "name": "dua-reben-bermula-pada-garisan-sama-dan-panjang-kekal",
+        "width": 320,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 1.980992635091141,
+        "before": [
+          {
+            "id": "1",
+            "x": 83.109375,
+            "xRight": 241.046875,
+            "y": 512.109375,
+            "width": 157.9375,
+            "declared": 228,
+            "offset": 13.161458333333329,
+            "inside": true,
+            "shift": 19
+          },
+          {
+            "id": "2",
+            "x": 141.01980590820312,
+            "xRight": 246.31146240234375,
+            "y": 555.0573120117188,
+            "width": 105.29165649414062,
+            "declared": 152,
+            "offset": 71.07188924153645,
+            "inside": true,
+            "shift": 102.60000000000001
+          }
+        ],
+        "after": [
+          {
+            "id": "1",
+            "x": 70.31476593017578,
+            "xRight": 228.25226593017578,
+            "y": 512.109375,
+            "width": 157.9375,
+            "declared": 228,
+            "offset": 0.36684926350910985,
+            "inside": true,
+            "shift": 0
+          },
+          {
+            "id": "2",
+            "x": 71.92890930175781,
+            "xRight": 177.22056579589844,
+            "y": 555.0573120117188,
+            "width": 105.29165649414062,
+            "declared": 152,
+            "offset": 1.980992635091141,
+            "inside": true,
+            "shift": 0
+          }
+        ]
+      },
+      {
+        "name": "dua-reben-bermula-pada-garisan-sama-dan-panjang-kekal",
+        "width": 320,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0.000005086263016096382,
+        "before": [
+          {
+            "id": "1",
+            "x": 83.109375,
+            "xRight": 241.046875,
+            "y": 512.109375,
+            "width": 157.9375,
+            "declared": 228,
+            "offset": 13.161458333333329,
+            "inside": true,
+            "shift": 19
+          },
+          {
+            "id": "2",
+            "x": 141.01980590820312,
+            "xRight": 246.31146240234375,
+            "y": 555.0573120117188,
+            "width": 105.29165649414062,
+            "declared": 152,
+            "offset": 71.07188924153645,
+            "inside": true,
+            "shift": 102.60000000000001
+          }
+        ],
+        "after": [
+          {
+            "id": "1",
+            "x": 69.94792175292969,
+            "xRight": 227.8854217529297,
+            "y": 512.109375,
+            "width": 157.9375,
+            "declared": 228,
+            "offset": 0.000005086263016096382,
+            "inside": true,
+            "shift": 0
+          },
+          {
+            "id": "2",
+            "x": 69.94792175292969,
+            "xRight": 175.2395782470703,
+            "y": 555.0573120117188,
+            "width": 105.29165649414062,
+            "declared": 152,
+            "offset": 0.000005086263016096382,
+            "inside": true,
+            "shift": 0
+          }
+        ]
+      },
+      {
+        "name": "dua-reben-bermula-pada-garisan-sama-dan-panjang-kekal",
+        "width": 390,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 1.9828001422646508,
+        "before": [
+          {
+            "id": "1",
+            "x": 96.40827941894531,
+            "xRight": 298.9210205078125,
+            "y": 522.6666870117188,
+            "width": 202.5127410888672,
+            "declared": 228,
+            "offset": 16.876064912772463,
+            "inside": true,
+            "shift": 19
+          },
+          {
+            "id": "2",
+            "x": 170.66294860839844,
+            "xRight": 305.67144775390625,
+            "y": 577.7359008789062,
+            "width": 135.0084991455078,
+            "declared": 152,
+            "offset": 91.13073410222559,
+            "inside": true,
+            "shift": 102.60000000000001
+          }
+        ],
+        "after": [
+          {
+            "id": "1",
+            "x": 79.89939880371094,
+            "xRight": 282.412109375,
+            "y": 522.6666870117188,
+            "width": 202.51271057128906,
+            "declared": 228,
+            "offset": 0.36718429753808834,
+            "inside": true,
+            "shift": 0
+          },
+          {
+            "id": "2",
+            "x": 81.5150146484375,
+            "xRight": 216.52349853515625,
+            "y": 577.7359008789062,
+            "width": 135.00848388671875,
+            "declared": 152,
+            "offset": 1.9828001422646508,
+            "inside": true,
+            "shift": 0
+          }
+        ]
+      },
+      {
+        "name": "dua-reben-bermula-pada-garisan-sama-dan-panjang-kekal",
+        "width": 390,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0.0000032024619116555186,
+        "before": [
+          {
+            "id": "1",
+            "x": 96.40827941894531,
+            "xRight": 298.9210205078125,
+            "y": 522.6666870117188,
+            "width": 202.5127410888672,
+            "declared": 228,
+            "offset": 16.876064912772463,
+            "inside": true,
+            "shift": 19
+          },
+          {
+            "id": "2",
+            "x": 170.66294860839844,
+            "xRight": 305.67144775390625,
+            "y": 577.7359008789062,
+            "width": 135.0084991455078,
+            "declared": 152,
+            "offset": 91.13073410222559,
+            "inside": true,
+            "shift": 102.60000000000001
+          }
+        ],
+        "after": [
+          {
+            "id": "1",
+            "x": 79.53221130371094,
+            "xRight": 282.0449523925781,
+            "y": 522.6666870117188,
+            "width": 202.5127410888672,
+            "declared": 228,
+            "offset": 0.0000032024619116555186,
+            "inside": true,
+            "shift": 0
+          },
+          {
+            "id": "2",
+            "x": 79.53221130371094,
+            "xRight": 214.5406951904297,
+            "y": 577.7359008789062,
+            "width": 135.00848388671875,
+            "declared": 152,
+            "offset": 0.0000032024619116555186,
+            "inside": true,
+            "shift": 0
+          }
+        ]
+      },
+      {
+        "name": "dua-reben-bermula-pada-garisan-sama-dan-panjang-kekal",
+        "width": 768,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 1.963076367790336,
+        "before": [
+          {
+            "id": "1",
+            "x": 235.7965850830078,
+            "xRight": 540.2144317626953,
+            "y": 475.2552185058594,
+            "width": 304.4178466796875,
+            "declared": 228,
+            "offset": 25.368151441032524,
+            "inside": true,
+            "shift": 19
+          },
+          {
+            "id": "2",
+            "x": 347.41644287109375,
+            "xRight": 550.3616943359375,
+            "y": 558.0355224609375,
+            "width": 202.94525146484375,
+            "declared": 152,
+            "offset": 136.98800922911846,
+            "inside": true,
+            "shift": 102.60000000000001
+          }
+        ],
+        "after": [
+          {
+            "id": "1",
+            "x": 210.79196166992188,
+            "xRight": 515.2098388671875,
+            "y": 475.2552185058594,
+            "width": 304.4178771972656,
+            "declared": 228,
+            "offset": 0.363528027946586,
+            "inside": true,
+            "shift": 0
+          },
+          {
+            "id": "2",
+            "x": 212.39151000976562,
+            "xRight": 415.33673095703125,
+            "y": 558.0355224609375,
+            "width": 202.94522094726562,
+            "declared": 152,
+            "offset": 1.963076367790336,
+            "inside": true,
+            "shift": 0
+          }
+        ]
+      },
+      {
+        "name": "dua-reben-bermula-pada-garisan-sama-dan-panjang-kekal",
+        "width": 768,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0.0000026373215860076016,
+        "before": [
+          {
+            "id": "1",
+            "x": 235.7965850830078,
+            "xRight": 540.2144317626953,
+            "y": 475.2552185058594,
+            "width": 304.4178466796875,
+            "declared": 228,
+            "offset": 25.368151441032524,
+            "inside": true,
+            "shift": 19
+          },
+          {
+            "id": "2",
+            "x": 347.41644287109375,
+            "xRight": 550.3616943359375,
+            "y": 558.0355224609375,
+            "width": 202.94525146484375,
+            "declared": 152,
+            "offset": 136.98800922911846,
+            "inside": true,
+            "shift": 102.60000000000001
+          }
+        ],
+        "after": [
+          {
+            "id": "1",
+            "x": 210.42843627929688,
+            "xRight": 514.8462524414062,
+            "y": 475.2552185058594,
+            "width": 304.4178161621094,
+            "declared": 228,
+            "offset": 0.0000026373215860076016,
+            "inside": true,
+            "shift": 0
+          },
+          {
+            "id": "2",
+            "x": 210.42843627929688,
+            "xRight": 413.3736572265625,
+            "y": 558.0355224609375,
+            "width": 202.94522094726562,
+            "declared": 152,
+            "offset": 0.0000026373215860076016,
+            "inside": true,
+            "shift": 0
+          }
+        ]
+      },
+      {
+        "name": "dua-reben-bermula-pada-garisan-sama-dan-panjang-kekal",
+        "width": 1024,
+        "mode": "no-preference",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 1.9628932623215292,
+        "before": [
+          {
+            "id": "1",
+            "x": 363.79656982421875,
+            "xRight": 668.2144165039062,
+            "y": 476.5364685058594,
+            "width": 304.4178466796875,
+            "declared": 228,
+            "offset": 25.368136182243404,
+            "inside": true,
+            "shift": 19
+          },
+          {
+            "id": "2",
+            "x": 475.41644287109375,
+            "xRight": 678.3616943359375,
+            "y": 559.3167724609375,
+            "width": 202.94525146484375,
+            "declared": 152,
+            "offset": 136.9880092291184,
+            "inside": true,
+            "shift": 102.60000000000001
+          }
+        ],
+        "after": [
+          {
+            "id": "1",
+            "x": 338.79193115234375,
+            "xRight": 643.209716796875,
+            "y": 476.5364685058594,
+            "width": 304.41778564453125,
+            "declared": 228,
+            "offset": 0.36349751036840416,
+            "inside": true,
+            "shift": 0
+          },
+          {
+            "id": "2",
+            "x": 340.3913269042969,
+            "xRight": 543.3365478515625,
+            "y": 559.3167724609375,
+            "width": 202.94522094726562,
+            "declared": 152,
+            "offset": 1.9628932623215292,
+            "inside": true,
+            "shift": 0
+          }
+        ]
+      },
+      {
+        "name": "dua-reben-bermula-pada-garisan-sama-dan-panjang-kekal",
+        "width": 1024,
+        "mode": "reduce",
+        "expected": 2,
+        "observed": 2,
+        "unique": 2,
+        "inBounds": 2,
+        "maxOffsetPx": 0.0000026373215291641827,
+        "before": [
+          {
+            "id": "1",
+            "x": 363.79656982421875,
+            "xRight": 668.2144165039062,
+            "y": 476.5364685058594,
+            "width": 304.4178466796875,
+            "declared": 228,
+            "offset": 25.368136182243404,
+            "inside": true,
+            "shift": 19
+          },
+          {
+            "id": "2",
+            "x": 475.41644287109375,
+            "xRight": 678.3616943359375,
+            "y": 559.3167724609375,
+            "width": 202.94525146484375,
+            "declared": 152,
+            "offset": 136.9880092291184,
+            "inside": true,
+            "shift": 102.60000000000001
+          }
+        ],
+        "after": [
+          {
+            "id": "1",
+            "x": 338.4284362792969,
+            "xRight": 642.8462524414062,
+            "y": 476.5364685058594,
+            "width": 304.4178161621094,
+            "declared": 228,
+            "offset": 0.0000026373215291641827,
+            "inside": true,
+            "shift": 0
+          },
+          {
+            "id": "2",
+            "x": 338.4284362792969,
+            "xRight": 541.3736572265625,
+            "y": 559.3167724609375,
+            "width": 202.94522094726562,
+            "declared": 152,
+            "offset": 0.0000026373215291641827,
+            "inside": true,
+            "shift": 0
+          }
+        ]
+      }
+    ]
   },
   "6/ukur-panjang": {
     "version": "e58771d4e51b97a25c7d3695d73c8e18b450351bc208c97f83ac178aae55a410",

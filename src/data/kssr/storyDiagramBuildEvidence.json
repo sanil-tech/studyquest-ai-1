@@ -9,13 +9,12 @@
     "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
   },
   "6/kenali-panjang": {
-    "buildHash": "b558db5096460e91fb084eadb098e9ffe76d713ca12936266817eabb03ad345a",
-    "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+    "buildHash": "bf1a3023f23175c22e35684caaae1656334c125045760821a20f5a3b0a6fb927",
+    "suiteHash": "3e64b77c5128ccf4c0c7df67ebcb34f25667aac75392c57203effe8c96051baf",
     "assets": {
       "kenali-panjang:opening": "9122c8d9ff1c2515e6eea1a2d401a1403d7401c853a2f6b0d8e256472ac49b5e",
       "kenali-panjang:ending": "9ea008731734de6bc1040a622349996a6e3d1c6ad6a054340158da40b56bca62"
-    },
-    "source": "3fe7c02a76262fa53a819a9bf00f09cf4c94dd27"
+    }
   },
   "6/ukur-panjang": {
     "buildHash": "a32cb127bb5c50a48d43aae045fccc354e5bde44cf8e1dcf5c84d1a08a3789e5",

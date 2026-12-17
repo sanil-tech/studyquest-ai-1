@@ -1,0 +1,258 @@
+{
+  "version": "995e247c7f167955477a9f5d6281b91d2d44a0c9c4258e9aab46a005b171c8e1",
+  "artifact": "chromium-isolated-studio-draft-successor:3fe7c02a76262fa53a819a9bf00f09cf4c94dd27",
+  "engine": "browser",
+  "suite": "browser/successor.mjs",
+  "suiteHash": "7cdb4b4634d1eddf92252571d2f4f29506a0b9b28d491da12c7294e431c02d09",
+  "buildHash": "b558db5096460e91fb084eadb098e9ffe76d713ca12936266817eabb03ad345a",
+  "buildFiles": [
+    "art/2bfcec3a6b439d81411b20cacbbe8ae3_generated_4b83df61.jpg",
+    "art/d4dccc42aa561908cc6041eaa641ee7b_generated_08c40c6e.jpg",
+    "site/badges-HKNOPZ3S.mp3",
+    "site/build-files.sha",
+    "site/draft-commit.txt",
+    "site/fixture.css",
+    "site/fixture.js",
+    "site/hint-7SWM3XGE.mp3",
+    "site/index.html",
+    "site/langkah-pertama-DNO4BQAT.webp",
+    "site/lesson-PPA7KDAI.mp3",
+    "site/main.css",
+    "site/round-GZAKOSQP.mp3",
+    "site/rpg_mascot_lexis_fox_1796126329001-ZMFRVBR6.jpg",
+    "site/rpg_mascot_numerix_owl_1796126330314-BL4BVLQS.jpg",
+    "site/rpg_mascot_rimau_tiger_1796126331413-BE25N5YO.jpg",
+    "site/rpg_mascot_shelldon_turtle_1796126331012-P7CFU55O.jpg",
+    "site/rpg_mascot_skyler_eagle_1796126330859-SEWCAHQW.jpg",
+    "site/rpg_mascot_sparky_mouse_1796126330030-ZFLCVST2.jpg",
+    "site/story-LQZ5GSO4.mp3",
+    "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi-berjaya.webp",
+    "site/studyquest-draft/sukatan/air-di-pondok-rehat-misi.webp",
+    "site/studyquest-draft/sukatan/air-untuk-pokok-misi-berjaya.webp",
+    "site/studyquest-draft/sukatan/air-untuk-pokok-misi.webp",
+    "site/studyquest-draft/sukatan/siapkan-pondok-misi-berjaya.webp",
+    "site/studyquest-draft/sukatan/siapkan-pondok-misi.webp",
+    "site/studyquest-numerix-menetas-F426KWR6.wav",
+    "site/studyquest-sambutan-ceria-S3I2JSBW.mp3",
+    "site/studyquest-syiling-ting-D5WHYM5S.wav",
+    "site/sukatan-depa-realistik-COMQOMDT.jpg",
+    "site/sukatan-jengkal-realistik-K67F3SMI.jpg",
+    "site/sukatan-langkah-realistik-GPO35VXC.jpg",
+    "site/suku_penyu_mascot_1785919182374-GWZ2BXJO.jpg",
+    "site/wallet-QV3LT2BJ.mp3",
+    "site/welcome-RDJCBTZ7.mp3"
+  ],
+  "screens": [
+    {
+      "width": 320,
+      "observedWidth": 320,
+      "scrollWidth": 320,
+      "motion": "normal",
+      "mediaMatches": false,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-320-no-preference-real/bab6-1-akhir.png",
+      "screenshotSha256": "a6b4c267858e3e366720eb99103c795f650138e3d703ec08f6baae5a4abced6d"
+    },
+    {
+      "width": 320,
+      "observedWidth": 320,
+      "scrollWidth": 320,
+      "motion": "reduce",
+      "mediaMatches": true,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-320-reduce-real/bab6-1-akhir.png",
+      "screenshotSha256": "5731d17f6bc048dcfdf42505533c5032c3df1144f59eac1363c37a1aa4d92202"
+    },
+    {
+      "width": 390,
+      "observedWidth": 390,
+      "scrollWidth": 390,
+      "motion": "normal",
+      "mediaMatches": false,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-390-no-preference-real/bab6-1-akhir.png",
+      "screenshotSha256": "f20273aa4952af02a9839685b81d6ff711d13d0d5b31e8e00a4ac1b0f8ea4f2f"
+    },
+    {
+      "width": 390,
+      "observedWidth": 390,
+      "scrollWidth": 390,
+      "motion": "reduce",
+      "mediaMatches": true,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-390-reduce-real/bab6-1-akhir.png",
+      "screenshotSha256": "d148712d51c1dcef073f862794d9960aebb00858cd292d486d1ebd05dd88b6c2"
+    },
+    {
+      "width": 768,
+      "observedWidth": 768,
+      "scrollWidth": 768,
+      "motion": "normal",
+      "mediaMatches": false,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-768-no-preference-real/bab6-1-akhir.png",
+      "screenshotSha256": "2d48da1005acba0a851a93b49abd6a825fbea4fb1b3ccd251d9b2c085726d17f"
+    },
+    {
+      "width": 768,
+      "observedWidth": 768,
+      "scrollWidth": 768,
+      "motion": "reduce",
+      "mediaMatches": true,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-768-reduce-real/bab6-1-akhir.png",
+      "screenshotSha256": "7ffb424e692ddfa130e8abe285060443e68009813cca087f987a6b2e38f94bbb"
+    },
+    {
+      "width": 1024,
+      "observedWidth": 1024,
+      "scrollWidth": 1024,
+      "motion": "normal",
+      "mediaMatches": false,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-1024-no-preference-real/bab6-1-akhir.png",
+      "screenshotSha256": "4fa439427d16ee2ab7949134f9186818cc8ce7b368461d09bfa5c7a42d6bca9f"
+    },
+    {
+      "width": 1024,
+      "observedWidth": 1024,
+      "scrollWidth": 1024,
+      "motion": "reduce",
+      "mediaMatches": true,
+      "cssOverride": false,
+      "screenshot": "evidence/successor-1024-reduce-real/bab6-1-akhir.png",
+      "screenshotSha256": "d1810d61b98b6ace41dd6b0d15e13030bbc7d7b3d3f9ad34b56e8bfe219ef2de"
+    }
+  ],
+  "geometry": [
+    {
+      "name": "two-ribbons-share-one-origin",
+      "width": 320,
+      "mode": "reduce",
+      "expected": 2,
+      "observed": 2,
+      "inBounds": 2,
+      "unique": 2,
+      "maxOffsetPx": 0
+    },
+    {
+      "name": "two-ribbons-share-one-origin",
+      "width": 320,
+      "mode": "no-preference",
+      "expected": 2,
+      "observed": 2,
+      "inBounds": 2,
+      "unique": 2,
+      "maxOffsetPx": 0
+    },
+    {
+      "name": "two-ribbons-share-one-origin",
+      "width": 390,
+      "mode": "reduce",
+      "expected": 2,
+      "observed": 2,
+      "inBounds": 2,
+      "unique": 2,
+      "maxOffsetPx": 0
+    },
+    {
+      "name": "two-ribbons-share-one-origin",
+      "width": 390,
+      "mode": "no-preference",
+      "expected": 2,
+      "observed": 2,
+      "inBounds": 2,
+      "unique": 2,
+      "maxOffsetPx": 0
+    },
+    {
+      "name": "two-ribbons-share-one-origin",
+      "width": 768,
+      "mode": "reduce",
+      "expected": 2,
+      "observed": 2,
+      "inBounds": 2,
+      "unique": 2,
+      "maxOffsetPx": 0
+    },
+    {
+      "name": "two-ribbons-share-one-origin",
+      "width": 768,
+      "mode": "no-preference",
+      "expected": 2,
+      "observed": 2,
+      "inBounds": 2,
+      "unique": 2,
+      "maxOffsetPx": 0
+    },
+    {
+      "name": "two-ribbons-share-one-origin",
+      "width": 1024,
+      "mode": "reduce",
+      "expected": 2,
+      "observed": 2,
+      "inBounds": 2,
+      "unique": 2,
+      "maxOffsetPx": 0
+    },
+    {
+      "name": "two-ribbons-share-one-origin",
+      "width": 1024,
+      "mode": "no-preference",
+      "expected": 2,
+      "observed": 2,
+      "inBounds": 2,
+      "unique": 2,
+      "maxOffsetPx": 0
+    }
+  ],
+  "cases": {
+    "story-pair": {
+      "pass": true,
+      "evidence": "evidence/kenali-panjang-successor-case.json",
+      "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+    },
+    "diagram-counts": {
+      "pass": true,
+      "evidence": "evidence/kenali-panjang-successor-case.json",
+      "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+    },
+    "wrong-retry": {
+      "pass": true,
+      "evidence": "evidence/kenali-panjang-successor-case.json",
+      "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+    },
+    "reset": {
+      "pass": true,
+      "evidence": "evidence/kenali-panjang-successor-case.json",
+      "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+    },
+    "no-early-reveal": {
+      "pass": true,
+      "evidence": "evidence/kenali-panjang-successor-case.json",
+      "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+    },
+    "quiz-and-bonus": {
+      "pass": true,
+      "evidence": "evidence/kenali-panjang-successor-case.json",
+      "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+    },
+    "asset-fallback": {
+      "pass": true,
+      "evidence": "evidence/kenali-panjang-successor-case.json",
+      "evidenceSha256": "a769088e0ff30d4b62fa9c410b2cc8f5435cb11cfc7ded6b7c39dcffe84bd116"
+    }
+  },
+  "assets": {
+    "kenali-panjang:opening": {
+      "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/d4dccc42aa561908cc6041eaa641ee7b_generated_08c40c6e.jpg",
+      "file": "art/d4dccc42aa561908cc6041eaa641ee7b_generated_08c40c6e.jpg",
+      "sha256": "9122c8d9ff1c2515e6eea1a2d401a1403d7401c853a2f6b0d8e256472ac49b5e"
+    },
+    "kenali-panjang:ending": {
+      "url": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/2bfcec3a6b439d81411b20cacbbe8ae3_generated_4b83df61.jpg",
+      "file": "art/2bfcec3a6b439d81411b20cacbbe8ae3_generated_4b83df61.jpg",
+      "sha256": "9ea008731734de6bc1040a622349996a6e3d1c6ad6a054340158da40b56bca62"
+    }
+  }
+}
