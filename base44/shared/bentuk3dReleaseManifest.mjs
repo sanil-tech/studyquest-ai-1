@@ -8,10 +8,8 @@ export default {
     "secret": "Pulau Tiga",
     "source": "8f79f66b3f16aa4b9f3083f71d5b621e32f892e8",
     "media": {
-      "format": "studio-suku-draft-v1",
       "kind": "kenali-bentuk-3d",
       "diagrams": "bentuk-v1",
-      "releaseReady": false,
       "opening": {
         "title": "Kotak alat Pameran Bentuk",
         "text": "Aina dan Adam membawa enam objek ke Pondok Bentuk. Kad nama mereka tercampur.",
@@ -340,6 +338,7 @@ export default {
           }
         }
       ],
+      "format": "bentuk-3d-reviewed-v1",
       "clips": {
         "opening": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61583c87f0538314f74c012a6e2f3cd4_speech_cda3a745.audio",
         "closing": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ba7137e61a3655f7d24737351c09dca_speech_fdc3453b.audio",
@@ -1212,7 +1211,7 @@ export default {
     }
   ],
   "scriptCount": 111,
-  "packageHash": "c651362774d0ff9dd451d361bf8f652830ab835d6ae5f1acd7917c2f7d86f4b3",
+  "packageHash": "2b3e0ce1c2a318638ed544047f532ada824a95bfc7c61a6699573c84a1c9f404",
   "bankHash": "32af9cabc62e4fb89dbe626466e54084a51f8d59f923485a4dd286e3de43927e",
   "objective": "Menamakan kubus, kuboid, silinder, kon, sfera dan piramid bertapak segi empat sama."
 };

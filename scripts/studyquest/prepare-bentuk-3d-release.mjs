@@ -8,7 +8,7 @@ const seed=JSON.parse(readFileSync(new URL("./bentuk-3d-approved-seed.json",impo
 export async function buildBentukReleaseCandidate(){
  if(seed.source!==SOURCE||seed.draft.id!=="kenali-bentuk-3d"||seed.draft.title!=="Bentuk 3D"||seed.draft.sp.join()!=="7.1.1")throw Error("Sumber Bentuk 3D bukan versi yang diluluskan.");
  const spec=buildBentukStudioSpec(seed.draft,seed.visual,seed.clips,seed.grouped);
- const {scripts,clips,groupedTakes,...lessonMedia}=spec.story.sukuJourney;
+ const {scripts,clips,groupedTakes,format,releaseReady,reference,...lessonMedia}=spec.story.sukuJourney;
  for(const take of Object.values(groupedTakes))if(!studioAudioUrl(take.url))throw Error("Rakaman berpandu bukan aset aplikasi.");
  if(!Object.values(clips).every(x=>studioAudioUrl(x)))throw Error("Klip bukan aset aplikasi.");
  const slots=new Set([...Object.keys(clips),...Object.entries(groupedTakes).flatMap(([p,t])=>[p.startsWith("soalan-")?p+"-stem":p,...t.windows.map((_,i)=>p+"-pilihan-"+i)])]);
@@ -23,7 +23,7 @@ export async function buildBentukReleaseCandidate(){
   return {...rest,visual:{...visual,accessibleBrief:ALT[i]}};
  });
  const publicClips=Object.fromEntries(Object.entries(clips).filter(([k])=>!/^soalan-\d+-betul$/.test(k)));
- const publicMedia={...lessonMedia,clips:publicClips,groupedTakes};
+ const publicMedia={...lessonMedia,format:"bentuk-3d-reviewed-v1",clips:publicClips,groupedTakes};
  const approved={mission:"kenali-bentuk-3d",chapter:7,sp:"7.1.1",island:"Pulau Bentuk",secret:"Pulau Tiga",source:SOURCE,media:publicMedia,questions};
  return {approved,privateBank,scriptCount:slots.size,packageHash:await studioDigest(approved),bankHash:await studioDigest(privateBank)};
 }
