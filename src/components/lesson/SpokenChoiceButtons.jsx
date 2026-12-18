@@ -6,7 +6,7 @@ import "./spokenChoiceButtons.css";
 
 const initial={step:0,status:"loading"};
 
-export default function SpokenChoiceButtons({plan,choices,label,selected,locked,active,onChoose,onRestart,groupCue,rate=.9,onCue,retainAudioOnAction=false,continuousTake}){
+export default function SpokenChoiceButtons({plan,choices,label,selected,locked,active,onChoose,onRestart,groupCue,rate=.9,onCue,retainAudioOnAction=false,continuousTake,renderChoice,externalTalking,replayLabel}){
  const {enabled}=useContext(WangVoice);
  const [now,setNow]=useState(initial),[replay,setReplay]=useState(0);
  const [clock,setClock]=useState(0);
@@ -15,7 +15,7 @@ export default function SpokenChoiceButtons({plan,choices,label,selected,locked,
  const hasAudio=Boolean(master||plan);
  const reading=Boolean(enabled&&active&&step);
  const playing=reading&&now.status==="playing";
- const talking=master?spokenChoiceMasterOption(master,clock,playing):playing?step.option:null;
+ const talking=externalTalking!==undefined?externalTalking:master?spokenChoiceMasterOption(master,clock,playing):playing?step.option:null;
  function replayChoices(){
   onRestart?.();
   setClock(0);
@@ -35,9 +35,9 @@ export default function SpokenChoiceButtons({plan,choices,label,selected,locked,
      // A measuring tap within the same step is not an answer to a new question.
      // If it needs narrated feedback, stop this sequence without queuing it again.
      if(onChoose(i)==="retry")setNow({step:plan?.length??0,status:"ended"});
-    }}>{choice}</button>)}
+    }}>{renderChoice?renderChoice(choice,i):choice}</button>)}
   </div>
   {hasAudio&&enabled&&!locked&&(!active||now.status==="ended")&&
-   <button type="button" className={WANG_BUTTON} onClick={replayChoices}>Dengar soalan dan pilihan semula</button>}
+   <button type="button" className={WANG_BUTTON} onClick={replayChoices}>{replayLabel||"Dengar soalan dan pilihan semula"}</button>}
  </>;
 }
