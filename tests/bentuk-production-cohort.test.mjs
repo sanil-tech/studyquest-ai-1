@@ -64,12 +64,12 @@ test("duplicate readiness records never help reach the cohort gate; scans are no
  rows.push({...rows[1],id:"duplicate"});
  assert.deepEqual((await productionBentukCohort(db,{fresh:true})).tally,{eligible:61,ready:0,missing:60,needs_review:1});
 });
-test("publisher and map require the pinned Production package and server readiness",async()=>{
+test("publication keeps server readiness while the map lists the pinned package",async()=>{
  const file=path=>readFile(new URL("../"+path,import.meta.url),"utf8");
  const [pub,map,route]=await Promise.all([file("base44/functions/publishLessonVersion/entry.ts"),file("src/pages/StudyPage.jsx"),file("base44/functions/bentuk3dRelease/entry.ts")]);
  assert.match(pub,/productionBentukPinMatches\(bentukTopic\?\.id,parent\?\.id,lesson_version_id\)/);
  assert.match(pub,/!tally.eligible\|\|tally.ready!==tally.eligible/);
- assert.match(map,/bentukStatus\?\.prepared===true/);
+ assert.match(map,/publishedProductionBentukOnMap\(selectedSubject\?\.id,bentukTopicId,exactBentuk,PRODUCTION_BENTUK_PIN\)/);
  assert.match(route,/production\|\|isolatedQA\|\|isolatedFullQa\s+\?isolateBentukProgress/);
  assert.match(route,/const prepareProgress=async\(\)=>null/);
 });
@@ -95,4 +95,18 @@ test("Morry is a real pupil: temporary preview ends when exactly one record exis
  assert.match(preview,/inspectProductionBentukRelease\(db,environment\)/);
  assert.match(preview,/prepared:false,qa_preview:true/);
  assert.doesNotMatch(preview,/\.create\(|\.update\(|studioVerifiedProgressOperation/);
+});
+
+test("published island discovery does not disappear when a parent needs to renew the pupil session",async()=>{
+ const {publishedProductionBentukOnMap}=await import("../src/lib/adventureIslandMaps.mjs");
+ const row={id:pin.lesson,published_version_id:pin.version,content_status:"published"};
+ assert.equal(publishedProductionBentukOnMap(pin.subject,pin.topic,row,pin),true);
+ for(const candidate of [null,{...row,published_version_id:"other"},{...row,content_status:"draft"}]){
+  assert.equal(publishedProductionBentukOnMap(pin.subject,pin.topic,candidate,pin),false);
+ }
+ assert.equal(publishedProductionBentukOnMap("test",pin.topic,row,pin),false);
+ const app=await readFile(new URL("../src/pages/Bentuk3dStudent.jsx",import.meta.url),"utf8");
+ assert.match(app,/if\(!token\)\{setState\(\{status:"session"\}/);
+ assert.match(app,/requestPortalChildSession\(/);
+ assert.match(app,/authenticated_via|child_session_token:token/);
 });

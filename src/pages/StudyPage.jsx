@@ -7,7 +7,7 @@ import { useParams, useSearchParams, useLocation, Link } from "react-router-dom"
 import { numberLiveCatalog } from "@/lib/numberLiveCatalog.mjs";
 import { NUMBER_PRODUCTION_TOPIC, reviewedNumberMissionForLesson } from "../../base44/shared/reviewedNumberRelease.mjs";
 import NumberAdventureTrail, { AdventureIslandPicker } from "@/components/student/NumberAdventureTrail";
-import { adventureChapterKey,isFirstIsland,timeIslandCatalog,sukatanIslandCatalog,bentukIslandCatalog,bentukMapVisible,TIME_ISLAND_TOPIC } from "@/lib/adventureIslandMaps.mjs";
+import { adventureChapterKey,isFirstIsland,timeIslandCatalog,sukatanIslandCatalog,bentukIslandCatalog,bentukMapVisible,publishedProductionBentukOnMap,TIME_ISLAND_TOPIC } from "@/lib/adventureIslandMaps.mjs";
 import {STUDIO_SUKATAN_TOPIC} from "../../base44/shared/studioVerifiedContracts.mjs";
 import { matchingMissionMapChapter, missionMapPath } from "@/lib/missionMapNavigation.mjs";
 import { getStudentEducationLevel } from "@/lib/childUtils";
@@ -539,13 +539,10 @@ export default function StudyPage() {
   const bentukTopicId=bentukTopics.length===1?bentukTopics[0].id:null;
   const bentukMapCatalog=bentukIslandCatalog(publishedLessonsByTopic[bentukTopicId],bentukTopicId);
   const exactBentuk=bentukMapCatalog[0]?.lesson;
-  const productionBentukReady=selectedSubject?.id===PRODUCTION_BENTUK_PIN.subject&&
-    bentukTopicId===PRODUCTION_BENTUK_PIN.topic&&exactBentuk?.id===PRODUCTION_BENTUK_PIN.lesson&&
-    exactBentuk.published_version_id===PRODUCTION_BENTUK_PIN.version&&!!childToken&&
-    bentukStatus?.studentId===studentId&&bentukStatus?.token===childToken&&
-    bentukStatus?.version===exactBentuk.published_version_id&&(bentukStatus?.prepared===true||bentukStatus?.qaPreview===true);
+  // A published island stays discoverable; only the signed server read opens the actual lesson.
+  const productionBentukPublished=publishedProductionBentukOnMap(selectedSubject?.id,bentukTopicId,exactBentuk,PRODUCTION_BENTUK_PIN);
   const bentukAvailable=bentukMapCatalog.length===1&&
-    (bentukMapVisible(selectedSubject?.id,studentId)||productionBentukReady);
+    (bentukMapVisible(selectedSubject?.id,studentId)||productionBentukPublished);
   const chapterFor=id=>bentukAvailable&&id===bentukTopicId?"bentuk":adventureChapterKey(id);
   const adventureChapters = filteredTopics.filter(({ id }) =>
     id===bentukTopicId ? bentukAvailable :
