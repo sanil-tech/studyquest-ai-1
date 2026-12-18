@@ -1,0 +1,21 @@
+# Penyediaan kemajuan bersama untuk onboarding StudyQuest
+
+Status: cadangan dan bukti makmal, 18 Disember 2026. Tiada perubahan Main, data murid sebenar, ganjaran atau penerbitan. Bentuk 3D SP 7.1.1 kekal live.
+
+## Cadangan
+
+1. Pintu masuk pelayan ialah perubahan kelayakan yang disahkan (profil murid mula aktif, dikunci semula, atau bertukar tahap), bukan klien murid. Jalankan semakan berkala secara baca sahaja dahulu untuk mengesan peristiwa yang terlepas. Jangan jadikan log masuk murid laluan menulis rekod.
+2. Pengatur kerja mengambil peraturan Tahun 1 dan katalog misi Published yang dibenarkan untuk mekanisme ini. Pastikan persekitaran dan identiti sumber datang daripada pelayan. Semak status, pemilikan akaun, misi dan versi sekali lagi tepat sebelum tulisan. Gunakan data minimum.
+3. Satu identiti kerja tahan restart untuk persekitaran/aplikasi + murid + ID misi tetap + jenis rekod. Pin versi disimpan pada kerja, bukan dalam kunci untuk mencipta rekod kedua: dua revisi misi yang sama berebut slot yang sama. Pertukaran versi atau pemindahan kredit ialah proses semakan berasingan.
+4. Untuk misi seterusnya, guna dispatcher, polisi kelayakan, pemantauan, dan kontrak penyimpanan yang sama; tukar manifest misi, versi dan adapter kemajuan terasing sahaja. Jangan migrasi 43 subtopik lama atau Bentuk 3D secara pukal. Mula dalam Test Data untuk satu misi selepas pemilik memilih calon.
+5. Pengatur kerja memerlukan satu pemegang tuntutan yang tahan proses mati dan versi berubah, melalui coordinator dengan kekangan unik yang dibuktikan. SQLite dalam bukti reka bentuk menunjukkan kontrak, bukan pilihan infrastruktur yang telah dipasang. Base44 updateMany bersyarat sesuai untuk menuntut *slot sedia ada*; Base44 create/lookup, upsert atau mutex satu proses bukan bukti bahawa penciptaan slot baharu atomik. Kekalkan satu operator dalam Studio sehingga penyelaras untuk penciptaan slot turut disahkan pada hos.
+6. Letak niat sebelum menulis. Apabila respons tidak pasti, baca semula rekod; satu rekod tepat menjadikan kerja Sedia. Tiada rekod selepas had pemerhatian atau rekod berganda membawa Perlu semakan, tanpa cubaan cipta kedua. Kelewatan percubaan semula hanya untuk bacaan, bukan untuk memadam niat atau memindahkan hak menulis. Sediakan audit agregat Sedia/Menunggu/Perlu semakan dan suis henti yang tidak menutup kandungan murid lain.
+7. Pintu murid kekal baca dan gagal tertutup khusus misi itu, bukan seluruh peta. Penyediaan awal tidak menyentuh dompet, XP, jawapan atau status selesai. Simpan bukti penyelesaian/bonus dan tuntutan bersyarat berasingan. Jangan pakai mekanisme persediaan untuk membaiki tuntutan ganjaran separa.
+
+## Bukti yang telah dilaksanakan
+
+- Base44 Test Function pada cabang makmal, **Test Data disahkan di antara muka dan oleh pemeriksaan penanda pelayan**. Empat ujian lulus: enam permintaan SDK serentak untuk satu slot berakhir pada satu rekod; tiga ulangan selepas tuntutan tanpa tulisan kekal tanpa rekod; tulisan yang berjaya tetapi respons diputuskan dipulihkan dengan membaca rekod yang sama; kerja murid sintetik lain bebas dan ulangannya tidak menduplikasi. Tiada User sebenar atau akaun QA sedia ada digunakan, dan tiada panggilan dompet. Kegagalan hos disuntik pada titik sempadan, bukan mendakwa proses hos dibunuh. Probe berjaga sentiasa menolak Production.
+- Makmal Node 24/SQLite: **9/9 kes baharu** (8 proses OS serentak, tiga titik kematian/ulang cuba, tulisan lewat, murid/misi lain, draf dan versi lapuk, pertindihan rekod, dua revisi serentak). Dengan ujian pengasingan/kelayakan sedia ada: **22/22 lulus**.
+- Perbezaan bukti: ujian hos mengesahkan tuntutan pada satu slot yang telah disediakan. Hal yang belum disahkan di hos ialah penciptaan slot pertama daripada onboarding nyata dan hantaran/pengulangan peristiwa. Kekalkan panel operator sehingga integrasi Test Data bagi dua sempadan itu lulus; jangan buat pelancaran atas bukti makmal sahaja.
+
+Rujukan: [Base44: kekangan unik dan kemas kini serentak](https://docs.base44.com/developers/backend/resources/entities/entity-schemas#concurrent-updates); [Base44: Test Data dan pemisahan daripada misi live](https://docs.base44.com/documentation/managing-app-data/testing-your-data).
