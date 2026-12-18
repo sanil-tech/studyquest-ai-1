@@ -3,11 +3,11 @@ import {PRODUCTION_BENTUK_PIN,productionBentukEnvironment,productionBentukPinMat
 import {isolateBentukProgress} from "../../shared/bentukIsolatedProgress.mjs";
 import {createClientFromRequest} from "npm:@base44/sdk@0.8.65";
 import {requireRole,verifyChildSessionToken} from "../../shared/authGuard.ts";
-import {studioCoreProofSigner,studioVerifiedProgressOperation} from "../../shared/studioVerifiedProgress.mjs";
+import {checkedStudioSelection,studioCoreProofSigner,studioVerifiedProgressOperation} from "../../shared/studioVerifiedProgress.mjs";
 import {lessonMatchesStudioScope,versionMatchesStudioScope,exactId} from "../../shared/studioVerifiedAuthority.mjs";
 import {BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SP,BENTUK_SUBJECT,
- bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks,bentukReleaseEnvironment,bentukReleaseOpen,BENTUK_TEST_PUPIL} from "../../shared/bentuk3dReleaseAuthority.mjs";
-// Test Data pilot only. These are the verified Test Data records, never Production IDs.
+ bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukRule,bentukScopeFor,validateBentukBlocks,bentukReleaseEnvironment,bentukReleaseOpen,BENTUK_TEST_PUPIL} from "../../shared/bentuk3dReleaseAuthority.mjs";
+// Verified Test Data fixture IDs. Never acceptable as Production pupils or release pins.
 // This existing synthetic account already received rewards in the fallback test.
 // Use it for authenticated readiness only. Never award the same mission again.
 const ISOLATED_READ_QA="6b1a33b9f2b0ef04d316906d";
@@ -116,9 +116,21 @@ async function productionCohort(base44:any,body:any){
  const db=base44.asServiceRole.entities;
  const exact=await inspectProductionBentukRelease(db,await bentukReleaseEnvironment(db));
  if(!exact)return fail("Salinan tepat Bentuk 3D Production tidak dapat disahkan.",409);
+ if(["preview-production-draft","preview-production-answer"].includes(body.mode)){
+  if(exact.stage!=="draft")return fail("Pratonton ini untuk draf Production sahaja.",409);
+  if(body.mode==="preview-production-draft"){
+   const {media,questions}=bentukManifest.approved;
+   return reply({success:true,media,questions});
+  }
+  const correct=Number.isInteger(body.index)?checkedStudioSelection(bentukRule,body.index,body.choice):null;
+  if(correct===null)return fail("Pilihan jawapan tidak sah.",400);
+  const feedback=bentukRule.bank[body.index];
+  return reply({success:true,correct,...(correct?{successAudio:feedback.successAudio,afterRows:feedback.afterRows}:{})});
+ }
  const fresh=exact.stage==="draft";
  const before=await productionBentukCohort(db,{fresh});
  if(body.mode==="inspect-production-cohort")return reply({success:true,stage:exact.stage,...before.tally});
+ if(before.tally.needs_review>0)return fail("Rekod sedia ada perlu disemak dahulu.",409);
  if(body.confirm_single_operator!==true)return fail("Sahkan satu operator penyediaan sahaja.",409);
  const missing=before.pupils.filter((p:any)=>p.state==="missing");
  // Exactly one operator works at a time. A second or uncertain canonical write is
@@ -136,7 +148,7 @@ Deno.serve(async req=>{
   const raw=await req.text();if(raw.length>2500)return fail("Permintaan tidak sah.",413);
   const body=JSON.parse(raw);
   const base44=createClientFromRequest(req);
-  if(["inspect-production-cohort","prepare-production-cohort"].includes(body.mode))return await productionCohort(base44,body);
+  if(["inspect-production-cohort","prepare-production-cohort","preview-production-draft","preview-production-answer"].includes(body.mode))return await productionCohort(base44,body);
   if(body.mode==="inspect-stage-environment")return await inspectStageEnvironment(base44,body);
   if(body.mode==="stage"||body.mode==="stage-production-draft")return await stage(base44,body);
   if(body.mode==="approve-test-draft")return await approveTestDraft(base44,body);
@@ -161,6 +173,7 @@ Deno.serve(async req=>{
    return fail("Gunakan profil murid Tahun 1 yang aktif.",403);
   const versionId=lesson?.published_version_id;
   const pin=production?PRODUCTION_BENTUK_PIN:TEST_PILOT_PIN;
+  if(production&&(Deno.env.get("CHILD_SESSION_SECRET")?.trim().length??0)<32)return fail("Sesi murid belum tersedia.",503);
   if(production&&!eligibleProductionBentuk(pupil))return fail("Gunakan profil murid Tahun 1 yang aktif.",403);
   if(topic?.id!==pin.topic||lesson?.id!==pin.lesson||versionId!==pin.version)
    return fail("Versi pilot Bentuk 3D tidak sepadan.",404);
