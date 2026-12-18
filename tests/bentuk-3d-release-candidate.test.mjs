@@ -149,6 +149,6 @@ test("Production hold precedes stage writes and official publish, and guards pup
  assert.match(release,/productionDraftOnly=body\.mode==="stage-production-draft"&&body\.confirm_draft_only===true&&[\s\S]*?environment\.mode==="production"/);
  assert.match(release,/if\(!\(productionDraftOnly\|\|body\.mode==="stage"&&bentukReleaseOpen\(environment\)\)\)[\s\S]*?db\.Topic\.create/);
  assert.match(release,/productionDraftOnly&&\(lesson\.content_status!=="draft"\|\|lesson\.published_version_id\|\|newest\.status!=="draft"\)/);
- assert.match(release,/if\(!bentukReleaseOpen\(environment\)\)return fail\("Misi Bentuk 3D belum tersedia\.",404\);[\s\S]*?studioVerifiedProgressOperation\(db,auth\.sub/);
+ assert.match(release,/if\(!bentukReleaseOpen\(environment\)\)return fail\("Misi Bentuk 3D belum tersedia\.",404\);[\s\S]*?studioVerifiedProgressOperation\(publicQaStore\?\?db,auth\.sub/);
  assert.match(publish,/if\(isBentuk&&\(!bentukReleaseOpen\(bentukEnvironment\)\|\|!strictStudio/);
 });
