@@ -316,7 +316,7 @@ export default function StudyPage() {
     const {lesson}=bentukPublished[0];
     void base44.functions.invoke("bentuk3dRelease",{mode:"read",child_session_token:childToken,topic_id:lesson.topic_id,
       lesson_id:lesson.id,lesson_version_id:lesson.published_version_id})
-      .then(({data})=>{if(active)setBentukStatus({studentId,token:childToken,version:lesson.published_version_id,value:data?.success?data.lesson_status:"unknown"});})
+      .then(({data})=>{if(active)setBentukStatus({studentId,token:childToken,version:lesson.published_version_id,value:data?.success?data.lesson_status:"unknown",prepared:data?.success===true&&data.prepared===true});})
       .catch(()=>{if(active)setBentukStatus({studentId,token:childToken,version:lesson.published_version_id,value:"unknown"});});
     return ()=>{active=false;};
   },[bentukPublished,childToken,studentId]);
@@ -531,7 +531,15 @@ export default function StudyPage() {
   const worldConfig = getWorldConfig(selectedSubject);
   const bentukTopics=filteredTopics.filter(({name})=>name==="Bentuk");
   const bentukTopicId=bentukTopics.length===1?bentukTopics[0].id:null;
-  const bentukAvailable=bentukMapVisible(selectedSubject?.id,studentId)&&bentukIslandCatalog(publishedLessonsByTopic[bentukTopicId],bentukTopicId).length===1;
+  const bentukMapCatalog=bentukIslandCatalog(publishedLessonsByTopic[bentukTopicId],bentukTopicId);
+  const exactBentuk=bentukMapCatalog[0]?.lesson;
+  const productionBentukReady=selectedSubject?.id==="6a3f275441dc4ee0d0d5abe9"&&
+    bentukTopicId==="6b247a609910db88c1859e9b"&&exactBentuk?.id==="6b247a60983709287385f368"&&
+    exactBentuk.published_version_id==="6b247a6018fdf02ccf112ddf"&&!!childToken&&
+    bentukStatus?.studentId===studentId&&bentukStatus?.token===childToken&&
+    bentukStatus?.version===exactBentuk.published_version_id&&bentukStatus?.prepared===true;
+  const bentukAvailable=bentukMapCatalog.length===1&&
+    (bentukMapVisible(selectedSubject?.id,studentId)||productionBentukReady);
   const chapterFor=id=>bentukAvailable&&id===bentukTopicId?"bentuk":adventureChapterKey(id);
   const adventureChapters = filteredTopics.filter(({ id }) =>
     id===bentukTopicId ? bentukAvailable :
