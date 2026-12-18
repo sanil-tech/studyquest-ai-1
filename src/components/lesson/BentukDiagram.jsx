@@ -79,6 +79,23 @@ export default function BentukDiagram({spec,done=false,reviewed=false,placed=[],
  if(!spec)return null;
  const reveal=spec.showResult!=="on-feedback"||reviewed||done;
  const s=spec.type;
+ // In recall cards, show the object named in the question. For counting, mark
+ // the answer only after the pupil has chosen to reveal it.
+ if(spec.memorySolid){
+  const {part,when,labels}=spec.memorySolid;
+  const items=s==="shape-grid"?spec.rows[0]:[spec.form];
+  const cue=when==="question"||reviewed?part:null;
+  const bases=cue==="tapak-kedua";
+  return <div className={group} data-bentuk-memory-solid data-memory-revealed={reviewed?"true":"false"}>
+   {items.map((token,i)=><figure key={token} className="m-0 grid max-w-full place-items-center">
+    <div className="flex flex-wrap items-center justify-center">
+     <BentukSolidMark token={token} label={bases?"Pandangan atas silinder":labels[i]} size={bases?84:104} focusPart={cue} teaching/>
+     {bases&&<BentukSolidMark token={token} label="Pandangan bawah silinder" size={84} focusPart={cue} bottomView teaching/>}
+    </div>
+    {items.length>1&&<figcaption className="text-sm font-semibold">{labels[i]}</figcaption>}
+   </figure>)}
+  </div>;
+ }
  if(s==="shape-grid"&&spec.answerDiagramOnly===true&&!reviewed&&!done)return null;
  const feedbackGrid=s==="shape-grid"&&(done||reviewed)&&Array.isArray(spec.feedbackRows);
  if(s==="shape-grid")return <div className="space-y-2">

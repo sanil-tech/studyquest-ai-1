@@ -155,7 +155,9 @@ export default function StudioDraftJourney({lesson,onExit,onGuidedAttempt,studen
  {taskWrong&&<p role="status">Cuba lagi. {task.hint}</p>}</>}
  {taskDone&&(!(guided&&taskIndex===1)||narrated)&&action(task===latestTask?"Pergi ke Ingat":"Cuba seterusnya",nextTask)}</>:
  phase===3?<><h3 className={title}>Kad Ingat {memory+1} / {media.cards.length}</h3><div className="rounded-xl">{diagram(flash.visual,{reviewed:revealed})}</div>
- <p className="font-bold">{flash.front}</p>{revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}
+ <p className="font-bold">{flash.front}</p>
+ {!revealed&&media.kind==="ciri-bentuk-3d"&&!media.clips?.[cue]&&<small className="text-amber-900">Draf · rakaman Leda untuk soalan ini belum tersedia.</small>}
+ {revealed?<p role="status">{flash.back}</p>:action("Sentuh kad untuk semak",()=>reveal(true))}
  {revealed&&action(memory===media.cards.length-1?"Pergi ke Pengukuhan":"Kad seterusnya",()=>{if(memory===media.cards.length-1){go(4);return;}setMemory(x=>x+1);reveal(false);})}</>:
  <><h3 className={title}>{page==="bonus"?"Bonus":"Pengukuhan"} · Soalan {index+1} / 5</h3>
  <p className="font-bold">{q.stem}</p>{!spokenTargets&&diagram(q.visual,{reviewed:right})}
