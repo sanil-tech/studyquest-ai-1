@@ -9,6 +9,7 @@ import {BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_
 // This existing synthetic account already received rewards in the fallback test.
 // Use it for authenticated readiness only. Never award the same mission again.
 const ISOLATED_READ_QA="6b1a33b9f2b0ef04d316906d";
+const ISOLATED_FULL_QA="6b15252462601b532f25bbd1";
 const TEST_PILOT_PIN=Object.freeze({
  topic:"6b23ec52689a2b216c5864b5",lesson:"6b23ec52e8cc8e95bd2e3acf",version:"6b23ec538de1933ffc41bb02",
 });
@@ -123,7 +124,8 @@ Deno.serve(async req=>{
   if(!environment)return fail("Persekitaran misi belum sah.",503);
   if(!bentukReleaseOpen(environment))return fail("Misi Bentuk 3D belum tersedia.",404);
   const isolatedQA=auth.sub===ISOLATED_READ_QA;
-  if(auth.sub!==BENTUK_TEST_PUPIL&&!isolatedQA)return fail("Misi ujian ini terhad kepada akaun QA Tahun 1.",403);
+  const isolatedFullQa=auth.sub===ISOLATED_FULL_QA;
+  if(auth.sub!==BENTUK_TEST_PUPIL&&!isolatedQA&&!isolatedFullQa)return fail("Misi ujian ini terhad kepada akaun QA Tahun 1.",403);
   const scope=bentukScopeFor(topic,environment);
   if(pupil?.id!==auth.sub||pupil.is_child_account!==true||normal(pupil.app_role)!=="student"||pupil.account_locked||
     ["inactive","disabled","suspended"].includes(normal(pupil.status))||
@@ -136,12 +138,18 @@ Deno.serve(async req=>{
     lesson.source_textbook_version!==BENTUK_MARKER||lesson.content_status!=="published"||!exactId(versionId)||
     (body.mode!=="lesson"&&body.lesson_version_id!==versionId))
    return fail("Misi Bentuk 3D belum tersedia.",404);
+  const publicQaStore=isolatedQA||isolatedFullQa
+   ?isolateBentukProgress(db,{studentId:auth.sub,lessonId:lesson.id,versionId}):null;
   if(isolatedQA){
    if(pupil.status!=="active"||!["lesson","read"].includes(body.mode))
     return fail("Akaun QA ini untuk semakan baca sahaja.",403);
-   const qa=isolateBentukProgress(db,{studentId:auth.sub,lessonId:lesson.id,versionId});
-   const rows=await qa.LessonProgress.filter({student_id:auth.sub,lesson_id:lesson.id},undefined,2);
+   const rows=await publicQaStore!.LessonProgress.filter({student_id:auth.sub,lesson_id:lesson.id},undefined,2);
    if(body.mode==="read")return reply({success:true,lesson_status:rows.length===1?"in_progress":"not_started",prepared:rows.length===1,qa_read_only:true});
+   if(rows.length!==1)return fail("Rekod kemajuan murid QA belum disediakan.",409);
+  }
+  if(isolatedFullQa){
+   if(pupil.status!=="active")return fail("Akaun QA Tahun 1 tidak aktif.",403);
+   const rows=await publicQaStore!.LessonProgress.filter({student_id:auth.sub,lesson_id:lesson.id},undefined,2);
    if(rows.length!==1)return fail("Rekod kemajuan murid QA belum disediakan.",409);
   }
   if(body.mode==="lesson"){
@@ -159,7 +167,7 @@ Deno.serve(async req=>{
   // The pilot requires a record provisioned ahead of access by a single authorized
   // operator. Never create on the pupil path, even after an ambiguous or empty read.
   const prepareProgress=async()=>null;
-  const result=await studioVerifiedProgressOperation(db,auth.sub,input,proof,{...authority,prepareProgress});
+  const result=await studioVerifiedProgressOperation(publicQaStore??db,auth.sub,input,proof,{...authority,prepareProgress});
   return reply(result.body,result.status);
  } catch {return fail("Misi atau kemajuan belum dapat disahkan.",503);}
 });
