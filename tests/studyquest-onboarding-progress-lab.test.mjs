@@ -91,3 +91,18 @@ test("duplicate or conflicting canonical rows block access and no extra row is w
  assert.equal((await worker()).result.state,"needs_review");
  assert.equal(fetchRows(db.progress,scope).length,2);
 });
+test("competing revisions of the same lesson share the slot and never create two records",async t=>{
+ const {dir,db,worker}=await fixture(t);const gate=join(dir,"go-revision");
+ const flags=[join(dir,"version-a"),join(dir,"version-b")];const newScope={...scope,version:"candidate-v2"};
+ const children=[worker(scope,"",flags[0],gate),worker(newScope,"",flags[1],gate)];
+ for(const f of flags){
+  const until=Date.now()+7000;let seen=false;while(Date.now()<until){
+   if(await access(f).then(()=>true,()=>false)){seen=true;break;}await delay(20);
+  }assert.equal(seen,true);
+ }
+ await writeFile(gate,"go");
+ const out=await Promise.all(children);
+ assert.equal(fetchRows(db.progress,scope).length,1);
+ assert.equal(out.filter(x=>x.result.state==="ready").length,1);
+ assert.equal(out.filter(x=>x.result.state==="needs_review").length,1);
+});
