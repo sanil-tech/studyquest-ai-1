@@ -32,3 +32,9 @@ test("distinguishes expired session and locked account from a wrong PIN", async 
   await assert.rejects(requestPortalChildSession(() => Promise.reject(sdkError), child, "1234"), /Akaun murid dikunci/);
   await assert.rejects(requestPortalChildSession(() => ({data:{ success: false, code: "CHILD_PIN_INCORRECT" }}), child, "1234"), /PIN Murid tidak sepadan/);
 });
+test("surfaces clear retry message when childLogin is rate-limited (429 / CHILD_LOGIN_BUSY)", async () => {
+  const busyWithSeconds = { response: { status: 429, data: { code: "CHILD_LOGIN_BUSY", retry_after: 18 } } };
+  await assert.rejects(requestPortalChildSession(() => Promise.reject(busyWithSeconds), child, "1234"), /Tunggu 18 saat/);
+  const busyStatusOnly = { response: { status: 429, data: {} } };
+  await assert.rejects(requestPortalChildSession(() => Promise.reject(busyStatusOnly), child, "1234"), /Sistem sedang sibuk sebentar/);
+});

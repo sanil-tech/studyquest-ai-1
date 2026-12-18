@@ -98,11 +98,13 @@ export default function AppLayout() {
     mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname, location.hash]);
 
+  const userId = user?.id;
+  const userAppRole = user?.app_role;
   useEffect(() => {
     let stopped = false;
     setUnreadCount(0);
-    if (!user) return;
-    const studentId = activeViewMode === "child_mode" ? selectedChildProfile?.id : user.app_role === "student" ? user.id : null;
+    if (!userId) return;
+    const studentId = activeViewMode === "child_mode" ? selectedChildProfile?.id : userAppRole === "student" ? userId : null;
     const options = studentId ? { viewer: "student", student_id: studentId } : {};
     const refresh = () => familyPortal("inbox", options).then(result => {
       if (!stopped) setUnreadCount(result.unread);
@@ -111,7 +113,7 @@ export default function AppLayout() {
     const unsubscribe = onPortalRefresh(refresh);
     window.addEventListener("studyquest-inbox-changed", refresh);
     return () => { stopped = true; unsubscribe(); window.removeEventListener("studyquest-inbox-changed", refresh); };
-  }, [user, activeViewMode, selectedChildProfile?.id, location.pathname]);
+  }, [userId, userAppRole, activeViewMode, selectedChildProfile?.id]);
 
   const effectiveRole = String(user?.app_role || user?.role || "").toLowerCase();
   const isParent = effectiveRole === "parent";

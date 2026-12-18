@@ -168,6 +168,23 @@ Deno.serve(async (req) => {
     );
   } catch (error: any) {
     console.error("ChildLogin Error:", error);
+    const errStatus = error?.status ?? error?.response?.status;
+    const errMsg = String(error?.message || error || "");
+    if (errStatus === 429 || /rate limit/i.test(errMsg)) {
+      const retryMatch = errMsg.match(/retry after\s+(\d+)\s*s/i);
+      const retryAfter = retryMatch ? Number(retryMatch[1]) : undefined;
+      return Response.json(
+        {
+          success: false,
+          code: "CHILD_LOGIN_BUSY",
+          ...(retryAfter ? { retry_after: retryAfter } : {}),
+          error: retryAfter
+            ? `Sistem sedang sibuk sebentar. Tunggu ${retryAfter} saat dan cuba lagi.`
+            : "Sistem sedang sibuk sebentar. Tunggu beberapa saat dan cuba lagi.",
+        },
+        { status: 429, headers: resHeaders }
+      );
+    }
     return Response.json(
       { success: false, error: "Ralat pelayan semasa log masuk." },
       { status: 500, headers: resHeaders }

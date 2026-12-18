@@ -99,3 +99,55 @@ test("recent mission appears even if the student never had a legacy study sessio
   assert.deepEqual(latestParentActivity([{completed_at:t}],[]),{kind:"mission",date:t});
   assert.deepEqual(latestParentActivity([{completed_at:t}],[{created_date:"2026-12-10T07:50:00"}]),{kind:"session",date:"2026-12-10T07:50:00"});
 });
+
+test("familyPortal uses O(1) entity_list filter queries even with 10 children and returns 429 on rate limit", async () => {
+  const f = fixture();
+  for (let i = 1; i <= 10; i++) {
+    const cid = `child-${i}`;
+    f.records.User.push({ id: cid, app_role: "student", linked_parent_id: "parent", nickname: `Murid ${i}`, is_active: true });
+    f.records.ParentChildRelationship.push({ id: `link-${i}`, parent_id: "parent", child_id: cid, status: "active" });
+    f.records.RewardRequest.push({
+      id: `req-${i}`,
+      student_id: cid,
+      family_parent_id: "parent",
+      reward_id: "r1",
+      reward_title: `Ganjaran ${i}`,
+      coin_cost: 5,
+      status: "pending",
+      family_parent_read: false,
+      created_date: `2026-12-18T00:${String(i).padStart(2, "0")}:00.000Z`,
+    });
+  }
+  let filterCalls = 0;
+  for (const entity of Object.values(f.db)) {
+    const orig = entity.filter.bind(entity);
+    entity.filter = async (...args) => {
+      filterCalls++;
+      return orig(...args);
+    };
+  }
+
+  const inbox = await f.call({ action: "inbox" }, "parent");
+  assert.equal(inbox.code, 200);
+  assert.equal(inbox.unread, 10);
+  assert.ok(filterCalls <= 5, `expected <=5 entity_list filter calls for inbox with 11 children, got ${filterCalls}`);
+
+  filterCalls = 0;
+  const list = await f.call({ action: "list" }, "parent");
+  assert.equal(list.code, 200);
+  assert.equal(list.requests.length, 10);
+  assert.ok(filterCalls <= 4, `expected <=4 entity_list filter calls for list with 11 children, got ${filterCalls}`);
+
+  f.db.ParentChildRelationship.filter = async () => {
+    throw new Error("Rate limit exceeded: entity_list allows 140 requests per 60s. Retry after 20s.");
+  };
+  const busyRes = await handler(new Request("https://fixture.test", {
+    method: "POST",
+    headers: { "qa-user": "parent" },
+    body: JSON.stringify({ action: "inbox" }),
+  }));
+  const busyBody = await busyRes.json();
+  assert.equal(busyRes.status, 429);
+  assert.equal(busyBody.success, false);
+  assert.equal(busyBody.code, "RATE_LIMIT_EXCEEDED");
+});
