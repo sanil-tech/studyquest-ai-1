@@ -1,17 +1,21 @@
-import {BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_SUBJECT,BENTUK_MARKER,BENTUK_SP,bentukScopeFor,validateBentukBlocks} from "./bentuk3dReleaseAuthority.mjs";
+import {BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_SUBJECT,BENTUK_MARKER,BENTUK_SP,BENTUK_TEST_PUPIL,bentukScopeFor,validateBentukBlocks} from "./bentuk3dReleaseAuthority.mjs";
 import {exactId,lessonMatchesStudioScope,versionMatchesStudioScope} from "./studioVerifiedAuthority.mjs";
 import {isolateBentukProgress,prepareBentukFromQueue} from "./bentukIsolatedProgress.mjs";
 
-export const PRODUCTION_BENTUK_PIN = Object.freeze({
- topic:"6b247a609910db88c1859e9b",lesson:"6b247a60983709287385f368",version:"6b247a6018fdf02ccf112ddf",
-});
+import {PRODUCTION_BENTUK_PIN} from "./bentukProductionPin.mjs";
+export {PRODUCTION_BENTUK_PIN};
 const synthetic=new Set(["6b1a31d3238548efccc56988","6b1a33b9f2b0ef04d316906d","6b15252462601b532f25bbd1"]);
 const normal=x=>String(x??"").trim().toLowerCase();
 export const productionBentukEnvironment=env=>env?.mode==="production"&&
  env.anchor?.id===BENTUK_ANCHOR_YEAR_TOPIC&&env.anchor.subject_id===BENTUK_SUBJECT;
-export const eligibleProductionBentuk=p=>exactId(p?.id)&&!synthetic.has(p.id)&&p.is_child_account===true&&
+const activeYearOne=p=>exactId(p?.id)&&p.is_child_account===true&&
  normal(p.app_role)==="student"&&normal(p.status)==="active"&&!p.account_locked&&
  ["1","tahun 1","year 1","standard 1","darjah 1"].includes(normal(p.school_year||p.education_level||p.year_level||p.form_level));
+export const eligibleProductionBentuk=p=>activeYearOne(p)&&!synthetic.has(p.id);
+// Morry uses the real portal to check the published pupil experience. This is not an
+// eligibility or reward override and never creates/updates a learner record.
+export const productionBentukMorryPreview=(p,signedId)=>activeYearOne(p)&&
+ signedId===BENTUK_TEST_PUPIL&&p.id===signedId;
 export const productionBentukPinMatches=(topic,lesson,version)=>
  topic===PRODUCTION_BENTUK_PIN.topic&&lesson===PRODUCTION_BENTUK_PIN.lesson&&version===PRODUCTION_BENTUK_PIN.version;
 const scopeForId=studentId=>({studentId,lessonId:PRODUCTION_BENTUK_PIN.lesson,versionId:PRODUCTION_BENTUK_PIN.version});

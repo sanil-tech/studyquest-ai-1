@@ -1,4 +1,4 @@
-import {PRODUCTION_BENTUK_PIN,productionBentukEnvironment,productionBentukPinMatches,eligibleProductionBentuk,
+import {PRODUCTION_BENTUK_PIN,productionBentukEnvironment,productionBentukPinMatches,eligibleProductionBentuk,productionBentukMorryPreview,
  inspectProductionBentukRelease,productionBentukCohort,prepareProductionBentukPupil} from "../../shared/bentukProductionCohort.mjs";
 import {isolateBentukProgress} from "../../shared/bentukIsolatedProgress.mjs";
 import {createClientFromRequest} from "npm:@base44/sdk@0.8.65";
@@ -174,13 +174,25 @@ Deno.serve(async req=>{
   const versionId=lesson?.published_version_id;
   const pin=production?PRODUCTION_BENTUK_PIN:TEST_PILOT_PIN;
   if(production&&(Deno.env.get("CHILD_SESSION_SECRET")?.trim().length??0)<32)return fail("Sesi murid belum tersedia.",503);
-  if(production&&!eligibleProductionBentuk(pupil))return fail("Gunakan profil murid Tahun 1 yang aktif.",403);
+  const morryPreview=production&&productionBentukMorryPreview(pupil,auth.sub);
+  if(production&&!morryPreview&&!eligibleProductionBentuk(pupil))return fail("Gunakan profil murid Tahun 1 yang aktif.",403);
   if(topic?.id!==pin.topic||lesson?.id!==pin.lesson||versionId!==pin.version)
    return fail("Versi pilot Bentuk 3D tidak sepadan.",404);
   if(!scope||topic.id!==body.topic_id||lesson?.id!==body.lesson_id||!lessonMatchesStudioScope(lesson,scope)||
     lesson.source_textbook_version!==BENTUK_MARKER||lesson.content_status!=="published"||!exactId(versionId)||
     (body.mode!=="lesson"&&body.lesson_version_id!==versionId))
    return fail("Misi Bentuk 3D belum tersedia.",404);
+  if(morryPreview){
+   if(!["lesson","read","check"].includes(body.mode))return fail("Semakan Morry tidak menyimpan kemajuan atau ganjaran.",403);
+   if(!await inspectProductionBentukRelease(db,environment))return fail("Versi Bentuk 3D belum disahkan.",404);
+   if(body.mode==="read")return reply({success:true,lesson_status:"not_started",prepared:false,qa_preview:true});
+   const {media,questions}=bentukManifest.approved;
+   if(body.mode==="lesson")return reply({success:true,lesson_version_id:versionId,media,questions,qa_preview:true});
+   const correct=Number.isInteger(body.index)?checkedStudioSelection(bentukRule,body.index,body.choice):null;
+   if(correct===null)return fail("Pilihan jawapan tidak sah.",400);
+   const feedback=bentukRule.bank[body.index];
+   return reply({success:true,correct,...(correct?{successAudio:feedback.successAudio,afterRows:feedback.afterRows}:{})});
+  }
   const publicQaStore=production||isolatedQA||isolatedFullQa
    ?isolateBentukProgress(db,{studentId:auth.sub,lessonId:lesson.id,versionId}):null;
   if(production){

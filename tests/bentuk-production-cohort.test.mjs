@@ -2,7 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {eligibleProductionBentuk, productionBentukCohort,prepareProductionBentukPupil,PRODUCTION_BENTUK_PIN as pin,
- productionBentukEnvironment,productionBentukPinMatches} from "../base44/shared/bentukProductionCohort.mjs";
+ productionBentukEnvironment,productionBentukPinMatches,productionBentukMorryPreview} from "../base44/shared/bentukProductionCohort.mjs";
 const student=(id,patch={})=>({id,is_child_account:true,app_role:"student",status:"active",school_year:"Tahun 1",...patch});
 const fixture=(users=[student("pupil-x")])=>{
  const rows=[];let serial=0;
@@ -72,4 +72,20 @@ test("publisher and map require the pinned Production package and server readine
  assert.match(map,/bentukStatus\?\.prepared===true/);
  assert.match(route,/production\|\|isolatedQA\|\|isolatedFullQa\s+\?isolateBentukProgress/);
  assert.match(route,/const prepareProgress=async\(\)=>null/);
+});
+
+
+test("Morry can preview Production with a verified eligible session but never becomes a reward cohort member",async()=>{
+ const morry="6b1a31d3238548efccc56988";
+ assert.equal(productionBentukMorryPreview(student(morry),morry),true);
+ assert.equal(eligibleProductionBentuk(student(morry)),false);
+ for(const pupil of [student(morry,{account_locked:true}),student(morry,{status:"inactive"}),student(morry,{school_year:"Tahun 2"}),student("other")])
+  assert.equal(productionBentukMorryPreview(pupil,morry),false);
+ assert.equal(productionBentukMorryPreview(student(morry),"other"),false);
+ const route=await readFile(new URL("../base44/functions/bentuk3dRelease/entry.ts",import.meta.url),"utf8");
+ const preview=route.slice(route.indexOf("if(morryPreview){"),route.indexOf("const publicQaStore="));
+ assert.match(preview,/!\["lesson","read","check"\]\.includes/);
+ assert.match(preview,/inspectProductionBentukRelease\(db,environment\)/);
+ assert.match(preview,/prepared:false,qa_preview:true/);
+ assert.doesNotMatch(preview,/\.create\(|\.update\(|studioVerifiedProgressOperation/);
 });
