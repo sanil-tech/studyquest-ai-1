@@ -19,7 +19,7 @@ test("production qualification excludes only ineligible and known synthetic acco
  assert.equal(eligibleProductionBentuk(student("new-pupil")),true);
  for(const p of [student("n",{school_year:"Tahun 2"}),student("l",{account_locked:true}),student("i",{status:"inactive"}),
  student("s",{status:null}),student("p",{is_child_account:false}),student("t",{app_role:"teacher"}),
- student("6b1a31d3238548efccc56988"),student("6b1a33b9f2b0ef04d316906d"),student("6b15252462601b532f25bbd1")])
+ student("6b1a33b9f2b0ef04d316906d"),student("6b15252462601b532f25bbd1")])
  assert.equal(eligibleProductionBentuk(p),false);
  assert.equal(productionBentukEnvironment({mode:"production",anchor:{}}),false);
  assert.equal(productionBentukPinMatches(pin.topic,pin.lesson,pin.version),true);
@@ -75,15 +75,22 @@ test("publisher and map require the pinned Production package and server readine
 });
 
 
-test("Morry can preview Production with a verified eligible session but never becomes a reward cohort member",async()=>{
+test("Morry is a real pupil: temporary preview ends when exactly one record exists",async()=>{
  const morry="6b1a31d3238548efccc56988";
- assert.equal(productionBentukMorryPreview(student(morry),morry),true);
- assert.equal(eligibleProductionBentuk(student(morry)),false);
+ const {db,rows}=fixture([student(morry),student("6b1a33b9f2b0ef04d316906d")]);
+ assert.equal(eligibleProductionBentuk(student(morry)),true);
+ assert.equal(productionBentukMorryPreview(student(morry),morry,0),true);
+ for(const count of [1,2,undefined])assert.equal(productionBentukMorryPreview(student(morry),morry,count),false);
+ assert.deepEqual((await productionBentukCohort(db)).tally,{eligible:1,ready:0,missing:1,needs_review:0});
+ assert.equal((await prepareProductionBentukPupil(db,morry,{allowSeed:true})).state,"ready");
+ assert.equal((await prepareProductionBentukPupil(db,morry,{allowSeed:true})).state,"ready");
+ assert.equal(rows.filter(x=>x.lesson_id===pin.lesson).length,1);
+ assert.deepEqual((await productionBentukCohort(db)).tally,{eligible:1,ready:1,missing:0,needs_review:0});
  for(const pupil of [student(morry,{account_locked:true}),student(morry,{status:"inactive"}),student(morry,{school_year:"Tahun 2"}),student("other")])
-  assert.equal(productionBentukMorryPreview(pupil,morry),false);
- assert.equal(productionBentukMorryPreview(student(morry),"other"),false);
+  assert.equal(productionBentukMorryPreview(pupil,morry,0),false);
+ assert.equal(productionBentukMorryPreview(student(morry),"other",0),false);
  const route=await readFile(new URL("../base44/functions/bentuk3dRelease/entry.ts",import.meta.url),"utf8");
- const preview=route.slice(route.indexOf("if(morryPreview){"),route.indexOf("const publicQaStore="));
+ const preview=route.slice(route.indexOf("if(morryPreview){"),route.indexOf("if(productionRecords?.length!==1)"));
  assert.match(preview,/!\["lesson","read","check"\]\.includes/);
  assert.match(preview,/inspectProductionBentukRelease\(db,environment\)/);
  assert.match(preview,/prepared:false,qa_preview:true/);
