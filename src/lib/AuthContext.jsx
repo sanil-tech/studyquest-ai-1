@@ -6,6 +6,8 @@ import {
   setChildSessionToken,
   getChildSessionToken,
   clearChildSessionToken,
+  clearStoredParentChildSession,
+  restoreParentChildSession,
 } from '@/lib/childSessionToken';
 
 const AuthContext = createContext();
@@ -83,6 +85,13 @@ export const AuthProvider = ({ children }) => {
       try {
         const currentUser = await base44.auth.me();
         if (currentUser && currentUser.id) {
+          if (currentUser.app_role === "parent" && localStorage.getItem("studyquest_view_mode") === "child_mode") {
+            let childId;
+            try { childId=JSON.parse(localStorage.getItem("studyquest_selected_child")||"null")?.id; } catch {}
+            restoreParentChildSession(currentUser.id,childId);
+          } else {
+            clearStoredParentChildSession();
+          }
           setUser(currentUser);
           setIsAuthenticated(true);
           setIsLoadingAuth(false);
@@ -102,6 +111,7 @@ export const AuthProvider = ({ children }) => {
         return;
       }
 
+      clearStoredParentChildSession();
       // Never trust arbitrary localStorage objects for admin/parent/teacher sessions
       setUser(null);
       setIsAuthenticated(false);

@@ -149,12 +149,14 @@ export async function verifySecret(
 /**
  * Signs an HMAC-SHA256 session token for PIN-authenticated child accounts.
  */
-export async function signChildSessionToken(studentId: string): Promise<string> {
+export async function signChildSessionToken(studentId: string, guardianId?: string): Promise<string> {
+  const now=Date.now();
   const payload = {
     sub: studentId,
     role: "student",
-    iat: Date.now(),
-    exp: Date.now() + CHILD_TOKEN_TTL_MS,
+    iat: now,
+    exp: now + (guardianId ? 8 * 60 * 60 * 1000 : CHILD_TOKEN_TTL_MS),
+    ...(guardianId ? { guardian_sub: guardianId } : {}),
   };
   const payloadEncoded = toBase64Url(JSON.stringify(payload));
   const key = await crypto.subtle.importKey(

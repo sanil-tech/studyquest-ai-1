@@ -33,6 +33,7 @@ Deno.serve(async (req) => {
       Response.json({ success: false, code, error }, { status, headers: resHeaders });
     const db = base44.asServiceRole || base44;
     let matchedUser: any = null;
+    let portalGuardianId: string | undefined;
 
     if (portalMode) {
       const childId = typeof body.portal_child_id === "string" ? body.portal_child_id.trim() : "";
@@ -54,6 +55,7 @@ Deno.serve(async (req) => {
       }
       if (!/^\d{4,6}$/.test(pinInput)) return reply(400, "CHILD_PIN_REQUIRED", "Masukkan PIN Murid 4 hingga 6 digit.");
       matchedUser = child;
+      portalGuardianId = guardian.id;
     } else {
       if (!cleanInput) return reply(400, "STUDENT_ID_REQUIRED", "Sila masukkan Username atau ID Murid.");
       if (pinInput.length < 4) return reply(400, "CHILD_PIN_REQUIRED", "Sila masukkan PIN yang sah.");
@@ -141,7 +143,7 @@ Deno.serve(async (req) => {
     await db.entities.User.update(user.id, updateFields).catch(() => null);
 
     // 6. Issue HMAC-SHA256 signed child session token
-    const sessionToken = await signChildSessionToken(user.id);
+    const sessionToken = await signChildSessionToken(user.id, portalGuardianId);
 
     return Response.json(
       {
