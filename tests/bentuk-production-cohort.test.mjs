@@ -1,0 +1,75 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {eligibleProductionBentuk, productionBentukCohort,prepareProductionBentukPupil,PRODUCTION_BENTUK_PIN as pin,
+ productionBentukEnvironment,productionBentukPinMatches} from "../base44/shared/bentukProductionCohort.mjs";
+const student=(id,patch={})=>({id,is_child_account:true,app_role:"student",status:"active",school_year:"Tahun 1",...patch});
+const fixture=(users=[student("pupil-x")])=>{
+ const rows=[];let serial=0;
+ const matches=(x,q)=>Object.entries(q).every(([k,v])=>(x[k]??null)===v);
+ const db={User:{get:async id=>users.find(x=>x.id===id),filter:async(q,_sort,n,skip)=>users.filter(x=>matches(x,q)).slice(skip,skip+n)},
+ BentukVerifiedProgress:{
+  filter:async(q,_sort,n)=>structuredClone(rows.filter(x=>matches(x,q)).slice(0,n)),
+  create:async x=>{const saved={...x,id:"row-"+ ++serial};rows.push(saved);return structuredClone(saved);},
+  updateMany:async(q,patch)=>{const found=rows.filter(x=>matches(x,q));for(const r of found)Object.assign(r,patch.$set);return {success:true,updated:found.length};},
+ }};
+ return {rows,db};
+};
+test("production qualification excludes only ineligible and known synthetic accounts",()=>{
+ assert.equal(eligibleProductionBentuk(student("new-pupil")),true);
+ for(const p of [student("n",{school_year:"Tahun 2"}),student("l",{account_locked:true}),student("i",{status:"inactive"}),
+ student("s",{status:null}),student("p",{is_child_account:false}),student("t",{app_role:"teacher"}),
+ student("6b1a31d3238548efccc56988"),student("6b1a33b9f2b0ef04d316906d"),student("6b15252462601b532f25bbd1")])
+ assert.equal(eligibleProductionBentuk(p),false);
+ assert.equal(productionBentukEnvironment({mode:"production",anchor:{}}),false);
+ assert.equal(productionBentukPinMatches(pin.topic,pin.lesson,pin.version),true);
+ assert.equal(productionBentukPinMatches(pin.topic,pin.lesson,"other-version"),false);
+});
+test("initial and future pupils use the same readiness rule; no accounts or wallet writes",async()=>{
+ const users=[student("pupil-x"),student("future",{status:"inactive"})];
+ const {db,rows}=fixture(users);
+ assert.deepEqual((await productionBentukCohort(db)).tally,{eligible:1,ready:0,missing:1,needs_review:0});
+ assert.equal((await prepareProductionBentukPupil(db,"future",{allowSeed:true})).state,"not_eligible");
+ assert.equal((await prepareProductionBentukPupil(db,"pupil-x",{allowSeed:true})).state,"ready");
+ assert.equal((await prepareProductionBentukPupil(db,"pupil-x",{allowSeed:true})).state,"ready");
+ users[1].status="active";
+ assert.deepEqual((await productionBentukCohort(db)).tally,{eligible:2,ready:1,missing:1,needs_review:0});
+ assert.equal((await prepareProductionBentukPupil(db,"future",{allowSeed:true})).state,"ready");
+ assert.deepEqual((await productionBentukCohort(db)).tally,{eligible:2,ready:2,missing:0,needs_review:0});
+ assert.equal(rows.filter(x=>x.lesson_id===pin.lesson).length,2);
+});
+test("uncertain canonical write is fenced and reconciles only by observation",async()=>{
+ for(const wrote of [true,false]){
+  const {db,rows}=fixture(); const create=db.BentukVerifiedProgress.create;let writes=0;
+  db.BentukVerifiedProgress.create=async x=>{
+   if(x.lesson_id!==pin.lesson)return create(x);
+   writes++;if(wrote)await create(x);throw Error("indeterminate result");
+  };
+  assert.equal((await prepareProductionBentukPupil(db,"pupil-x",{allowSeed:true})).state,"needs_review");
+  assert.equal((await prepareProductionBentukPupil(db,"pupil-x",{allowSeed:true})).state,wrote?"ready":"needs_review");
+  assert.equal(writes,1);
+  assert.equal(rows.filter(x=>x.lesson_id===pin.lesson).length,wrote?1:0);
+ }
+});
+test("independent preparers cannot both claim one previously seeded slot",async()=>{
+ const {db,rows}=fixture();
+ rows.push({id:"queued",student_id:"pupil-x",lesson_id:"queue-"+pin.lesson,lesson_version_id:pin.version,sp_code:"7.1.1",completion_status:"in_progress"});
+ await Promise.all([prepareProductionBentukPupil(db,"pupil-x"),prepareProductionBentukPupil(db,"pupil-x")]);
+ assert.equal(rows.filter(x=>x.lesson_id===pin.lesson).length,1);
+});
+test("duplicate readiness records never help reach the cohort gate; scans are not truncated",async()=>{
+ const users=Array.from({length:61},(_,i)=>student("pupil-"+i));
+ const {db,rows}=fixture(users);
+ await prepareProductionBentukPupil(db,"pupil-60",{allowSeed:true});
+ rows.push({...rows[1],id:"duplicate"});
+ assert.deepEqual((await productionBentukCohort(db,{fresh:true})).tally,{eligible:61,ready:0,missing:60,needs_review:1});
+});
+test("publisher and map require the pinned Production package and server readiness",async()=>{
+ const file=path=>readFile(new URL("../"+path,import.meta.url),"utf8");
+ const [pub,map,route]=await Promise.all([file("base44/functions/publishLessonVersion/entry.ts"),file("src/pages/StudyPage.jsx"),file("base44/functions/bentuk3dRelease/entry.ts")]);
+ assert.match(pub,/productionBentukPinMatches\(bentukTopic\?\.id,parent\?\.id,lesson_version_id\)/);
+ assert.match(pub,/!tally.eligible\|\|tally.ready!==tally.eligible/);
+ assert.match(map,/bentukStatus\?\.prepared===true/);
+ assert.match(route,/production\|\|isolatedQA\|\|isolatedFullQa\s+\?isolateBentukProgress/);
+ assert.match(route,/const prepareProgress=async\(\)=>null/);
+});

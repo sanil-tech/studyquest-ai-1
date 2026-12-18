@@ -143,12 +143,12 @@ test("test and production anchors cannot be interchanged and the Test map is lim
  assert.equal(bentukReleaseOpen(null),false);
 });
 
-test("Production hold precedes stage writes and official publish, and guards pupil entry",async()=>{
+test("Production draft-only staging and pinned publication keep learner completion scoped",async()=>{
  const read=name=>readFile(new URL(`../base44/functions/${name}/entry.ts`,import.meta.url),"utf8");
  const [release,publish]=await Promise.all([read("bentuk3dRelease"),read("publishLessonVersion")]);
  assert.match(release,/productionDraftOnly=body\.mode==="stage-production-draft"&&body\.confirm_draft_only===true&&[\s\S]*?environment\.mode==="production"/);
  assert.match(release,/if\(!\(productionDraftOnly\|\|body\.mode==="stage"&&bentukReleaseOpen\(environment\)\)\)[\s\S]*?db\.Topic\.create/);
  assert.match(release,/productionDraftOnly&&\(lesson\.content_status!=="draft"\|\|lesson\.published_version_id\|\|newest\.status!=="draft"\)/);
- assert.match(release,/if\(!bentukReleaseOpen\(environment\)\)return fail\("Misi Bentuk 3D belum tersedia\.",404\);[\s\S]*?studioVerifiedProgressOperation\(publicQaStore\?\?db,auth\.sub/);
- assert.match(publish,/if\(isBentuk&&\(!bentukReleaseOpen\(bentukEnvironment\)\|\|!strictStudio/);
+ assert.match(release,/if\(!bentukReleaseOpen\(environment\)&&!production\)return fail\("Misi Bentuk 3D belum tersedia\.",404\);[\s\S]*?studioVerifiedProgressOperation\(publicQaStore\?\?db,auth\.sub/);
+ assert.match(publish,/if\(isBentuk&&\(\(!bentukReleaseOpen\(bentukEnvironment\)&&!productionBentuk\)\|\|!strictStudio/);
 });

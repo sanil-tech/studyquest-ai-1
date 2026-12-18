@@ -49,7 +49,7 @@ export async function productionBentukCohort(db,{fresh=false}={}){
  const eligible=[];
  const seen=new Set();
  for(let skip=0;skip<max;skip+=batch){
-  const rows=await db.User.filter({is_child_account:true,app_role:"student"},"id",batch,skip);
+  const rows=await db.User.filter({is_child_account:true,app_role:"student"},"id",batch,skip,["id","is_child_account","app_role","status","account_locked","school_year","education_level","year_level","form_level"]);
   if(!Array.isArray(rows)||rows.length>batch||rows.some(x=>!exactId(x?.id)||seen.has(x.id))||
    new Set(rows.map(x=>x.id)).size!==rows.length)throw Error("Cohort scan not complete.");
   for(const p of rows){seen.add(p.id);if(eligibleProductionBentuk(p))eligible.push(p.id);}
@@ -91,7 +91,7 @@ export async function prepareProductionBentukPupil(db,studentId,{allowSeed=false
    const check=await read();
    if(check?.length!==1||check[0]?.id!==job.id)return false;
    const changed=await slots.updateMany({id:job.id,...queue,completion_reward_state:null},{$set:{completion_reward_state:"processing"}});
-   return changed?.updated===1||changed?.modified_count===1;
+   return changed?.success===true&&changed.updated===1&&changed.has_more!==true;
   }});
   return {state:result.state==="ready"?"ready":"needs_review"};
  }catch{return {state:"needs_review"};}

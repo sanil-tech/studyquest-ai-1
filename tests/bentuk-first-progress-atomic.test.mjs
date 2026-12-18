@@ -131,9 +131,9 @@ test("pre-provisioned fallback rejects missing or duplicate row without any awar
 });
 test("Test Data pilot route pins exact published package and never calls Actor or creates first progress",async()=>{
  const route=await readFile(new URL("../base44/functions/bentuk3dRelease/entry.ts",import.meta.url),"utf8");
- assert.match(route,/if\(!bentukReleaseOpen\(environment\)\)return fail/);
- assert.match(route,/if\(auth\.sub!==BENTUK_TEST_PUPIL&&!isolatedQA&&!isolatedFullQa\)return fail/);
- assert.match(route,/topic\?\.id!==TEST_PILOT_PIN\.topic\|\|lesson\?\.id!==TEST_PILOT_PIN\.lesson\|\|versionId!==TEST_PILOT_PIN\.version/);
+ assert.match(route,/if\(!bentukReleaseOpen\(environment\)&&!production\)return fail/);
+ assert.match(route,/if\(!production&&auth\.sub!==BENTUK_TEST_PUPIL&&!isolatedQA&&!isolatedFullQa\)return fail/);
+ assert.match(route,/topic\?\.id!==pin\.topic\|\|lesson\?\.id!==pin\.lesson\|\|versionId!==pin\.version/);
  assert.match(route,/const prepareProgress=async\(\)=>null;/);
  assert.match(route,/\.\.\.authority,prepareProgress/);
  assert.doesNotMatch(route,/\.actors\.|LessonProgress\.create/);
