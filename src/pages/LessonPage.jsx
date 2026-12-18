@@ -680,6 +680,7 @@ function LessonPageContent() {
             lessonShell={v2LessonData}
             preferPublishedContent={isPublishedKenaliSifar}
             studentName={studentName}
+            missionStudentName={packageData?.student_context?.student_id ? packageData.student_context.display_name ?? null : null}
             enableVisualDiagnostics={isPreviewMode}
             onJourneyMap={backToMissionMap}
             studioRewardActions={rewardActions(
