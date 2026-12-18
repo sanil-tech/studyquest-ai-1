@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { hashPin } from "@/lib/credentials";
-import { clearChildSessionToken, setChildSessionToken } from "@/lib/childSessionToken";
+import { clearChildSessionToken, setParentChildSessionToken } from "@/lib/childSessionToken";
 import ParentGateModal from "@/components/parent/ParentGateModal";
 
 const ViewModeContext = createContext();
@@ -107,8 +107,8 @@ export const ViewModeProvider = ({ children }) => {
 
   const activateChildSession = useCallback((child, sessionToken) => {
     if (!sessionToken) return;
-    setChildSessionToken(sessionToken);
     const childObj = typeof child === "object" && child !== null ? child : { id: child };
+    setParentChildSessionToken(sessionToken,user?.id,childObj.id);
     const profile = {
       id: childObj.id,
       name: childObj.nickname || childObj.full_name || "Pelajar",
@@ -131,7 +131,7 @@ export const ViewModeProvider = ({ children }) => {
 
     setActiveViewMode("child_mode");
     navigate("/dashboard");
-  }, [navigate]);
+  }, [navigate,user?.id]);
 
   const completeReturnToParent = useCallback((targetPath = "/parent") => {
     clearChildSessionToken();
@@ -170,6 +170,20 @@ export const ViewModeProvider = ({ children }) => {
       });
     }
   }, [activeViewMode, selectedChildProfile, currentUserRole, location.pathname, navigate]);
+
+  // A parent mode change or a different child selected in a sibling tab ends
+  // this tab's retained child credential, never transfers it to another child.
+  useEffect(() => {
+    if (currentUserRole!=="parent") return;
+    const onStorage = event => {
+      if (event.storageArea!==localStorage) return;
+      if ((event.key===VIEW_MODE_KEY && event.newValue!=="child_mode") ||
+          (event.key==="active_child_session" && event.newValue!==selectedChildProfile?.id) ||
+          event.key===null) clearChildSessionToken();
+    };
+    window.addEventListener("storage",onStorage);
+    return ()=>window.removeEventListener("storage",onStorage);
+  },[currentUserRole,selectedChildProfile?.id]);
 
   // Persist view mode so refresh keeps the correct mode
   useEffect(() => {
