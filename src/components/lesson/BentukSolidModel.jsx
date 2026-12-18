@@ -113,8 +113,8 @@ function addFocusGeometry(group,parts,paint){
   const mark=new THREE.Mesh(geometry,mat);controls.add(mark);mark.visible=false;mark.renderOrder=10;return mark;
  };
  const pigment=new THREE.MeshBasicMaterial({color:cuePink,depthTest:false,depthWrite:false});
- const outlines=new THREE.MeshBasicMaterial({color:0x7d153f,depthTest:false,depthWrite:false});
- const latest=new THREE.MeshBasicMaterial({color:0xe52568,depthTest:false,depthWrite:false});
+ const outlines=new THREE.MeshBasicMaterial({color:0x7d153f,transparent:true,depthTest:false,depthWrite:false});
+ const latest=new THREE.MeshBasicMaterial({color:0xe52568,transparent:true,depthTest:false,depthWrite:false});
  group.userData.teachingMaterials=[pigment,outlines,latest];
  const points=vertices.map(v=>{const m=make(new THREE.SphereGeometry(.087,12,8),pigment);m.position.set(...v);return m;});
  const edges=[];

@@ -11,7 +11,7 @@ export default function BentukEdgeCount({onBack}){
  return <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3" data-edge-workshop>
   <h4 className="font-bold text-emerald-950">Jom kira sisi lurus</h4>
   <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Pilih bentuk untuk dikira">
-   {["kubus","kuboid"].map((kind,i)=><button key={kind} type="button" className={WANG_BUTTON}
+   {["kubus","kuboid"].map((kind,i)=><button key={kind} type="button" className={WANG_BUTTON+" aria-pressed:border-emerald-700 aria-pressed:bg-emerald-100 aria-pressed:font-bold"}
     aria-pressed={shape===kind} onClick={()=>{if(shape!==kind){setShape(kind);setCount(0);}}}>{i===0?"Kubus":"Kuboid"}</button>)}
   </div>
   <div className="mx-auto grid w-full max-w-48 place-items-center rounded-xl border border-slate-200 bg-white" data-edge-demo-group={group}>
