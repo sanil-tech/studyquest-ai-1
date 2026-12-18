@@ -62,10 +62,11 @@ function makeSolid(kind,teaching=false){
  }else if(kind==="kapur"){
   add(new THREE.CylinderGeometry(.25,.25,1.83,32),material(0xd7e2c2,.88)).rotation.z=-.28;
  }else if(kind==="kon"){
-  const mats=[neutral(),neutral()];
+  // ConeGeometry inherits cylinder slots: mantle=0, absent top=1, bottom=2.
+  const mats=[neutral(),neutral(),neutral()];
   add(new THREE.ConeGeometry(.72,1.58,32),mats);
   geometryParts={vertices:[[0,.79,0]]};
-  paint=part=>{mats.forEach((m,i)=>m.color.setHex((part==="tapak"&&i===1)||(part==="lengkung"&&i===0)?cuePink:0x91a2b3));};
+  paint=part=>{mats.forEach((m,i)=>m.color.setHex((part==="tapak"&&i===2)||(part==="lengkung"&&i===0)?cuePink:0x91a2b3));};
  }else if(kind==="topi-pesta"){
   add(new THREE.ConeGeometry(.72,1.58,32),material(0xf77718,.45));
  }else if(kind==="bola"){
@@ -166,6 +167,7 @@ function softwareSolidRenderer(){
     const range=Array.isArray(obj.material)?geom.groups:[{start:0,count:indices?.count??pos.count,materialIndex:0}];
     for(const {start,count,materialIndex} of range){
      const mat=Array.isArray(obj.material)?obj.material[materialIndex]:obj.material;
+     if(!mat?.visible)continue;
      for(let i=start;i+2<start+count;i+=3){
       at(A,pos,indices?indices.getX(i):i,m);
       at(B,pos,indices?indices.getX(i+1):i+1,m);
