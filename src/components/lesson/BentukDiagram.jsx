@@ -141,7 +141,10 @@ function BentukMissionStory({missionId,completed,flat}){
  const alt=item?.alt??known?.[completed?3:2];
  if(!failed&&(item?.url||media?.pairUrl)){
   const pair=Boolean(!item?.url&&media.pairUrl);
-  return <figure className="m-0 overflow-hidden rounded-xl border border-emerald-200 bg-teal-50">
+  const storyScene=media.presentation==="lesson-scene";
+  return <figure data-story-scene={storyScene?phase:undefined} className={storyScene?
+   "mx-auto my-4 w-full max-w-md overflow-hidden rounded-2xl border border-emerald-200 bg-teal-50":
+   "m-0 overflow-hidden rounded-xl border border-emerald-200 bg-teal-50"}>
   <div className="relative overflow-hidden" style={{aspectRatio:media.panelAspect??"2 / 1"}}>
   <img src={item?.url??media.pairUrl} onError={()=>setFailed(true)} alt={alt??""} className={pair?"absolute left-0 top-0 w-full max-w-none":"absolute inset-0 size-full object-contain"} style={pair&&completed?{transform:"translateY(-50%)"}:undefined} data-story-panel/>
   </div></figure>;

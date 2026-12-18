@@ -1,12 +1,13 @@
 {
   "ciri-bentuk-3d": {
-    "pairUrl": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/558369b5a0e6f0f65ef8137d8d970df1_bab7-ciri-misi-pair.webp",
-    "panelAspect": 3.5536663124335814,
+    "pairUrl": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/6e2f61af508e3077266ef4dac5af24a4_bab7-adam-di-sisi-meja.webp",
+    "panelAspect": 1.3333333333333333,
+    "presentation": "lesson-scene",
     "opening": {
-      "alt": "Adam dan Suku melihat enam model bentuk di meja pameran."
+      "alt": "Adam berdiri di sisi kiri meja pameran dan Suku di sebelah kanan. Enam model bentuk berada di atas meja."
     },
     "ending": {
-      "alt": "Adam menunjukkan permukaan rata pada kubus. Suku menunjukkan permukaan melengkung pada bola."
+      "alt": "Di sisi meja yang sama, Adam menunjuk muka rata kubus dan Suku menunjuk permukaan melengkung bola."
     }
   },
   "pola-bentuk-3d": {
