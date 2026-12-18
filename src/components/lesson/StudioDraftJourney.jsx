@@ -1,3 +1,4 @@
+import { missionInvitationText } from "@/data/kssr/missionInvitation.mjs";
 import BentukLessonFocus from "./BentukLessonFocus";
 import {createSukuSpeechChannel} from "@/lib/sukuSpeechChannel.mjs";
 import {bentukFocusAt,bentukFocusPlans} from "@/data/kssr/bentukFocus.mjs";
@@ -29,7 +30,7 @@ function DraftDiagram({media,spec,...attrs}){
  return <aside className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm" role="note">Rajah draf belum dipasang.</aside>;
 }
 
-export default function StudioDraftJourney({lesson,onExit,onGuidedAttempt}){
+export default function StudioDraftJourney({lesson,onExit,onGuidedAttempt,studentName}){
  const parts=Object.fromEntries(lesson.blocks.map(b=>[b.block_type,b.content]));
  const media=parts.STORY_HOOK.suku_journey, all=parts.KNOWLEDGE_CHECK.questions;
  const isBentuk=media.diagrams==="bentuk-v1";
@@ -136,7 +137,12 @@ export default function StudioDraftJourney({lesson,onExit,onGuidedAttempt}){
  phase===0?<><div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-left" data-suku-greeting>
  <img src={portrait} width="56" height="56" alt="" className="size-12 shrink-0 rounded-full object-cover sm:size-14"/><div><p className="text-sm font-bold">Suku Penyu</p><p className="font-semibold">{opening.greeting}</p></div></div>
  <h3 className={title}>Misi: {opening.title}</h3>{scene?.url?<img src={scene.url} alt={scene.alt||""} className="mx-auto aspect-[2/1] w-full rounded-xl object-cover" data-story-panel/>:isBentuk?<BentukStory flat={flatBentuk} missionId={media.kind}/>:<small>Ilustrasi misi belum dipasang.</small>}
- <p>{opening.text}</p><p className="font-semibold">{opening.task}</p>{action("Mulakan Pengembaraan",()=>go(1))}</>:
+ <p>{opening.missionProblem??opening.text}</p>
+ {opening.invitation?<div className="mx-auto max-w-md space-y-1 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-center text-emerald-950" data-suku-mission-invitation>
+  <p className="font-bold">{missionInvitationText(opening,studentName)}</p>
+  <p>{opening.task}</p>
+ </div>:<p className="font-semibold">{opening.task}</p>}
+ {action("Mulakan Pengembaraan",()=>go(1))}</>:
  phase===1?<><p className="text-sm font-bold">Teroka · {example+1} / {media.explore.length}</p><h3 className={title}>{media.explore[example].title}</h3>
  {traceGuide?diagram(media.explore[example].visual,{traceGuide:{spoken:voice&&focus?.key===focusKey?focus.target:null,allowManual:!voice||!media.clips?.[cue]?.endsWith("/"+focusPlan?.clip)||clipStatus==="blocked"||clipStatus==="ended",onReplay:voice&&focusPlan?()=>{setClipStatus("loading");setClipDone("");setFocus(null);setReplay(r=>r+1);}:null}}):focusPlan?<BentukLessonFocus key={focusKey} plan={focusPlan} guided={guided&&example===1} onReplay={voice?()=>{setClipStatus("loading");setClipDone("");setFocus(null);setReplay(r=>r+1);}:null} spoken={voice&&focus?.key===focusKey?focus.target:null} allowManual={!voice||!media.clips?.[cue]?.endsWith("/"+focusPlan.clip)||clipStatus==="blocked"||clipStatus==="ended"}/>:<div className="rounded-xl">{diagram(media.explore[example].visual,{showRotation:media.kind==="kenali-bentuk-3d"&&example===0})}</div>}<p>{media.explore[example].say}</p>
  <div className="flex flex-wrap justify-center gap-2">{example>0&&<button type="button" className={WANG_BUTTON} onClick={()=>setExample(i=>i-1)}>Contoh sebelumnya</button>}

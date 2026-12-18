@@ -118,7 +118,7 @@ function KenaliSifarSavedStatus({ versionId }) {
 
 export default function LessonShellRenderer(props) {
   const candidate=props.lessonShell || props.lesson;
-  if(isStudioDraftJourney(candidate))return props.enableVisualDiagnostics?<StudioDraftJourney lesson={candidate}/>:<p role="status">Misi belum tersedia untuk murid.</p>;
+  if(isStudioDraftJourney(candidate))return props.enableVisualDiagnostics?<StudioDraftJourney lesson={candidate} studentName={props.studentName}/>:<p role="status">Misi belum tersedia untuk murid.</p>;
   if(isReviewedStudioLesson(candidate))return <ReviewedStudioJourney lesson={candidate} onFinish={props.onLessonComplete} rewardActions={props.studioRewardActions} onMap={props.onJourneyMap} preview={props.enableVisualDiagnostics}/>;
   return <LegacyLessonShellRenderer {...props}/>;
 }

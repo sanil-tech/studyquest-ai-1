@@ -34,7 +34,7 @@ export function buildStudioDraftSpec(draft,{topicNumber,topic,skTitle,diagrams})
  const journey={format:STUDIO_DRAFT_JOURNEY,kind:m.id,diagrams,releaseReady:false,opening,closing,reference:m.reference,
   spCodes:m.sp,explore:m.teroka,practice,cards:m.ingat,clips:{},scripts};
  return {id,topicNumber,topic,subtopic:m.title,skCode:m.sp[0].split(".").slice(0,2).join("."),skTitle,spCode:m.sp[0],spTitle:m.objective,title:m.title,tpLevel:topicNumber===6&&m.id==="selesaikan-sukatan"?"TP4":"TP2",
-  story:{text:required(opening.text,"misi "+id),dialogue:opening.greeting||draftGreeting,helpContinuation:opening.task,sukuJourney:journey},
+  story:{text:required(opening.text,"misi "+id),dialogue:opening.greeting||draftGreeting,helpContinuation:[opening.invitationFallback,opening.task].filter(Boolean).join(" "),sukuJourney:journey},
   iCanStatement:m.objective,
   cpa:{concrete:{title:m.teroka[0].title,explanation:m.teroka[0].say},pictorial:{title:m.teroka[1].title,explanation:m.teroka[1].say},abstract:{title:m.teroka.at(-1).title,explanation:m.teroka.at(-1).say}},
   workedExample:{problem:m.teroka[0].title,steps:m.teroka.map(x=>x.say),commonMistake:practice[0].hint,correctReasoning:practice[0].feedback},

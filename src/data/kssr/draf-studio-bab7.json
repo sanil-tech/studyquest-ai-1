@@ -297,6 +297,9 @@
     "opening": {
       "title": "Jejak Jari Suku",
       "text": "Suku susun enam bentuk di meja Pameran Bentuk. Adam mahu tahu bahagian setiap bentuk.",
+      "missionProblem": "Di meja pameran ada enam bentuk. Adam belum tahu di mana permukaan, sisi dan bucu pada bentuk-bentuk itu.",
+      "invitation": "{student_name}, boleh bantu Adam?",
+      "invitationFallback": "Boleh bantu Adam?",
       "task": "Cari dan tunjuk permukaan, sisi dan bucu.",
       "artPrompt": "Pondok Bentuk yang sama; meja kayu dengan kubus, kuboid, piramid bertapak segi empat sama, kon, silinder dan sfera; Suku pembimbing di sisi. Kekalkan susunan dan warna objek untuk penutup.",
       "greeting": "Hai, apa khabar? Dah sedia untuk mulakan pengembaraan hari ini?"
