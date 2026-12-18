@@ -112,3 +112,14 @@ test("published island discovery does not disappear when a parent needs to renew
  assert.match(app,/to="\/child-login"/);
  assert.match(app,/mode:"lesson",topic_id:topic,lesson_id:lesson,child_session_token:token/);
 });
+
+test("Bentuk practice passes object visuals and spoken focus to the actual answer buttons",async()=>{
+ const [practice,buttons]=await Promise.all([
+  readFile(new URL("../src/components/lesson/BentukPractice.jsx",import.meta.url),"utf8"),
+  readFile(new URL("../src/components/lesson/SpokenChoiceButtons.jsx",import.meta.url),"utf8"),
+ ]);
+ assert.match(practice,/solidModels\?<BentukSolidMark token=\{token\}/);
+ assert.match(practice,/renderChoice=\{renderOption\}[\s\S]*?externalTalking=\{visibleOption\(talking\)\}/);
+ assert.match(buttons,/renderChoice\?renderChoice\(choice,i\):choice/);
+ assert.match(buttons,/externalTalking!==undefined\?externalTalking/);
+});
