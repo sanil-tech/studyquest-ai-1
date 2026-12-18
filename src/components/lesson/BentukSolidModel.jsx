@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from "react";
 import * as THREE from "three";
 import ShapeMark from "./BentukShapeMark";
+import {modelEdgeLength,visibleEdgeIndices} from "@/data/kssr/bentukEdgeCount.mjs";
 import {bentukSolidKinds} from "@/data/kssr/bentukSolidTokens.mjs";
 
 const width=116;
@@ -113,6 +114,8 @@ function addFocusGeometry(group,parts,paint){
  };
  const pigment=new THREE.MeshBasicMaterial({color:cuePink,depthTest:false,depthWrite:false});
  const outlines=new THREE.MeshBasicMaterial({color:0x7d153f,depthTest:false,depthWrite:false});
+ const latest=new THREE.MeshBasicMaterial({color:0xe52568,depthTest:false,depthWrite:false});
+ group.userData.teachingMaterials=[pigment,outlines,latest];
  const points=vertices.map(v=>{const m=make(new THREE.SphereGeometry(.087,12,8),pigment);m.position.set(...v);return m;});
  const edges=[];
  const ring=(offset)=>{for(let i=0;i<4;i++)edges.push([i+offset,(i+1)%4+offset]);};
@@ -120,19 +123,24 @@ function addFocusGeometry(group,parts,paint){
  else if(vertices.length===8){ring(0);ring(4);for(let i=0;i<4;i++)edges.push([i,i+4]);}
  const lines=edges.map(([a,b])=>{
   const start=new THREE.Vector3(...vertices[a]),end=new THREE.Vector3(...vertices[b]),dir=end.clone().sub(start);
-  const m=make(new THREE.CylinderGeometry(.027,.027,6,8).scale(1,dir.length(),1),outlines);
+  const m=make(new THREE.CylinderGeometry(.027,.027,modelEdgeLength(vertices[a],vertices[b]),8),outlines);
   m.position.copy(start.clone().lerp(end,.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());return m;
  });
- return part=>{
+ return (part,edgeGroup,edgeCount)=>{
   points.forEach(m=>{m.visible=part==="bucu-semua"||part==="bucu-puncak"&&vertices.length===1;});
-  lines.forEach(m=>{m.visible=part==="sisi-semua";});
-  const xray=part==="sisi-semua"||part==="bucu-semua";
+  const selected=part==="sisi-kiraan"&&lines.length===12?visibleEdgeIndices(edgeGroup,edgeCount):[];
+  lines.forEach((m,i)=>{
+   m.visible=part==="sisi-semua"||selected.includes(i);
+   m.material=i===selected.at(-1)?latest:outlines;
+  });
+  const xray=part==="sisi-semua"||part==="bucu-semua"||selected.length>0;
   const mesh=parts?.mesh;
   if(mesh)for(const mat of [mesh.material].flat()){
    mat.transparent=xray;mat.opacity=xray ? .25 : 1;mat.depthWrite=!xray;
    if(vertices.length===8)mat.color.setHex(part==="muka-semua"||part==="muka-sama"?cuePink:0x91a2b3);
   }
   paint(part);
+  return lines.filter(m=>m.visible).length;
  };
 }
 // Software projection of the same 3D vertices for devices without WebGL.
@@ -192,7 +200,7 @@ function softwareSolidRenderer(){
  };
 }
 let hasWebGL=true;
-export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,bottomView=false,alternateView=false,reverseView=false,focusPart=null,teaching=false,size=width}){
+export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,bottomView=false,alternateView=false,reverseView=false,focusPart=null,teaching=false,edgeGroup=null,edgeCount=0,size=width}){
  const host=useRef(null),model=useRef(null);
  const [engine,setEngine]=useState("fallback"),[alternate,setAlternate]=useState(false);
  useEffect(()=>{
@@ -246,8 +254,8 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,bo
    state.raf=requestAnimationFrame(frame);
   }
   model.current={
-   focus:part=>{
-    focusMark?.(part);
+   focus:(part,edgeGroup,edgeCount)=>{
+    if(focusMark)node.dataset.visibleEdgeMarks=String(focusMark(part,edgeGroup,edgeCount));
     if(kind==="piramid-persegi"||kind==="kon"){
      const tilt=part==="tapak"||bottomView?-2.78:1.75;
      if(state.tilt!==tilt||animation){move(facingYaw,tilt,BASE_MS);return;}
@@ -277,7 +285,9 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,bo
    renderer.domElement.removeEventListener("webglcontextlost",contextLost);
    const disposed=new Set();
    group.traverse(obj=>{for(const a of [obj.geometry,...[obj.material].flat()])if(a&&!disposed.has(a)){a.dispose();disposed.add(a);}});
+   for(const mat of group.userData.teachingMaterials??[])if(!disposed.has(mat))mat.dispose();
    renderer.dispose?.();renderer.forceContextLoss?.();renderer.domElement.remove();
+   delete node.dataset.visibleEdgeMarks;
   };
  },[kind,bottomView,alternateView,reverseView,teaching]);
  useEffect(()=>{
@@ -286,7 +296,7 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,bo
   setAlternate(a=>!a);
  },[turnSignal]);
  useEffect(()=>{model.current?.base(Boolean(showBase));},[showBase,kind,bottomView,alternateView]);
- useEffect(()=>{if(teaching)model.current?.focus(focusPart);},[focusPart,kind,bottomView,alternateView,reverseView,teaching]);
+ useEffect(()=>{if(teaching)model.current?.focus(focusPart,edgeGroup,edgeCount);},[focusPart,kind,bottomView,alternateView,reverseView,teaching,edgeGroup,edgeCount]);
  return <div className="relative max-w-full shrink-0" style={{width:size,height:size}} role={label?"img":undefined} aria-label={label} aria-hidden={label?undefined:true} data-solid-engine={engine} data-solid-focus={focusPart||undefined}>
   <div ref={host} className={"absolute inset-0 "+(engine==="fallback"?"invisible":"")} aria-hidden="true"/>
   {engine==="fallback"&&<ShapeMark token={showBase?kind+"@tapak":focusPart?kind+"@"+focusPart:(alternate||alternateView)?kind+"@sisi-lain":kind} width={size} tone={tone}/>}

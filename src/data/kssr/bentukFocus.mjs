@@ -240,7 +240,7 @@ export const bentukFocusPlans={
  },
  // Approximate phrase boundaries based on acoustic pauses in these exact Leda WAVs.
  "ciri-bentuk-3d:teroka-4":{
-  demo3D:true, clip:"c11ff070ca8507223f40d471b2378f86_speech_48878a5e.audio",
+  demo3D:true, edgeCountDemo:true, clip:"c11ff070ca8507223f40d471b2378f86_speech_48878a5e.audio",
   sha256:"6708f775deeb1675c49cfc22ce91c9b04f69d904bbd3b63f1fb0cd8d693f9b3e",duration:12.64,
   tokens:["kubus","kuboid"],windows:[
    {start:.39,end:1.57,index:0,indices:[0,1],part:"objek",label:"Kubus dan kuboid",manual:false},
