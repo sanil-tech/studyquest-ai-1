@@ -34,7 +34,12 @@ export default function Bentuk3dStudent(){
  };
  return <main className="mx-auto max-w-2xl space-y-3 px-4 py-3">
   <Link to={back} className="inline-flex min-h-11 items-center font-bold text-emerald-900">Kembali ke Pulau Bentuk</Link>
-  {state.status==="ready"&&state.key===topic+":"+lesson?
+  {state.status==="ready"&&state.key===topic+":"+lesson&&state.pack.qa_read_only?
+   <section aria-label="Semakan murid QA">
+    <h1 className="font-bold">Bentuk 3D</h1>
+    <p role="status">Rekod kemajuan ujian disahkan. Semakan ini tidak memberi ganjaran.</p>
+   </section>:
+   state.status==="ready"&&state.key===topic+":"+lesson?
    <BentukReleaseJourney key={state.pack.lesson_version_id} media={state.pack.media} questions={state.pack.questions}
     onMap={()=>nav(back)}
     rewardActions={{onCheck:(index,choice)=>invoke("check",{index,choice}),onCoreComplete:answers=>invoke("complete",{answers}),

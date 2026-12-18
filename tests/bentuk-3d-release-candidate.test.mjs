@@ -120,7 +120,7 @@ test("synthetic Tahun 1 journey grades only server answers, blocks early bonus a
  assert.equal((await run("read")).status,404);
 });
 
-test("test and production anchors cannot be interchanged and the Test map is limited to the exact QA pupil",async()=>{
+test("test and production anchors cannot be interchanged and the Test map is limited to the named QA pupils",async()=>{
  const p={id:"6a67751abb108f8219842e86",name:"Masa dan Waktu",subject_id:BENTUK_SUBJECT,form_level:"Tahun 1"};
  const t={...p,id:"6b1e0226738336d3a97a6083",subject_id:"6b151e90593edb261e84dc83"};
  const records=(rows)=>({Topic:{filter:async ({id})=>rows.filter(x=>x.id===id)}});
@@ -130,10 +130,11 @@ test("test and production anchors cannot be interchanged and the Test map is lim
  assert.equal(await bentukReleaseEnvironment(records([{...t,subject_id:BENTUK_SUBJECT}])),null);
  assert.equal(await bentukReleaseEnvironment(records([])),null);
  assert.equal(bentukMapVisible(t.subject_id,"another-pupil"),false);
- assert.equal(bentukMapVisible(t.subject_id,"6b1a33b9f2b0ef04d316906d"),false);
+ assert.equal(bentukMapVisible(t.subject_id,"6b1a33b9f2b0ef04d316906d"),true);
  assert.equal(bentukMapVisible(t.subject_id,"6b1a31d3238548efccc56988"),true);
  assert.equal(bentukMapVisible(p.subject_id,"any"),false);
  assert.equal(bentukMapVisible(p.subject_id,"6b1a31d3238548efccc56988"),false);
+ assert.equal(bentukMapVisible(p.subject_id,"6b1a33b9f2b0ef04d316906d"),false);
  assert.equal(bentukReleaseOpen(await bentukReleaseEnvironment(records([p]))),false);
  assert.equal(bentukReleaseOpen(await bentukReleaseEnvironment(records([t]))),true);
  assert.equal(bentukReleaseOpen({mode:"test",anchor:p}),false);

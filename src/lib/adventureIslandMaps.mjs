@@ -25,7 +25,8 @@ export function sukatanIslandCatalog(lessons=[]){
  });
 }
 const BENTUK_TEST_SUBJECT="6b151e90593edb261e84dc83", BENTUK_TEST_PUPIL="6b1a31d3238548efccc56988";
-export const bentukMapVisible=(subject,pupil)=>subject===BENTUK_TEST_SUBJECT&&pupil===BENTUK_TEST_PUPIL;
+const BENTUK_READ_ONLY_QA="6b1a33b9f2b0ef04d316906d";
+export const bentukMapVisible=(subject,pupil)=>subject===BENTUK_TEST_SUBJECT&&(pupil===BENTUK_TEST_PUPIL||pupil===BENTUK_READ_ONLY_QA);
 export const BENTUK_RELEASE_MARKER="bentuk-3d-reviewed-v1";
 export const BENTUK_APPROVED_COVER="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/001efb6f22cd3f2ff3cd1ac2f747591d_bab7-bentuk-3d-pondok-pembukaan-penutup.png";
 export function bentukIslandCatalog(lessons=[],topicId){
