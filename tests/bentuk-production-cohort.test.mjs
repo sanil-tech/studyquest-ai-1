@@ -107,6 +107,8 @@ test("published island discovery does not disappear when a parent needs to renew
  assert.equal(publishedProductionBentukOnMap("test",pin.topic,row,pin),false);
  const app=await readFile(new URL("../src/pages/Bentuk3dStudent.jsx",import.meta.url),"utf8");
  assert.match(app,/if\(!token\)\{setState\(\{status:"session"\}/);
- assert.match(app,/requestPortalChildSession\(/);
- assert.match(app,/authenticated_via|child_session_token:token/);
+ assert.doesNotMatch(app,/requestPortalChildSession|setChildSessionToken|type="password"|Sahkan PIN Murid/);
+ assert.match(app,/returnToParentMode\("\/parent\/select-child"\)/);
+ assert.match(app,/to="\/child-login"/);
+ assert.match(app,/mode:"lesson",topic_id:topic,lesson_id:lesson,child_session_token:token/);
 });
