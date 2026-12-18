@@ -35,7 +35,10 @@ async function stage(base44:any,body:any) {
  const db=base44.asServiceRole.entities;
  const environment=await bentukReleaseEnvironment(db);
  if(!environment||body.confirm_environment!==environment.mode)return fail("Persekitaran data tidak disahkan.",409);
- if(!bentukReleaseOpen(environment))return fail("Penyediaan Bentuk 3D Production belum dibuka.",409);
+ const productionDraftOnly=body.mode==="stage-production-draft"&&body.confirm_draft_only===true&&
+   environment.mode==="production"&&environment.anchor?.id===BENTUK_ANCHOR_YEAR_TOPIC&&environment.anchor?.subject_id===BENTUK_SUBJECT;
+ if(!(productionDraftOnly||body.mode==="stage"&&bentukReleaseOpen(environment)))
+  return fail("Penyediaan Bentuk 3D Production belum dibuka.",409);
  const {anchor}=environment;
  let topicRows=await db.Topic.filter({name:"Bentuk",subject_id:anchor.subject_id,form_level:"Tahun 1"},undefined,2);
  if(!Array.isArray(topicRows)||topicRows.length>1)return fail("Bab Bentuk bertindih.",409);
@@ -56,6 +59,8 @@ async function stage(base44:any,body:any) {
  const newest=versions[0];
  const pack=(v:any,status:string)=>({success:true,topic_id:scope.topicId,lesson_id:lesson.id,lesson_version_id:v.id,status,environment:environment.mode});
  if(newest){
+  if(productionDraftOnly&&(lesson.content_status!=="draft"||lesson.published_version_id||newest.status!=="draft"))
+   return fail("Draf Production tidak boleh menindih versi sedia ada.",409);
   if(!["draft","published"].includes(newest.status)||!versionMatchesStudioScope(newest,scope,newest.status,lesson.id)||
     (newest.status==="published"&&(lesson.published_version_id!==newest.id||lesson.content_status!=="published")))
    return fail("Versi sedia ada tidak sepadan. Jangan timpa.",409);
@@ -105,7 +110,7 @@ Deno.serve(async req=>{
   const body=JSON.parse(raw);
   const base44=createClientFromRequest(req);
   if(body.mode==="inspect-stage-environment")return await inspectStageEnvironment(base44,body);
-  if(body.mode==="stage")return await stage(base44,body);
+  if(body.mode==="stage"||body.mode==="stage-production-draft")return await stage(base44,body);
   if(body.mode==="approve-test-draft")return await approveTestDraft(base44,body);
   if(!["lesson","read","check","complete","bonus"].includes(body.mode)||!exactId(body.topic_id)||!exactId(body.lesson_id))
    return fail("Identiti misi diperlukan.",400);
