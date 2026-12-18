@@ -1,3 +1,4 @@
+import {productionBentukEnvironment,productionBentukPinMatches,productionBentukCohort} from "../../shared/bentukProductionCohort.mjs";
 // base44/functions/publishLessonVersion/entry.ts
 // Validates lesson completeness using modular architecture and publishes a LessonVersion.
 // Students can ONLY access published LessonVersions.
@@ -157,7 +158,9 @@ export default async function(req: Request): Promise<Response> {
     const bentukTopic=isBentuk&&parent?.topic_id?await base44.asServiceRole.entities.Topic.get(parent.topic_id).catch(()=>null):null;
     const bentukEnvironment=isBentuk?await bentukReleaseEnvironment(base44.asServiceRole.entities):null;
     const strictStudio=isBentuk&&bentukEnvironment?bentukScopeFor(bentukTopic,bentukEnvironment):verifiedScopeByDisplay(parent?.topic_name);
-    if(isBentuk&&(!bentukReleaseOpen(bentukEnvironment)||!strictStudio||parent?.source_textbook_version!==BENTUK_MARKER||body.force_publish||body.confirm_environment!==bentukEnvironment?.mode))
+    const productionBentuk=isBentuk&&productionBentukEnvironment(bentukEnvironment)&&
+      productionBentukPinMatches(bentukTopic?.id,parent?.id,lesson_version_id);
+    if(isBentuk&&((!bentukReleaseOpen(bentukEnvironment)&&!productionBentuk)||!strictStudio||parent?.source_textbook_version!==BENTUK_MARKER||body.force_publish||body.confirm_environment!==bentukEnvironment?.mode))
       return Response.json({success:false,error:"Penerbitan Bentuk 3D memerlukan laluan semakan rasmi."},{status:422});
     const validStudio=(rows:any[],status:"draft"|"published")=>isBentuk?
       validateBentukBlocks(rows,lesson_version_id,status):validateStudioPublishedBlocks(rows,strictStudio,verifiedRule(strictStudio?.key));
@@ -177,6 +180,13 @@ export default async function(req: Request): Promise<Response> {
       if(exposedBank.length!==0||!await validStudio(blocks,"draft")) {
         return Response.json({success:false,error:"Skrip, rajah, audio atau soalan misi tidak sepadan."},{status:422});
       }
+    }
+    if(productionBentuk){
+      if(parent?.content_status!=="draft"||parent.published_version_id)
+        return Response.json({success:false,error:"Draf Bentuk 3D bukan versi pertama yang ditetapkan."},{status:422});
+      const {tally}=await productionBentukCohort(base44.asServiceRole.entities,{fresh:true});
+      if(!tally.eligible||tally.ready!==tally.eligible)return Response.json({success:false,
+        error:"Rekod awal semua murid Tahun 1 yang layak belum disediakan."},{status:422});
     }
     const reviewedNumberMission = reviewedNumberMissionForLesson(parent);
     if (reviewedNumberMission) {

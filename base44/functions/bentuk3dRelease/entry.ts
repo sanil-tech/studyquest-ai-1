@@ -1,11 +1,13 @@
+import {PRODUCTION_BENTUK_PIN,productionBentukEnvironment,productionBentukPinMatches,eligibleProductionBentuk,
+ inspectProductionBentukRelease,productionBentukCohort,prepareProductionBentukPupil} from "../../shared/bentukProductionCohort.mjs";
 import {isolateBentukProgress} from "../../shared/bentukIsolatedProgress.mjs";
 import {createClientFromRequest} from "npm:@base44/sdk@0.8.65";
 import {requireRole,verifyChildSessionToken} from "../../shared/authGuard.ts";
-import {studioCoreProofSigner,studioVerifiedProgressOperation} from "../../shared/studioVerifiedProgress.mjs";
+import {checkedStudioSelection,studioCoreProofSigner,studioVerifiedProgressOperation} from "../../shared/studioVerifiedProgress.mjs";
 import {lessonMatchesStudioScope,versionMatchesStudioScope,exactId} from "../../shared/studioVerifiedAuthority.mjs";
 import {BENTUK_ANCHOR_YEAR_TOPIC,BENTUK_DISPLAY,BENTUK_KEY,BENTUK_MARKER,BENTUK_SP,BENTUK_SUBJECT,
- bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukScopeFor,validateBentukBlocks,bentukReleaseEnvironment,bentukReleaseOpen,BENTUK_TEST_PUPIL} from "../../shared/bentuk3dReleaseAuthority.mjs";
-// Test Data pilot only. These are the verified Test Data records, never Production IDs.
+ bentukAssessmentAuthority,bentukExpectedBlocks,bentukManifest,bentukRule,bentukScopeFor,validateBentukBlocks,bentukReleaseEnvironment,bentukReleaseOpen,BENTUK_TEST_PUPIL} from "../../shared/bentuk3dReleaseAuthority.mjs";
+// Verified Test Data fixture IDs. Never acceptable as Production pupils or release pins.
 // This existing synthetic account already received rewards in the fallback test.
 // Use it for authenticated readiness only. Never award the same mission again.
 const ISOLATED_READ_QA="6b1a33b9f2b0ef04d316906d";
@@ -104,12 +106,49 @@ async function approveTestDraft(base44:any,body:any){
  return saved?.id===version.id&&saved.preview_status==="APPROVED"?reply({success:true,environment:"test",lesson_version_id:version.id}):
   fail("Kelulusan ujian belum dapat disahkan.",503);
 }
+async function productionCohort(base44:any,body:any){
+ const {user,errorResponse}=await requireRole(base44,["admin"]);
+ if(errorResponse)return errorResponse;
+ if(!user?.id||body.confirm_environment!=="production"||body.source!==bentukManifest.approved.source||
+    body.package_hash!==bentukManifest.packageHash||
+    !productionBentukPinMatches(body.topic_id,body.lesson_id,body.lesson_version_id))
+  return fail("Penyediaan memerlukan identiti draf dan Production yang tepat.",409);
+ const db=base44.asServiceRole.entities;
+ const exact=await inspectProductionBentukRelease(db,await bentukReleaseEnvironment(db));
+ if(!exact)return fail("Salinan tepat Bentuk 3D Production tidak dapat disahkan.",409);
+ if(["preview-production-draft","preview-production-answer"].includes(body.mode)){
+  if(exact.stage!=="draft")return fail("Pratonton ini untuk draf Production sahaja.",409);
+  if(body.mode==="preview-production-draft"){
+   const {media,questions}=bentukManifest.approved;
+   return reply({success:true,media,questions});
+  }
+  const correct=Number.isInteger(body.index)?checkedStudioSelection(bentukRule,body.index,body.choice):null;
+  if(correct===null)return fail("Pilihan jawapan tidak sah.",400);
+  const feedback=bentukRule.bank[body.index];
+  return reply({success:true,correct,...(correct?{successAudio:feedback.successAudio,afterRows:feedback.afterRows}:{})});
+ }
+ const fresh=exact.stage==="draft";
+ const before=await productionBentukCohort(db,{fresh});
+ if(body.mode==="inspect-production-cohort")return reply({success:true,stage:exact.stage,...before.tally});
+ if(before.tally.needs_review>0)return fail("Rekod sedia ada perlu disemak dahulu.",409);
+ if(body.confirm_single_operator!==true)return fail("Sahkan satu operator penyediaan sahaja.",409);
+ const missing=before.pupils.filter((p:any)=>p.state==="missing");
+ // Exactly one operator works at a time. A second or uncertain canonical write is
+ // fenced by the persistent slot's conditional claim. No accounts/wallets are changed.
+ for(const pupil of missing.slice(0,10)){
+  const saved=await prepareProductionBentukPupil(db,pupil.id,{allowSeed:true});
+  if(saved.state==="needs_review")return fail("Satu rekod perlu disemak sebelum penyediaan disambung.",409);
+ }
+ const after=await productionBentukCohort(db,{fresh});
+ return reply({success:true,stage:exact.stage,...after.tally});
+}
 Deno.serve(async req=>{
  if(req.method!=="POST")return fail("Kaedah tidak sah.",405);
  try {
   const raw=await req.text();if(raw.length>2500)return fail("Permintaan tidak sah.",413);
   const body=JSON.parse(raw);
   const base44=createClientFromRequest(req);
+  if(["inspect-production-cohort","prepare-production-cohort","preview-production-draft","preview-production-answer"].includes(body.mode))return await productionCohort(base44,body);
   if(body.mode==="inspect-stage-environment")return await inspectStageEnvironment(base44,body);
   if(body.mode==="stage"||body.mode==="stage-production-draft")return await stage(base44,body);
   if(body.mode==="approve-test-draft")return await approveTestDraft(base44,body);
@@ -122,24 +161,35 @@ Deno.serve(async req=>{
   const [topic,lesson,pupil]=await Promise.all([db.Topic.get(body.topic_id),db.Lesson.get(body.lesson_id),db.User.get(auth.sub)]);
   const environment=await bentukReleaseEnvironment(db);
   if(!environment)return fail("Persekitaran misi belum sah.",503);
-  if(!bentukReleaseOpen(environment))return fail("Misi Bentuk 3D belum tersedia.",404);
-  const isolatedQA=auth.sub===ISOLATED_READ_QA;
-  const isolatedFullQa=auth.sub===ISOLATED_FULL_QA;
-  if(auth.sub!==BENTUK_TEST_PUPIL&&!isolatedQA&&!isolatedFullQa)return fail("Misi ujian ini terhad kepada akaun QA Tahun 1.",403);
+  const production=productionBentukEnvironment(environment);
+  if(!bentukReleaseOpen(environment)&&!production)return fail("Misi Bentuk 3D belum tersedia.",404);
+  const isolatedQA=auth.sub===ISOLATED_READ_QA&&!production;
+  const isolatedFullQa=auth.sub===ISOLATED_FULL_QA&&!production;
+  if(!production&&auth.sub!==BENTUK_TEST_PUPIL&&!isolatedQA&&!isolatedFullQa)return fail("Misi ujian ini terhad kepada akaun QA Tahun 1.",403);
   const scope=bentukScopeFor(topic,environment);
   if(pupil?.id!==auth.sub||pupil.is_child_account!==true||normal(pupil.app_role)!=="student"||pupil.account_locked||
     ["inactive","disabled","suspended"].includes(normal(pupil.status))||
     !["1","tahun 1","year 1","standard 1","darjah 1"].includes(normal(pupil.school_year||pupil.education_level||pupil.year_level||pupil.form_level)))
    return fail("Gunakan profil murid Tahun 1 yang aktif.",403);
   const versionId=lesson?.published_version_id;
-  if(topic?.id!==TEST_PILOT_PIN.topic||lesson?.id!==TEST_PILOT_PIN.lesson||versionId!==TEST_PILOT_PIN.version)
+  const pin=production?PRODUCTION_BENTUK_PIN:TEST_PILOT_PIN;
+  if(production&&(Deno.env.get("CHILD_SESSION_SECRET")?.trim().length??0)<32)return fail("Sesi murid belum tersedia.",503);
+  if(production&&!eligibleProductionBentuk(pupil))return fail("Gunakan profil murid Tahun 1 yang aktif.",403);
+  if(topic?.id!==pin.topic||lesson?.id!==pin.lesson||versionId!==pin.version)
    return fail("Versi pilot Bentuk 3D tidak sepadan.",404);
   if(!scope||topic.id!==body.topic_id||lesson?.id!==body.lesson_id||!lessonMatchesStudioScope(lesson,scope)||
     lesson.source_textbook_version!==BENTUK_MARKER||lesson.content_status!=="published"||!exactId(versionId)||
     (body.mode!=="lesson"&&body.lesson_version_id!==versionId))
    return fail("Misi Bentuk 3D belum tersedia.",404);
-  const publicQaStore=isolatedQA||isolatedFullQa
+  const publicQaStore=production||isolatedQA||isolatedFullQa
    ?isolateBentukProgress(db,{studentId:auth.sub,lessonId:lesson.id,versionId}):null;
+  if(production){
+   const records=await publicQaStore!.LessonProgress.filter({student_id:auth.sub,lesson_id:lesson.id},undefined,2);
+   if(records.length!==1){
+    if(body.mode==="read")return reply({success:true,lesson_status:"not_started",prepared:false});
+    return fail("Misi sedang disediakan.",409);
+   }
+  }
   if(isolatedQA){
    if(pupil.status!=="active"||!["lesson","read"].includes(body.mode))
     return fail("Akaun QA ini untuk semakan baca sahaja.",403);
@@ -168,6 +218,6 @@ Deno.serve(async req=>{
   // operator. Never create on the pupil path, even after an ambiguous or empty read.
   const prepareProgress=async()=>null;
   const result=await studioVerifiedProgressOperation(publicQaStore??db,auth.sub,input,proof,{...authority,prepareProgress});
-  return reply(result.body,result.status);
+  return reply(production&&body.mode==="read"&&result.status===200?{...result.body,prepared:true}:result.body,result.status);
  } catch {return fail("Misi atau kemajuan belum dapat disahkan.",503);}
 });
