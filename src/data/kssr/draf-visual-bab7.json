@@ -458,58 +458,100 @@
         "form": "kubus",
         "targets": [
           "muka-atas"
-        ]
+        ],
+        "markPremise": true,
+        "accessibleBrief": "Kubus dengan satu bahagian berwarna"
       },
       {
         "type": "shape-zones",
         "form": "sfera",
         "targets": [
           "lengkung"
-        ]
+        ],
+        "memorySolid": {
+          "part": "lengkung",
+          "when": "question",
+          "labels": [
+            "Bola dengan permukaan berwarna"
+          ]
+        }
       },
       {
         "type": "shape-zones",
         "form": "kubus",
         "targets": [
           "sisi-depan"
-        ]
+        ],
+        "markPremise": true,
+        "accessibleBrief": "Kubus dengan satu garisan berwarna"
       },
       {
         "type": "shape-zones",
         "form": "kubus",
         "targets": [
           "bucu-depan"
-        ]
+        ],
+        "markPremise": true,
+        "accessibleBrief": "Kubus dengan satu titik berwarna"
       },
       {
         "type": "shape-zones",
         "form": "silinder",
         "targets": [
           "putar"
-        ]
+        ],
+        "memorySolid": {
+          "part": "tapak-kedua",
+          "when": "reveal",
+          "labels": [
+            "Silinder"
+          ]
+        }
       },
       {
         "type": "shape-grid",
         "rows": [
           [
-            "kuboid",
-            "kubus"
+            "kubus",
+            "kuboid"
           ]
-        ]
+        ],
+        "memorySolid": {
+          "part": "bucu-semua",
+          "when": "reveal",
+          "labels": [
+            "Kubus",
+            "Kuboid"
+          ]
+        }
       },
       {
         "type": "shape-zones",
         "form": "piramid-persegi",
         "targets": [
           "putar"
-        ]
+        ],
+        "memorySolid": {
+          "part": "bucu-semua",
+          "when": "reveal",
+          "labels": [
+            "Piramid"
+          ]
+        }
       },
       {
         "type": "shape-zones",
         "form": "piramid-persegi",
         "targets": [
           "putar"
-        ]
+        ],
+        "memorySolid": {
+          "part": "sisi-semua",
+          "when": "reveal",
+          "labels": [
+            "Piramid"
+          ]
+        }
       }
     ]
   },

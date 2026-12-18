@@ -425,19 +425,19 @@
     ],
     "ingat": [
       {
-        "front": "Bahagian leper pada blok?",
+        "front": "Apakah nama bahagian berwarna pada kubus ini?",
         "back": "Permukaan rata."
       },
       {
-        "front": "Bahagian luar bola?",
+        "front": "Apakah nama permukaan yang berwarna pada bola ini?",
         "back": "Permukaan melengkung."
       },
       {
-        "front": "Garisan tempat dua permukaan rata kubus bertemu?",
+        "front": "Apakah nama garisan berwarna pada kubus ini?",
         "back": "Sisi."
       },
       {
-        "front": "Penjuru kubus?",
+        "front": "Apakah nama titik yang ditanda pada kubus ini?",
         "back": "Bucu."
       },
       {
@@ -445,11 +445,11 @@
         "back": "Dua: satu di atas dan satu di bawah."
       },
       {
-        "front": "Berapa bucu kuboid dan kubus?",
+        "front": "Lihat kubus dan kuboid. Ada berapa bucu pada setiap bentuk?",
         "back": "Lapan bucu pada setiap bentuk."
       },
       {
-        "front": "Berapa bucu piramid tapak segi empat sama?",
+        "front": "Lihat piramid ini. Ada berapa bucu?",
         "back": "Lima: empat di tapak dan satu di puncak."
       },
       {
