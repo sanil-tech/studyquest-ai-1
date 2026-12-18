@@ -5,6 +5,7 @@ import {getChildSessionToken} from "@/lib/childSessionToken";
 import {missionMapPath} from "@/lib/missionMapNavigation.mjs";
 import BentukReleaseJourney from "@/components/lesson/BentukReleaseJourney";
 
+const reviewReward=Object.freeze({status:"preview",xp:0,coins:0});
 const subject="6a3f275441dc4ee0d0d5abe9";
 const idValid=id=>typeof id==="string"&&/^[a-z0-9_-]{1,80}$/i.test(id);
 
@@ -40,10 +41,15 @@ export default function Bentuk3dStudent(){
     <p role="status">Rekod kemajuan ujian disahkan. Semakan ini tidak memberi ganjaran.</p>
    </section>:
    state.status==="ready"&&state.key===topic+":"+lesson?
+   <>
+   {state.pack.qa_preview&&<p role="status" className="rounded-xl bg-amber-50 p-3 text-center text-sm">
+    Mod semakan Morry. Jawapan boleh dicuba, tetapi kemajuan, XP dan syiling tidak disimpan.
+   </p>}
    <BentukReleaseJourney key={state.pack.lesson_version_id} media={state.pack.media} questions={state.pack.questions}
     onMap={()=>nav(back)}
-    rewardActions={{onCheck:(index,choice)=>invoke("check",{index,choice}),onCoreComplete:answers=>invoke("complete",{answers}),
-     onBonusComplete:answers=>invoke("bonus",{answers})}}/>:
+    rewardActions={{onCheck:(index,choice)=>invoke("check",{index,choice}),onCoreComplete:answers=>state.pack.qa_preview?Promise.resolve(reviewReward):invoke("complete",{answers}),
+     onBonusComplete:answers=>state.pack.qa_preview?Promise.resolve(reviewReward):invoke("bonus",{answers})}}/>
+   </>:
    <p role="status">{state.status==="loading"?"Memuatkan misi Bentuk 3D…":token?"Misi Bentuk 3D belum tersedia.":"Masuk semula melalui Portal Murid untuk memulakan misi."}</p>}
  </main>;
 }

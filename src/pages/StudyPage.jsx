@@ -1,3 +1,4 @@
+import {PRODUCTION_BENTUK_PIN} from "../../base44/shared/bentukProductionPin.mjs";
 import {PECAHAN_TOPIC} from "../../base44/shared/pecahanProgress.mjs";
 import {ADD_SUB_TOPIC,addSubLiveCatalog} from "../../base44/shared/reviewedAddSubRelease.mjs";
 import React, { useState, useEffect, useMemo, useRef } from "react";
@@ -105,15 +106,20 @@ export default function StudyPage() {
       try {
         const subs = await base44.entities.Subject.list().catch(() => []);
         const mathSubjects = subs.filter(sub => /^(matematik|math|mathematics)$/i.test(sub.name?.trim()));
-        const [topicGroups, lessons, definedLevels] = await Promise.all([
+        const [topicGroups, lessons, definedLevels, pinnedBentuk] = await Promise.all([
           Promise.all(mathSubjects.map(sub => base44.entities.Topic.filter({ subject_id: sub.id }).catch(() => []))),
           base44.entities.Lesson.filter({ content_status: "published" }).catch(() => []),
           subs.some(sub=>sub.level_id) ? base44.entities.Level.list().catch(() => []) : [],
+          mathSubjects.some(s=>s.id===PRODUCTION_BENTUK_PIN.subject)
+            ?base44.entities.Lesson.filter({id:PRODUCTION_BENTUK_PIN.lesson,topic_id:PRODUCTION_BENTUK_PIN.topic,
+              content_status:"published",published_version_id:PRODUCTION_BENTUK_PIN.version},undefined,2).catch(()=>[])
+            :[] ,
         ]);
         if (!active) return;
         setSubjects(subs);
         setTopics(topicGroups.flat());
-        setPublishedLessons(lessons);
+        const exact=Array.isArray(pinnedBentuk)&&pinnedBentuk.length===1&&pinnedBentuk[0]?.id===PRODUCTION_BENTUK_PIN.lesson?pinnedBentuk[0]:null;
+        setPublishedLessons(exact?[...lessons.filter(x=>x.id!==exact.id),exact]:lessons);
         setLevels(definedLevels);
       } finally {
         if (active) setLoading(false);
@@ -316,7 +322,7 @@ export default function StudyPage() {
     const {lesson}=bentukPublished[0];
     void base44.functions.invoke("bentuk3dRelease",{mode:"read",child_session_token:childToken,topic_id:lesson.topic_id,
       lesson_id:lesson.id,lesson_version_id:lesson.published_version_id})
-      .then(({data})=>{if(active)setBentukStatus({studentId,token:childToken,version:lesson.published_version_id,value:data?.success?data.lesson_status:"unknown",prepared:data?.success===true&&data.prepared===true});})
+      .then(({data})=>{if(active)setBentukStatus({studentId,token:childToken,version:lesson.published_version_id,value:data?.success?data.lesson_status:"unknown",prepared:data?.success===true&&data.prepared===true,qaPreview:data?.success===true&&data.qa_preview===true});})
       .catch(()=>{if(active)setBentukStatus({studentId,token:childToken,version:lesson.published_version_id,value:"unknown"});});
     return ()=>{active=false;};
   },[bentukPublished,childToken,studentId]);
@@ -533,11 +539,11 @@ export default function StudyPage() {
   const bentukTopicId=bentukTopics.length===1?bentukTopics[0].id:null;
   const bentukMapCatalog=bentukIslandCatalog(publishedLessonsByTopic[bentukTopicId],bentukTopicId);
   const exactBentuk=bentukMapCatalog[0]?.lesson;
-  const productionBentukReady=selectedSubject?.id==="6a3f275441dc4ee0d0d5abe9"&&
-    bentukTopicId==="6b247a609910db88c1859e9b"&&exactBentuk?.id==="6b247a60983709287385f368"&&
-    exactBentuk.published_version_id==="6b247a6018fdf02ccf112ddf"&&!!childToken&&
+  const productionBentukReady=selectedSubject?.id===PRODUCTION_BENTUK_PIN.subject&&
+    bentukTopicId===PRODUCTION_BENTUK_PIN.topic&&exactBentuk?.id===PRODUCTION_BENTUK_PIN.lesson&&
+    exactBentuk.published_version_id===PRODUCTION_BENTUK_PIN.version&&!!childToken&&
     bentukStatus?.studentId===studentId&&bentukStatus?.token===childToken&&
-    bentukStatus?.version===exactBentuk.published_version_id&&bentukStatus?.prepared===true;
+    bentukStatus?.version===exactBentuk.published_version_id&&(bentukStatus?.prepared===true||bentukStatus?.qaPreview===true);
   const bentukAvailable=bentukMapCatalog.length===1&&
     (bentukMapVisible(selectedSubject?.id,studentId)||productionBentukReady);
   const chapterFor=id=>bentukAvailable&&id===bentukTopicId?"bentuk":adventureChapterKey(id);
