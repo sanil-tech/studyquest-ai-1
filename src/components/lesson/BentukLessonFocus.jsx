@@ -35,13 +35,13 @@ export default function BentukLessonFocus({plan,spoken,allowManual,guided=false,
     const part=active?focus.part:null;
     const name=token==="piramid-persegi"?"Piramid":token[0].toUpperCase()+token.slice(1);
     const pair=part==="tapak-kedua"||part==="muka-semua"||part==="muka-sama"||part==="muka-segi-tiga";
-    const size=plan.tokens.length===3?(pair?53:78):plan.tokens.length===2?55:92;
+    const size=plan.tokens.length===3?(pair?36:72):plan.tokens.length===2?(pair?55:110):(pair?92:130);
     return <figure key={token} data-bentuk-card={token} data-bentuk-card-focused={active?"true":undefined}
      className={"m-0 grid min-w-0 place-items-center rounded-lg p-0.5 "+(active?"outline outline-2 outline-emerald-700":"")}>
      <div className="flex items-center justify-center">
-      <BentukSolidMark token={token} size={size} label={part==="tapak-kedua"?"Pandangan atas silinder":pair?"Pandangan depan "+name:name} focusPart={part}/>
-      {pair&&<BentukSolidMark token={token} size={size} label={"Pandangan "+(part==="tapak-kedua"?"bawah":"belakang")+" "+name} focusPart={part}
-       bottomView alternateView={part!=="tapak-kedua"}/>}
+      <BentukSolidMark token={token} size={size} label={part==="tapak-kedua"?"Pandangan atas silinder":pair?"Pandangan depan "+name:name} focusPart={part} teaching/>
+      {pair&&<BentukSolidMark token={token} size={size} label={"Pandangan "+(part==="tapak-kedua"?"bawah":"belakang")+" "+name} focusPart={part} teaching
+       bottomView reverseView={part!=="tapak-kedua"}/>}
      </div>
      <figcaption className="text-sm font-semibold text-emerald-950">{name}</figcaption>
     </figure>;

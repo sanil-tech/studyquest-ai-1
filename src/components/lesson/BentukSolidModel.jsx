@@ -9,14 +9,15 @@ const BASE_MS=620;
 const ease=t=>t*t*(3-2*t);
 const material=(color,roughness=.44,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 const supported=new Set(bentukSolidKinds);
-function makeSolid(kind){
+const cuePink=0xce145b;
+function makeSolid(kind,teaching=false){
  const group=new THREE.Group();
  const add=(geometry,mat,x=0,y=0,z=0,parent=group)=>{
   const mesh=new THREE.Mesh(geometry,mat);mesh.position.set(x,y,z);parent.add(mesh);return mesh;
  };
  const box=(x,y,z,mat,cy=0)=>add(new THREE.BoxGeometry(x,y,z),mat,0,cy);
  const neutral=()=>material(0x91a2b3,.54);
- let baseMark=null;
+ let baseMark=null, paint=()=>{}, geometryParts=null;
  if(kind==="dadu"){
   const ivory=material(0xffedcf,.37),pip=material(0x201d21,.56);
   box(1.32,1.32,1.32,ivory);
@@ -36,9 +37,12 @@ function makeSolid(kind){
   const bottom=new THREE.Group();bottom.position.set(0,-half,0);bottom.rotation.x=Math.PI/2;group.add(bottom);
   for(const x of [-.26,.26])for(const y of [-.28,0,.28])add(new THREE.CircleGeometry(.086,20),pip,x,y,0,bottom);
  }else if(kind==="kubus"){
-  box(1.45,1.45,1.45,neutral());
+  const ratio=1.45;
+  const mesh=box(ratio,ratio,ratio,neutral());
+  geometryParts={vertices:boxCorners(ratio,ratio,ratio),mesh};
  }else if(kind==="kuboid"){
-  box(1.94,.93,1.2,neutral());
+  const mesh=box(1.94,.93,1.2,neutral());
+  geometryParts={vertices:boxCorners(1.94,.93,1.2),mesh};
  }else if(kind==="kotak-pensel"){
   box(2.06,.57,.84,material(0x735aa3,.6),-.10);
   box(2.09,.19,.87,material(0x9f86c2,.47),.28);
@@ -52,17 +56,24 @@ function makeSolid(kind){
    const rim=add(new THREE.TorusGeometry(.579,.027,6,32),steel,0,y);rim.rotation.x=Math.PI/2;
   }
  }else if(kind==="silinder"){
-  add(new THREE.CylinderGeometry(.62,.62,1.54,32),neutral());
+  const mats=[neutral(),neutral(),neutral()];
+  add(new THREE.CylinderGeometry(.62,.62,1.54,32),mats);
+  paint=part=>{mats.forEach((m,i)=>m.color.setHex((part==="tapak-kedua"&&i!==0)||(part==="lengkung"&&i===0)?cuePink:0x91a2b3));};
  }else if(kind==="kapur"){
   add(new THREE.CylinderGeometry(.25,.25,1.83,32),material(0xd7e2c2,.88)).rotation.z=-.28;
  }else if(kind==="kon"){
-  add(new THREE.ConeGeometry(.72,1.58,32),neutral());
+  const mats=[neutral(),neutral()];
+  add(new THREE.ConeGeometry(.72,1.58,32),mats);
+  geometryParts={vertices:[[0,.79,0]]};
+  paint=part=>{mats.forEach((m,i)=>m.color.setHex((part==="tapak"&&i===1)||(part==="lengkung"&&i===0)?cuePink:0x91a2b3));};
  }else if(kind==="topi-pesta"){
   add(new THREE.ConeGeometry(.72,1.58,32),material(0xf77718,.45));
  }else if(kind==="bola"){
   add(new THREE.SphereGeometry(.77,30,23),material(0x0f4abf,.30));
  }else if(kind==="sfera"||kind==="manik"){
-  add(new THREE.SphereGeometry(.77,30,23),kind==="sfera"?neutral():material(0x9f64d1,.34));
+  const mat=kind==="sfera"?neutral():material(0x9f64d1,.34);
+  add(new THREE.SphereGeometry(.77,30,23),mat);
+  if(kind==="sfera")paint=part=>mat.color.setHex(part==="lengkung"?cuePink:0x91a2b3);
  }else if(kind==="piramid-persegi"||kind==="piramid-model"){
   const q=.85,bottom=-.58,peak=.96;
   const pts=[[-q,bottom,-q],[-q,bottom,q],[q,bottom,q],[q,bottom,-q]];
@@ -72,14 +83,56 @@ function makeSolid(kind){
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute("position",new THREE.Float32BufferAttribute(triangles,3));
   geometry.computeVertexNormals();
-  add(geometry,kind==="piramid-model"?neutral():material(0xe8b724,.48));
+  const original=kind==="piramid-model"?0x91a2b3:0xe8b724;
+  const mat=material(original,.48), mats=teaching?[mat,...Array.from({length:4},()=>mat.clone())]:mat;
+  if(teaching){for(let i=0;i<4;i++)geometry.addGroup(i*3,3,i);geometry.addGroup(12,6,4);}
+  const mesh=add(geometry,mats);
+  geometryParts={vertices:[...pts,[0,peak,0]],mesh,pyramid:true};
+  if(teaching)paint=part=>mats.forEach((m,i)=>m.color.setHex(part==="tapak"?
+    (i===4?cuePink:original):part==="muka-segi-tiga"||part==="muka-semua"?
+    (i===4&&part==="muka-segi-tiga"?original:[0xc52a6a,0xe879a8,0xc52a6a,0xe879a8,0xa82365][i]):original));
   const square=add(new THREE.PlaneGeometry(q*2,q*2),new THREE.MeshBasicMaterial({color:0xffe18b,side:THREE.DoubleSide}),0,bottom-.01);
   square.rotation.x=Math.PI/2;
   const outline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts.map(([x,y,z])=>new THREE.Vector3(x,y-.014,z))),new THREE.LineBasicMaterial({color:0x70400a}));
   group.add(outline);square.visible=outline.visible=false;
   baseMark=show=>{square.visible=outline.visible=show;};
  }
- return {group,baseMark};
+ const focusMark=teaching?addFocusGeometry(group,geometryParts,paint):null;
+ return {group,baseMark,focusMark};
+}
+// Teaching marks attach to model geometry. A faded model lets pupils count hidden edges/vertices.
+function boxCorners(w,h,d){
+ return [-1,1].flatMap(y=>[[-1,-1],[-1,1],[1,1],[1,-1]].map(([x,z])=>[x*w/2,y*h/2,z*d/2]));
+}
+function addFocusGeometry(group,parts,paint){
+ const vertices=parts?.vertices??[];
+ const controls=new THREE.Group();group.add(controls);
+ const make=(geometry,mat)=>{
+  const mark=new THREE.Mesh(geometry,mat);controls.add(mark);mark.visible=false;mark.renderOrder=10;return mark;
+ };
+ const pigment=new THREE.MeshBasicMaterial({color:cuePink,depthTest:false,depthWrite:false});
+ const outlines=new THREE.MeshBasicMaterial({color:0x7d153f,depthTest:false,depthWrite:false});
+ const points=vertices.map(v=>{const m=make(new THREE.SphereGeometry(.087,12,8),pigment);m.position.set(...v);return m;});
+ const edges=[];
+ const ring=(offset)=>{for(let i=0;i<4;i++)edges.push([i+offset,(i+1)%4+offset]);};
+ if(parts?.pyramid){ring(0);for(let i=0;i<4;i++)edges.push([i,4]);}
+ else if(vertices.length===8){ring(0);ring(4);for(let i=0;i<4;i++)edges.push([i,i+4]);}
+ const lines=edges.map(([a,b])=>{
+  const start=new THREE.Vector3(...vertices[a]),end=new THREE.Vector3(...vertices[b]),dir=end.clone().sub(start);
+  const m=make(new THREE.CylinderGeometry(.027,.027,6,8).scale(1,dir.length(),1),outlines);
+  m.position.copy(start.clone().lerp(end,.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());return m;
+ });
+ return part=>{
+  points.forEach(m=>{m.visible=part==="bucu-semua"||part==="bucu-puncak"&&vertices.length===1;});
+  lines.forEach(m=>{m.visible=part==="sisi-semua";});
+  const xray=part==="sisi-semua"||part==="bucu-semua";
+  const mesh=parts?.mesh;
+  if(mesh)for(const mat of [mesh.material].flat()){
+   mat.transparent=xray;mat.opacity=xray ? .25 : 1;mat.depthWrite=!xray;
+   if(vertices.length===8)mat.color.setHex(part==="muka-semua"||part==="muka-sama"?cuePink:0x91a2b3);
+  }
+  paint(part);
+ };
 }
 // Software projection of the same 3D vertices for devices without WebGL.
 function softwareSolidRenderer(){
@@ -122,22 +175,22 @@ function softwareSolidRenderer(){
       const strength=mat.isMeshBasicMaterial?1:.49+.67*Math.max(0,N.dot(light));
       const fill=color.copy(mat.color).multiplyScalar(strength).getStyle();
       A.project(camera);B.project(camera);C.project(camera);
-      faces.push({z:(A.z+B.z+C.z)/3,d:"M"+coord(A)+"L"+coord(B)+"L"+coord(C)+"Z",fill,stroke:fill,sw:".24"});
+      faces.push({layer:obj.renderOrder||0,opacity:mat.opacity,z:(A.z+B.z+C.z)/3,d:"M"+coord(A)+"L"+coord(B)+"L"+coord(C)+"Z",fill,stroke:fill,sw:".24"});
      }
     }
    });
-   faces.sort((a,b)=>b.z-a.z);
+   faces.sort((a,b)=>a.layer-b.layer||b.z-a.z);
    const display=[...faces,...lines];
-   display.forEach(({d,fill,stroke,sw},i)=>{
+   display.forEach(({d,fill,stroke,sw,opacity},i)=>{
     const el=items[i]??(items[i]=path());
-    el.setAttribute("d",d);el.setAttribute("fill",fill);el.setAttribute("stroke",stroke);el.setAttribute("stroke-width",sw);el.setAttribute("stroke-linejoin","round");
+    el.setAttribute("d",d);el.setAttribute("fill",fill);el.setAttribute("stroke",stroke);el.setAttribute("stroke-width",sw);el.setAttribute("opacity",opacity??1);el.setAttribute("stroke-linejoin","round");
    });
    while(items.length>display.length)items.pop().remove();
   },
  };
 }
 let hasWebGL=true;
-export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,bottomView=false,alternateView=false,size=width}){
+export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,bottomView=false,alternateView=false,reverseView=false,focusPart=null,teaching=false,size=width}){
  const host=useRef(null),model=useRef(null);
  const [engine,setEngine]=useState("fallback"),[alternate,setAlternate]=useState(false);
  useEffect(()=>{
@@ -158,12 +211,13 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,bo
   configure();
   const scene=new THREE.Scene();
   const camera=new THREE.OrthographicCamera(-1.53,1.53,1.53,-1.53,.1,20);
-  const {group,baseMark}=makeSolid(kind);
+  const {group,baseMark,focusMark}=makeSolid(kind,teaching);
   scene.add(group,new THREE.HemisphereLight(0xfffaf1,0x738799,2.25));
   const key=new THREE.DirectionalLight(0xfff3df,2.1);key.position.set(-3,5,4);scene.add(key);
   const rim=new THREE.DirectionalLight(0xdeecff,.65);rim.position.set(3,1,-4);scene.add(rim);
   const defaultYaw=baseMark?-.43:-.49;
-  const state={yaw:alternateView ? .59 :defaultYaw,tilt:bottomView?-2.78:1.75,base:false,raf:0,alt:alternateView};
+  const facingYaw=reverseView?defaultYaw+Math.PI:alternateView ? .59 : defaultYaw;
+  const state={yaw:facingYaw,tilt:bottomView?-2.78:1.75,base:false,raf:0,alt:alternateView};
   let animation=null;
   function draw(){
    group.rotation.y=state.yaw;
@@ -190,6 +244,14 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,bo
    state.raf=requestAnimationFrame(frame);
   }
   model.current={
+   focus:part=>{
+    focusMark?.(part);
+    if(kind==="piramid-persegi"||kind==="kon"){
+     const tilt=part==="tapak"||bottomView?-2.78:1.75;
+     if(state.tilt!==tilt||animation){move(facingYaw,tilt,BASE_MS);return;}
+    }
+    draw();
+   },
    turn:manual=>{state.alt=!state.alt;move(state.alt ? .59 : -.49,1.75,manual?1600:TURN_MS,true);},
    base:show=>{
     if(!baseMark||state.base===show)return;
@@ -215,15 +277,16 @@ export default function BentukSolidModel({kind,label,tone,turnSignal,showBase,bo
    group.traverse(obj=>{for(const a of [obj.geometry,...[obj.material].flat()])if(a&&!disposed.has(a)){a.dispose();disposed.add(a);}});
    renderer.dispose?.();renderer.forceContextLoss?.();renderer.domElement.remove();
   };
- },[kind,bottomView,alternateView]);
+ },[kind,bottomView,alternateView,reverseView,teaching]);
  useEffect(()=>{
   if(!turnSignal)return;
   model.current?.turn(turnSignal!=="speech");
   setAlternate(a=>!a);
  },[turnSignal]);
  useEffect(()=>{model.current?.base(Boolean(showBase));},[showBase,kind,bottomView,alternateView]);
- return <div className="relative max-w-full shrink-0" style={{width:size,height:size}} role={label?"img":undefined} aria-label={label} aria-hidden={label?undefined:true} data-solid-engine={engine}>
+ useEffect(()=>{if(teaching)model.current?.focus(focusPart);},[focusPart,kind,bottomView,alternateView,reverseView,teaching]);
+ return <div className="relative max-w-full shrink-0" style={{width:size,height:size}} role={label?"img":undefined} aria-label={label} aria-hidden={label?undefined:true} data-solid-engine={engine} data-solid-focus={focusPart||undefined}>
   <div ref={host} className={"absolute inset-0 "+(engine==="fallback"?"invisible":"")} aria-hidden="true"/>
-  {engine==="fallback"&&<ShapeMark token={showBase?kind+"@tapak":(alternate||alternateView)?kind+"@sisi-lain":kind} width={size} tone={tone}/>}
+  {engine==="fallback"&&<ShapeMark token={showBase?kind+"@tapak":focusPart?kind+"@"+focusPart:(alternate||alternateView)?kind+"@sisi-lain":kind} width={size} tone={tone}/>}
  </div>;
 }
