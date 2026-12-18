@@ -174,14 +174,18 @@ Deno.serve(async req=>{
   const versionId=lesson?.published_version_id;
   const pin=production?PRODUCTION_BENTUK_PIN:TEST_PILOT_PIN;
   if(production&&(Deno.env.get("CHILD_SESSION_SECRET")?.trim().length??0)<32)return fail("Sesi murid belum tersedia.",503);
-  const morryPreview=production&&productionBentukMorryPreview(pupil,auth.sub);
-  if(production&&!morryPreview&&!eligibleProductionBentuk(pupil))return fail("Gunakan profil murid Tahun 1 yang aktif.",403);
+  if(production&&!eligibleProductionBentuk(pupil))return fail("Gunakan profil murid Tahun 1 yang aktif.",403);
   if(topic?.id!==pin.topic||lesson?.id!==pin.lesson||versionId!==pin.version)
    return fail("Versi pilot Bentuk 3D tidak sepadan.",404);
   if(!scope||topic.id!==body.topic_id||lesson?.id!==body.lesson_id||!lessonMatchesStudioScope(lesson,scope)||
     lesson.source_textbook_version!==BENTUK_MARKER||lesson.content_status!=="published"||!exactId(versionId)||
     (body.mode!=="lesson"&&body.lesson_version_id!==versionId))
    return fail("Misi Bentuk 3D belum tersedia.",404);
+  const publicQaStore=production||isolatedQA||isolatedFullQa
+   ?isolateBentukProgress(db,{studentId:auth.sub,lessonId:lesson.id,versionId}):null;
+  const productionRecords=production
+   ?await publicQaStore!.LessonProgress.filter({student_id:auth.sub,lesson_id:lesson.id},undefined,2):null;
+  const morryPreview=production&&productionBentukMorryPreview(pupil,auth.sub,productionRecords?.length);
   if(morryPreview){
    if(!["lesson","read","check"].includes(body.mode))return fail("Semakan Morry tidak menyimpan kemajuan atau ganjaran.",403);
    if(!await inspectProductionBentukRelease(db,environment))return fail("Versi Bentuk 3D belum disahkan.",404);
@@ -193,11 +197,8 @@ Deno.serve(async req=>{
    const feedback=bentukRule.bank[body.index];
    return reply({success:true,correct,...(correct?{successAudio:feedback.successAudio,afterRows:feedback.afterRows}:{})});
   }
-  const publicQaStore=production||isolatedQA||isolatedFullQa
-   ?isolateBentukProgress(db,{studentId:auth.sub,lessonId:lesson.id,versionId}):null;
   if(production){
-   const records=await publicQaStore!.LessonProgress.filter({student_id:auth.sub,lesson_id:lesson.id},undefined,2);
-   if(records.length!==1){
+   if(productionRecords?.length!==1){
     if(body.mode==="read")return reply({success:true,lesson_status:"not_started",prepared:false});
     return fail("Misi sedang disediakan.",409);
    }
