@@ -238,6 +238,41 @@ export const bentukFocusPlans={
    {start:2.77,end:5.12,index:1,part:"lengkung",label:"Sisi melengkung bulatan"},
   ],
  },
+ // Approximate phrase boundaries based on acoustic pauses in these exact Leda WAVs.
+ "ciri-bentuk-3d:teroka-4":{
+  demo3D:true, clip:"c11ff070ca8507223f40d471b2378f86_speech_48878a5e.audio",
+  sha256:"6708f775deeb1675c49cfc22ce91c9b04f69d904bbd3b63f1fb0cd8d693f9b3e",duration:12.64,
+  tokens:["kubus","kuboid"],windows:[
+   {start:.39,end:1.57,index:0,indices:[0,1],part:"objek",label:"Kubus dan kuboid",manual:false},
+   {start:2.04,end:3.79,index:0,indices:[0,1],part:"muka-semua",label:"Setiap bentuk: 6 permukaan rata",manualLabel:"6 permukaan rata"},
+   {start:3.89,end:5.84,index:0,indices:[0,1],part:"sisi-semua",label:"Setiap bentuk: 12 sisi lurus",manualLabel:"12 sisi lurus"},
+   {start:6.02,end:7.07,index:0,indices:[0,1],part:"bucu-semua",label:"Setiap bentuk: 8 bucu",manualLabel:"8 bucu"},
+   {start:7.48,end:9.85,index:0,part:"muka-sama",label:"Semua permukaan kubus sama besar",manualLabel:"Permukaan kubus sama besar"},
+  ],
+ },
+ "ciri-bentuk-3d:teroka-5":{
+  demo3D:true, clip:"b61634fef726c2bc7bc5215215a34ca1_speech_dfdc8be8.audio",
+  sha256:"2aa75ad16aaa38638c645cbcb06fd3e6ff3d67ed3691afaff5b8549cfd47764a",duration:13.68,
+  tokens:["piramid-persegi"],windows:[
+   {start:.25,end:3.15,index:0,part:"muka-semua",label:"5 permukaan rata",manualLabel:"5 permukaan rata"},
+   {start:3.51,end:4.53,index:0,part:"tapak",label:"1 tapak segi empat sama",manualLabel:"1 tapak"},
+   {start:4.85,end:6.98,index:0,part:"muka-segi-tiga",label:"4 permukaan segi tiga",manualLabel:"4 permukaan segi tiga"},
+   {start:7.53,end:9.25,index:0,part:"sisi-semua",label:"8 sisi lurus",manualLabel:"8 sisi lurus"},
+   {start:9.48,end:10.57,index:0,part:"bucu-semua",label:"5 bucu",manualLabel:"5 bucu"},
+  ],
+ },
+ "ciri-bentuk-3d:teroka-6":{
+  demo3D:true, clip:"4b2628d397da7c2ecb1a5842b585086d_speech_0756bb6b.audio",
+  sha256:"ea2e64015dd3010901dc7aeeeec40a06e1a8430c2da781d4ce32bd89bda3888a",duration:11.92,
+  tokens:["kon","silinder","sfera"],windows:[
+   {start:.26,end:1.95,index:0,part:"tapak",label:"Kon: 1 permukaan rata",manualLabel:"Tapak rata kon"},
+   {start:1.97,end:3.30,index:0,part:"lengkung",label:"Kon: bahagian melengkung",manualLabel:"Lengkung kon"},
+   {start:3.32,end:4.39,index:0,part:"bucu-puncak",label:"Kon: 1 bucu di puncak",manualLabel:"Bucu kon"},
+   {start:4.82,end:6.70,index:1,part:"tapak-kedua",label:"Silinder: 2 permukaan rata",manualLabel:"Dua tapak silinder"},
+   {start:6.91,end:7.93,index:1,part:"lengkung",label:"Silinder: bahagian melengkung",manualLabel:"Lengkung silinder"},
+   {start:8.25,end:10.28,index:2,part:"lengkung",label:"Sfera: hanya permukaan melengkung",manualLabel:"Lengkung sfera"},
+  ],
+ },
  // Speech windows from the original WAV timeline (not wall time at 0.88×).
  ...{
   "ciri-bentuk-3d:teroka-1": {

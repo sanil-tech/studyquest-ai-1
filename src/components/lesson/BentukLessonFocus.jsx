@@ -27,6 +27,34 @@ export default function BentukLessonFocus({plan,spoken,allowManual,guided=false,
  // A repeated phrase may point to the same feature; keep one manual control per feature.
  const manualOptions=[...new Map(plan.windows.filter(item=>item.manual!==false).map(item=>[item.index+":"+item.part,item])).values()];
  const focus=spoken??(allowManual?manualOptions[manual]??null:null);
+ if(plan.demo3D)return <div className="space-y-3">
+  <div className="flex min-w-0 flex-wrap items-start justify-center gap-2 rounded-xl border bg-slate-50 p-2"
+   data-bentuk-focused-part={focus?.part} data-bentuk-focused-object={focus?plan.tokens[focus.index]:undefined}>
+   {plan.tokens.map((token,i)=>{
+    const active=focus?.indices?.includes(i)??focus?.index===i;
+    const part=active?focus.part:null;
+    const name=token==="piramid-persegi"?"Piramid":token[0].toUpperCase()+token.slice(1);
+    const pair=part==="tapak-kedua"||part==="muka-semua"||part==="muka-sama"||part==="muka-segi-tiga";
+    const size=plan.tokens.length===3?(pair?53:78):plan.tokens.length===2?55:92;
+    return <figure key={token} data-bentuk-card={token} data-bentuk-card-focused={active?"true":undefined}
+     className={"m-0 grid min-w-0 place-items-center rounded-lg p-0.5 "+(active?"outline outline-2 outline-emerald-700":"")}>
+     <div className="flex items-center justify-center">
+      <BentukSolidMark token={token} size={size} label={part==="tapak-kedua"?"Pandangan atas silinder":pair?"Pandangan depan "+name:name} focusPart={part}/>
+      {pair&&<BentukSolidMark token={token} size={size} label={"Pandangan "+(part==="tapak-kedua"?"bawah":"belakang")+" "+name} focusPart={part}
+       bottomView alternateView={part!=="tapak-kedua"}/>}
+     </div>
+     <figcaption className="text-sm font-semibold text-emerald-950">{name}</figcaption>
+    </figure>;
+   })}
+  </div>
+  <p className="min-h-6 font-semibold text-emerald-950" data-bentuk-focus-caption>{focus?.label}</p>
+  {allowManual&&<div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Panduan rajah tanpa suara">
+   {manualOptions.map((item,i)=><button key={item.index+":"+item.part} type="button" aria-pressed={manual===i}
+    className="min-h-11 rounded-lg border border-emerald-800 bg-white px-3 text-sm font-semibold" onClick={()=>setManual(i)}>{item.manualLabel}</button>)}
+   {onReplay&&<button type="button" className="min-h-11 rounded-lg border border-emerald-800 bg-white px-3 text-sm font-semibold"
+    onClick={()=>{setManual(null);onReplay();}}>Dengar panduan semula</button>}
+  </div>}
+ </div>;
  const named=plan.windows.some(w=>w.phrase);
  const labels3D=plan.windows.some(w=>w.caption);
  const rotationLesson=plan.windows.some(w=>w.part==="putar-kad");
