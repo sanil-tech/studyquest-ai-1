@@ -131,6 +131,8 @@ test("test and production anchors cannot be interchanged and the Test map is lim
  assert.equal(await bentukReleaseEnvironment(records([])),null);
  assert.equal(bentukMapVisible(t.subject_id,"another-pupil"),false);
  assert.equal(bentukMapVisible(t.subject_id,"6b1a33b9f2b0ef04d316906d"),true);
+ assert.equal(bentukMapVisible(t.subject_id,"6b15252462601b532f25bbd1"),true);
+ assert.equal(bentukMapVisible(p.subject_id,"6b15252462601b532f25bbd1"),false);
  assert.equal(bentukMapVisible(t.subject_id,"6b1a31d3238548efccc56988"),true);
  assert.equal(bentukMapVisible(p.subject_id,"any"),false);
  assert.equal(bentukMapVisible(p.subject_id,"6b1a31d3238548efccc56988"),false);
@@ -144,7 +146,9 @@ test("test and production anchors cannot be interchanged and the Test map is lim
 test("Production hold precedes stage writes and official publish, and guards pupil entry",async()=>{
  const read=name=>readFile(new URL(`../base44/functions/${name}/entry.ts`,import.meta.url),"utf8");
  const [release,publish]=await Promise.all([read("bentuk3dRelease"),read("publishLessonVersion")]);
- assert.match(release,/if\(!bentukReleaseOpen\(environment\)\)return fail\("Penyediaan Bentuk 3D Production belum dibuka\.",409\);[\s\S]*?db\.Topic\.create/);
- assert.match(release,/if\(!bentukReleaseOpen\(environment\)\)return fail\("Misi Bentuk 3D belum tersedia\.",404\);[\s\S]*?studioVerifiedProgressOperation\(db,auth\.sub/);
+ assert.match(release,/productionDraftOnly=body\.mode==="stage-production-draft"&&body\.confirm_draft_only===true&&[\s\S]*?environment\.mode==="production"/);
+ assert.match(release,/if\(!\(productionDraftOnly\|\|body\.mode==="stage"&&bentukReleaseOpen\(environment\)\)\)[\s\S]*?db\.Topic\.create/);
+ assert.match(release,/productionDraftOnly&&\(lesson\.content_status!=="draft"\|\|lesson\.published_version_id\|\|newest\.status!=="draft"\)/);
+ assert.match(release,/if\(!bentukReleaseOpen\(environment\)\)return fail\("Misi Bentuk 3D belum tersedia\.",404\);[\s\S]*?studioVerifiedProgressOperation\(publicQaStore\?\?db,auth\.sub/);
  assert.match(publish,/if\(isBentuk&&\(!bentukReleaseOpen\(bentukEnvironment\)\|\|!strictStudio/);
 });
