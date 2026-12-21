@@ -117,7 +117,7 @@ function Question({q,choice,onChoose,disabled}) {
    </p>}
  </>;
 }
-function Journey({mapTo}){
+export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
  const [stage,setStage]=useState(0),[step,setStep]=useState(0),[marks,setMarks]=useState(0),[shown,setShown]=useState(false);
  const [grouped,setGrouped]=useState(false),[hideWriting,setHideWriting]=useState(false);
  const [choice,setChoice]=useState(null),[muted,setMuted]=useState(false),[speaking,setSpeaking]=useState(false),[message,setMessage]=useState(""),[cue,setCue]=useState(false);
@@ -212,7 +212,7 @@ function Journey({mapTo}){
         </figure>)}
       </div>
       <p>Cuba cari contoh lain: satu bekas tanpa isi dan satu kumpulan yang ada sepuluh benda.</p>
-      <div className="flex flex-wrap justify-center gap-2"><Link className={primary+" !mx-0"} to={mapTo}>Kembali ke peta</Link>
+      <div className="flex flex-wrap justify-center gap-2"><Link className={primary+" !mx-0"} to={mapTo}>{returnLabel}</Link>
        <button type="button" className={secondary} disabled={speaking} onClick={()=>advance(0)}>Cuba semula</button></div>
    </Kp2027ActivityCard>}
  </NumberMissionFrame>;
@@ -221,5 +221,5 @@ export default function Kp2027SifarSepuluhPage(props){
  const {studentId,data,loading}=useStudentData();
  if(loading)return <p role="status">Memuatkan nota…</p>;
  if(!canOpenKp2027Kenali(studentId,data))return <p role="status">Nota ini untuk profil murid Tahun 1 yang sudah disahkan.</p>;
- return <Journey key={studentId} {...props}/>;
+ return <SifarSepuluhJourney key={studentId} {...props}/>;
 }

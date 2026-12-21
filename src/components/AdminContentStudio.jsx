@@ -1091,6 +1091,9 @@ export default function AdminContentStudio() {
       <ReviewedNumberProductionImport/>
       <BentukProductionReleasePanel/>
       <div className="border-b border-[#DCEADB] bg-[#EBF6EA] px-4 py-2.5 sm:px-6">
+        <Link to="/admin/content-studio/kenali-sifar-10" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-teal-700 bg-teal-50 px-3 text-sm font-bold text-teal-900">
+          <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Pratonton draf: Kenali Sifar dan 10 (KP2027)
+        </Link>
         <Link to="/admin/content-studio/tambah-dan-tolak" className="inline-flex min-h-10 items-center gap-2 rounded-xl px-1 text-sm font-bold text-[#1B4D36] underline underline-offset-4 focus-visible:outline focus-visible:outline-2">
           <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Draf Bab Tambah dan Tolak · Tahun 1
         </Link>
