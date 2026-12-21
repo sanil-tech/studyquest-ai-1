@@ -64,7 +64,7 @@ function RealObjectsPrompt(){
 }
 function TenGrouping({grouped,onGroup,disabled}){
  return <section data-sq-ten-group className="space-y-3 rounded-2xl border border-teal-200 bg-white p-3 text-center">
-   <h3 className="font-bold text-teal-950">Sepuluh guli, satu kumpulan</h3>
+   <h3 className="font-bold text-teal-950">Rajah kiraan guli Adam</h3>
    <div className={grouped?"grid grid-cols-[3fr_2fr] gap-2":"mx-auto max-w-[260px]"} >
      <div data-sq-puluh className={grouped?"rounded-xl border-2 border-teal-700 bg-teal-50 p-2 motion-safe:animate-in motion-safe:zoom-in-95":"rounded-xl border border-dashed border-teal-500 p-2"}>
        <div className="grid grid-cols-5 gap-1" aria-hidden="true">
