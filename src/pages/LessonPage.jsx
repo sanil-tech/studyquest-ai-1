@@ -704,7 +704,7 @@ function LessonPageContent() {
           ) : packageData?.lesson?.id === "6b1809819764159d77cc0d40" ? (
             <p role="status">Pengembaraan Kenali 11 hingga 20 belum tersedia.</p>
           ) : showKp2027Sifar ? (
-            <Kp2027SifarSepuluhPage lesson={v2LessonData} mapTo={missionMapPath(subjectId,topicId)} subjectId={subjectId} topicId={topicId}/>
+            <Kp2027SifarSepuluhPage mapTo={missionMapPath(subjectId,topicId)}/>
           ) : showKp2027Kenali ? (
             <Kp2027KenaliSembilanPage mapTo={missionMapPath(subjectId,topicId)}/>
           ) : isKenaliTenPackage ? (
