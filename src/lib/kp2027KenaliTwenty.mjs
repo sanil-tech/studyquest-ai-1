@@ -12,7 +12,7 @@ export const realSteps=[
 ];
 export const scripts={
  start:"Hai, saya Suku Penyu. Jom sambung pengembaraan guli kita!",
- mission:"Ingat kumpulan sepuluh guli kita? Eh, ada sebiji lagi! Boleh bantu saya kira semuanya?",
+ mission:"Ingat kumpulan sepuluh guli kita? Eh, ada guli lagi di bekas sebelah! Boleh bantu saya kira semuanya?",
  group:"Lihat bingkai penuh ini. Sepuluh guli dalam satu kumpulan ialah satu puluh.",
  tap11:"Ketik sebiji guli di luar kumpulan.",
  tap13:"Ketik guli di luar kumpulan satu demi satu. Setiap ketikan bergerak satu langkah pada garis nombor.",

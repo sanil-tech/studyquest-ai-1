@@ -116,9 +116,9 @@ export default function Kp2027TwentyReview(){
    top={<p className="text-sm font-bold text-teal-900">KP2027 · Pratonton guru · Tiada rekod murid disimpan</p>}
    voice={Object.keys(audio.clips).length?audio:undefined}>
    <audio ref={audio.audioRef} preload="none"/>
-   {stage===0&&<><div className={card}>{cue("start")}<Next onClick={()=>go(1)}>Mula</Next></div></>}
+   {stage===0&&<div className={card}><KenaliTwentyStory/>{cue("start")}<Next onClick={()=>go(1)}>Mula</Next></div>}
    {stage===1&&<div className={card}>
-     <KenaliTwentyStory/>{cue("mission")}
+     <KenaliTwentyStory focusMarbles/>{cue("mission")}
      {real<0?<button type="button" className={secondary+" mx-auto block"} onClick={()=>A(0)}>Cuba dengan benda sebenar</button>:
      <div className="rounded-xl border border-amber-300 bg-amber-50 p-3"><p className="flex gap-2"><PackageOpen aria-hidden="true" size={24}/><span>{real+1} / {realSteps.length} · {realSteps[real]}</span></p>
       {real<realSteps.length-1&&<Next onClick={()=>A(real+1)}>Langkah seterusnya</Next>}</div>}
