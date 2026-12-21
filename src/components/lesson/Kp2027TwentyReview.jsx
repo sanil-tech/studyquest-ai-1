@@ -1,0 +1,180 @@
+import React,{useEffect,useRef,useState} from "react";
+import { Check, PackageOpen, Pencil, Speech, Volume2 } from "lucide-react";
+import glassMarble from "@/assets/kp2027GlassMarble";
+import NumberMissionFrame from "./NumberMissionFrame";
+import KenaliTwentyStory from "./KenaliTwentyStory";
+import {PaperWritingExample} from "./TulisTwentyJourney";
+import {createQaPlayer} from "@/lib/kp2027QaAudioQueue";
+import {stages,word,place,realSteps,scripts,quiz,optionLabel,right,retry} from "@/lib/kp2027KenaliTwenty.mjs";
+import snapshots from "@/data/numberPublishedReviewSnapshots.json";
+import {twentyAsset,twentyAudioPlan} from "../../../base44/shared/kenaliTwentyAudio.mjs";
+import {MISSION} from "@/lib/kp2027Chapter1";
+import {TWENTY_LESSON_ID} from "@/lib/kenaliTwentyCatalogStatus.mjs";
+
+const source=snapshots["6b1809820c1d087dc462b669"];
+const btn="min-h-12 max-w-full rounded-xl px-3 py-2 text-center font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800";
+const primary=btn+" mx-auto block bg-teal-800 text-white";
+const secondary=btn+" border border-teal-700 bg-white text-teal-950";
+const card="mx-auto w-full max-w-xl space-y-3 rounded-2xl border border-teal-200 bg-white p-3 sm:p-4";
+const focus="ring-2 ring-inset ring-teal-800 motion-safe:transition-shadow";
+function ObjectPicture({object}){
+ return object==="batang"?<span aria-hidden="true" className="mx-auto block h-8 w-2 rounded-full border border-amber-700 bg-amber-300 shadow-sm"/>:
+ <img aria-hidden="true" alt="" src={glassMarble} width="144" height="144" draggable={false} className="pointer-events-none mx-auto w-full max-w-9 object-contain"/>;
+}
+function Tokens({count=10,object="guli",marks=0,onToken,spread=false}){
+ const indexes=spread?[0,2,3,5,6,8,1,4,7,9]:[0,1,2,3,4,5,6,7,8,9];
+ return <div className="grid grid-cols-5 gap-1" data-tokens={count}>
+  {Array.from({length:10},(_,i)=>{
+   const j=indexes.indexOf(i), present=j<count;
+   const item=present?<ObjectPicture object={object}/>:null;
+   const cls="relative grid min-h-11 min-w-0 place-items-center rounded-md";
+   if(onToken&&j===marks&&present)return <button key={i} type="button" aria-label="Ketik guli seterusnya" onClick={onToken} className={cls+" "+focus}>{item}</button>;
+   return <span key={i} className={cls} role={present?"img":undefined} aria-label={present?(object==="batang"?"Sebatang aiskrim":"Sebiji guli"):undefined} aria-hidden={present?undefined:true}>{item}{present&&j<marks&&<Check aria-hidden="true" size={15} className="absolute bottom-0 right-0 rounded-full bg-white text-teal-900"/>}</span>;
+  })}
+ </div>;
+}
+function Homes({tens,loose,marks,onToken,highlight,object="guli",spread=false,moving=false,compact=false}){
+ return <div className={"mx-auto grid w-full max-w-xl gap-2 "+(compact?"":"sm:grid-cols-2")} data-homes data-moving={moving?"true":undefined}>
+   <div className={"min-w-0 rounded-xl border-2 border-teal-200 bg-teal-50 p-2 "+(highlight==="puluh"?focus:"")} data-home="puluh">
+    <p className="mb-1 font-bold">Rumah Puluh</p>
+    <div className="grid gap-2">{Array.from({length:tens},(_,i)=><div key={i} data-ten-frame className="rounded-lg border-2 border-teal-800 bg-white px-1"><Tokens object={object}/></div>)}</div>
+   </div>
+   <div className={"min-w-0 rounded-xl border-2 border-dashed border-amber-700 bg-amber-50 p-2 "+(highlight==="sa"?focus:"")} data-home="sa">
+    <p className="mb-1 font-bold">Rumah Sa</p>
+    {loose===0?<p className="py-2">Tiada {object==="guli"?"guli lepas":"batang lepas"}.</p>:<div data-loose-group className={moving?"rounded-lg border-2 border-teal-800 bg-white":""}><Tokens count={loose} object={object} marks={marks} onToken={onToken} spread={spread}/></div>}
+   </div>
+ </div>;
+}
+function NumberLine({position,end}){
+ const ticks=Array.from({length:end-9},(_,i)=>i+10);
+ return <div className="mx-auto w-full max-w-sm rounded-xl border border-teal-200 p-2" aria-label={"Garis nombor. Sekarang "+position} data-line-position={position}>
+   <p className="mb-1 text-sm font-bold">Garis nombor</p>
+   <div className="relative flex justify-between gap-1 before:absolute before:left-3 before:right-3 before:top-5 before:border-t-2 before:border-teal-700">
+     {ticks.map(n=><span key={n} aria-current={n===position?"step":undefined} className={"z-10 grid size-10 place-items-center rounded-full border-2 font-bold "+(n===position?"border-teal-950 bg-teal-800 text-white":"border-teal-200 bg-white")}>{n}</span>)}
+   </div>
+ </div>;
+}
+function Label({n}){
+ return <p className="mx-auto w-fit rounded-xl bg-amber-100 px-4 py-2 font-bold text-teal-950" data-number={n}><strong className="text-3xl">{n}</strong> · {word(n)}</p>;
+}
+function Next({children,onClick,disabled}){
+ return <button type="button" className={primary+" disabled:opacity-50"} onClick={onClick} disabled={disabled}>{children}</button>;
+}
+function useReviewAudio(){
+ const audioRef=useRef(null),engine=useRef(null);
+ const [clips,setClips]=useState({}),[enabled,setEnabled]=useState(true),[state,setState]=useState({});
+ useEffect(()=>{
+   let valid=true;
+   const old=source.find(b=>b.block_type==="STORY_HOOK").payload.suku_audio;
+   twentyAudioPlan(source).then(hashes=>{
+     if(!valid)return;
+     const mapped=Object.fromEntries(Object.entries(old).filter(([k,v])=>(k==="finish"||/^number-1[1-9]$/.test(k))&&twentyAsset(v,hashes[k])).map(([k,v])=>[k,{url:v.url}]));
+     if(MISSION.audio?.["number-10"])mapped["number-10"]=MISSION.audio["number-10"];
+     setClips(mapped);
+   }).catch(()=>{});
+   return ()=>{valid=false};
+ },[]);
+ useEffect(()=>{
+   const p=createQaPlayer({audio:clips,element:()=>audioRef.current,update:x=>setState(prev=>({...prev,...x}))});
+   engine.current=p;return ()=>p.stop(false);
+ },[clips]);
+ return {audioRef,clips,enabled,...state,toggle:()=>{if(enabled)engine.current?.stop();setEnabled(!enabled)},
+   stop:()=>engine.current?.stop(), play:(key,option=null)=>{if(clips[key]&&enabled)engine.current?.start([{key,option}]);}};
+}
+export default function Kp2027TwentyReview(){
+ const [stage,S]=useState(0),[step,T]=useState(0),[marks,M]=useState(0),[built,B]=useState(0),[result,R]=useState(""),[real,A]=useState(-1),[question,Q]=useState(0),[pick,P]=useState(-1);
+ const [travel,V]=useState("idle");
+ const [recalled,C]=useState(false);
+ const head=useRef(null),cueRef=useRef(null),move=useRef(null),travelTimer=useRef(0);
+ const audio=useReviewAudio();
+ const [speakingKey,setSpeakingKey]=useState(null);
+ const go=(n)=>{audio.stop();setSpeakingKey(null);S(n);T(0);M(0);if(n===6){setSpeakingKey("finish");audio.play("finish")}};
+ useEffect(()=>{head.current?.focus({preventScroll:true});head.current?.scrollIntoView({block:"nearest"});},[stage]);
+ useEffect(()=>()=>clearTimeout(travelTimer.current),[]);
+ const cue=(key,text=scripts[key])=><div className="mx-auto flex w-full max-w-xl gap-2 rounded-xl border border-teal-200 bg-teal-50 p-3" data-suku-cue={key}>
+    <Speech className="mt-1 size-5 shrink-0" aria-hidden="true"/><p ref={cueRef} aria-live="polite"><strong>Suku: </strong>{text}</p>
+ </div>;
+ const listen=(key,label,index=null)=>audio.enabled&&audio.clips[key]?<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} onClick={()=>{setSpeakingKey(key);audio.play(key,index)}}><Volume2 size={17} aria-hidden="true"/>{label}</button>:null;
+ const compare20=()=>{
+   V("move");setSpeakingKey(null);audio.stop();
+   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+   travelTimer.current=window.setTimeout(()=>V("puluh"),reduced?0:1750);
+ };
+ const from=useRef(null),to=useRef(null);
+ useEffect(()=>{
+   if(travel!=="move"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+   const panel=move.current, group=panel?.querySelector("[data-loose-group]"), home=panel?.querySelector('[data-home="puluh"]'), empty=to.current;
+   if(!group||!home||!empty||!group.animate)return;
+   const a=group.getBoundingClientRect(),b=empty.getBoundingClientRect();
+   const animation=group.animate([{transform:"translate(0,0)"},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px)`}],{duration:1720,easing:"ease-in-out",fill:"forwards"});
+   return ()=>animation.cancel();
+ },[travel]);
+ const q=quiz[question];
+ const stageTitle=stages[stage];
+ return <NumberMissionFrame name="Kenali 11–20" stageLabel={stageTitle} headingRef={head} trailStage={[0,0,1,2,3,4,4][stage]} completed={stage===6}
+   top={<p className="text-sm font-bold text-teal-900">KP2027 · Pratonton guru · Tiada rekod murid disimpan</p>}
+   voice={Object.keys(audio.clips).length?audio:undefined}>
+   <audio ref={audio.audioRef} preload="none"/>
+   {stage===0&&<><div className={card}>{cue("start")}<Next onClick={()=>go(1)}>Mula</Next></div></>}
+   {stage===1&&<div className={card}>
+     <KenaliTwentyStory/>{cue("mission")}
+     {real<0?<button type="button" className={secondary+" mx-auto block"} onClick={()=>A(0)}>Cuba dengan benda sebenar</button>:
+     <div className="rounded-xl border border-amber-300 bg-amber-50 p-3"><p className="flex gap-2"><PackageOpen aria-hidden="true" size={24}/><span>{real+1} / {realSteps.length} · {realSteps[real]}</span></p>
+      {real<realSteps.length-1&&<Next onClick={()=>A(real+1)}>Langkah seterusnya</Next>}</div>}
+     <Next onClick={()=>go(2)}>{real<0?"Kira guli bersama Suku":"Teruskan pada skrin"}</Next>
+   </div>}
+   {stage===2&&step<2&&<div className={card}>
+     {step===0&&marks===0&&result!=="group"?<>{cue("group")}<Homes tens={1} loose={1} highlight="puluh"/><Next onClick={()=>R("group")}>Lihat guli di luar</Next></>:<>
+      {cue(marks===step*2+1?(step===0?"sum11":"sum13"):(step===0?"tap11":"tap13"))}
+      <Homes tens={1} loose={step*2+1} marks={marks} highlight={marks===step*2+1?undefined:"sa"} onToken={marks>=step*2+1?undefined:()=>M(marks+1)}/>
+      <NumberLine position={10+marks} end={step===0?12:13}/>
+      {marks===step*2+1&&<><Label n={10+marks}/>{listen("number-"+(10+marks),"Dengar nombor")}<Next onClick={()=>{T(step+1);M(0)}}>{step===0?"Contoh seterusnya":"Lihat perubahan 19 ke 20"}</Next></>}
+     </>}
+   </div>}
+   {stage===2&&step===2&&<div className={card} ref={move}>
+     {cue(travel==="idle"?(marks===0?"add20":"gather"):travel==="move"?"travel":travel==="puluh"?"tens20":"zero20")}
+     <div className="relative" ref={from}>
+       <Homes tens={travel==="puluh"||travel==="sa"?2:1} loose={travel==="puluh"||travel==="sa"?0:9+marks}
+         highlight={travel==="puluh"?"puluh":"sa"} moving={travel==="move"}/>
+       {travel==="move"&&<div ref={to} aria-hidden="true" className="pointer-events-none absolute left-2 right-2 top-[132px] h-24 sm:right-[51%]"/>}
+     </div>
+     {travel==="idle"&&(marks===0?<Next onClick={()=>M(1)}>Ketik guli baharu <span className="inline-block w-8 align-middle"><ObjectPicture object="guli"/></span></Next>:<Next onClick={compare20}>Kumpulkan sepuluh guli</Next>)}
+     {travel==="puluh"&&<Next onClick={()=>V("sa")}>Lihat Rumah Sa</Next>}
+     {travel==="sa"&&<><Label n={20}/><p className="text-center font-bold">2 puluh · 0 sa</p><Next onClick={()=>{R("");go(3)}}>Cuba sendiri</Next></>}
+   </div>}
+   {stage===3&&<div className={card}>
+     {cue(step===0?(result==="right"?"buildRight":result==="wrong"?"buildRetry":"build"):"explain")}
+     <Homes tens={1} loose={built} marks={built} highlight={step===1?"puluh":undefined}/>
+     {step===0&&result!=="right"&&<div className="flex flex-wrap justify-center gap-2">
+       <button type="button" className={secondary} aria-label="Letak sebiji guli" disabled={built===9} onClick={()=>{B(b=>b+1);R("")}}><span className="inline-block w-7 align-middle"><ObjectPicture object="guli"/></span> Letak guli</button>
+       {built>0&&<button type="button" className={secondary} onClick={()=>{B(b=>b-1);R("")}}>Ambil satu</button>}
+     </div>}
+     {step===0&&(result==="right"?<Next onClick={()=>T(1)}>Terangkan cara kamu</Next>:<Next onClick={()=>R(built===4?"right":"wrong")}>Semak jumlah</Next>)}
+     {step===1&&<><Label n={14}/><p className="text-center">1 puluh · 4 sa</p><Next onClick={()=>go(4)}>Saya sudah terangkan</Next></>}
+   </div>}
+   {stage===4&&<div className={card+" border-amber-300 bg-amber-50"}>
+     <p className="flex items-center gap-2 font-bold"><Pencil aria-hidden="true" size={20}/>Kad Ingat · Cuba tulis dahulu</p>
+     {cue(recalled?"recallCheck":"recall")}
+     <Homes tens={1} loose={2} object="batang"/>
+     {recalled?<><PaperWritingExample number={12}/>{listen("number-12","Dengar nombor")}<Next onClick={()=>go(5)}>Ke Pengukuhan</Next></>:
+       <Next onClick={()=>C(true)}>Buka contoh untuk semak</Next>}
+   </div>}
+   {stage===5&&<div className={card}>
+     <p className="font-bold">Soalan {question+1} daripada {quiz.length}</p>
+     {cue("question-"+q.id,q.ask)}
+     {!q.picture&&q.object&&<Homes {...{tens:place(q.n).tens,loose:place(q.n).ones}} object={q.object} spread/>}
+     <div className={"mx-auto grid w-full max-w-xl gap-2 "+(q.picture?"":"grid-cols-3")} role="group" aria-label="Pilihan jawapan">
+       {q.options.map((n,i)=><div className={(audio.activeOption===i?"ring-2 ring-sky-700 ":"")+"rounded-xl"} key={n}>
+        <button type="button" aria-pressed={pick===i} disabled={pick===q.answer||audio.speaking} className={secondary+" w-full "+(pick===i?"!bg-amber-50":"")} onClick={()=>P(i)}>
+          {q.picture?<><span>{optionLabel(i)}</span><Homes compact tens={1} loose={place(n).ones} spread/></>:n}
+        </button>
+        {!q.picture&&listen("number-"+n,"Dengar "+optionLabel(i).toLowerCase(),i)}
+       </div>)}
+     </div>
+     {pick!==-1&&cue(pick===q.answer?"right-"+q.id:"retry-"+q.id,pick===q.answer?right(q):retry(q))}
+     {pick===q.answer&&<Next onClick={()=>{audio.stop();P(-1);if(question+1===quiz.length)go(6);else Q(question+1)}}>{question+1===quiz.length?"Tamatkan misi":"Soalan seterusnya"}</Next>}
+   </div>}
+   {stage===6&&<div className={card}><KenaliTwentyStory/>{cue("finish")}{listen("finish","Dengar semula")}<Next onClick={()=>{Q(0);P(-1);B(0);R("");A(-1);V("idle");C(false);go(0)}}>Ulang pratonton</Next></div>}
+   <p className="text-sm text-slate-700" data-review-slot={TWENTY_LESSON_ID}>Draf slot Kenali 11–20 sedia ada. Dialog baharu masih skrip untuk semakan; butang Dengar hanya muncul untuk rakaman lama yang sepadan.</p>
+ </NumberMissionFrame>;
+}

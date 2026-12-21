@@ -152,7 +152,7 @@ const paperStrokes={
   9:[["M47 36 C40 45 24 45 15 37 C6 27 15 15 29 15 C42 15 48 25 48 38 C48 52 42 62 29 66",[47,36]]],
 };
 
-function PaperWritingExample({number}){
+export function PaperWritingExample({number}){
   const mark=useId();
   const word=paperWords[number-11];
   const [first,last]=word.split(" ");
