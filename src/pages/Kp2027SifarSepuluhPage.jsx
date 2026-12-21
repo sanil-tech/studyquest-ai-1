@@ -123,10 +123,10 @@ function Journey({mapTo}){
    </Kp2027ActivityCard>}
    {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
        step={(step+1)+" daripada 2"} lead={!shown?"Ketik penutup untuk buka bekas.":step===0?"Lihat di dalam bekas. Ada guli?":"Ketik guli yang disorot. Ikut sebut."}>
-     <Kp2027MysteryChest key={step} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"}
+     <Kp2027MysteryChest key={step} storySrc={mysteryStoryArt} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"}
        onOpened={()=>{setShown(true);listen(step===0?"zero":"guided");}}>
        {step===0?<div data-sq-empty-chest role="img" aria-label="Bahagian dalam bekas Aina kosong"
-         className="min-h-28 rounded-md bg-gradient-to-b from-[#4b242a] to-[#84424b] shadow-inner"/>:
+         className="min-h-28 rounded-md bg-transparent"/>:
          <Tokens count={10} guided marks={marks} onMark={mark} disabled={speaking}/>}
      </Kp2027MysteryChest>
      {result!==null&&<><NumberLabel n={result}/><p className="text-center">{step===0?"Bekas masih ada. Tiada guli di dalamnya.":"Bingkai ini penuh. Ada sepuluh biji guli. Sepuluh ialah satu puluh dan sifar sa."}</p>
