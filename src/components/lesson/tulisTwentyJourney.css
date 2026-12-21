@@ -78,3 +78,16 @@
   .sq-writing-trail-list > .sq-writing-stop { grid-column:auto; }
   .sq-writing-stop-label { font-size:.84rem; }
 }
+
+/* Guided writing preview: shape, border and step labels back up the colour cue. */
+.sq-tulis-stroke-frame { fill: transparent; stroke: transparent; }
+.sq-tulis-stroke-frame[data-active="true"] { fill: #fff3c4; stroke: #805009; stroke-width: 2.3; stroke-dasharray: 3 2; }
+.sq-tulis-label-preview, .sq-tulis-visual-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.sq-tulis-label-preview > span { border: 2px solid #a7c9c2; border-radius: .6rem; padding: .25rem .5rem; }
+.sq-tulis-label-preview > span[data-active="true"] { border: 2px dashed #805009; background: #fff3c4; font-weight: 800; }
+.sq-tulis-visual-controls > button { min-height: 48px; }
+.sq-tulis-visual-controls > button[aria-pressed="true"] { outline: 2px solid #805009; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sq-tulis-stroke-frame[data-active="true"], .sq-tulis-label-preview > span[data-active="true"] { animation: sq-tulis-reveal-cue .23s ease-out both; }
+  @keyframes sq-tulis-reveal-cue { from { opacity: .35; } to { opacity: 1; } }
+}
