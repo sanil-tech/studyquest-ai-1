@@ -17,7 +17,7 @@
 .kh27-transfer[data-moving=true] .kh27-moving-seeds { animation:kh27-group-into-tray var(--kh27-move, 1.2s) ease-in-out forwards; }
 @keyframes kh27-group-into-tray { 0%{transform:translate(0,0)} 40%{transform:translate(55%,-.55rem)} 100%{transform:translate(calc(100% + .5rem),0)} }
 @media (prefers-reduced-motion:reduce){.kh27-transfer[data-moving=true] .kh27-moving-seeds { animation:none; }}
-.kh27 button[data-kh27-spoken] { outline:2px dashed #204f76; outline-offset:3px; background:#e7f1fb; }
+.kh27 button[data-kh27-spoken] { outline:3px solid #173f73; outline-offset:2px; background:#dcecff; color:#102f54; }
 .kh27 .sq-choice-row { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:center; }
 .kh27 .sq-choice-row button { min-inline-size:3.25rem; }
 @media(min-width:640px){.kh27-board-tall .kh-trays { grid-template-columns:repeat(4,minmax(0,1fr)); }}
