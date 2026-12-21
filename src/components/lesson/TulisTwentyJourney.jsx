@@ -177,7 +177,7 @@ export function PaperWritingExample({number,guided=false,focus=null}){
     </g>)}
   </svg>;
   return <figure data-writing-focus={guided?focus??"all":undefined} className={guided?"sq-tulis-side-card sq-note-object w-full max-w-md space-y-2 rounded-2xl border border-amber-200 bg-amber-50 p-3":"sq-note-object w-full max-w-md space-y-2 rounded-2xl border border-teal-200 bg-white p-3"}>
-    <figcaption className="sq-note-label font-bold text-teal-950">Contoh: {number} · {word}</figcaption>
+    <figcaption className={guided?"sq-note-label text-xl font-extrabold text-teal-950":"sq-note-label font-bold text-teal-950"}>{guided?`Nombor ${number}`:`Contoh: ${number} · ${word}`}</figcaption>
     {guided?<WritingGuidePanels demonstration={directionGraphic} example={finishedExample}/>:directionGraphic}
     <p>{guided?<>Mula di titik jingga. Tulis <strong>{digits[0]}</strong> dahulu. Angkat pensel. Tulis <strong>{digits[1]}</strong> di sebelah kanan.</>:<>Mulakan pada titik jingga. Tulis <strong>{digits[0]}</strong> dahulu, kemudian <strong>{digits[1]}</strong>. Ikut anak panah.</>}</p>
     {guided&&<div className="sq-tulis-label-preview" aria-label="Nombor dalam perkataan">
