@@ -4,6 +4,7 @@ export const word={0:"sifar",1:"satu",2:"dua",3:"tiga",9:"sembilan",10:"sepuluh"
 export const practice=[
  {id:"p0",count:0,options:[2,0,10],answer:0},
  {id:"p10",count:10,options:[10,0,9],answer:10},
+ {id:"p-place",place:{puluh:1,sa:0},object:"guli",options:["0:9","1:0","0:1"],answer:"1:0"},
 ];
 export const reinforcement=[
  {id:"q1",count:0,object:"pensel",options:[1,10,0],answer:0},
