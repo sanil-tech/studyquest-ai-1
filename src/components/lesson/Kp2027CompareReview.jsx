@@ -41,7 +41,7 @@ function Question({q,next,last=false}){
  <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Pilihan jawapan">
  {q.options.map(x=><button className={plain} data-correct={ok&&picked===x||undefined} key={x} type="button" disabled={ok} onClick={()=>P(x)}>{x}</button>)}
  </div>
- {picked!==null&&<p role="status" className="kc-feedback">{ok?"Wah, betul! "+explain(q):q.hint||"Belum tepat. Lihat dulang penuh dahulu. Jika sama, bandingkan benih di luar."}</p>}
+ {picked!==null&&<p role="status" className="kc-feedback">{ok?"Wah, betul! "+explain(q):"Belum tepat. "+(q.hint||"Lihat dulang penuh dahulu. Jika sama, bandingkan benih di luar.")}</p>}
  {ok&&<Action onClick={next}>{last?"Selesai":"Seterusnya"}</Action>}</>;
 }
 function Recall({i,next}){
