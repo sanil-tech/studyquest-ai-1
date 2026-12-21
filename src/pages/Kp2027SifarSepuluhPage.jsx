@@ -69,7 +69,7 @@ function TenGrouping({grouped,onGroup,disabled,groupButton}){
  const count=tenth?10:9;
  return <section data-sq-ten-group data-sq-house-step={grouped?"puluh":tenth?"ten":"nine"} className="space-y-3 rounded-2xl border border-teal-200 bg-white p-3 text-center">
    <h3 className="font-bold text-teal-950">Lihat semula: dari 9 ke 10</h3>
-   <p>{grouped?"Sepuluh guli kita kumpulkan menjadi satu puluh.":tenth?"Sekarang ada 10 guli di Rumah Sa. Mari kumpulkan semuanya.":"Mula dengan 9 guli. Semuanya di Rumah Sa."}</p>
+   <p>{grouped?"Sepuluh guli kita kumpulkan menjadi satu puluh.":tenth?"Sekarang ada 10 guli di Rumah Sa. Mari kumpulkan semuanya.":"Mula dengan 9 guli yang belum dikumpulkan. Guli satu-satu ini berada di Rumah Sa."}</p>
    <div className="mx-auto max-w-sm" data-sq-houses>
      <div className="grid grid-cols-2 gap-2 text-sm font-bold">
        <p className="rounded-t-xl bg-teal-800 px-1 py-2 text-white">Rumah Puluh</p>
@@ -205,9 +205,9 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
    top={<audio ref={player} preload="none"/>}>
    {message&&!muted&&<p role="status" className="rounded-lg bg-amber-50 p-2 text-sm text-amber-950">{message}</p>}
    {stage===0&&<Kp2027ActivityCard kind="sapaan" title="Hai! Saya Suku Penyu" lead="Hari ini kita kenal sifar dan sepuluh.">
+     <button type="button" className={nextButton} disabled={speaking} onClick={()=>advance(1)}>Mula</button>
      <img src={sifarSepuluhSukuArt} alt="Suku Penyu menunjukkan angka 0 pada bekas kosong dan angka 10 pada bekas berisi sepuluh biji guli." width={1312} height={1199}
        data-sq-sapaan-art className="block h-auto w-full max-h-[min(54svh,420px)] rounded-2xl border border-teal-200 bg-teal-50 object-contain" onLoad={startGreeting} onError={startGreeting}/>
-     <button type="button" className={nextButton} disabled={speaking} onClick={()=>advance(1)}>Mula</button>
    </Kp2027ActivityCard>}
    {stage===1&&<Kp2027ActivityCard kind="misi" title="Misi: Dua bekas misteri" lead="Aina dan Adam jumpa dua bekas guli. Mereka belum tahu isi setiap bekas. Boleh kamu bantu?">
      <figure data-sq-mystery-opening className="mx-auto w-full overflow-hidden rounded-2xl border border-teal-200 bg-teal-50">
