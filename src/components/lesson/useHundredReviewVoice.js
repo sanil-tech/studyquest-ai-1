@@ -20,7 +20,7 @@ export function useHundredReviewVoice(){
  const play=useCallback((requested,options={})=>{
   stop();F(false);
   const items=(Array.isArray(requested)?requested:[requested]).map(x=>typeof x==="string"?{key:x}:x).filter(Boolean);
-  last.current=items.map(({key})=>key);
+  if(options.remember!==false)last.current=items.map(({key})=>key);
   if(!allowed.current||!items.length||items.some(x=>!asset(x.key)))return false;
   const ticket=serial.current;
   B(true);
