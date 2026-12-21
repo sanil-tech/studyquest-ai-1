@@ -17,8 +17,9 @@ const expectedScripts=voiceScripts();
 const verifiedNew=Object.fromEntries(Object.entries(twentyRecorded).filter(([k,v])=>expectedScripts[k]===v.script));
 const source=snapshots["6b1809820c1d087dc462b669"];
 const btn="min-h-12 max-w-full rounded-xl px-3 py-2 text-center font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800";
-const primary=btn+" mx-auto block bg-teal-800 text-white";
+const primary=btn+" mx-auto block w-full max-w-[18rem] bg-teal-800 text-white";
 const secondary=btn+" border border-teal-700 bg-white text-teal-950";
+const utility="mx-auto inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-lg px-2 text-center text-sm font-bold text-teal-950 underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-800";
 const card="mx-auto w-full max-w-xl space-y-3 rounded-2xl border border-teal-200 bg-white p-3 sm:p-4";
 const focus="ring-2 ring-inset ring-teal-800 motion-safe:transition-shadow";
 function ObjectPicture({object}){
@@ -148,11 +149,15 @@ export default function Kp2027TwentyReview(){
  useEffect(()=>{
    if(stage===2&&step===1&&(marks===1||marks===2))audio.play("number-"+(10+marks));
  },[stage,step,marks]);
- const cue=(key,text=scripts[key])=><div className="mx-auto w-full max-w-xl space-y-2 rounded-xl border border-teal-200 bg-teal-50 p-3" data-suku-cue={key}>
-    <div className="flex gap-2"><Speech className="mt-1 size-5 shrink-0" aria-hidden="true"/><p aria-live="polite"><strong>Suku: </strong>{text}</p></div>
-    {audio.enabled&&audio.clips[key]&&key!=="travel"&&key!=="start"&&<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} onClick={()=>replayCue(key)}><Volume2 size={17} aria-hidden="true"/>Dengar suara Suku</button>}
+ const replayButton=(key,label="Dengar semula",option=null)=>audio.enabled&&audio.clips[key]?
+   <button type="button" className={utility+" flex"} onClick={()=>option===null?replayCue(key):audio.play(key,option)}>
+     <Volume2 size={17} className="shrink-0" aria-hidden="true"/><span>{label}</span>
+   </button>:null;
+ const cue=(key,text=scripts[key],showReplay=true)=><div className="mx-auto w-full max-w-xl space-y-1 rounded-xl border border-teal-200 bg-teal-50 p-3" data-suku-cue={key}>
+    <div className="flex items-start gap-2"><Speech className="mt-1 size-5 shrink-0" aria-hidden="true"/><p className="min-w-0 leading-snug [overflow-wrap:anywhere]" aria-live="polite"><strong>Suku: </strong>{text}</p></div>
+    {showReplay&&key!=="travel"&&key!=="start"&&replayButton(key)}
  </div>;
- const listen=(key,label,index=null)=>audio.enabled&&audio.clips[key]?<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} onClick={()=>{audio.play(key,index)}}><Volume2 size={17} aria-hidden="true"/>{label}</button>:null;
+ const listen=(key,label,index=null)=>replayButton(key,label,index);
  const finishTravel=()=>{clearTimeout(travelTimer.current);V("puluh");};
  const compare20=()=>{
    if(travel!=="idle"||marks!==1||!thought)return;
@@ -185,7 +190,7 @@ export default function Kp2027TwentyReview(){
    return ()=>animation.cancel();
  },[travel,travelMs]);
  const stageTitle=stages[stage];
- return <NextCueContext.Provider value={nextCue}><NumberMissionFrame name="Kenali 11–20" stageLabel={stageTitle} headingRef={head} trailStage={[0,0,1,2,3,4,4][stage]} completed={stage===6}
+ return <NextCueContext.Provider value={nextCue}><div className="mx-auto w-full min-w-0 max-w-3xl" data-review-layout><NumberMissionFrame name="Kenali 11–20" stageLabel={stageTitle} headingRef={head} trailStage={[0,0,1,2,3,4,4][stage]} completed={stage===6}
    top={<p className="text-sm font-bold text-teal-900">KP2027 · Pratonton guru · Tiada rekod murid disimpan</p>}
    voice={Object.keys(audio.clips).length?audio:undefined}>
    <audio ref={audio.audioRef} preload="none"/>{stage!==0&&audio.status&&<p role="status" className="text-sm">{audio.status}</p>}
@@ -200,16 +205,28 @@ export default function Kp2027TwentyReview(){
      <Next onClick={()=>go(1)} disabled={introWaiting}>Ke Misi</Next>
      {audio.enabled&&introState==="playing"&&<p className="text-center text-sm text-teal-950" role="status">Suku sedang menyapa…</p>}
      {audio.enabled&&audio.clips.start&&(introState==="blocked"||introState==="done")&&
-       <button type="button" className="mx-auto flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 text-sm font-bold text-teal-950 underline focus-visible:outline" onClick={playGreeting}>
+       <button type="button" className={utility+" flex"} onClick={playGreeting}>
          <Volume2 size={17} aria-hidden="true"/>{introState==="blocked"?"Dengar sapaan Suku":"Dengar semula"}
        </button>}
    </div>}
-   {stage===1&&<div className={card}>
-     <KenaliTwentyStory focusMarbles/>{cue("mission")}
-     {real<0?<button type="button" className={secondary+" mx-auto block"} onClick={()=>A(0)}>Cuba dengan benda sebenar</button>:
-     <div className="rounded-xl border border-amber-300 bg-amber-50 p-3"><p className="flex gap-2"><PackageOpen aria-hidden="true" size={24}/><span>{real+1} / {realSteps.length}</span></p>{cue("real-"+real,realSteps[real])}
-      {real<realSteps.length-1&&<Next onClick={()=>A(real+1)}>Langkah seterusnya</Next>}</div>}
-     <Next secondaryAction={real>=0&&real<realSteps.length-1} onClick={()=>go(2)}>{real<0?"Kira guli bersama Suku":"Teruskan pada skrin"}</Next>
+   {stage===1&&<div className={card} data-mission-card>
+     <div className="mx-auto max-w-sm"><KenaliTwentyStory focusMarbles/></div>
+     {cue("mission",scripts.mission,false)}
+     {real<0?<div className="space-y-1">
+       <Next onClick={()=>go(2)}>Kira guli bersama Suku</Next>
+       <div className="flex flex-wrap items-center justify-center gap-x-2" aria-label="Pilihan tambahan">
+         {replayButton("mission")}
+         <button type="button" className={utility} onClick={()=>A(0)}>Cuba benda sebenar</button>
+       </div>
+     </div>:<>
+       <div className="rounded-xl border border-amber-300 bg-amber-50 p-3">
+         <p className="mb-2 flex items-center gap-2 text-sm font-bold"><PackageOpen aria-hidden="true" size={19}/><span>Benda sebenar · {real+1} / {realSteps.length}</span></p>
+         {cue("real-"+real,realSteps[real])}
+         {real<realSteps.length-1&&<div className="mt-2"><Next onClick={()=>A(real+1)}>Langkah seterusnya</Next></div>}
+       </div>
+       {real<realSteps.length-1?<button type="button" className={utility+" flex"} onClick={()=>go(2)}>Teruskan pada skrin</button>:
+         <Next onClick={()=>go(2)}>Teruskan pada skrin</Next>}
+     </>}
    </div>}
    {stage===2&&step<2&&<div className={card}>
      {step===0&&marks===0&&result!=="group"?<>{cue("group")}<Homes tens={1} loose={1} highlight="puluh"/><Next onClick={()=>R("group")}>Lihat guli di luar</Next></>:<>
@@ -286,5 +303,5 @@ export default function Kp2027TwentyReview(){
        <Link to="/admin/content-studio/tulis-11-20" className={primary+" w-fit"}>Sambung ke Tulis 11–20</Link>
      </aside><Next onClick={()=>{Q(0);P(-1);B(0);R("");A(-1);V("idle");C(false);setThought(false);introAttempted.current=false;setIntroState("idle");go(0)}}>Ulang pratonton</Next></div>}
    <p className="text-sm text-slate-700" data-review-slot={TWENTY_LESSON_ID}>Pratonton nota sedia ada. Kemajuan tidak disimpan.</p>
- </NumberMissionFrame></NextCueContext.Provider>;
+ </NumberMissionFrame></div></NextCueContext.Provider>;
 }
