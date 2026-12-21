@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import {Link} from "react-router-dom";
-import {Pencil,Volume2,Package,HelpCircle} from "lucide-react";
+import {Pencil,Volume2} from "lucide-react";
 import {useStudentData} from "@/hooks/useStudentData";
 import NumberMissionFrame from "@/components/lesson/NumberMissionFrame";
 import Kp2027ActivityCard from "@/components/Kp2027ActivityCard";
@@ -14,6 +14,7 @@ import applause from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import {canOpenKp2027Kenali} from "@/lib/kp2027KenaliRoute.mjs";
 import {nextCount,revealCount,practice,reinforcement,title,word} from "@/lib/kp2027SifarSepuluh.mjs";
 
+const mysteryStoryArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f468de8c9e00a389d96680be9e4a3f49_kp2027-dua-bekas-misteri-pembukaan.png";
 const steps=["Sapaan","Misi","Teroka","Cuba","Ingat","Pengukuhan","Misi Berjaya"];
 const frameStep=[0,0,1,2,3,4,4];
 const control="flex min-h-12 min-w-0 items-center justify-center rounded-xl px-3 py-2 text-center font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 disabled:opacity-60";
@@ -123,13 +124,10 @@ function Journey({mapTo}){
      <button type="button" className={primary} onClick={()=>advance(1,"mission")}>Mula</button>
    </Kp2027ActivityCard>}
    {stage===1&&<Kp2027ActivityCard kind="misi" title="Misi: Dua bekas misteri" lead="Aina dan Adam jumpa dua bekas guli. Mereka belum tahu isi setiap bekas. Boleh kamu bantu?">
-     <Kp2027MissionStory src={MISSION.art.story}/>
-     <div className="grid grid-cols-2 gap-2" aria-label="Dua bekas misteri">
-       {[["Aina","1. Semak isi"],["Adam","2. Kira guli"]].map(([name,action])=><div key={name} className="rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-center">
-         <span className="relative mx-auto mb-1 grid size-12 place-items-center"><Package size={36} aria-hidden="true"/><HelpCircle size={17} className="absolute right-0 top-0 rounded-full bg-white" aria-hidden="true"/></span>
-         <p className="font-extrabold">Bekas {name}</p><p className="text-sm">{action}</p>
-       </div>)}
-     </div>
+     <figure data-sq-mystery-opening className="mx-auto w-full overflow-hidden rounded-2xl border border-teal-200 bg-teal-50">
+       <img src={mysteryStoryArt} alt="Aina dan Adam melihat dua bekas tertutup di atas meja." width={1672} height={941} className="block h-auto w-full"/>
+     </figure>
+     <p className="text-center font-semibold text-teal-950">Jom semak bekas Aina, kemudian kira guli dalam bekas Adam.</p>
      <button type="button" className={primary} onClick={()=>advance(2)}>Jom buka bekas</button>
    </Kp2027ActivityCard>}
    {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}

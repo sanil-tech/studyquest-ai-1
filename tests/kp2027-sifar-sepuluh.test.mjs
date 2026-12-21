@@ -56,3 +56,11 @@ test("sapaan shows the full-width portrait and separate countable illustrations 
  assert.match(sapaan,/\{!muted&&<button/);
  assert.match(sapaan,/Mula<\/button>/);
 });
+test("mission shows the actual scene before opening; no legacy marbles or duplicate box cards",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ const mission=page.split('{stage===1&&')[1].split('{stage===2&&')[0];
+ assert.match(mission,/data-sq-mystery-opening/);
+ assert.match(mission,/src=\{mysteryStoryArt\} alt="Aina dan Adam melihat dua bekas tertutup di atas meja\."/);
+ assert.doesNotMatch(mission,/MISSION\.art\.story|Kp2027MissionStory|<Package|<Tokens|NumberLabel/);
+ assert.match(mission,/Jom buka bekas/);
+});
