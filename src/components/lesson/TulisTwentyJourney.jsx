@@ -10,6 +10,7 @@ import "./studyquestNoteLayout.css";
 
 const guidedPaper=[11,14,20];
 const paperWords=WRITING_WORDS;
+const workedExamples=[11,13,20];
 
 function PaperMission({play}){
   const [review,setReview]=useState("");
@@ -172,7 +173,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio}){
   const go=(s,i=0)=>{
     S(s);I(i);V(false);
     if(s===0 && heardInvitation && !voice.failed) return;
-    voice.play(s===0?"misi":s===1?"model-"+blocks[2].content.models[i].number:s===2?"try-"+i:s===3?"paper-"+guidedPaper[i]:s===4?"flash-"+i:"quiz-"+i);
+    voice.play(s===0?"misi":s===1?"model-"+workedExamples[i]:s===2?"try-"+i:s===3?"paper-"+guidedPaper[i]:s===4?"flash-"+i:"quiz-"+i);
   };
   const finish=()=>{D(true);voice.play("finish");};
   const feedback=(question,result)=>voice.play(result.correct?"answer-"+question.number:writingFeedback(result));
@@ -225,7 +226,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio}){
     </div>}
     {step===1&&<>
       <h3 className="text-lg font-bold">Tulis bersama Suku</h3><p>Lihat cara menulis nombor ini dalam angka dan perkataan.</p>
-      <PaperWritingExample number={data(2).models[index].number}/>
+      <PaperWritingExample number={workedExamples[index]}/>
       <details className="sq-paper-disclosure rounded-xl border border-teal-200 bg-white" onToggle={e=>{if(e.currentTarget.open)voice.play("extra-open");}}>
         <summary className="sq-paper-summary px-3 font-bold text-teal-950">Lihat semua contoh 11 hingga 20</summary>
         <div className="space-y-3 border-t border-teal-100 p-3">
