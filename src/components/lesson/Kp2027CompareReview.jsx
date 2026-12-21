@@ -1,4 +1,4 @@
-import React,{useState} from "react";
+import React,{useEffect,useRef,useState} from "react";
 import {Link} from "react-router-dom";
 import Card from "@/components/Kp2027ActivityCard";
 import SukuTrail from "./SukuTrail";
@@ -12,8 +12,8 @@ const plain="min-h-12 rounded-xl px-4 py-2 border border-emerald-800 bg-white te
 function Action({onClick,children}){return <div className="flex flex-wrap justify-center gap-3"><button type="button" className={btn} onClick={onClick}>{children}</button></div>;}
 const letters=["A","B","C"];
 function Art(){return <img className="mx-auto h-auto w-full max-w-xl rounded-xl" src={story} alt="Suku di kebun dengan bakul bekalan benih."/>;}
-function Models({values,target="",showFigures=true}){
- return <div className="kc-models" data-n={values.length}>{values.map((n,i)=><section key={i} className="kc-model" aria-label={"Bekalan "+letters[i]} data-focus-band={target||undefined}>
+function Models({values,target="",showFigures=true,shortlist=[]}){
+ return <div className="kc-models" data-n={values.length}>{values.map((n,i)=><section key={i} className="kc-model" aria-label={"Bekalan "+letters[i]} data-focus-band={target&&(!shortlist.length||shortlist.includes(i))?target:undefined}>
  <h4 className="font-bold">Bekalan {letters[i]}{showFigures?" · "+n:""}</h4><Board {...groups(n)}/>
  </section>)}</div>;
 }
@@ -23,7 +23,7 @@ function PairDemo({next}){
  const pick=(s,i)=>{if(s!==side||i!==paired||complete)return;if(s===1){P(paired+1);S(0);}else S(1);};
  return <><p>{demos[0].ask}</p>
  <div className="kc-models" data-n="2">{[0,1].map(s=><section className="kc-model" key={s} aria-label={"Bakul "+letters[s]}>
- <h4>Bakul {letters[s]}</h4><div className="kc-pairs">{Array.from({length:6},(_,i)=><button type="button" key={i} className={plain} aria-label={"Bakul "+letters[s]+", benih "+(i+1)} data-pair-focus={i===paired&&side===s||undefined} disabled={i!==paired||side!==s||complete} onClick={()=>pick(s,i)}><i aria-hidden="true"/>{i<paired&&<span>✓</span>}</button>)}</div>
+ <h4>Bakul {letters[s]}</h4><div className="kc-pairs">{Array.from({length:6},(_,i)=><button type="button" key={i} className={plain} aria-label={"Bakul "+letters[s]+", benih "+(i+1)} data-pair-focus={i===paired&&side===s||undefined} data-paired={i<paired||undefined} disabled={i!==paired||side!==s||complete} onClick={()=>pick(s,i)}><i aria-hidden="true"/>{i<paired&&<span aria-hidden="true">{i+1}</span>}</button>)}</div>
  </section>)}</div><p role="status">{complete?demos[0].answer:"Pasangan siap: "+paired+". Ketik benih di Bakul "+letters[side]+"."}</p>
  {complete&&<Action onClick={next}>Bandingkan dulang</Action>}</>;
 }
@@ -31,8 +31,8 @@ function Demo({step,next}){
  const [phase,P]=useState(0);const item=demos[step];
  const focus=step===3?(phase===0?"puluh":"sa"):item.cue;
  return <><p>{step===3&&phase===1?"Sekarang lihat benih di luar dua bekalan yang ada empat dulang.":item.ask}</p>
- <Models values={item.values} target={focus}/>
- {phase===(step===3?2:1)?<><p className="kc-feedback" role="status">{item.answer}</p><Action onClick={next}>{step===3?"Ke Cuba":"Contoh seterusnya"}</Action></>:<Action onClick={()=>P(phase+1)}>{step===3&&phase===0?"Lihat benih di luar":"Semak bersama Suku"}</Action>}</>;
+ <Models values={item.values} target={focus} shortlist={step===3&&phase===1?[0,1]:[]}/>
+ {phase===(step===3?2:1)?<><p className="kc-feedback" role="status">{item.answer}</p>{step===3&&<p>{opening.reasoning}</p>}<Action onClick={next}>{step===3?"Ke Cuba":"Contoh seterusnya"}</Action></>:<Action onClick={()=>P(phase+1)}>{step===3&&phase===0?"Lihat benih di luar":"Semak bersama Suku"}</Action>}</>;
 }
 function Question({q,next,last=false}){
  const [picked,P]=useState(null);const ok=picked===expected(q);
@@ -51,8 +51,10 @@ function Recall({i,next}){
 }
 export default function Kp2027CompareReview(){
  const [stage,S]=useState(0),[step,I]=useState(0);
+ const page=useRef(null),first=useRef(true);
+ useEffect(()=>{if(first.current){first.current=false;return;}const heading=page.current?.querySelector("[data-kp-activity-card] h3");if(heading){heading.tabIndex=-1;heading.focus();}},[stage,step]);
  const go=(s,i=0)=>{S(s);I(i);};
- return <main className="kc mx-auto max-w-4xl space-y-3 p-3 sm:p-5">
+ return <main ref={page} className="kc mx-auto max-w-4xl space-y-3 p-3 sm:p-5">
  <Link to="/admin/content-studio" className="font-bold text-emerald-900">Kembali ke Studio</Link>
  <p className="rounded-xl bg-amber-50 p-3 text-sm">Draf semakan · KP2027 SP 1.1.2 · Skrip menunggu semakan; audio Suku belum dijana. Tiada rekod murid disimpan.</p>
  <header className="rounded-2xl bg-emerald-950 p-4 text-white"><p>Kebun Suku Penyu</p><h1 className="text-2xl font-black">Banding Nombor hingga 100</h1></header>

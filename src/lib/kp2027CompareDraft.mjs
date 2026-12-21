@@ -3,7 +3,8 @@ export const opening={
  welcome:"Hai, saya Suku! Hari ini kita belajar membandingkan nombor hingga seratus.",
  mission:"Tadi kita sudah labelkan bekalan benih. Sekarang, Suku belum tahu bekalan mana paling banyak dan mana paling sedikit. Boleh bantu Suku pasang label yang betul?",
  transfer:"Kalau ada penutup botol, padankan satu dari kiri dengan satu dari kanan. Ada yang tidak berpasangan?",
- finish:"Terima kasih! Kamu sudah bantu Suku membandingkan bekalan. Lihat dulang penuh dahulu. Jika sama, lihat benih di luar."
+ finish:"Terima kasih! Kamu sudah bantu Suku pasang label. Lihat dulang penuh dahulu. Jika sama, lihat benih di luar.",
+ reasoning:"Ceritakan kepada rakan: apakah yang kamu lihat dahulu, dulang penuh atau benih di luar? Mengapa?"
 };
 export const demos=[
  {title:"Sama banyak",values:[6,6],cue:"pair",ask:"Ketik satu benih dari setiap bakul untuk membuat pasangan.",answer:"Semua benih berpasangan. Enam dan enam sama banyak."},

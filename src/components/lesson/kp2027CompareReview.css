@@ -12,3 +12,7 @@
 .kc-pairs span {margin-left:.15rem;color:#126036}
 .kc button[data-correct] {border-width:2px;background:#d7f0dd}
 @media(max-width:500px){.kc-models[data-n="3"] {grid-template-columns:1fr}.kc-model .kh-trays {display:flex;flex-wrap:wrap;gap:.18rem}.kc-model .kh-tray {width:3.1rem;max-width:100%}}
+.kc button[data-paired] {border-color:#43734f;background:#dcefe0;opacity:1}
+.kc button[data-paired] span {font-weight:800}
+.kc [data-focus-band] .kh-board > div {transition:background-color 160ms ease,outline-color 160ms ease}
+@media(prefers-reduced-motion:reduce){.kc [data-focus-band] .kh-board > div {transition:none}}
