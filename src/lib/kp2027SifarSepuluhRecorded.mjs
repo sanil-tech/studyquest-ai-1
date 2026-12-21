@@ -138,28 +138,28 @@ export const recordedSifarVoice=Object.freeze({
     "playbackRate": 0.93
   },
   "opt-box-A": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6903c72eee7d0da9d4ca6ce6b6491930_speech_fd61c0a9.audio",
-    "script": "Bekas A.",
-    "mimeType": "audio/wav",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c2d6aa9c649291d6d0c72a23463ae58_speech_065fa833.audio",
+    "script": "Bekas é.",
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",
-    "playbackRate": 0.93
+    "mimeType": "audio/wav",
+    "playbackRate": 0.9
   },
   "opt-box-B": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/301419c567f9bc73e875f6509fbe3e94_speech_4cdf21ba.audio",
-    "script": "Bekas B.",
-    "mimeType": "audio/wav",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/138157e74a948abafbd0a42b5697783c_speech_c6c9c9b0.audio",
+    "script": "Bekas bi.",
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",
-    "playbackRate": 0.93
+    "mimeType": "audio/wav",
+    "playbackRate": 0.9
   },
   "opt-box-C": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/89db640153c4fc1cf2f1a3278bb1301c_speech_e7059c8f.audio",
-    "script": "Bekas C.",
-    "mimeType": "audio/wav",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a00a788a5b74468d76664470699a1b37_speech_0801fb9f.audio",
+    "script": "Bekas si.",
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",
-    "playbackRate": 0.93
+    "mimeType": "audio/wav",
+    "playbackRate": 0.9
   },
   "opt-guli-0-1": {
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e394c310660d82b8cf3dbb253c05319e_speech_0e63f749.audio",

@@ -39,7 +39,8 @@ export const replaceVoiceScripts={
  "p-place-hint":practiceHints["p-place"],
 };
 const names={guli:"biji guli",pensel:"batang pensel",butang:"biji butang",batang:"batang aiskrim"};
-const labels={A:"A",B:"B",C:"C"};
+// Audio-only spelling of letter names; keep printed labels A, B, C. See DBP Pedoman Umum Ejaan Bahasa Melayu §1.A.
+const labels={A:"é",B:"bi",C:"si"};
 const all=[...practice,...practiceTransfer,...reinforcement];
 function optionFor(q,v,idx) {
  if(q.pictures)return ["opt-box-"+Object.keys(labels)[idx],"Bekas "+Object.values(labels)[idx]+"."];
