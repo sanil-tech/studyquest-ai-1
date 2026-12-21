@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nextCount,revealCount,practice,practiceTransfer,practiceHints,reinforcement,sifarPracticeClip,groupingBeats} from "../src/lib/kp2027SifarSepuluh.mjs";
+import {nextCount,revealCount,practice,practiceTransfer,practiceHints,reinforcement,sifarPracticeClip,sifarSukuDialogue,groupingBeats} from "../src/lib/kp2027SifarSepuluh.mjs";
 import {isKp2027SifarSlot,KSSR_KENALI_SIFAR_ID,KSSR_KENALI_TEN_ID} from "../src/lib/kp2027KenaliRoute.mjs";
 import {NUMBER_PRODUCTION_TOPIC} from "../base44/shared/reviewedNumberRelease.mjs";
 import {paperStrokes} from "../src/lib/kp2027PaperStrokes.js";
@@ -72,7 +72,7 @@ test("lesson reveals an empty tray only after opening and keeps result cues out 
  assert.match(chest,/origin-top/);
  assert.match(chest,/rotateX\(-110deg\)/);
  assert.match(chest,/prefers-reduced-motion: reduce/);
- assert.match(page,/onOpened=\{\(\)=>\{setShown\(true\);listen\(step===0\?"zero":"guided"\);\}\}/);
+ assert.match(page,/onOpened=\{\(\)=>\{\s*setShown\(true\);[\s\S]*?story-aina-look[\s\S]*?story-adam-look/);
  assert.match(chest,/data-sq-empty-chest/);
  assert.match(page,/<Question key=\{q.id\}/);
  assert.match(page,/old.includes\(i\)\?old:old.concat\(i\)/);
@@ -199,4 +199,14 @@ test("physical task is visible and presents one action at a time",()=>{
  assert.match(page,/\{task.text\}/);
  assert.match(page,/Tiada bahan\? Teruskan buka bekas/);
  assert.match(page,/needsPractice&&!transfer\?"Cuba contoh lain"/);
+});
+
+test("Suku asks before revealing the result and waits for pupil action",()=>{
+ assert.match(sifarSukuDialogue.ainaLook,/nampak guli tak/);
+ assert.match(sifarSukuDialogue.adamLook,/berapa biji agaknya/);
+ assert.doesNotMatch(sifarSukuDialogue.adamLook,/sepuluh|10/);
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ assert.match(page,/step===0\?observedZero:shown/);
+ assert.match(page,/data-sq-observe-zero[\s\S]*setObservedZero\(true\)/);
+ assert.match(page,/shown&&step===1&&marks===0&&<SukuSays>/);
 });

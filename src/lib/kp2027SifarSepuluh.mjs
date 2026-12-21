@@ -26,6 +26,16 @@ export const reinforcement=[
 ];
 export const sifarPracticeClip=q=>q?.id==="p10"?"practice":undefined;
 
+// Speaker copy is also the script for review. No audio is generated here.
+export const sifarSukuDialogue=Object.freeze({
+ mission:"Aina dan Adam jumpa dua peti misteri. Nak bantu kami tengok apa yang ada di dalam?",
+ ainaLook:"Hmm… tengok dalam peti Aina. Kamu nampak guli tak?",
+ ainaReveal:"Oh, tiada guli! Petinya masih ada, tapi bilangannya sifar.",
+ adamLook:"Wah, ada guli dalam peti Adam! Hmm… berapa biji agaknya? Jom kita kira sama-sama.",
+ adamTotal:"Dah kira semuanya! Nombor terakhir yang kamu sebut ialah sepuluh. Jadi, ada sepuluh biji guli.",
+ finish:"Kita berjaya bantu Aina dan Adam! Peti Aina tiada guli. Peti Adam ada sepuluh biji. Terima kasih kerana membantu!",
+});
+
 // Cue IDs describe the four beats. Missing approved recordings use the visual hold.
 export const groupingBeats=Object.freeze({
  gather:{ms:650,cue:"group-gather",next:"travel"},

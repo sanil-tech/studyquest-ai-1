@@ -12,7 +12,7 @@ import {sifarSepuluhVoice} from "@/lib/kp2027SifarSepuluhAudio.mjs";
 import glassMarble from "@/assets/kp2027GlassMarble";
 import applause from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import {canOpenKp2027Kenali} from "@/lib/kp2027KenaliRoute.mjs";
-import {nextCount,revealCount,practice,practiceTransfer,practiceHints,reinforcement,sifarPracticeClip,groupingBeats,title,word} from "@/lib/kp2027SifarSepuluh.mjs";
+import {nextCount,revealCount,practice,practiceTransfer,practiceHints,reinforcement,sifarPracticeClip,sifarSukuDialogue,groupingBeats,title,word} from "@/lib/kp2027SifarSepuluh.mjs";
 
 const sifarSepuluhSukuArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/76d520f5c408b6f4d1dfc0e4de041922_kp2027-suku-sifar-dan-sepuluh.png";
 const ainaEmptyShot="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/9224c5b26902053d44979f37e15de0e6_kp2027-aina-close-up-peti-kosong.png";
@@ -62,6 +62,12 @@ const tabletop=[
  {id:"empty",Icon:PackageOpen,text:"Lihat dalam bekas pertama. Jangan masukkan apa-apa."},
  {id:"count",Icon:Pencil,text:"Masukkan pensel satu demi satu ke dalam bekas kedua. Ikut bilang."},
 ];
+function SukuSays({children}){
+ return <div className="flex items-start gap-2 rounded-xl border border-teal-200 bg-teal-50 p-3 text-teal-950" data-sq-suku-says>
+   <Speech aria-hidden="true" className="mt-1 size-5 shrink-0"/>
+   <div><p className="text-xs font-bold uppercase">Suku</p><p className="mt-1">{children}</p></div>
+ </div>;
+}
 function RealObjectsPrompt(){
  const [step,setStep]=useState(0);
  const task=tabletop[step], {Icon}=task;
@@ -213,6 +219,7 @@ function Question({q,choice,onChoose,disabled,hint}) {
 }
 export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
  const [stage,setStage]=useState(0),[step,setStep]=useState(0),[marks,setMarks]=useState(0),[shown,setShown]=useState(false);
+ const [observedZero,setObservedZero]=useState(false);
  const [needsPractice,setNeedsPractice]=useState(false),[transfer,setTransfer]=useState(false);
  const [grouped,setGrouped]=useState(false),[hideWriting,setHideWriting]=useState(false);
  const [choice,setChoice]=useState(null),[muted,setMuted]=useState(false),[speaking,setSpeaking]=useState(false),[message,setMessage]=useState(""),[cue,setCue]=useState(false);
@@ -243,8 +250,10 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
  }
  useEffect(()=>{heading.current?.focus({preventScroll:true});},[stage,step]);
  useEffect(()=>()=>queue.current?.stop(false),[]);
- const instructionKey=stage===0?"kp-sapaan":stage===2&&shown&&!grouped?(step===0?"zero":marks<10?"guided":null):
-   stage===3&&!transfer?sifarPracticeClip(practice[step]):stage===4&&!hideWriting?(step===0?"write-0":"write-10"):stage===5&&step===0?"core-intro":stage===6?"finish":null;
+ const instructionKey=stage===0?"kp-sapaan":stage===1&&audio["story-mission"]?"story-mission":stage===2&&shown&&!grouped?
+   (step===0?(observedZero?"zero":audio["story-aina-look"]?"story-aina-look":null):
+    marks===0?(audio["story-adam-look"]?"story-adam-look":"guided"):marks<10?"guided":null):
+   stage===3&&!transfer?sifarPracticeClip(practice[step]):stage===4&&!hideWriting?(step===0?"write-0":"write-10"):stage===5&&step===0?"core-intro":stage===6?(audio["story-finish"]?"story-finish":"finish"):null;
  const replayKey=instructionKey||last.current;
  function playGroupingCue(key,onSettled){
    if(muted||!audio[key]?.url)return false;
@@ -255,10 +264,10 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
    if(!last.current)listen("kp-sapaan");
  }
  const advance=(next,key)=>{
-   queue.current?.stop();last.current=null;setMessage("");setCue(!key||muted);setStep(0);marksRef.current=0;setMarks(0);setChoice(null);setShown(false);setGrouped(false);setHideWriting(false);setNeedsPractice(false);setTransfer(false);setStage(next);if(key)listen(key);
+   queue.current?.stop();last.current=null;setMessage("");setCue(!key||muted);setStep(0);marksRef.current=0;setMarks(0);setChoice(null);setShown(false);setGrouped(false);setHideWriting(false);setNeedsPractice(false);setTransfer(false);setObservedZero(false);setStage(next);if(key)listen(key);
  };
  const nextCard=(key)=>{
-   queue.current?.stop();last.current=null;setMessage("");setCue(!key||muted);setStep(step+1);marksRef.current=0;setMarks(0);setChoice(null);setShown(false);setGrouped(false);setHideWriting(false);setNeedsPractice(false);setTransfer(false);if(key)listen(key);
+   queue.current?.stop();last.current=null;setMessage("");setCue(!key||muted);setStep(step+1);marksRef.current=0;setMarks(0);setChoice(null);setShown(false);setGrouped(false);setHideWriting(false);setNeedsPractice(false);setTransfer(false);setObservedZero(false);if(key)listen(key);
  };
  const mark=i=>{
    const next=nextCount(marksRef.current,i);
@@ -266,32 +275,39 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
    marksRef.current=next;setMarks(next);listen(next===10?"total-10":"number-"+next);
  };
  const q=(stage===3?(transfer?practiceTransfer:practice):reinforcement)[step];
- const result=revealCount(step,shown,marks);
+ const result=revealCount(step,step===0?observedZero:shown,marks);
  return <NumberMissionFrame name={title} stageLabel={steps[stage]} headingRef={heading} trailStage={frameStep[stage]} completed={stage===6}
    voice={{enabled:!muted,toggle:()=>{if(!muted)queue.current?.stop();setMuted(v=>!v);setMessage("");setCue(true);}}}
    replay={!muted&&!(stage===4&&hideWriting)&&replayKey&&<button type="button" className={secondary+" gap-2"} disabled={speaking} onClick={()=>listen(replayKey,true)}><Volume2 size={18} aria-hidden="true"/>{stage===0?"Dengar suara Suku":"Dengar lagi"}</button>}
    top={<audio ref={player} preload="none"/>}>
    {message&&!muted&&<p role="status" className="rounded-lg bg-amber-50 p-2 text-sm text-amber-950">{message}</p>}
    {stage===0&&<Kp2027ActivityCard kind="sapaan" title="Hai! Saya Suku Penyu" lead="Hari ini kita kenal sifar dan sepuluh.">
-     <button type="button" className={nextButton} disabled={speaking} onClick={()=>advance(1)}>Mula</button>
+     <button type="button" className={nextButton} disabled={speaking} onClick={()=>advance(1,audio["story-mission"]?"story-mission":undefined)}>Mula</button>
      <img src={sifarSepuluhSukuArt} alt="Suku Penyu menunjukkan angka 0 pada bekas kosong dan angka 10 pada bekas berisi sepuluh biji guli." width={1312} height={1199}
        data-sq-sapaan-art className="block h-auto w-full max-h-[min(54svh,420px)] rounded-2xl border border-teal-200 bg-teal-50 object-contain" onLoad={startGreeting} onError={startGreeting}/>
    </Kp2027ActivityCard>}
-   {stage===1&&<Kp2027ActivityCard kind="misi" title="Misi: Dua bekas misteri" lead="Aina dan Adam jumpa dua bekas guli. Mereka belum tahu isi setiap bekas. Boleh kamu bantu?">
+   {stage===1&&<Kp2027ActivityCard kind="misi" title="Misi: Dua bekas misteri" >
      <figure data-sq-mystery-opening className="mx-auto w-full overflow-hidden rounded-2xl border border-teal-200 bg-teal-50">
        <img src={mysteryStoryArt} alt="Aina melihat bekas bintang. Adam menunjuk ke bekas bulan. Kedua-duanya tertutup." width={1672} height={941} className="block h-auto w-full"/>
      </figure>
-     <p className="flex items-center justify-center gap-2 text-center font-semibold text-teal-950"><Hand aria-hidden="true" className="size-5 shrink-0"/>Buka satu bekas pada satu masa. Berapa biji guli dalam setiap bekas?</p>
+     <SukuSays>{sifarSukuDialogue.mission}</SukuSays>
      <RealObjectsPrompt/>
      <button type="button" className={nextButton} disabled={speaking} onClick={()=>advance(2)}>Jom buka bekas</button>
    </Kp2027ActivityCard>}
    {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
-       step={(step+1)+" daripada 2"} lead={!shown?"Ketik penutup.":step===0?"Lihat di dalam bekas.":marks===10?undefined:"Ketik satu guli. Ikut sebut bilangannya."}>
+       step={(step+1)+" daripada 2"} lead={!shown?"Ketik penutup.":step===1&&marks>0&&marks<10?"Ketik guli yang disorot.":undefined}>
+     {shown&&step===0&&!observedZero&&<SukuSays>{sifarSukuDialogue.ainaLook}</SukuSays>}
+     {shown&&step===1&&marks===0&&<SukuSays>{sifarSukuDialogue.adamLook}</SukuSays>}
      <Kp2027MysteryChest key={step} storySrc={mysteryStoryArt} emptyShotSrc={step===0?ainaEmptyShot:adamOpenShot} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"}
-       onOpened={()=>{setShown(true);listen(step===0?"zero":"guided");}}>
+       onOpened={()=>{
+         setShown(true);
+         if(step===0)listen("story-aina-look");
+         else listen(audio["story-adam-look"]?"story-adam-look":"guided");
+       }}>
        {step===1&&<Tokens count={10} chest guided marks={marks} onMark={mark} disabled={speaking}/>}
      </Kp2027MysteryChest>
-     {result!==null&&<><NumberLabel n={result}/><p className="text-center">{step===0?"Bekas Aina masih ada. Tiada guli di dalamnya. Bilangannya sifar.":"Nombor terakhir yang kamu sebut ialah sepuluh. Itulah jumlah semua guli Adam."}</p>
+     {shown&&step===0&&!observedZero&&<button type="button" data-sq-observe-zero className={nextButton} disabled={speaking} onClick={()=>{setObservedZero(true);listen(audio["story-aina-reveal"]?"story-aina-reveal":"zero");}}>Dah lihat</button>}
+     {result!==null&&<><NumberLabel n={result}/><SukuSays>{step===0?sifarSukuDialogue.ainaReveal:sifarSukuDialogue.adamTotal}</SukuSays>
        {step===1&&<TenGrouping grouped={grouped} onGroup={()=>setGrouped(true)} disabled={speaking} groupButton={groupButton} muted={muted} playCue={playGroupingCue}/>}
        {(step===0||grouped)&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard():advance(3,sifarPracticeClip(practice[0]))}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button>}</>}
    </Kp2027ActivityCard>}
@@ -324,9 +340,10 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
      <Question key={q.id} q={q} choice={choice} onChoose={value=>{setChoice(value);if(value!==q.answer)listen("retry");}} disabled={speaking}/>
      {choice===q.answer&&step===reinforcement.length-1&&<ReasoningPrompt/>}
      {choice===q.answer&&<button type="button" className={primary} disabled={speaking}
-       onClick={()=>step===reinforcement.length-1?advance(6,audio.finish?"finish":"cheer"):nextCard()}>{step===reinforcement.length-1?"Misi berjaya":"Soalan seterusnya"}</button>}
+       onClick={()=>step===reinforcement.length-1?advance(6,audio["story-finish"]?"story-finish":audio.finish?"finish":"cheer"):nextCard()}>{step===reinforcement.length-1?"Misi berjaya":"Soalan seterusnya"}</button>}
    </Kp2027ActivityCard>}
-   {stage===6&&<Kp2027ActivityCard kind="tamat" title="Syabas! Misi berjaya" lead="Bekas Aina kosong: sifar biji. Bekas Adam ada sepuluh biji guli. Kamu berjaya membantu mereka!">
+   {stage===6&&<Kp2027ActivityCard kind="tamat" title="Syabas! Misi berjaya" >
+      <SukuSays>{sifarSukuDialogue.finish}</SukuSays>
       <div data-sq-mission-results className="mx-auto grid max-w-2xl gap-3 sm:grid-cols-2">
         {[[0,"Aina"],[10,"Adam"]].map(([n,name])=><figure key={name} className="space-y-2 rounded-xl border border-teal-200 bg-teal-50 p-2">
           <figcaption className="text-center font-bold">Bekas {name} · {n} {word[n]}</figcaption>
