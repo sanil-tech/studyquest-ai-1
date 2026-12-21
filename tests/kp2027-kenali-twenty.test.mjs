@@ -86,7 +86,12 @@ test("Sapaan menyatakan tajuk secara visual dan dalam audio sebelum Misi",async(
  assert.equal(lessonTopic.title,"Kenali Nombor 11 hingga 20");
  assert.match(scripts.start,/hari ini kita belajar nombor sebelas hingga dua puluh/i);
  assert.match(page,/data-sapaan-topic[\s\S]*lessonTopic.title/);
- assert.match(page,/audio.play\("start",null,\{onComplete:finishGreeting/);
+ assert.match(page,/introAttempted.current=true;playGreeting\(\)/);
+ assert.match(page,/onComplete:\(\)=>setIntroState\("done"\)/);
+ assert.match(page,/onFailure:\(\)=>setIntroState\("blocked"\)/);
+ assert.match(page,/onClick=\{\(\)=>go\(1\)\} disabled=\{introWaiting\}>Ke Misi/);
+ assert.match(page,/Dengar sapaan Suku":"Dengar semula/);
+ assert.doesNotMatch(page,/setIntroState\("done"\);go\(1\)/);
 });
 
 test("Kenali menyemak kuantiti; pratonton Tulis menggunakan kad asal secara pilihan",async()=>{

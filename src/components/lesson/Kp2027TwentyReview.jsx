@@ -96,9 +96,9 @@ function useReviewAudio(){
 export default function Kp2027TwentyReview(){
  const [stage,S]=useState(0),[step,T]=useState(0),[marks,M]=useState(0),[built,B]=useState(0),[result,R]=useState(""),[real,A]=useState(-1),[question,Q]=useState(0),[pick,P]=useState(-1);
  const [travel,V]=useState("idle");
- const introHeard=useRef(false);
+ const introAttempted=useRef(false);
  const [heardCue,setHeardCue]=useState(null),[failedCue,setFailedCue]=useState(null);
- const [joining,setJoining]=useState(false);
+ const [introState,setIntroState]=useState("idle");
  const [recalled,C]=useState(false), [travelMs,setTravelMs]=useState(1750), [thought,setThought]=useState(false);
  const head=useRef(null),move=useRef(null),travelTimer=useRef(0);
  const [browse,D]=useState(11);
@@ -114,24 +114,33 @@ export default function Kp2027TwentyReview(){
    step===3?"catalog":travelActive?"travel":travel==="puluh"?"tens20":travel==="sa"?"zero20":groupCue):
    stage===3?(step===0?(result==="right"?"buildRight":result==="wrong"?"buildRetry":"build"):"explain"):
    stage===4?(recalled?"recallCheck":"recall"):stage===5?(pick===-1?"question-"+q.id:(pick===q.answer?"right-":"retry-")+q.id):"finish";
- const finishGreeting=()=>{introHeard.current=true;setJoining(false);go(1);};
- const begin=()=>{
-   if(introHeard.current||!audio.enabled){go(1);return;}
-   setJoining(true);
-   if(!audio.play("start",null,{onComplete:finishGreeting,onFailure:finishGreeting}))finishGreeting();
+ const playGreeting=()=>{
+   setIntroState("playing");
+   if(!audio.play("start",null,{onComplete:()=>setIntroState("done"),onFailure:()=>setIntroState("blocked")})){
+     setIntroState("blocked");
+   }
  };
- useEffect(()=>{if(stage===0&&joining&&!audio.enabled)finishGreeting();},[stage,joining,audio.enabled]);
+ useEffect(()=>{
+   if(stage!==0)return;
+   if(!audio.enabled){
+     if(introState==="playing")setIntroState("blocked");
+     return;
+   }
+   if(!audio.ready||introAttempted.current)return;
+   introAttempted.current=true;playGreeting();
+ },[stage,audio.ready,audio.enabled]);
+ const introWaiting=audio.enabled&&(!audio.ready||introState==="idle"||introState==="playing");
  const stepCueToken=JSON.stringify([stage,step,cueKey,real,question,pick]);
  const replayCue=(key)=>{
    setHeardCue(null);setFailedCue(null);
    const callbacks={
-     onComplete:()=>{if(key==="start")introHeard.current=true;setHeardCue(stepCueToken);},
+     onComplete:()=>setHeardCue(stepCueToken),
      onFailure:()=>setFailedCue(stepCueToken)
    };
    return key==="question-"+q.id?audio.sequence(reviewQuestionTracks(q),callbacks):audio.play(key,null,callbacks);
  };
  const nextCue=twentyNextCue({ready:audio.ready,enabled:audio.enabled,speaking:audio.speaking||travelActive,
-   hasClip:!!audio.clips[cueKey],heard:heardCue===stepCueToken,failed:failedCue===stepCueToken,sapaan:stage===0});
+   hasClip:!!audio.clips[cueKey],heard:stage===0?introState==="done":heardCue===stepCueToken,failed:stage===0?introState==="blocked":failedCue===stepCueToken});
  useEffect(()=>{
    if(!audio.ready||!audio.enabled||stage===0||cueKey==="travel")return;
    replayCue(cueKey);
@@ -141,7 +150,7 @@ export default function Kp2027TwentyReview(){
  },[stage,step,marks]);
  const cue=(key,text=scripts[key])=><div className="mx-auto w-full max-w-xl space-y-2 rounded-xl border border-teal-200 bg-teal-50 p-3" data-suku-cue={key}>
     <div className="flex gap-2"><Speech className="mt-1 size-5 shrink-0" aria-hidden="true"/><p aria-live="polite"><strong>Suku: </strong>{text}</p></div>
-    {audio.enabled&&audio.clips[key]&&key!=="travel"&&<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} disabled={key==="start"&&joining} onClick={()=>replayCue(key)}><Volume2 size={17} aria-hidden="true"/>Dengar suara Suku</button>}
+    {audio.enabled&&audio.clips[key]&&key!=="travel"&&key!=="start"&&<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} onClick={()=>replayCue(key)}><Volume2 size={17} aria-hidden="true"/>Dengar suara Suku</button>}
  </div>;
  const listen=(key,label,index=null)=>audio.enabled&&audio.clips[key]?<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} onClick={()=>{audio.play(key,index)}}><Volume2 size={17} aria-hidden="true"/>{label}</button>:null;
  const finishTravel=()=>{clearTimeout(travelTimer.current);V("puluh");};
@@ -179,15 +188,21 @@ export default function Kp2027TwentyReview(){
  return <NextCueContext.Provider value={nextCue}><NumberMissionFrame name="Kenali 11–20" stageLabel={stageTitle} headingRef={head} trailStage={[0,0,1,2,3,4,4][stage]} completed={stage===6}
    top={<p className="text-sm font-bold text-teal-900">KP2027 · Pratonton guru · Tiada rekod murid disimpan</p>}
    voice={Object.keys(audio.clips).length?audio:undefined}>
-   <audio ref={audio.audioRef} preload="none"/>{audio.status&&<p role="status" className="text-sm">{audio.status}</p>}
-   {stage===0&&<div className={card}>
-     <div className="rounded-xl bg-amber-50 p-3 text-center text-teal-950" data-sapaan-topic>
+   <audio ref={audio.audioRef} preload="none"/>{stage!==0&&audio.status&&<p role="status" className="text-sm">{audio.status}</p>}
+   {stage===0&&<div className={card+" !space-y-2"} data-sapaan-state={introState}>
+     <div className="rounded-xl bg-amber-50 px-3 py-2 text-center text-teal-950" data-sapaan-topic>
        <p className="text-sm font-semibold">Hari ini kita belajar</p>
        <h3 className="text-xl font-extrabold">{lessonTopic.title}</h3>
        <p>{lessonTopic.goal}</p>
      </div>
-     <KenaliTwentyStory/>{cue("start")}
-     <Next onClick={begin} disabled={!audio.ready||joining||(audio.enabled&&audio.speaking)}>{joining?"Suku sedang menyapa…":"Mula"}</Next>
+     <div className="mx-auto max-w-xs"><KenaliTwentyStory/></div>
+     {cue("start")}
+     <Next onClick={()=>go(1)} disabled={introWaiting}>Ke Misi</Next>
+     {audio.enabled&&introState==="playing"&&<p className="text-center text-sm text-teal-950" role="status">Suku sedang menyapa…</p>}
+     {audio.enabled&&audio.clips.start&&(introState==="blocked"||introState==="done")&&
+       <button type="button" className="mx-auto flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 text-sm font-bold text-teal-950 underline focus-visible:outline" onClick={playGreeting}>
+         <Volume2 size={17} aria-hidden="true"/>{introState==="blocked"?"Dengar sapaan Suku":"Dengar semula"}
+       </button>}
    </div>}
    {stage===1&&<div className={card}>
      <KenaliTwentyStory focusMarbles/>{cue("mission")}
@@ -269,7 +284,7 @@ export default function Kp2027TwentyReview(){
      <aside className="space-y-2 rounded-xl border border-teal-200 p-3" aria-label="Latihan menulis pilihan">
        {cue("nextWriting")}
        <Link to="/admin/content-studio/tulis-11-20" className={primary+" w-fit"}>Sambung ke Tulis 11–20</Link>
-     </aside><Next onClick={()=>{Q(0);P(-1);B(0);R("");A(-1);V("idle");C(false);setThought(false);introHeard.current=false;go(0)}}>Ulang pratonton</Next></div>}
+     </aside><Next onClick={()=>{Q(0);P(-1);B(0);R("");A(-1);V("idle");C(false);setThought(false);introAttempted.current=false;setIntroState("idle");go(0)}}>Ulang pratonton</Next></div>}
    <p className="text-sm text-slate-700" data-review-slot={TWENTY_LESSON_ID}>Pratonton nota sedia ada. Kemajuan tidak disimpan.</p>
  </NumberMissionFrame></NextCueContext.Provider>;
 }
