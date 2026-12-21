@@ -63,27 +63,38 @@ function RealObjectsPrompt(){
  </details>;
 }
 function TenGrouping({grouped,onGroup,disabled,groupButton}){
+ const [tenth,setTenth]=useState(false);
  const groupedResult=useRef(null);
  useEffect(()=>{if(grouped)groupedResult.current?.focus({preventScroll:true});},[grouped]);
- return <section data-sq-ten-group className="space-y-3 rounded-2xl border border-teal-200 bg-white p-3 text-center">
-   <h3 className="font-bold text-teal-950">Rajah kiraan guli Adam</h3>
-   <div className={"mx-auto grid max-w-sm motion-safe:transition-[grid-template-columns] motion-safe:duration-500 "+(grouped?"grid-cols-[3fr_2fr]":"grid-cols-[1fr_0fr]")}>
-     <div data-sq-puluh className={grouped?"rounded-xl border-2 border-teal-700 bg-teal-50 p-2":"rounded-xl border border-dashed border-teal-500 p-2"}>
-       <div className={"grid grid-cols-5 gap-1 motion-safe:transition-transform motion-safe:duration-500 "+(grouped?"scale-95":"scale-100")} aria-hidden="true">
-         {Array.from({length:10},(_,i)=><img key={i} src={glassMarble} alt="" width={32} height={32} className="mx-auto w-full max-w-8 object-contain"/>)}
-       </div>
-       {grouped&&<p className="mt-1 font-bold">1 puluh</p>}
+ const count=tenth?10:9;
+ return <section data-sq-ten-group data-sq-house-step={grouped?"puluh":tenth?"ten":"nine"} className="space-y-3 rounded-2xl border border-teal-200 bg-white p-3 text-center">
+   <h3 className="font-bold text-teal-950">Lihat semula: dari 9 ke 10</h3>
+   <p>{grouped?"Sepuluh guli kita kumpulkan menjadi satu puluh.":tenth?"Sekarang ada 10 guli di Rumah Sa. Mari kumpulkan semuanya.":"Mula dengan 9 guli. Semuanya di Rumah Sa."}</p>
+   <div className="mx-auto max-w-sm" data-sq-houses>
+     <div className="grid grid-cols-2 gap-2 text-sm font-bold">
+       <p className="rounded-t-xl bg-teal-800 px-1 py-2 text-white">Rumah Puluh</p>
+       <p className="rounded-t-xl bg-amber-100 px-1 py-2 text-teal-950">Rumah Sa</p>
      </div>
-     <div className="min-w-0 overflow-hidden">
-       {grouped&&<div data-sq-sa className="ml-2 flex min-h-20 flex-col items-center justify-center rounded-xl border-2 border-dashed border-teal-600 p-2">
-          <span className="text-sm">Tiada guli di luar kumpulan</span><strong>0 sa</strong>
-       </div>}
+     <div className="relative grid min-h-20 grid-cols-2 gap-2">
+       <div data-sq-puluh className="rounded-b-xl border-2 border-teal-700 bg-teal-50"/>
+       <div data-sq-sa className="rounded-b-xl border-2 border-dashed border-amber-600 bg-amber-50"/>
+       <div className={"pointer-events-none absolute inset-y-2 left-[calc(50%+4px)] grid w-[calc(50%-4px)] place-items-center px-1 motion-safe:transition-transform motion-safe:duration-500 "+(grouped?"-translate-x-[calc(100%+8px)]":"translate-x-0")} data-sq-moving-marbles aria-hidden="true">
+         <div className={"grid w-full max-w-[150px] grid-cols-5 gap-1 p-1 "+(grouped?"rounded-lg border-2 border-teal-800 bg-white":"")}>
+           {Array.from({length:10},(_,i)=><span key={i} className="grid aspect-square place-items-center">
+             {i<count&&<img src={glassMarble} alt="" width={28} height={28} className={"w-full max-w-7 object-contain "+(i===9&&!grouped?"rounded-full ring-2 ring-amber-700":"")}/>}
+           </span>)}
+         </div>
+       </div>
+     </div>
+     <div className="grid grid-cols-2 gap-2 text-sm font-bold" aria-live="polite">
+       <p className="pt-1">{grouped?"1 puluh":"0 kumpulan"}</p>
+       <p className="pt-1">{grouped?"0 sa":count===9?"9 sa":"10 guli"}</p>
      </div>
    </div>
-   {!grouped?<button ref={groupButton} type="button" className={primary+" scroll-m-5 gap-2"} disabled={disabled} onClick={onGroup}><Hand aria-hidden="true" className="size-5"/>Kumpulkan 10 guli</button>:
-     <><p role="status" tabIndex={-1} ref={groupedResult}>Sepuluh guli menjadi satu kumpulan puluh. Tiada guli yang tinggal di luar kumpulan.</p>
+   {!grouped?<button ref={groupButton} type="button" className={primary+" scroll-m-5 gap-2"} disabled={disabled} onClick={()=>tenth?onGroup():setTenth(true)}><Hand aria-hidden="true" className="size-5"/>{tenth?"Kumpulkan 10 guli":"Tambah satu guli"}</button>:
+     <><p role="status" tabIndex={-1} ref={groupedResult}>1 puluh dan 0 sa. Tiada guli di luar kumpulan.</p>
        <figure className="mx-auto max-w-[260px] rounded-lg bg-teal-50 p-2" data-sq-number-line>
-         <figcaption className="text-sm font-semibold">Sembilan, kemudian sepuluh.</figcaption>
+         <figcaption className="text-sm font-semibold">Selepas 9 ialah 10.</figcaption>
          <div className="relative mx-auto mt-4 grid max-w-[160px] grid-cols-2 border-t-2 border-teal-800 text-lg font-bold">
            <span className="before:mx-auto before:block before:h-2 before:w-0.5 before:bg-teal-800">9</span>
            <span className="before:mx-auto before:block before:h-2 before:w-0.5 before:bg-teal-800">10</span>
@@ -107,7 +118,7 @@ function ReasoningPrompt(){
 }
 function placeLabel(option){
  const [t,u]=option.split(":");
- return t+" puluh · "+u+" sa";
+ return t+" ikat · "+u+" batang di luar";
 }
 function PackedPencils(){
  return <figure className="mx-auto max-w-[260px] rounded-2xl border-2 border-teal-600 bg-teal-50 p-3" aria-label="Satu ikat pensel, tiada pensel di luarnya">
@@ -134,7 +145,7 @@ function Question({q,choice,onChoose,disabled}) {
     </div>}
    {choice!==null&&<p role="status" className="flex items-start gap-2 rounded-xl bg-teal-50 p-3 font-semibold">
       {choice===q.answer?<Check aria-hidden="true" className="size-5 shrink-0"/>:<RotateCcw aria-hidden="true" className="size-5 shrink-0"/>}
-      {choice===q.answer?(q.place?"Betul! Satu ikat ada sepuluh pensel. Tiada pensel di luar ikatan.":q.digit===undefined?(q.count===0?"Betul! Bekas masih ada, tetapi tiada isi. Bilangannya sifar.":"Wah, betul! Jumlahnya "+word[q.count]+"."):"Bijak! Bekas ini sepadan dengan angka "+q.answer+"."):"Cuba lagi. Lihat soalan sekali lagi."}
+      {choice===q.answer?(q.place?"Betul! Satu ikat sepuluh pensel ialah 1 puluh. Tiada pensel di luar ikatan, jadi 0 sa.":q.digit===undefined?(q.count===0?"Betul! Bekas masih ada, tetapi tiada isi. Bilangannya sifar.":"Wah, betul! Jumlahnya "+word[q.count]+"."):"Bijak! Bekas ini sepadan dengan angka "+q.answer+"."):"Cuba lagi. Lihat soalan sekali lagi."}
    </p>}
  </>;
 }
@@ -229,7 +240,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
      {!muted&&!hideWriting&&<button type="button" className={secondary+" mx-auto gap-2"} disabled={speaking} onClick={()=>listen(step===0?"write-0":"write-10")}><Volume2 size={18} aria-hidden="true"/>Dengar cara menulis</button>}
      <button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard("write-10"):advance(5,"core-intro")}>{step===0?"Kad seterusnya":"Ke Pengukuhan"}</button>
    </Kp2027ActivityCard>}
-   {stage===5&&<Kp2027ActivityCard kind="pengukuhan" title={q.place?"Berapa puluh dan berapa sa?":q.digit===undefined?(q.object==="pensel"?"Berapa batang pensel?":"Berapa biji guli?"):"Bekas mana sepadan dengan angka ini?"}
+   {stage===5&&<Kp2027ActivityCard kind="pengukuhan" title={q.place?"Berapa ikat? Berapa batang di luar?":q.digit===undefined?(q.object==="pensel"?"Berapa batang pensel?":"Berapa biji guli?"):"Bekas mana sepadan dengan angka ini?"}
        step={(step+1)+" daripada "+reinforcement.length} lead={q.place?"Lihat ikatan pensel. Pilih jawapan.":undefined}>
      <Question key={q.id} q={q} choice={choice} onChoose={value=>{setChoice(value);if(value!==q.answer)listen("retry");}} disabled={speaking}/>
      {choice===q.answer&&step===reinforcement.length-1&&<ReasoningPrompt/>}

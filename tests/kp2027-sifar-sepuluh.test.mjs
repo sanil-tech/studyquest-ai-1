@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nextCount,revealCount,practice,reinforcement} from "../src/lib/kp2027SifarSepuluh.mjs";
+import {nextCount,revealCount,practice,reinforcement,sifarPracticeClip} from "../src/lib/kp2027SifarSepuluh.mjs";
 import {isKp2027SifarSlot,KSSR_KENALI_SIFAR_ID,KSSR_KENALI_TEN_ID} from "../src/lib/kp2027KenaliRoute.mjs";
 import {NUMBER_PRODUCTION_TOPIC} from "../base44/shared/reviewedNumberRelease.mjs";
 import {paperStrokes} from "../src/lib/kp2027PaperStrokes.js";
@@ -28,7 +28,7 @@ test("all options have exactly one answer and transfer uses unfamiliar pencils",
    const options=q.options??q.pictures;
    assert.equal(new Set(options).size,options.length);
    assert.equal(options.filter(o=>o===q.answer).length,1);
-   assert.equal(q.answer,q.count??q.digit);
+   assert.equal(q.answer,q.place?[q.place.puluh,q.place.sa].join(":"):q.count??q.digit);
  }
  assert.deepEqual(reinforcement.filter(q=>q.object==="pensel").map(q=>q.count),[0,10]);
  assert.deepEqual(reinforcement.filter(q=>q.pictures).map(q=>q.digit),[0,10]);
@@ -125,13 +125,13 @@ test("concrete task precedes digital exploration without giving away the story",
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  const mission=page.split('{stage===1&&')[1].split('{stage===2&&')[0];
  assert.match(mission,/<RealObjectsPrompt\/>[\s\S]*advance\(2\)/);
- assert.match(page,/penutup botol/);
+ assert.match(page,/Ambil dua bekas dan sepuluh pensel/);
 });
 test("only the finished count enables grouping; 10 is one ten with no loose ones",()=>{
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  assert.match(page,/\{result!==null&&[\s\S]*?<TenGrouping grouped=/);
  assert.match(page,/\(step===0\|\|grouped\)&&/);
- assert.match(page,/data-sq-puluh[\s\S]*1 puluh[\s\S]*data-sq-sa[\s\S]*0 sa/);
+ assert.match(page,/Rumah Puluh[\s\S]*Rumah Sa[\s\S]*data-sq-puluh[\s\S]*data-sq-sa[\s\S]*1 puluh[\s\S]*0 sa/);
  assert.match(page,/data-sq-number-line/);
 });
 test("independent writing does not show the model and reasoning follows scored practice",()=>{
@@ -139,5 +139,17 @@ test("independent writing does not show the model and reasoning follows scored p
  assert.match(page,/hideWriting\?<Tokens[\s\S]*?:<DigitGuide/);
  assert.match(page,/stage===4&&hideWriting/);
  assert.match(page,/choice===q.answer&&step===reinforcement.length-1&&<ReasoningPrompt/);
- assert.match(page,/susun pensel yang sama dalam dua baris/);
+ assert.match(page,/Susun sepuluh pensel dengan dua cara/);
+});
+
+test("zero practice does not play the misleading counting instruction",()=>{
+ assert.equal(sifarPracticeClip(practice[0]),undefined);
+ assert.equal(sifarPracticeClip(practice[1]),"practice");
+});
+test("Pengukuhan transfers zero and ten without assessing numbers above ten",()=>{
+ const q2=reinforcement.find(q=>q.id==="q2");
+ assert.equal(q2.layout,"scattered");
+ const q6=reinforcement.at(-1);
+ assert.deepEqual(q6.place,{puluh:1,sa:0});
+ assert.ok(q6.options.every(o=>{const [t,u]=o.split(":").map(Number);return 10*t+u<=10;}));
 });
