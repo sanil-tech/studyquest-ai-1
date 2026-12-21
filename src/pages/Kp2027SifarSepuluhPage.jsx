@@ -217,14 +217,24 @@ function PackedObjects({object="pensel"}){
 }
 function Question({q,choice,onChoose,disabled,hint,voiceOption}) {
  const [tapped,setTapped]=useState([]);
+ const choicesRef=useRef(null);
  const onTap=i=>setTapped(old=>old.includes(i)?old:old.concat(i));
+ useEffect(()=>{
+   if(voiceOption==null)return;
+   const item=choicesRef.current?.querySelector('[data-sq-voice-focus="true"]');
+   const box=item?.getBoundingClientRect();
+   if(box&&(box.top<8||box.bottom>window.innerHeight-8)){
+     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+     item.scrollIntoView?.({block:"nearest",behavior:reduced?"instant":"smooth"});
+   }
+ },[voiceOption]);
  return <>
    {q.place?<PackedObjects object={q.object}/>:q.digit===undefined?<Tokens count={q.count} object={q.object} layout={q.layout} onTap={onTap} tapped={tapped} disabled={disabled||choice===q.answer}/>:<strong className="block text-center text-5xl text-teal-950">{q.digit}</strong>}
-   {q.options&&<div role="group" aria-label="Pilihan jawapan" className="flex flex-wrap justify-center gap-2">
+   {q.options&&<div ref={choicesRef} role="group" aria-label="Pilihan jawapan" className="flex flex-wrap justify-center gap-2">
      {q.options?.map((value,i)=><button type="button" aria-pressed={choice===value} key={value} data-sq-voice-focus={voiceOption===i?"true":undefined} className={secondary+" min-w-[64px] text-xl "+(voiceOption===i?" ring-4 ring-indigo-600 ring-offset-2 ":"")+(choice===value?(value===q.answer?"!bg-emerald-100":"!bg-amber-100"):"")}
        disabled={disabled||choice===q.answer} onClick={()=>onChoose(value)}>{q.place?placeLabel(value,q.object):value}</button>)}
    </div>}
-   {q.pictures&&<div role="group" aria-label="Pilih bekas" className="mx-auto grid max-w-sm gap-2" data-sq-picture-choices>
+   {q.pictures&&<div ref={choicesRef} role="group" aria-label="Pilih bekas" className="mx-auto grid max-w-sm gap-2" data-sq-picture-choices>
       {q.pictures.map((n,i)=><button type="button" key={n} aria-pressed={choice===n} data-sq-voice-focus={voiceOption===i?"true":undefined} className={secondary+" !block !px-2 "+(voiceOption===i?" ring-4 ring-indigo-600 ring-offset-2 ":"")+(choice===n?(n===q.answer?"!bg-emerald-100":"!bg-amber-100"):"")}
         disabled={disabled||choice===q.answer} onClick={()=>onChoose(n)}><span className="block pb-1">Bekas {["A","B","C"][i]}</span><Tokens count={n}/></button>)}
     </div>}
