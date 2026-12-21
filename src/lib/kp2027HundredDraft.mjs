@@ -12,11 +12,17 @@ export const hundredVoiceDraft=Object.freeze({
  beforeMove:"Letak satu benih lagi. Sembilan puluh sembilan, seratus! Sekarang ada sepuluh benih di luar. Jom isi dulang kosong.",
  move:"Lihat. Sepuluh benih bergerak bersama ke dalam satu dulang kosong.",
  after100:"Kini ada sepuluh dulang penuh. Tiada benih di luar. Jumlahnya masih seratus.",
+ ratusReady:"Ingat? Sepuluh benih satu-satu jadi satu puluh. Sekarang, lihat sepuluh dulang penuh. Apa jadi kalau kita kumpulkan semuanya?",
+ ratusMove:"Lihat semua sepuluh dulang bergerak bersama ke Rumah Ratus.",
+ ratusDone:"Ini satu kumpulan seratus. Tiada dulang berbaki di Rumah Puluh dan tiada benih berbaki di Rumah Sa. Satu ratus, sifar puluh, sifar sa. Jumlah benih masih seratus.",
  reverse:"Bilang ke belakang sepuluh-sepuluh. Ketik anak panah ke kiri dan sebut nombor yang muncul.",
  write:"Bilang dulang penuh dan benih di luar. Tulis jumlah dalam angka pada label.",
 });
 export function regroupFrame(phase){
  return phase==="done"?{trays:10,loose:0,total:100}:phase==="start"?{trays:9,loose:9,total:99}:{trays:9,loose:10,total:100};
+}
+export function ratusGroupingFrame(phase){
+ return phase==="done"?{ratus:1,puluh:0,sa:0,total:100}:{ratus:0,puluh:10,sa:0,total:100};
 }
 export function alternateOptions(q,i){
  const numbers=q.options;

@@ -8,7 +8,7 @@ import SukuVoiceToggle from "./SukuVoiceToggle";
 import story from "@/assets/images/kenali-21-100-bekalan-benih.webp";
 import {makeHundredQuestions,modelHundred} from "../../../base44/shared/kenaliHundred.mjs";
 import {twentyRecorded} from "@/lib/kp2027KenaliTwentyRecorded.mjs";
-import {alternateOptions,hundredDraftStages,regroupFrame,reverseTens,hundredVoiceDraft as words} from "@/lib/kp2027HundredDraft.mjs";
+import {alternateOptions,hundredDraftStages,regroupFrame,ratusGroupingFrame,reverseTens,hundredVoiceDraft as words} from "@/lib/kp2027HundredDraft.mjs";
 import "./suku-next-cue.css";
 import "./kp2027HundredReview.css";
 
@@ -53,6 +53,35 @@ function Count({n,onNext}){
    {total>=10&&<Label n={total}/>}
    {done&&<Action onClick={onNext}>{n===24?"Ke nombor 51–100":"Lihat cara menjadi seratus"}</Action>}</>;
 }
+function HundredHouse({onNext}){
+ const [phase,P]=useState("ready");
+ const m=ratusGroupingFrame(phase),moving=phase==="moving",done=phase==="done";
+ useEffect(()=>{
+  if(!moving)return;
+  const timer=setTimeout(()=>P("done"),1500);
+  return ()=>clearTimeout(timer);
+ },[moving]);
+ const move=()=>P(window.matchMedia("(prefers-reduced-motion: reduce)").matches?"done":"moving");
+ return <section aria-label="Peralihan puluh ke Rumah Ratus" className="space-y-3" data-ratus-phase={phase}>
+  <h3 className="text-xl font-extrabold text-emerald-950">Dari Rumah Puluh ke Rumah Ratus</h3>
+  <p>{done?words.ratusDone:moving?words.ratusMove:words.ratusReady}</p>
+  <div className="kh27-houses" data-house-step={phase}>
+   <div className="kh27-house"><strong>Rumah Ratus</strong><div className="kh27-house-space" data-place-rumah="ratus" aria-hidden="true">{phase==="ready"?"Kosong":""}</div></div>
+   <div className="kh27-house"><strong>Rumah Puluh</strong><div className="kh27-house-space" data-place-rumah="puluh" aria-hidden="true">{done?"Tiada dulang":""}</div></div>
+   <div className="kh27-tray-pack" aria-label={done?"Satu kumpulan seratus yang mengandungi sepuluh dulang penuh":"Sepuluh dulang penuh; setiap dulang ada sepuluh benih"}
+     onAnimationEnd={e=>{if(moving&&e.target===e.currentTarget)P("done");}}>
+    {list(10).map(i=><span className="kh27-pack-tray" key={i} aria-hidden="true">{list(10).map(j=><i key={j}/>)}</span>)}
+   </div>
+  </div>
+  <div className="kh27-place kh27-place-three" aria-label="Ratus, puluh dan sa">
+   <div><strong>{m.ratus} ratus</strong></div>
+   <div><strong>{m.puluh} puluh</strong></div>
+   <div><strong>{m.sa} sa</strong></div>
+  </div>
+  <p role="status" className="kh27-number"><strong>{m.total}</strong><span>{done?"seratus · jumlah masih sama":"benih keseluruhannya"}</span></p>
+  <Action disabled={moving} onClick={done?onNext:move}>{done?"Bilang ke belakang":moving?"Dulang sedang dipindahkan":"Kumpulkan 10 dulang"}</Action>
+ </section>;
+}
 function Transfer({onNext}){
  const [phase,P]=useState("start");
  const frame=regroupFrame(phase);
@@ -62,6 +91,7 @@ function Transfer({onNext}){
   return()=>clearTimeout(id);
  },[phase]);
  const accept=()=>P(window.matchMedia("(prefers-reduced-motion: reduce)").matches?"done":"moving");
+ if(phase==="house")return <HundredHouse onNext={onNext}/>;
  return <div className="space-y-3" data-regroup-phase={phase}>
    <p>{phase==="start"?words.before99:phase==="loaded"?words.beforeMove:phase==="moving"?words.move:words.after100}</p>
    {phase==="start"||phase==="done"?<Board trays={frame.trays} loose={frame.loose} highlightTray={phase==="done"?9:-1}/>:<>
@@ -75,7 +105,7 @@ function Transfer({onNext}){
      </div>
    </>}
    {phase==="done"?<p className="kh27-number"><strong>100</strong><span>10 kumpulan sepuluh. Tiada sa di luar.</span></p>:<><Place trays={frame.trays} loose={frame.loose}/><Label n={frame.total}/></>}
-   <Action disabled={phase==="moving"} onClick={()=>phase==="start"?P("loaded"):phase==="loaded"?accept():onNext()}>{phase==="start"?"Letak satu benih lagi":phase==="loaded"?"Pindahkan sepuluh benih":phase==="moving"?"Benih sedang dipindahkan":"Bilang ke belakang"}</Action>
+   <Action disabled={phase==="moving"} onClick={()=>phase==="start"?P("loaded"):phase==="loaded"?accept():P("house")}>{phase==="start"?"Letak satu benih lagi":phase==="loaded"?"Pindahkan sepuluh benih":phase==="moving"?"Benih sedang dipindahkan":"Lihat Rumah Ratus"}</Action>
  </div>;
 }
 function Backward({onNext}){
