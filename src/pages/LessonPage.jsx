@@ -35,6 +35,8 @@ import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/Bloc
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
 import TulisTwentyJourney from "@/components/lesson/TulisTwentyJourney";
 import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows } from "../../base44/shared/tulisTwentyRelease.mjs";
+import Kp2027HundredReview from "@/components/lesson/Kp2027HundredReview";
+import {isKp2027HundredSlot} from "@/lib/kp2027HundredDraft.mjs";
 import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
 import { Kp2027TwentyStudent } from "@/components/lesson/Kp2027TwentyReview";
 import {isTulisKp2027Slot,TULIS_KP2027_OPENING,TULIS_KP2027_ORDER} from "@/lib/kp2027TulisTwentyRecorded.mjs";
@@ -336,6 +338,7 @@ function LessonPageContent() {
   const twentyView = useMemo(() => packageData?.lesson?.id === "6b1809819764159d77cc0d40" &&
     packageData?.lesson?.topic_name === TWENTY_NAME && packageData?.curriculum_context?.topic_id === "6a67751abb108f8219842e83"
     ? twentyPublishedView(packageData, sortedBlocks) : {kind:"other"}, [packageData, sortedBlocks]);
+  const showKp2027Hundred=isKp2027HundredSlot({lesson:packageData?.lesson,context:packageData?.curriculum_context,version:v2LessonData?.lesson_version_id,topic:topicId,isPreview:isPreviewMode});
   const showKp2027Twenty = !isPreviewMode && topicId===NUMBER_PRODUCTION_TOPIC && twentyView.kind==="twenty";
   const isTulisPackage = packageData?.lesson?.topic_name === TULIS_LIVE_NAME && packageData?.curriculum_context?.topic_id === TULIS_LIVE_TOPIC && packageData?.lesson?.year_level === "Tahun 1" && packageData?.lesson?.sp_code === "1.3.1";
   const showTulisKp2027=isTulisPackage&&isTulisKp2027Slot({lesson:packageData?.lesson,context:packageData?.curriculum_context,version:v2LessonData?.lesson_version_id,topic:topicId,isPreview:isPreviewMode});
@@ -645,7 +648,7 @@ function LessonPageContent() {
         )}
         <div className="max-w-3xl mx-auto px-4 pt-5 pb-2">
           {topicId===NUMBER_PRODUCTION_TOPIC&&packageData?.lesson?.topic_name&&<h1 className="mb-2 text-xl font-extrabold" data-active-mission>{showKp2027Kenali?KP2027_KENALI_TITLE:showKp2027Sifar?SIFAR_SEPULUH_TITLE:packageData.lesson.topic_name.split(" — ").at(-1)}</h1>}
-          {(showKp2027Kenali||showKp2027Sifar||showKp2027Twenty)&&<p className="mb-2 text-xs font-semibold text-emerald-900">{KP2027_LABEL}</p>}
+          {(showKp2027Kenali||showKp2027Sifar||showKp2027Twenty||showKp2027Hundred)&&<p className="mb-2 text-xs font-semibold text-emerald-900">{KP2027_LABEL}</p>}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <button
               type="button"
@@ -695,7 +698,7 @@ function LessonPageContent() {
           {canPublishNumber&&<ReviewedNumberPublishPanel key={releaseVersionId} versionId={releaseVersionId} title={numberRelease.name} reviewComplete={completedNumberReview===releaseVersionId}/>}
           <MissionNicknameContext.Provider value={missionNicknameForUser(currentUser,isPreviewMode)}>
           <NumberClosingRewardContext.Provider value={{onNext:onNextNumber}}>
-          {releaseVersionId ? <ReviewedNumberStudent key={releaseVersionId} release={numberRelease} onMap={backToMissionMap} onNext={onNextNumber}
+          {showKp2027Hundred ? <Kp2027HundredReview key={v2LessonData.lesson_version_id} onMap={backToMissionMap} onNextLesson={onNextNumber}/> : releaseVersionId ? <ReviewedNumberStudent key={releaseVersionId} release={numberRelease} onMap={backToMissionMap} onNext={onNextNumber}
             onReviewComplete={canPublishNumber?()=>setCompletedNumberReview(releaseVersionId):undefined}
             {...rewardActions("completeReviewedNumberPractice",releaseVersionId)}/> : numberRelease?.mission==="compare" ? (
             <BanyakSedikitStudent key={v2LessonData.lesson_version_id} release={numberRelease} onMap={backToMissionMap} onNext={onNextNumber}

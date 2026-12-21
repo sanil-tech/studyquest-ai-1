@@ -19,7 +19,7 @@ const list=n=>Array.from({length:n},(_,i)=>i);
 function Dulang({counted=false, highlight=false}){
   return <span aria-hidden="true" className={"kh-tray"+(counted?" kh-counted":"")+(highlight?" kh-new":"")}>{list(10).map(i=><i key={i}/>)}</span>;
 }
-function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onSeed,marks,highlightSeed=-1,highlightTray=-1,reserveSeedSpace=false}){
+export function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onSeed,marks,highlightSeed=-1,highlightTray=-1,reserveSeedSpace=false,omitLoose=false}){
   return <div className="kh-board space-y-3 rounded-2xl border border-amber-200 p-3 sm:p-4">
     <div><p className="mb-1 font-bold text-emerald-950">Dulang penuh</p><div className="kh-trays">
       {list(trays).map(i=>{
@@ -30,7 +30,7 @@ function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onS
         </button>;
       })}
     </div>{!interactive&&<span className="sr-only">{trays} dulang. Sepuluh benih setiap dulang.</span>}</div>
-    <div className="border-t border-amber-200 pt-2"><p className="mb-1 font-bold text-emerald-950">Benih di luar dulang</p><div className="kh-seeds">
+    {!omitLoose&&<div className="border-t border-amber-200 pt-2"><p className="mb-1 font-bold text-emerald-950">Benih di luar dulang</p><div className="kh-seeds">
       {loose?list(loose).map(i=>{
         if(!interactive)return <span aria-hidden="true" key={i} className={"kh-seed"+(i===highlightSeed?" kh-new kh-seed-added":"")}><span/></span>;
         const checked=marks?marks.has("seed"+i):i<seedCount;
@@ -39,7 +39,7 @@ function Board({trays,loose,interactive=false,trayCount=0,seedCount=0,onTray,onS
         </button>;
       }):<p>Tiada.</p>}
       {reserveSeedSpace&&<span aria-hidden="true" className="kh-seed kh-seed-space"/>}
-    </div>{!interactive&&loose>0&&<span className="sr-only">{loose} benih di luar dulang.</span>}</div>
+    </div>{!interactive&&loose>0&&<span className="sr-only">{loose} benih di luar dulang.</span>}</div>}
   </div>;
 }
 function OneTrayIntro({onNext}){
