@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import {Link} from "react-router-dom";
-import {ArrowDown,Check,Hand,Package,PackageOpen,Pencil,RotateCcw,Speech,Volume2} from "lucide-react";
+import {ArrowDown,Check,CircleDot,Hand,Package,PackageOpen,Pencil,RectangleHorizontal,RotateCcw,Speech,Volume2} from "lucide-react";
 import {useStudentData} from "@/hooks/useStudentData";
 import NumberMissionFrame from "@/components/lesson/NumberMissionFrame";
 import Kp2027ActivityCard from "@/components/Kp2027ActivityCard";
@@ -12,7 +12,7 @@ import {sifarSepuluhVoice} from "@/lib/kp2027SifarSepuluhAudio.mjs";
 import glassMarble from "@/assets/kp2027GlassMarble";
 import applause from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import {canOpenKp2027Kenali} from "@/lib/kp2027KenaliRoute.mjs";
-import {nextCount,revealCount,practice,reinforcement,sifarPracticeClip,groupingBeats,title,word} from "@/lib/kp2027SifarSepuluh.mjs";
+import {nextCount,revealCount,practice,practiceTransfer,practiceHints,reinforcement,sifarPracticeClip,groupingBeats,title,word} from "@/lib/kp2027SifarSepuluh.mjs";
 
 const sifarSepuluhSukuArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/76d520f5c408b6f4d1dfc0e4de041922_kp2027-suku-sifar-dan-sepuluh.png";
 const ainaEmptyShot="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/9224c5b26902053d44979f37e15de0e6_kp2027-aina-close-up-peti-kosong.png";
@@ -26,24 +26,29 @@ const secondary=control+" border border-teal-700 bg-white text-teal-950 hover:bg
 const baseAudio=Object.fromEntries(["kp-sapaan","guided","practice","retry",...Array.from({length:9},(_,i)=>"number-"+(i+1))].map(k=>[k,MISSION.audio[k]]));
 baseAudio.cheer={url:applause,volume:0.35};
 
+const objectNames={guli:"guli",pensel:"pensel",butang:"butang",batang:"batang aiskrim"};
+function CountObject({object,size=29}){
+ const Icon=object==="butang"?CircleDot:object==="batang"?RectangleHorizontal:Pencil;
+ return <Icon size={size} aria-hidden="true" className="mx-auto text-amber-800"/>;
+}
 function Tokens({count,object="guli",guided=false,marks=0,disabled=false,onMark,onTap,tapped=[],chest=false,layout="grid"}){
  const visible=guided?10:count;
- return <div role="group" aria-label={object==="guli"?"Bekas guli":"Bekas pensel"} data-sq-ten-frame
+ return <div role="group" aria-label={"Bekas "+objectNames[object]} data-sq-ten-frame
    className={chest?"grid h-full w-full grid-cols-5 grid-rows-2":"mx-auto grid w-full max-w-[280px] grid-cols-5 gap-px rounded-xl border-2 border-teal-600 bg-teal-50 p-1"} data-sq-token-layout={layout}>
    {Array.from({length:layout==="scattered"?15:Math.max(10,visible)},(_,i)=>{
      const present=layout==="scattered"?[0,2,4,5,6,8,9,10,12,14].includes(i):i<visible, active=guided&&i===marks;
      const token=present?(object==="guli"?<img src={glassMarble} alt="" width={144} height={144}
-       className={"pointer-events-none mx-auto aspect-square w-full object-contain "+(chest?"h-[84%] !w-auto max-w-full max-h-10 drop-shadow-md":"max-w-10")}/>:<Pencil size={29} aria-hidden="true" className="mx-auto text-amber-800"/>):null;
+       className={"pointer-events-none mx-auto aspect-square w-full object-contain "+(chest?"h-[84%] !w-auto max-w-full max-h-10 drop-shadow-md":"max-w-10")}/>:<CountObject object={object}/>):null;
      const cell=chest?"relative grid min-w-0 min-h-0 place-items-center rounded-full":"relative grid min-h-11 min-w-0 place-items-center rounded-md border border-teal-200 bg-white";
      return guided?<button type="button" key={i} className={cell+" "+(active?(chest?"z-10 ring-2 ring-inset ring-amber-200 after:absolute after:left-1/2 after:top-1/2 after:size-11 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']":"z-10 ring-2 ring-inset ring-teal-800"):"")} disabled={disabled||!active}
        aria-label={i<marks?"Guli sudah dikira":active?"Kira guli seterusnya":"Guli belum dikira"} onClick={()=>onMark(i)}>
          {token}{i<marks&&<span className="absolute bottom-0 right-0 rounded bg-amber-100 px-1 text-xs font-bold text-teal-950">{i+1}</span>}
        </button>:present&&onTap?<button type="button" key={i} disabled={disabled} aria-pressed={tapped.includes(i)}
-        aria-label={(object==="guli"?"Guli ":"Pensel ")+(tapped.includes(i)?"sudah ditanda":"belum ditanda")}
+        aria-label={(objectNames[object]+" ")+(tapped.includes(i)?"sudah ditanda":"belum ditanda")}
         className={cell+(tapped.includes(i)?" ring-2 ring-inset ring-teal-800":"")} onClick={()=>onTap(i)}>
         {token}{tapped.includes(i)&&<span aria-hidden="true" className="absolute bottom-0 right-0 rounded bg-amber-100 px-1 text-xs font-bold text-teal-950">✓</span>}
        </button>:<span key={i} className={cell} role={present?"img":undefined}
-        aria-label={present?(object==="guli"?"Sebiji guli":"Sebatang pensel"):undefined} aria-hidden={present?undefined:true}>{token}</span>;
+        aria-label={present?(object==="guli"||object==="butang"?"Sebiji ":"Sebatang ")+objectNames[object]:undefined} aria-hidden={present?undefined:true}>{token}</span>;
    })}
  </div>;
 }
@@ -52,15 +57,23 @@ function NumberLabel({n}) {
    <strong className="text-4xl">{n}</strong><span className="text-xl">{word[n]}</span>
  </div>;
 }
+const tabletop=[
+ {id:"materials",Icon:Package,text:"Ambil dua bekas dan sepuluh pensel."},
+ {id:"empty",Icon:PackageOpen,text:"Lihat dalam bekas pertama. Jangan masukkan apa-apa."},
+ {id:"count",Icon:Pencil,text:"Masukkan pensel satu demi satu ke dalam bekas kedua. Ikut bilang."},
+];
 function RealObjectsPrompt(){
- return <details className="rounded-xl border border-teal-200 bg-teal-50 p-3 text-teal-950" data-sq-concrete>
-   <summary className="min-h-11 cursor-pointer py-2 font-bold">Cuba dengan benda sebenar</summary>
-   <ol className="space-y-2 text-left">
-     <li className="flex items-center gap-2"><Package aria-hidden="true" className="size-6 shrink-0"/><span><strong>1.</strong> Ambil dua bekas dan sepuluh pensel.</span></li>
-     <li className="flex items-center gap-2"><PackageOpen aria-hidden="true" className="size-6 shrink-0"/><span><strong>2.</strong> Biarkan satu bekas kosong.</span></li>
-     <li className="flex items-center gap-2"><Pencil aria-hidden="true" className="size-6 shrink-0"/><span><strong>3.</strong> Masukkan pensel satu demi satu ke dalam bekas yang satu lagi. Kira kuat-kuat.</span></li>
-   </ol>
- </details>;
+ const [step,setStep]=useState(0);
+ const task=tabletop[step], {Icon}=task;
+ return <section className="rounded-xl border border-teal-200 bg-teal-50 p-3 text-teal-950" data-sq-concrete data-sq-tabletop={task.id}>
+   <h4 className="font-bold">Cuba dengan benda sebenar</h4>
+   <div className="my-2 flex items-center gap-3" aria-live="polite">
+     <Icon aria-hidden="true" className="size-9 shrink-0 rounded-lg bg-white p-1"/>
+     <p><strong>{step+1} / {tabletop.length}</strong><br/>{task.text}</p>
+   </div>
+   {step<tabletop.length-1&&<button type="button" className={secondary} onClick={()=>setStep(i=>i+1)}>Langkah seterusnya</button>}
+   <p className="mt-2 text-sm">Tiada bahan? Teruskan buka bekas Aina dan Adam pada skrin.</p>
+ </section>;
 }
 function TenGrouping({grouped,onGroup,disabled,groupButton,playCue,muted}){
  const [tenth,setTenth]=useState(false),[phase,setPhase]=useState("idle");
@@ -170,16 +183,16 @@ function placeLabel(option,object){
  return object==="guli"?t+" kumpulan · "+u+" guli di luar":t+" ikat · "+u+" batang di luar";
 }
 function PackedObjects({object="pensel"}){
- return <figure className="mx-auto max-w-[260px] rounded-2xl border-2 border-teal-600 bg-teal-50 p-3" aria-label={object==="guli"?"Satu kumpulan guli, tiada guli di luarnya":"Satu ikat pensel, tiada pensel di luarnya"}>
+ return <figure className="mx-auto max-w-[260px] rounded-2xl border-2 border-teal-600 bg-teal-50 p-3" aria-label={object==="guli"?"Satu kumpulan guli, tiada guli di luarnya":"Satu ikat "+objectNames[object]+", tiada yang di luarnya"}>
   <div aria-hidden="true" className="relative mx-auto grid w-fit grid-cols-5 gap-1 rounded-xl bg-white p-2">
-    {Array.from({length:10},(_,i)=>object==="guli"?<img key={i} src={glassMarble} alt="" className="size-5"/>:<Pencil key={i} className="size-5 text-amber-800"/>)}
+    {Array.from({length:10},(_,i)=>object==="guli"?<img key={i} src={glassMarble} alt="" className="size-5"/>:<CountObject key={i} object={object} size={20}/>)}
     <span className="pointer-events-none absolute inset-x-1 top-1/2 border-t-2 border-emerald-700"/>
   </div>
-  <figcaption className="mt-2 text-center">{object==="guli"?"Guli dalam satu kumpulan":"Pensel di dalam satu ikatan"}</figcaption>
+  <figcaption className="mt-2 text-center">{object==="guli"?"Guli dalam satu kumpulan":objectNames[object][0].toUpperCase()+objectNames[object].slice(1)+" di dalam satu ikatan"}</figcaption>
  </figure>;
 }
 
-function Question({q,choice,onChoose,disabled}) {
+function Question({q,choice,onChoose,disabled,hint}) {
  const [tapped,setTapped]=useState([]);
  const onTap=i=>setTapped(old=>old.includes(i)?old:old.concat(i));
  return <>
@@ -194,12 +207,13 @@ function Question({q,choice,onChoose,disabled}) {
     </div>}
    {choice!==null&&<p role="status" className="flex items-start gap-2 rounded-xl bg-teal-50 p-3 font-semibold">
       {choice===q.answer?<Check aria-hidden="true" className="size-5 shrink-0"/>:<RotateCcw aria-hidden="true" className="size-5 shrink-0"/>}
-      {choice===q.answer?(q.place?(q.object==="guli"?"Betul! Satu kumpulan 10 guli ialah 1 puluh. Tiada guli di luar, jadi 0 sa.":"Betul! Satu ikat sepuluh pensel ialah 1 puluh. Tiada pensel di luar ikatan, jadi 0 sa."):q.digit===undefined?(q.count===0?"Betul! Bekas masih ada, tetapi tiada isi. Bilangannya sifar.":"Wah, betul! Jumlahnya "+word[q.count]+"."):"Bijak! Bekas ini sepadan dengan angka "+q.answer+"."):"Cuba lagi. Lihat soalan sekali lagi."}
+      {choice===q.answer?(q.place?(q.object==="guli"?"Betul! Satu kumpulan 10 guli ialah 1 puluh. Tiada guli di luar, jadi 0 sa.":"Betul! Satu ikat sepuluh ialah 1 puluh. Tiada yang di luar ikatan, jadi 0 sa."):q.digit===undefined?(q.count===0?"Betul! Bekas masih ada, tetapi tiada isi. Bilangannya sifar.":"Wah, betul! Jumlahnya "+word[q.count]+"."):"Bijak! Bekas ini sepadan dengan angka "+q.answer+"."):hint||"Cuba lagi. Lihat soalan sekali lagi."}
    </p>}
  </>;
 }
 export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
  const [stage,setStage]=useState(0),[step,setStep]=useState(0),[marks,setMarks]=useState(0),[shown,setShown]=useState(false);
+ const [needsPractice,setNeedsPractice]=useState(false),[transfer,setTransfer]=useState(false);
  const [grouped,setGrouped]=useState(false),[hideWriting,setHideWriting]=useState(false);
  const [choice,setChoice]=useState(null),[muted,setMuted]=useState(false),[speaking,setSpeaking]=useState(false),[message,setMessage]=useState(""),[cue,setCue]=useState(false);
  const player=useRef(null),queue=useRef(null),heading=useRef(null),last=useRef(null);
@@ -230,7 +244,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
  useEffect(()=>{heading.current?.focus({preventScroll:true});},[stage,step]);
  useEffect(()=>()=>queue.current?.stop(false),[]);
  const instructionKey=stage===0?"kp-sapaan":stage===2&&shown&&!grouped?(step===0?"zero":marks<10?"guided":null):
-   stage===3?sifarPracticeClip(practice[step]):stage===4&&!hideWriting?(step===0?"write-0":"write-10"):stage===5&&step===0?"core-intro":stage===6?"finish":null;
+   stage===3&&!transfer?sifarPracticeClip(practice[step]):stage===4&&!hideWriting?(step===0?"write-0":"write-10"):stage===5&&step===0?"core-intro":stage===6?"finish":null;
  const replayKey=instructionKey||last.current;
  function playGroupingCue(key,onSettled){
    if(muted||!audio[key]?.url)return false;
@@ -241,17 +255,17 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
    if(!last.current)listen("kp-sapaan");
  }
  const advance=(next,key)=>{
-   queue.current?.stop();last.current=null;setMessage("");setCue(!key||muted);setStep(0);marksRef.current=0;setMarks(0);setChoice(null);setShown(false);setGrouped(false);setHideWriting(false);setStage(next);if(key)listen(key);
+   queue.current?.stop();last.current=null;setMessage("");setCue(!key||muted);setStep(0);marksRef.current=0;setMarks(0);setChoice(null);setShown(false);setGrouped(false);setHideWriting(false);setNeedsPractice(false);setTransfer(false);setStage(next);if(key)listen(key);
  };
  const nextCard=(key)=>{
-   queue.current?.stop();last.current=null;setMessage("");setCue(!key||muted);setStep(step+1);marksRef.current=0;setMarks(0);setChoice(null);setShown(false);setGrouped(false);setHideWriting(false);if(key)listen(key);
+   queue.current?.stop();last.current=null;setMessage("");setCue(!key||muted);setStep(step+1);marksRef.current=0;setMarks(0);setChoice(null);setShown(false);setGrouped(false);setHideWriting(false);setNeedsPractice(false);setTransfer(false);if(key)listen(key);
  };
  const mark=i=>{
    const next=nextCount(marksRef.current,i);
    if(queue.current?.running||next===marksRef.current)return;
    marksRef.current=next;setMarks(next);listen(next===10?"total-10":"number-"+next);
  };
- const q=(stage===3?practice:reinforcement)[step];
+ const q=(stage===3?(transfer?practiceTransfer:practice):reinforcement)[step];
  const result=revealCount(step,shown,marks);
  return <NumberMissionFrame name={title} stageLabel={steps[stage]} headingRef={heading} trailStage={frameStep[stage]} completed={stage===6}
    voice={{enabled:!muted,toggle:()=>{if(!muted)queue.current?.stop();setMuted(v=>!v);setMessage("");setCue(true);}}}
@@ -272,7 +286,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
      <button type="button" className={nextButton} disabled={speaking} onClick={()=>advance(2)}>Jom buka bekas</button>
    </Kp2027ActivityCard>}
    {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
-       step={(step+1)+" daripada 2"} lead={!shown?"Ketik penutup untuk buka bekas.":step===0?"Lihat di dalam bekas. Ada guli?":"Ketik guli yang disorot. Ikut sebut."}>
+       step={(step+1)+" daripada 2"} lead={!shown?"Ketik penutup.":step===0?"Lihat di dalam bekas.":marks===10?undefined:"Ketik satu guli. Ikut sebut bilangannya."}>
      <Kp2027MysteryChest key={step} storySrc={mysteryStoryArt} emptyShotSrc={step===0?ainaEmptyShot:adamOpenShot} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"}
        onOpened={()=>{setShown(true);listen(step===0?"zero":"guided");}}>
        {step===1&&<Tokens count={10} chest guided marks={marks} onMark={mark} disabled={speaking}/>}
@@ -281,9 +295,19 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
        {step===1&&<TenGrouping grouped={grouped} onGroup={()=>setGrouped(true)} disabled={speaking} groupButton={groupButton} muted={muted} playCue={playGroupingCue}/>}
        {(step===0||grouped)&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard():advance(3,sifarPracticeClip(practice[0]))}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button>}</>}
    </Kp2027ActivityCard>}
-   {stage===3&&<Kp2027ActivityCard kind="cuba" title={q.place?"Berapa kumpulan? Berapa guli di luar?":"Berapa biji guli?"} step={(step+1)+" daripada "+practice.length} lead={q.place?"Lihat kumpulan guli. Pilih jawapan.":q.count===0?"Lihat di dalam bekas. Pilih angka bagi bilangan guli.":"Ketik setiap guli sekali. Kemudian pilih angka bagi jumlahnya."}>
-     <Question key={q.id} q={q} choice={choice} onChoose={value=>{setChoice(value);listen(value===q.answer?(q.count===0?"zero":"total-10"):"retry",false,value===q.answer?"cheer":undefined);}} disabled={speaking}/>
-     {choice===q.answer&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step<practice.length-1?nextCard(sifarPracticeClip(practice[step+1])):advance(4,"write-0")}>Seterusnya</button>}
+   {stage===3&&<Kp2027ActivityCard kind="cuba" title={q.place?(q.object==="guli"?"Berapa kumpulan? Berapa guli di luar?":"Berapa ikat? Berapa batang di luar?"):"Berapa biji "+objectNames[q.object||"guli"]+"?"} step={transfer?"Contoh baharu":(step+1)+" daripada "+practice.length}
+       lead={transfer?"Lihat rajah. Pilih jawapan.":q.place?"Lihat kumpulan guli. Pilih jawapan.":q.count===0?"Lihat di dalam bekas. Pilih angka.":"Ketik setiap guli sekali. Pilih angka bagi jumlahnya."}>
+     <Question key={q.id} q={q} choice={choice} hint={transfer?undefined:practiceHints[q.id]} onChoose={value=>{
+       setChoice(value);
+       if(value!==q.answer&&!transfer)setNeedsPractice(true);
+       if(transfer){listen(value===q.answer?"cheer":"retry");}
+       else {listen(value===q.answer?(q.count===0?"zero":"total-10"):"retry",false,value===q.answer?"cheer":undefined);}
+     }} disabled={speaking}/>
+     {choice===q.answer&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>{
+       if(needsPractice&&!transfer){queue.current?.stop();last.current=null;setChoice(null);setMessage("");setCue(true);setTransfer(true);return;}
+       if(step<practice.length-1)nextCard(sifarPracticeClip(practice[step+1]));
+       else advance(4,"write-0");
+     }}>{needsPractice&&!transfer?"Cuba contoh lain":"Seterusnya"}</button>}
    </Kp2027ActivityCard>}
    {stage===4&&<Kp2027ActivityCard kind="ingat" title="Lihat, sebut dan tulis" step={(step+1)+" daripada 2"} lead={hideWriting?"Sebut bilangannya. Tulis angka dan nama nombor di kertas.":"Lihat cara menulis. Kemudian cuba tulis pada kertas."}>
      <ol className="mx-auto flex w-fit flex-wrap items-center justify-center gap-2 text-sm font-bold" aria-label="Langkah menulis">

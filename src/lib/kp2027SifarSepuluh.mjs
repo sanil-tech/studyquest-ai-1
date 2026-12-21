@@ -6,6 +6,16 @@ export const practice=[
  {id:"p10",count:10,options:[10,0,9],answer:10},
  {id:"p-place",place:{puluh:1,sa:0},object:"guli",options:["1:0","0:9","0:1"],answer:"1:0"},
 ];
+export const practiceTransfer=[
+ {id:"p0-baharu",count:0,object:"butang",options:[10,2,0],answer:0},
+ {id:"p10-baharu",count:10,object:"butang",layout:"scattered",options:[9,0,10],answer:10},
+ {id:"p-place-baharu",place:{puluh:1,sa:0},object:"batang",options:["0:1","0:9","1:0"],answer:"1:0"},
+];
+export const practiceHints=Object.freeze({
+ p0:"Bekas itu masih ada. Lihat bahagian dalam. Kita kira guli di dalam bekas, bukan bekasnya.",
+ p10:"Tunjuk satu guli setiap kali kamu sebut satu nombor. Nombor terakhir ialah jumlah semuanya.",
+ "p-place":"Satu kumpulan tidak bermaksud sebiji guli. Lihat guli di dalam kumpulan dan cari guli di luar.",
+});
 export const reinforcement=[
  {id:"q1",count:0,object:"pensel",options:[1,10,0],answer:0},
  {id:"q2",count:10,object:"pensel",layout:"scattered",options:[9,10,0],answer:10},
