@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nextCount,revealCount,practice,reinforcement,sifarPracticeClip,groupingBeats} from "../src/lib/kp2027SifarSepuluh.mjs";
+import {nextCount,revealCount,practice,practiceTransfer,practiceHints,reinforcement,sifarPracticeClip,groupingBeats} from "../src/lib/kp2027SifarSepuluh.mjs";
 import {isKp2027SifarSlot,KSSR_KENALI_SIFAR_ID,KSSR_KENALI_TEN_ID} from "../src/lib/kp2027KenaliRoute.mjs";
 import {NUMBER_PRODUCTION_TOPIC} from "../base44/shared/reviewedNumberRelease.mjs";
 import {paperStrokes} from "../src/lib/kp2027PaperStrokes.js";
@@ -178,4 +178,25 @@ test("movement is held before separate, ordered numeral focus cues",()=>{
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  assert.match(page,/!visualDone\|\|!voiceDone/);
  assert.match(page,/onComplete:onSettled,onFailure:onSettled/);
+});
+
+test("Cuba has a distinct transfer example for each guided misconception",()=>{
+ assert.equal(practiceTransfer.length,practice.length);
+ for(const [i,q] of practice.entries()){
+   const fresh=practiceTransfer[i];
+   assert.ok(practiceHints[q.id]);
+   assert.notEqual(fresh.id,q.id);
+   assert.notEqual(fresh.object,q.object);
+   assert.equal(fresh.answer,q.answer);
+   assert.equal(fresh.options.filter(x=>x===fresh.answer).length,1);
+   assert.ok(!practiceHints[fresh.id]);
+   assert.equal(sifarPracticeClip(fresh),undefined);
+ }
+});
+test("physical task is visible and presents one action at a time",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ assert.match(page,/data-sq-tabletop=\{task.id\}/);
+ assert.match(page,/\{task.text\}/);
+ assert.match(page,/Tiada bahan\? Teruskan buka bekas/);
+ assert.match(page,/needsPractice&&!transfer\?"Cuba contoh lain"/);
 });
