@@ -138,7 +138,7 @@ test("independent writing does not show the model and reasoning follows scored p
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  assert.match(page,/hideWriting\?<Tokens[\s\S]*?:<DigitGuide/);
  assert.match(page,/stage===4&&hideWriting/);
- assert.match(page,/choice===q.answer&&step===reinforcement.length-1&&<ReasoningPrompt/);
+ assert.match(page,/step===reinforcement.length-1\?openReason\(0\):nextCard\(\)/);
  assert.match(page,/Susun sepuluh pensel dengan dua cara/);
 });
 
@@ -275,4 +275,15 @@ test("Pengukuhan 4 and 5 reuse balanced BM letter-name clips without changing pr
  }
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  assert.match(page,/"A","B","C"/);
+});
+
+test("reasoning cards separate Aina and pencils and use independent audio with a quiet pause",async()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ const {recordedSifarVoice}=await import("../src/lib/kp2027SifarSepuluhRecorded.mjs");
+ assert.notEqual(recordedSifarVoice["reason-a"].url,recordedSifarVoice["reason-b"].url);
+ assert.match(page,/data-sq-reasoning=\{isZero\?"zero":"pencils"\}/);
+ assert.match(page,/listen\(index===0\?"reason-a":"reason-b"\)/);
+ assert.match(page,/REASON_PAUSE_MS=1200/);
+ assert.match(page,/disabled=\{speaking\|\|!ready\}/);
+ assert.doesNotMatch(page,/\{key:"reason-a"\},\{key:"reason-b"\}/);
 });
