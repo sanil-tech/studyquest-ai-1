@@ -22,7 +22,79 @@ function StoryCrop({src,crop,segment,className=""}){
  </svg>;
 }
 
-export function Kp2027MysteryChest({name,variant,storySrc,onOpened,children}){
+export function Kp2027MysteryChest(props){
+ return props.emptyShotSrc?<CinematicEmptyChest {...props}/>:<StoryCountingChest {...props}/>;
+}
+
+function CinematicEmptyChest({name,variant,storySrc,emptyShotSrc,onOpened}){
+ const [state,setState]=useState("closed");
+ const [loaded,setLoaded]=useState(false);
+ const [failed,setFailed]=useState(false);
+ const started=useRef(false);
+ const opened=useRef(onOpened);
+ opened.current=onOpened;
+ const crop=crops[variant];
+ function finish(){setState(prev=>prev==="opening"?"open":prev);}
+ function open(){
+  if(started.current)return;
+  started.current=true;
+  setState(window.matchMedia("(prefers-reduced-motion: reduce)").matches||failed?"open":"opening");
+ }
+ useEffect(()=>{
+  if(state==="open"){opened.current();return;}
+  if(state!=="opening")return;
+  const duration=window.setTimeout(finish,1450);
+  return ()=>window.clearTimeout(duration);
+ },[state]);
+ return <div data-sq-chest={state} data-sq-story-variant={variant} className="mx-auto w-full max-w-lg">
+  <style>{`
+   .sq-aina-shot{aspect-ratio: 4/3}
+   .sq-aina-shot .sq-aina-closeup{transform-origin:52% 59%}
+   .sq-aina-shot[data-phase="closed"] .sq-aina-closeup{visibility:hidden}
+   .sq-aina-shot[data-phase="open"] .sq-aina-closeup{transform:scale(1.22)}
+   .sq-aina-shot[data-phase="opening"] .sq-aina-closeup{animation:sqAinaPushIn 1.28s ease-out both}
+   .sq-aina-shot[data-phase="opening"] .sq-aina-wide{animation:sqAinaWideOut 1.28s ease-in-out both}
+   .sq-aina-shot[data-phase="opening"] .sq-aina-lid{animation:sqAinaLift 1.28s ease-in-out both;transform-origin:51% 24%}
+   @keyframes sqAinaPushIn{
+    0%,25%{opacity:0;transform:scale(1)}
+    55%{opacity:1;transform:scale(1.1)}
+    100%{opacity:1;transform:scale(1.22)}
+   }
+   @keyframes sqAinaWideOut{
+    0%,24%{opacity:1;transform:scale(1)}
+    55%,100%{opacity:0;transform:scale(1.16)}
+   }
+   @keyframes sqAinaLift{
+    0%,8%{opacity:1;transform:perspective(500px) rotateX(0deg)}
+    32%{opacity:.92;transform:perspective(500px) translateY(-12%) rotateX(38deg)}
+    52%,100%{opacity:0;transform:perspective(500px) translateY(-23%) rotateX(55deg)}
+   }
+   @media(prefers-reduced-motion:reduce){
+    .sq-aina-shot .sq-aina-closeup,.sq-aina-shot .sq-aina-wide,.sq-aina-shot .sq-aina-lid{animation:none!important;transform:none!important}
+   }
+  `}</style>
+  <div data-phase={state} aria-busy={state==="opening"} className="sq-aina-shot relative isolate overflow-hidden rounded-2xl border border-amber-700 bg-amber-950">
+   {!failed&&<img data-sq-empty-chest={state==="open"?"true":undefined} src={emptyShotSrc}
+     alt={state==="open"?"Peti bintang Aina terbuka. Bahagian dalamnya kosong, tanpa sebiji guli pun.":""}
+     aria-hidden={state!=="open"} width={1448} height={1086}
+     className="sq-aina-closeup absolute inset-0 z-10 block h-full w-full object-cover"
+     onLoad={()=>setLoaded(true)} onError={()=>{setFailed(true);if(state==="opening")finish();}}
+     onAnimationEnd={e=>{if(e.target===e.currentTarget&&e.animationName==="sqAinaPushIn")finish();}}/>}
+   {state!=="open"&&<div aria-hidden="true" className="sq-aina-wide absolute inset-0 z-20">
+    <StoryCrop src={storySrc} crop={crop} className="h-full"/>
+   </div>}
+   {state==="opening"&&<div aria-hidden="true" className="sq-aina-lid pointer-events-none absolute inset-0 z-30">
+    <StoryCrop src={storySrc} crop={crop} segment="lid" className="h-full"/>
+   </div>}
+   {state==="closed"&&<button type="button" data-sq-closed-box aria-label={"Buka bekas "+name}
+     className="absolute inset-0 z-40 rounded-2xl focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-white disabled:cursor-wait"
+     disabled={!loaded&&!failed} onClick={open}><span className="absolute bottom-2 left-1/2 grid min-h-9 min-w-[152px] -translate-x-1/2 place-items-center whitespace-nowrap rounded-lg bg-teal-900 px-3 py-2 text-sm font-extrabold text-white">Buka bekas {name}</span></button>}
+   {state==="open"&&failed&&<p role="status" className="absolute inset-0 grid place-items-center p-4 text-center font-semibold text-white">Gambar peti tidak dapat dimuatkan. Bekas Aina kosong.</p>}
+  </div>
+ </div>;
+}
+
+function StoryCountingChest({name,variant,storySrc,onOpened,children}){
  const [state,setState]=useState("closed");
  const latest=useRef(onOpened);
  latest.current=onOpened;

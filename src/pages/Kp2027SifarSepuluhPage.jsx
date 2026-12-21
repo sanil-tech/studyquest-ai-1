@@ -15,6 +15,7 @@ import {canOpenKp2027Kenali} from "@/lib/kp2027KenaliRoute.mjs";
 import {nextCount,revealCount,practice,reinforcement,title,word} from "@/lib/kp2027SifarSepuluh.mjs";
 
 const sifarSepuluhSukuArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/76d520f5c408b6f4d1dfc0e4de041922_kp2027-suku-sifar-dan-sepuluh.png";
+const ainaEmptyShot="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/9224c5b26902053d44979f37e15de0e6_kp2027-aina-close-up-peti-kosong.png";
 const mysteryStoryArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f468de8c9e00a389d96680be9e4a3f49_kp2027-dua-bekas-misteri-pembukaan.png";
 const steps=["Sapaan","Misi","Teroka","Cuba","Ingat","Pengukuhan","Misi Berjaya"];
 const frameStep=[0,0,1,2,3,4,4];
@@ -123,11 +124,9 @@ function Journey({mapTo}){
    </Kp2027ActivityCard>}
    {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
        step={(step+1)+" daripada 2"} lead={!shown?"Ketik penutup untuk buka bekas.":step===0?"Lihat di dalam bekas. Ada guli?":"Ketik guli yang disorot. Ikut sebut."}>
-     <Kp2027MysteryChest key={step} storySrc={mysteryStoryArt} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"}
+     <Kp2027MysteryChest key={step} storySrc={mysteryStoryArt} emptyShotSrc={step===0?ainaEmptyShot:undefined} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"}
        onOpened={()=>{setShown(true);listen(step===0?"zero":"guided");}}>
-       {step===0?<div data-sq-empty-chest role="img" aria-label="Bahagian dalam bekas Aina kosong"
-         className="min-h-28 rounded-md bg-transparent"/>:
-         <Tokens count={10} guided marks={marks} onMark={mark} disabled={speaking}/>}
+       {step===1&&<Tokens count={10} guided marks={marks} onMark={mark} disabled={speaking}/>}
      </Kp2027MysteryChest>
      {result!==null&&<><NumberLabel n={result}/><p className="text-center">{step===0?"Bekas masih ada. Tiada guli di dalamnya.":"Bingkai ini penuh. Ada sepuluh biji guli. Sepuluh ialah satu puluh dan sifar sa."}</p>
        <button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard():advance(3,"practice")}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button></>}
