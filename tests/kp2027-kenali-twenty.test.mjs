@@ -1,0 +1,40 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {stages,word,place,realSteps,scripts,quiz,optionLabel,right,retry} from "../src/lib/kp2027KenaliTwenty.mjs";
+const code=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+test("Tujuh bahagian dan istilah Malaysia untuk 11–20",()=>{
+ assert.deepEqual(stages,["Sapaan","Misi","Teroka","Cuba","Ingat","Pengukuhan","Misi Berjaya"]);
+ assert.equal(word(11),"sebelas");assert.equal(word(20),"dua puluh");
+ assert.equal(new Set(Array.from({length:10},(_,i)=>word(i+11))).size,10);
+ assert.equal(realSteps.length,3);
+});
+test("Guli tidak bertukar bilangan ketika kumpul; sa kosong pada 20",()=>{
+ for(let n=10;n<=20;n++){const {tens,ones}=place(n);assert.equal(10*tens+ones,n);assert.ok(ones<10);}
+ assert.deepEqual(place(19),{tens:1,ones:9});
+ const before=10+place(19).ones+1;
+ assert.deepEqual(place(before),{tens:2,ones:0});
+ assert.match(scripts.travel,/kesemua sepuluh/);
+ assert.match(scripts.zero20,/tiada guli yang tinggal di luar kumpulan/i);
+ assert.throws(()=>place(21));assert.throws(()=>place(16.5));
+});
+test("Soalan unik, pilihan sah, jawapan bercampur dan maklum balas khusus",()=>{
+ assert.equal(new Set(quiz.map(q=>q.id)).size,5);
+ assert.equal(new Set(quiz.map(q=>q.answer)).size,3);
+ for(const q of quiz){
+   assert.equal(q.n,q.options[q.answer]);assert.equal(new Set(q.options).size,3);
+   assert.ok(q.options.every(n=>n>=11&&n<=20));assert.ok(!q.ask.includes(q.why));
+   assert.match(right(q),/^Betul!/);assert.match(retry(q),/^Cuba lagi/);
+   if(!q.picture&&q.object)assert.ok(!q.ask.includes(word(q.n)));
+ }
+ assert.deepEqual([0,1,2].map(optionLabel),["Pilihan pertama","Pilihan kedua","Pilihan ketiga"]);
+});
+test("Pratonton menggunakan slot asal di bawah AdminRoute tanpa hook rekod murid",()=>{
+ const app=code("src/App.jsx"),preview=code("src/components/lesson/Kp2027TwentyReview.jsx");
+ const admin=app.slice(app.indexOf("<Route element={<AdminRoute"),app.indexOf("{/* Shared layout routes */}"));
+ assert.match(admin,/\/admin\/content-studio\/kenali-11-20/);
+ assert.match(preview,/TWENTY_LESSON_ID/);
+ assert.doesNotMatch(preview,/onCoreComplete|onBonusComplete|saveProgress|base44\.entities/i);
+ assert.match(preview,/twentyAsset\(v,hashes\[k\]\)/);
+ assert.match(preview,/NumberMissionFrame/);assert.match(preview,/PaperWritingExample/);
+});
