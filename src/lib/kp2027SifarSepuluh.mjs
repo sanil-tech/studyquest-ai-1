@@ -7,11 +7,14 @@ export const practice=[
 ];
 export const reinforcement=[
  {id:"q1",count:0,object:"pensel",options:[1,10,0],answer:0},
- {id:"q2",count:10,object:"pensel",options:[9,10,0],answer:10},
+ {id:"q2",count:10,object:"pensel",layout:"scattered",options:[9,10,0],answer:10},
  {id:"q3",count:9,options:[10,0,9],answer:9},
  {id:"q4",digit:0,pictures:[1,10,0],answer:0},
  {id:"q5",digit:10,pictures:[10,0,9],answer:10},
+ {id:"q6",place:{puluh:1,sa:0},options:["0:1","1:0","0:9"],answer:"1:0"},
 ];
+export const sifarPracticeClip=q=>q?.id==="p10"?"practice":undefined;
+
 export function nextCount(current,index){
  return Number.isInteger(current)&&current>=0&&current<10&&current===index?current+1:current;
 }
