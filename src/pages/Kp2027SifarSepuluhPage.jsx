@@ -33,7 +33,7 @@ function Tokens({count,object="guli",guided=false,marks=0,disabled=false,onMark,
    {Array.from({length:Math.max(10,visible)},(_,i)=>{
      const present=i<visible, active=guided&&i===marks;
      const token=present?(object==="guli"?<img src={glassMarble} alt="" width={144} height={144}
-       className={"pointer-events-none mx-auto aspect-square w-full object-contain "+(chest?"h-full !w-auto max-w-full max-h-10 drop-shadow-md":"max-w-10")}/>:<Pencil size={29} aria-hidden="true" className="mx-auto text-amber-800"/>):null;
+       className={"pointer-events-none mx-auto aspect-square w-full object-contain "+(chest?"h-[84%] !w-auto max-w-full max-h-10 drop-shadow-md":"max-w-10")}/>:<Pencil size={29} aria-hidden="true" className="mx-auto text-amber-800"/>):null;
      const cell=chest?"relative grid min-w-0 min-h-0 place-items-center rounded-full":"relative grid min-h-11 min-w-0 place-items-center rounded-md border border-teal-200 bg-white";
      return guided?<button type="button" key={i} className={cell+" "+(active?(chest?"z-10 ring-2 ring-inset ring-amber-200 after:absolute after:left-1/2 after:top-1/2 after:size-11 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']":"z-10 ring-2 ring-inset ring-teal-800"):"")} disabled={disabled||!active}
        aria-label={i<marks?"Guli sudah dikira":active?"Kira guli seterusnya":"Guli belum dikira"} onClick={()=>onMark(i)}>

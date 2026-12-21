@@ -70,9 +70,9 @@ function CinematicChest({name,variant,storySrc,emptyShotSrc,onOpened,children}){
     32%{opacity:.92;transform:perspective(500px) translateY(-12%) rotateX(38deg)}
     52%,100%{opacity:0;transform:perspective(500px) translateY(-23%) rotateX(55deg)}
    }
-   .sq-adam-count{position:absolute;z-index:25;left:12%;right:17%;top:51%;height:24%}
+   .sq-adam-count{position:absolute;z-index:25;left:12%;right:17%;top:50%;height:24%}
    @media(prefers-reduced-motion:reduce){
-    .sq-aina-shot .sq-aina-closeup,.sq-aina-shot .sq-aina-wide,.sq-aina-shot .sq-aina-lid{animation:none!important;transform:none!important}
+    .sq-aina-shot .sq-aina-closeup,.sq-aina-shot .sq-aina-wide,.sq-aina-shot .sq-aina-lid{animation:none!important;transition:none!important;transform:none!important}
     .sq-aina-shot[data-chest="moon"][data-phase="open"] .sq-aina-closeup{transform:scale(var(--sq-shot-zoom,1.22))!important}
    }
   `}</style>
