@@ -5,7 +5,7 @@ import NumberMissionFrame from "./NumberMissionFrame";
 import KenaliTwentyStory from "./KenaliTwentyStory";
 import {PaperWritingExample} from "./TulisTwentyJourney";
 import {createQaPlayer} from "@/lib/kp2027QaAudioQueue";
-import {stages,word,place,realSteps,scripts,quiz,optionLabel,right,retry,voiceScripts,reviewQuestionTracks} from "@/lib/kp2027KenaliTwenty.mjs";
+import {stages,lessonTopic,word,place,realSteps,scripts,quiz,optionLabel,right,retry,voiceScripts,reviewQuestionTracks} from "@/lib/kp2027KenaliTwenty.mjs";
 import {twentyRecorded} from "@/lib/kp2027KenaliTwentyRecorded.mjs";
 import snapshots from "@/data/numberPublishedReviewSnapshots.json";
 import {twentyAsset,twentyAudioPlan} from "../../../base44/shared/kenaliTwentyAudio.mjs";
@@ -92,6 +92,8 @@ function useReviewAudio(){
 export default function Kp2027TwentyReview(){
  const [stage,S]=useState(0),[step,T]=useState(0),[marks,M]=useState(0),[built,B]=useState(0),[result,R]=useState(""),[real,A]=useState(-1),[question,Q]=useState(0),[pick,P]=useState(-1);
  const [travel,V]=useState("idle");
+ const introHeard=useRef(false);
+ const [joining,setJoining]=useState(false);
  const [recalled,C]=useState(false), [travelMs,setTravelMs]=useState(1750), [thought,setThought]=useState(false);
  const head=useRef(null),move=useRef(null),travelTimer=useRef(0);
  const [browse,D]=useState(11);
@@ -107,7 +109,15 @@ export default function Kp2027TwentyReview(){
    step===3?"catalog":travelActive?"travel":travel==="puluh"?"tens20":travel==="sa"?"zero20":groupCue):
    stage===3?(step===0?(result==="right"?"buildRight":result==="wrong"?"buildRetry":"build"):"explain"):
    stage===4?(recalled?"recallCheck":"recall"):stage===5?(pick===-1?"question-"+q.id:(pick===q.answer?"right-":"retry-")+q.id):"finish";
- const replayCue=(key)=>key==="question-"+q.id?audio.sequence(reviewQuestionTracks(q)):audio.play(key);
+ const finishGreeting=()=>{introHeard.current=true;setJoining(false);go(1);};
+ const begin=()=>{
+   if(introHeard.current||!audio.enabled){go(1);return;}
+   setJoining(true);
+   if(!audio.play("start",null,{onComplete:finishGreeting,onFailure:finishGreeting}))finishGreeting();
+ };
+ useEffect(()=>{if(stage===0&&joining&&!audio.enabled)finishGreeting();},[stage,joining,audio.enabled]);
+ const replayCue=(key)=>key==="question-"+q.id?audio.sequence(reviewQuestionTracks(q)):
+   audio.play(key,null,key==="start"?{onComplete:()=>{introHeard.current=true;}}:undefined);
  useEffect(()=>{
    if(!audio.ready||!audio.enabled||stage===0||cueKey==="travel")return;
    replayCue(cueKey);
@@ -117,7 +127,7 @@ export default function Kp2027TwentyReview(){
  },[stage,step,marks]);
  const cue=(key,text=scripts[key])=><div className="mx-auto w-full max-w-xl space-y-2 rounded-xl border border-teal-200 bg-teal-50 p-3" data-suku-cue={key}>
     <div className="flex gap-2"><Speech className="mt-1 size-5 shrink-0" aria-hidden="true"/><p aria-live="polite"><strong>Suku: </strong>{text}</p></div>
-    {audio.enabled&&audio.clips[key]&&key!=="travel"&&<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} onClick={()=>replayCue(key)}><Volume2 size={17} aria-hidden="true"/>Dengar suara Suku</button>}
+    {audio.enabled&&audio.clips[key]&&key!=="travel"&&<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} disabled={key==="start"&&joining} onClick={()=>replayCue(key)}><Volume2 size={17} aria-hidden="true"/>Dengar suara Suku</button>}
  </div>;
  const listen=(key,label,index=null)=>audio.enabled&&audio.clips[key]?<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} onClick={()=>{audio.play(key,index)}}><Volume2 size={17} aria-hidden="true"/>{label}</button>:null;
  const finishTravel=()=>{clearTimeout(travelTimer.current);V("puluh");};
@@ -156,7 +166,15 @@ export default function Kp2027TwentyReview(){
    top={<p className="text-sm font-bold text-teal-900">KP2027 · Pratonton guru · Tiada rekod murid disimpan</p>}
    voice={Object.keys(audio.clips).length?audio:undefined}>
    <audio ref={audio.audioRef} preload="none"/>{audio.status&&<p role="status" className="text-sm">{audio.status}</p>}
-   {stage===0&&<div className={card}><KenaliTwentyStory/>{cue("start")}<Next onClick={()=>go(1)}>Mula</Next></div>}
+   {stage===0&&<div className={card}>
+     <div className="rounded-xl bg-amber-50 p-3 text-center text-teal-950" data-sapaan-topic>
+       <p className="text-sm font-semibold">Hari ini kita belajar</p>
+       <h3 className="text-xl font-extrabold">{lessonTopic.title}</h3>
+       <p>{lessonTopic.goal}</p>
+     </div>
+     <KenaliTwentyStory/>{cue("start")}
+     <Next onClick={begin} disabled={!audio.ready||joining||(audio.enabled&&audio.speaking)}>{joining?"Suku sedang menyapa…":"Mula"}</Next>
+   </div>}
    {stage===1&&<div className={card}>
      <KenaliTwentyStory focusMarbles/>{cue("mission")}
      {real<0?<button type="button" className={secondary+" mx-auto block"} onClick={()=>A(0)}>Cuba dengan benda sebenar</button>:
@@ -233,7 +251,7 @@ export default function Kp2027TwentyReview(){
      {pick!==-1&&cue(pick===q.answer?"right-"+q.id:"retry-"+q.id,pick===q.answer?right(q):retry(q))}
      {pick===q.answer&&<Next onClick={()=>{audio.stop();P(-1);if(question+1===quiz.length)go(6);else Q(question+1)}}>{question+1===quiz.length?"Tamatkan misi":"Soalan seterusnya"}</Next>}
    </div>}
-   {stage===6&&<div className={card}><KenaliTwentyStory/>{cue("finish")}<Next onClick={()=>{Q(0);P(-1);B(0);R("");A(-1);V("idle");C(false);setThought(false);go(0)}}>Ulang pratonton</Next></div>}
+   {stage===6&&<div className={card}><KenaliTwentyStory/>{cue("finish")}<Next onClick={()=>{Q(0);P(-1);B(0);R("");A(-1);V("idle");C(false);setThought(false);introHeard.current=false;go(0)}}>Ulang pratonton</Next></div>}
    <p className="text-sm text-slate-700" data-review-slot={TWENTY_LESSON_ID}>Pratonton nota sedia ada. Kemajuan tidak disimpan.</p>
  </NumberMissionFrame>;
 }

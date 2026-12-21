@@ -6,8 +6,8 @@ export const twentyRecorded=Object.freeze({
     "playbackRate": 0.94
   },
   "start": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/53d9948d15981040b181db69b507c15b_speech_42906c37.audio",
-    "script": "Hai, saya Suku Penyu. Jom sambung pengembaraan guli kita!",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/763ab5bdd726e189e55c5a0064d0216f_speech_1ce77bae.audio",
+    "script": "Hai, saya Suku Penyu! Hari ini kita belajar nombor sebelas hingga dua puluh. Jom kira guli dan kenal puluh dan sa!",
     "voice": "Leda",
     "playbackRate": 0.94
   },

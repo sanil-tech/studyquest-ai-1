@@ -41,7 +41,7 @@ test("Pratonton menggunakan slot asal di bawah AdminRoute tanpa hook rekod murid
 
 test("Suku dan bekas guli kelihatan sejak Sapaan; Misi tidak menyebut sebiji atau membocorkan 13",()=>{
  const preview=code("src/components/lesson/Kp2027TwentyReview.jsx");
- assert.match(preview,/stage===0[^\n]*<KenaliTwentyStory/);
+ assert.match(preview,/stage===0[\s\S]*?<KenaliTwentyStory/);
  assert.match(preview,/<KenaliTwentyStory focusMarbles\/>/);
  assert.match(scripts.mission,/bekas kanan/);
  assert.doesNotMatch(scripts.mission,/sebiji|tiga belas|\b13\b/i);
@@ -76,4 +76,13 @@ test("Guli baharu di luar sebelum tindakan; soalan ingat semula mendahului pinda
  assert.match(scripts.add20,/sembilan guli/);
  assert.match(scripts.gatherRecall,/tambah satu, jadi sepuluh/);
  assert.match(scripts.gather,/kesemua sepuluh/);
+});
+
+test("Sapaan menyatakan tajuk secara visual dan dalam audio sebelum Misi",async()=>{
+ const {lessonTopic}=await import("../src/lib/kp2027KenaliTwenty.mjs");
+ const page=code("src/components/lesson/Kp2027TwentyReview.jsx");
+ assert.equal(lessonTopic.title,"Kenali Nombor 11 hingga 20");
+ assert.match(scripts.start,/hari ini kita belajar nombor sebelas hingga dua puluh/i);
+ assert.match(page,/data-sapaan-topic[\s\S]*lessonTopic.title/);
+ assert.match(page,/audio.play\("start",null,\{onComplete:finishGreeting/);
 });

@@ -1,4 +1,5 @@
 import { NUMBER_NAMES } from "../../base44/shared/kenaliTwentyLearning.mjs";
+export const lessonTopic=Object.freeze({title:"Kenali Nombor 11 hingga 20",goal:"Kira guli. Kenal puluh dan sa."});
 export const stages=["Sapaan","Misi","Teroka","Cuba","Ingat","Pengukuhan","Misi Berjaya"];
 export const word=n=>n===10?"sepuluh":NUMBER_NAMES[n-11];
 export function place(n){
@@ -11,7 +12,7 @@ export const realSteps=[
  "Letakkan satu lagi di sebelah kumpulan."
 ];
 export const scripts={
- start:"Hai, saya Suku Penyu. Jom sambung pengembaraan guli kita!",
+ start:"Hai, saya Suku Penyu! Hari ini kita belajar nombor sebelas hingga dua puluh. Jom kira guli dan kenal puluh dan sa!",
  mission:"Lihat dua bekas Suku. Bekas kiri ada sepuluh guli. Eh, ada guli lagi di bekas kanan! Jom kita kira semuanya.",
  group:"Lihat bingkai penuh ini. Sepuluh guli dalam satu kumpulan ialah satu puluh.",
  tap11:"Kita cuba dengan sebiji dahulu. Ketik guli di luar kumpulan.",
