@@ -1,0 +1,17 @@
+.nqa {overflow-wrap:anywhere}
+.nqa-header {background:#073f31;color:#fff;border-radius:1rem;padding:1rem}
+.nqa-header h1 {font-size:1.5rem;font-weight:900}
+.nqa-panel {border:1px solid #accebd;border-radius:.75rem;background:#f6fbf3;padding:.55rem;min-width:0}
+.nqa-row,.nqa-parts {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.35rem}
+.nqa-row {margin-top:.4rem;border-bottom:2px solid #6c9b7d;padding:.4rem 0}
+.nqa-row span {text-align:center;border:1px solid #a7c8af;border-radius:.5rem;padding:.5rem .12rem;font-weight:800;background:white}
+.nqa [data-focus] {outline:2px solid #1d5a83;outline-offset:1px;background:#e5f2ff}
+.nqa [data-correct] {outline:2px solid #216942;background:#e0f4dc}
+.nqa button:disabled {opacity:.65}
+.nqa-friends {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.24rem;margin-top:.4rem}
+.nqa-friend,.nqa-friends button {display:grid;min-width:0;text-align:center;border-radius:.55rem;padding:.22rem;background:white;border:1px solid #c9ded4;font-size:.78rem}
+.nqa-friend b,.nqa-friends button b {font-size:1.25rem}
+.nqa-friend strong {font-size:.68rem}
+.nqa-seeds {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem;text-align:center}
+.nqa-seeds i {border-radius:65% 45%;aspect-ratio:1.24;min-width:.65rem;max-width:1.4rem;justify-self:center;border:1px solid #704a29;background:radial-gradient(ellipse at 30% 20%,#f9df9a,#aa672b)}
+.nqa-seeds span {grid-column:1/-1}

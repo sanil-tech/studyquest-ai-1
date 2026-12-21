@@ -78,6 +78,7 @@ const TextbookUpload = React.lazy(() => import('@/pages/TextbookUpload'));
 const AdminPremiumAccess = React.lazy(() => import('@/pages/AdminPremiumAccess'));
 const AdminContentStudio = React.lazy(() => import('@/pages/AdminContentStudio'));
 const AdminPadananPreview = React.lazy(() => import('@/pages/AdminPadananPreview'));
+const Kp2027NumberAuditDraft = React.lazy(() => import("@/components/lesson/Kp2027NumberAuditDraft"));
 const AdminIslandPreview = React.lazy(() => import('@/pages/AdminIslandPreview'));
 const AdminAddSubPreview = React.lazy(() => import('@/pages/AdminAddSubPreview'));
 
@@ -135,6 +136,7 @@ const AuthenticatedApp = () => {
             <Route path="/admin/premium-access" element={<AdminPremiumAccess />} />
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
             <Route path="/admin/content-studio/banyak-sedikit-pilot" element={<SukuActionGuide><AdminPadananPreview /></SukuActionGuide>} />
+            <Route path="/admin/content-studio/kp2027-nombor/:unit" element={<Kp2027NumberAuditDraft />} />
             <Route path="/admin/content-studio/peta-pulau" element={<AdminIslandPreview />} />
             <Route path="/admin/content-studio/wang" element={<SukuActionGuide><AdminWangPreview /></SukuActionGuide>} />
             <Route path="/admin/content-studio/tambah-dan-tolak" element={<SukuActionGuide><AdminAddSubPreview /></SukuActionGuide>} />
