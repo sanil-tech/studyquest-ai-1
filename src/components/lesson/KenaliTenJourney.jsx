@@ -1,4 +1,4 @@
-import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
+import NumberMissionFrame from "./NumberMissionFrame";
 import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import SukuMissionSuccess from "./SukuMissionSuccess";
@@ -7,14 +7,12 @@ import React, { useEffect, useRef, useState } from "react";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import { afterTenFeedback, holdTenCountAudio } from "@/lib/tenFeedbackAdvance.mjs";
 import { ZERO_STAGES } from "@/lib/kenaliSifarJourney";
-import SukuTrail from "./SukuTrail";
 import { afterMissionPicturesPaint } from "@/lib/missionPictureAudio.mjs";
 import storybook from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
 import { NUMBER_WORDS } from "../../../base44/shared/kenaliTenLearning.mjs";
 import { TEN_COPY, tenAudioPlan, tenCountClip, tenCountStep, tenQuestionPresentation } from "../../../base44/shared/kenaliTenAudio.mjs";
 import { validZeroAudioAsset } from "../../../base44/shared/kenaliSifarAudioPlan.mjs";
 
-const panel = "rounded-3xl border border-emerald-200 bg-white p-4 text-slate-950 sm:p-6";
 const control = "min-h-12 rounded-xl px-4 py-2 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 disabled:opacity-50";
 const forward = control + " bg-teal-800 text-white hover:bg-teal-900";
 const outline = control + " border border-teal-700 text-teal-950 hover:bg-teal-50";
@@ -174,19 +172,14 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
     play("answer-"+(part*5+index),false,canAutoNext ? ()=>nextQuiz(i) : undefined);
   };
 
-  return <section className={panel+" space-y-4"} aria-label="Pengembaraan Kenali 1 hingga 10">
+  return <NumberMissionFrame name="Kenali 1 hingga 10" headingRef={title} stageLabel={ZERO_STAGES[stage]} trailStage={stage}
+    voice={Object.keys(urls).length>0?{enabled,toggle:toggleVoice}:null}
+    replay={enabled&&urls[last]&&last!=="mission"&&<button className={outline} type="button" onClick={()=>play(last,false,undefined,stage===1&&/^(number|total)-/.test(last))}>Dengar lagi</button>}
+    top={<>
     {stage===4&&part===1&&(result||finished)&&<SubtopicRewardNotice audioEnabled={enabled} reward={reward} onMap={onMap}/>}
     {part===1&&saveMessage&&<p role="alert">{saveMessage}</p>}
     <audio data-suku-voice ref={player} preload="none" onError={()=>setAudioError(true)}/>
-    <div className="flex flex-wrap items-start justify-between gap-3">
-      <div><p className="text-sm font-bold uppercase tracking-wide text-teal-800">Kenali 1 hingga 10 · Suku Penyu</p>
-        <h2 ref={title} tabIndex={-1} className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{ZERO_STAGES[stage]}</h2></div>
-      {Object.keys(urls).length>0&&<div className="flex flex-wrap justify-end gap-2" aria-label="Kawalan suara">
-        <SukuVoiceToggle enabled={enabled} onToggle={toggleVoice}/>
-        {enabled&&urls[last]&&last!=="mission"&&<button className={outline} type="button" onClick={()=>play(last,false,undefined,stage===1&&/^(number|total)-/.test(last))}>Dengar lagi</button>}
-      </div>}
-    </div>
-    <SukuTrail stage={stage} furthest={stage}/>
+    </>}>
     {audioError&&<p role="status" className="text-sm text-slate-700">Bacaan belum dapat dimainkan. Kamu masih boleh baca dan teruskan.</p>}
     {stage===0&&<>
       <img ref={storyPicture} onLoad={notePictureLoaded} src={storybook} alt="Aina dan Adam bermain guli." className="max-h-64 w-full rounded-2xl bg-teal-50 object-contain"/>
@@ -260,6 +253,6 @@ export default function KenaliTenJourney({lesson, isPreview = true, onCoreComple
         {saveState==="error"&&<button type="button" className={outline} onClick={saveCore}>Cuba simpan lagi</button>}
       </div>}
     <p className="border-t border-teal-100 pt-3 text-sm text-slate-600">{isPreview ? "Pratonton draf. Kemajuan dan ganjaran tidak disimpan." : "Ini latihan, bukan ujian."} {Object.keys(urls).length===0?"Audio Suku belum disediakan.":""}</p>
-  </section>;
+  </NumberMissionFrame>;
 }
 
