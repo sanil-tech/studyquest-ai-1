@@ -1,0 +1,69 @@
+import React,{useState} from "react";
+import {Link} from "react-router-dom";
+import Card from "@/components/Kp2027ActivityCard";
+import SukuTrail from "./SukuTrail";
+import {Board} from "./KenaliHundredJourney";
+import story from "@/assets/images/dua-bakul-suku.webp";
+import {opening,demos,practice,core,bonus,recall,expected,groups,explain} from "@/lib/kp2027CompareDraft.mjs";
+import "./kp2027CompareReview.css";
+
+const btn="min-h-12 rounded-xl px-4 py-2 bg-emerald-800 text-white font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
+const plain="min-h-12 rounded-xl px-4 py-2 border border-emerald-800 bg-white text-emerald-950 font-bold";
+function Action({onClick,children}){return <div className="flex flex-wrap justify-center gap-3"><button type="button" className={btn} onClick={onClick}>{children}</button></div>;}
+const letters=["A","B","C"];
+function Art(){return <img className="mx-auto h-auto w-full max-w-xl rounded-xl" src={story} alt="Suku di kebun dengan bakul bekalan benih."/>;}
+function Models({values,target="",showFigures=true}){
+ return <div className="kc-models" data-n={values.length}>{values.map((n,i)=><section key={i} className="kc-model" aria-label={"Bekalan "+letters[i]} data-focus-band={target||undefined}>
+ <h4 className="font-bold">Bekalan {letters[i]}{showFigures?" · "+n:""}</h4><Board {...groups(n)}/>
+ </section>)}</div>;
+}
+function PairDemo({next}){
+ const [paired,P]=useState(0),[side,S]=useState(0);
+ const complete=paired===6;
+ const pick=(s,i)=>{if(s!==side||i!==paired||complete)return;if(s===1){P(paired+1);S(0);}else S(1);};
+ return <><p>{demos[0].ask}</p>
+ <div className="kc-models" data-n="2">{[0,1].map(s=><section className="kc-model" key={s} aria-label={"Bakul "+letters[s]}>
+ <h4>Bakul {letters[s]}</h4><div className="kc-pairs">{Array.from({length:6},(_,i)=><button type="button" key={i} className={plain} aria-label={"Bakul "+letters[s]+", benih "+(i+1)} data-pair-focus={i===paired&&side===s||undefined} disabled={i!==paired||side!==s||complete} onClick={()=>pick(s,i)}><i aria-hidden="true"/>{i<paired&&<span>✓</span>}</button>)}</div>
+ </section>)}</div><p role="status">{complete?demos[0].answer:"Pasangan siap: "+paired+". Ketik benih di Bakul "+letters[side]+"."}</p>
+ {complete&&<Action onClick={next}>Bandingkan dulang</Action>}</>;
+}
+function Demo({step,next}){
+ const [phase,P]=useState(0);const item=demos[step];
+ const focus=step===3?(phase===0?"puluh":"sa"):item.cue;
+ return <><p>{step===3&&phase===1?"Sekarang lihat benih di luar dua bekalan yang ada empat dulang.":item.ask}</p>
+ <Models values={item.values} target={focus}/>
+ {phase===(step===3?2:1)?<><p className="kc-feedback" role="status">{item.answer}</p><Action onClick={next}>{step===3?"Ke Cuba":"Contoh seterusnya"}</Action></>:<Action onClick={()=>P(phase+1)}>{step===3&&phase===0?"Lihat benih di luar":"Semak bersama Suku"}</Action>}</>;
+}
+function Question({q,next,last=false}){
+ const [picked,P]=useState(null);const ok=picked===expected(q);
+ return <><p className="text-lg font-bold">{q.ask}</p>
+ <Models values={q.values} showFigures={true}/>
+ <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Pilihan jawapan">
+ {q.options.map(x=><button className={plain} data-correct={ok&&picked===x||undefined} key={x} type="button" disabled={ok} onClick={()=>P(x)}>{x}</button>)}
+ </div>
+ {picked!==null&&<p role="status" className="kc-feedback">{ok?"Wah, betul! "+explain(q):q.hint||"Belum tepat. Lihat dulang penuh dahulu. Jika sama, bandingkan benih di luar."}</p>}
+ {ok&&<Action onClick={next}>{last?"Selesai":"Seterusnya"}</Action>}</>;
+}
+function Recall({i,next}){
+ const [shown,S]=useState(false);
+ return <><p className="kc-feedback font-bold">{recall[i].prompt}</p>
+ {shown?<><p role="status">{recall[i].answer}</p><Action onClick={next}>{i===2?"Ke Pengukuhan":"Kad seterusnya"}</Action></>:<Action onClick={()=>S(true)}>Selak kad</Action>}</>;
+}
+export default function Kp2027CompareReview(){
+ const [stage,S]=useState(0),[step,I]=useState(0);
+ const go=(s,i=0)=>{S(s);I(i);};
+ return <main className="kc mx-auto max-w-4xl space-y-3 p-3 sm:p-5">
+ <Link to="/admin/content-studio" className="font-bold text-emerald-900">Kembali ke Studio</Link>
+ <p className="rounded-xl bg-amber-50 p-3 text-sm">Draf semakan · KP2027 SP 1.1.2 · Skrip menunggu semakan; audio Suku belum dijana. Tiada rekod murid disimpan.</p>
+ <header className="rounded-2xl bg-emerald-950 p-4 text-white"><p>Kebun Suku Penyu</p><h1 className="text-2xl font-black">Banding Nombor hingga 100</h1></header>
+ {stage>0&&<SukuTrail stage={Math.min(stage-1,4)} furthest={Math.min(stage-1,4)} complete={stage===6}/>}
+ {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><Art/><p>{opening.welcome}</p><Action onClick={()=>go(1)}>Ke Misi</Action></Card>}
+ {stage===1&&<Card kind="misi" title="Bantu Suku bandingkan bekalan"><Art/><p>{opening.mission}</p><p className="kc-feedback">{opening.transfer}</p><Action onClick={()=>go(2)}>Ke Teroka</Action></Card>}
+ {stage===2&&<Card key={step} kind="teroka" title={demos[step].title} step={(step+1)+" / 4"}>{step===0?<PairDemo next={()=>I(1)}/>:<Demo step={step} next={()=>step===3?go(3):I(step+1)}/>}</Card>}
+ {stage===3&&<Card kind="cuba" title="Bandingkan sendiri"><Question q={practice} next={()=>go(4)}/></Card>}
+ {stage===4&&<Card key={step} kind="ingat" title="Kad Ingat" step={(step+1)+" / 3"}><Recall i={step} next={()=>step===2?go(5):I(step+1)}/></Card>}
+ {stage===5&&<Card key={step} kind="pengukuhan" title={step<5?"Pengukuhan":step===5?"Syabas!":"Soalan bonus"} step={step===5?null:((step<5?step:step-6)+1)+" / 5"}>
+ {step===5?<><p>Lima latihan utama selesai. Mahu cuba cabaran bonus?</p><div className="flex flex-wrap justify-center gap-3"><button type="button" className={btn} onClick={()=>I(6)}>Cuba bonus</button><button type="button" className={plain} onClick={()=>go(6)}>Ke Misi Berjaya</button></div></>:<Question q={step<5?core[step]:bonus[step-6]} next={()=>step===10?go(6):I(step+1)} last={step===4||step===10}/>}</Card>}
+ {stage===6&&<Card kind="penutup" title="Misi Berjaya!"><Art/><p>{opening.finish}</p><Action onClick={()=>go(0)}>Ulang pengembaraan</Action></Card>}
+ </main>;
+}

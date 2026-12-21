@@ -1,0 +1,29 @@
+export const titles=["Sapaan","Misi","Teroka","Cuba","Ingat","Pengukuhan","Misi Berjaya"];
+export const opening={
+ welcome:"Hai, saya Suku! Hari ini kita belajar membandingkan nombor hingga seratus.",
+ mission:"Tadi kita sudah labelkan bekalan benih. Sekarang, boleh bantu Suku pilih bekalan yang cukup untuk kebun? Jom bandingkan jumlah benih.",
+ transfer:"Kalau ada penutup botol, padankan satu dari kiri dengan satu dari kanan. Ada yang tidak berpasangan?",
+ finish:"Terima kasih! Kamu sudah bantu Suku membandingkan bekalan. Lihat dulang penuh dahulu. Jika sama, lihat benih di luar."
+};
+export const demos=[
+ {title:"Sama banyak",values:[6,6],cue:"pair",ask:"Ketik satu benih dari setiap bakul untuk membuat pasangan.",answer:"Semua benih berpasangan. Enam dan enam sama banyak."},
+ {title:"Dulang penuh tidak sama",values:[29,34],cue:"puluh",ask:"Lihat dulang penuh dahulu. Yang mana ada lebih banyak dulang?",answer:"Tiga dulang lebih daripada dua. Jadi, 34 lebih daripada 29 walaupun 29 ada lebih banyak benih di luar."},
+ {title:"Dulang penuh sama banyak",values:[53,58],cue:"sa",ask:"Dulang penuh sama banyak. Sekarang, lihat benih di luar.",answer:"Lapan benih lebih daripada tiga. Jadi, 58 lebih daripada 53, dan 53 kurang daripada 58."},
+ {title:"Banding tiga bekalan",values:[42,47,38],cue:"tiga",ask:"Cari bekalan paling besar dan paling kecil. Lihat dulang penuh, kemudian lihat benih di luar.",answer:"38 paling kecil kerana ada tiga dulang. 42 dan 47 sama-sama ada empat dulang. 47 paling besar kerana ada tujuh benih di luar."}
+];
+export const practice={values:[64,46],kind:"besar",answer:64,options:[46,64],ask:"Digit yang sama, tetapi di tempat berbeza. Bekalan yang manakah lebih banyak?",hint:"Bandingkan bilangan dulang penuh terlebih dahulu."};
+const item=(values,kind,options)=>({values,kind,options,ask:{sama:"Adakah kedua-dua bekalan sama banyak?",besar:values.length===3?"Bekalan manakah paling banyak?":"Bekalan manakah lebih banyak?",kecil:values.length===3?"Bekalan manakah paling sedikit?":"Bekalan manakah lebih sedikit?"}[kind]});
+export const core=[item([9,9],"sama",["Sama banyak","Tidak sama banyak"]),item([25,28],"kecil",[28,25]),item([63,59],"besar",[59,63]),item([24,39,32],"kecil",[32,24,39]),item([81,76,87],"besar",[81,87,76])];
+export const bonus=[item([100,94],"besar",[100,94]),item([12,55],"kecil",[55,12]),item([40,40],"sama",["Tidak sama banyak","Sama banyak"]),item([67,33,63],"besar",[33,67,63]),item([92,98,83],"kecil",[92,98,83])];
+export const recall=[{prompt:"Apa yang kita banding dahulu?",answer:"Bilangan dulang penuh."},{prompt:"Bagaimana jika dulang penuh sama banyak?",answer:"Bandingkan benih di luar dulang."},{prompt:"Bagaimana kita tahu dua bekalan sama banyak?",answer:"Bilangannya sama. Tiada benih yang tinggal tanpa pasangan."}];
+export function expected(q){
+ return q.kind==="sama"?(q.values[0]===q.values[1]?"Sama banyak":"Tidak sama banyak"):q.kind==="besar"?Math.max(...q.values):Math.min(...q.values);
+}
+export function groups(n){
+ return {trays:Math.floor(n/10),loose:n%10};
+}
+export function explain(q){
+ const answer=expected(q);
+ if(q.kind==="sama")return q.values[0]===q.values[1]?"Kedua-dua bekalan ada "+q.values[0]+" benih. Sama banyak.":"Bilangan benih tidak sama.";
+ return answer+(q.kind==="besar"?(q.values.length===3?" paling banyak.":" lebih banyak."):(q.values.length===3?" paling sedikit.":" lebih sedikit."));
+}
