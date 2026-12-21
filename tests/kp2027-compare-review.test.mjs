@@ -17,3 +17,15 @@ test("representation conserves quantity, including 100 and equal sets",()=>{
  assert.deepEqual(groups(100),{trays:10,loose:0});
  assert.equal(demos[0].values[0],demos[0].values[1]);
 });
+test("speech plan preserves option order and visual cue without revealing the key",async()=>{
+ const {numberSpoken,compareVoicePlan,listenPlan}=await import("../src/lib/kp2027CompareVoicePlan.mjs");
+ assert.deepEqual([0,10,11,12,29,100].map(numberSpoken),["sifar","sepuluh","sebelas","dua belas","dua puluh sembilan","seratus"]);
+ assert.equal(compareVoicePlan.soalan.length,11);
+ for(const q of [practice,...core,...bonus]){
+  const clips=listenPlan(q);
+  assert.equal(clips[0].focus,null);
+  assert.deepEqual(clips.slice(1).map(x=>x.focus),q.options.map((_,i)=>"option:"+i));
+  assert.deepEqual(clips.slice(1).map(Object.keys),q.options.map(()=>["text","focus"]));
+  assert.ok(clips.slice(1).every(x=>!/(betul|jawapannya)/i.test(x.text)));
+ }
+});
