@@ -50,7 +50,7 @@ test("sapaan uses one full-width story image with no overlaid digits or added ca
  const sapaan=page.split('{stage===0&&')[1].split('{stage===1&&')[0];
  assert.match(sapaan,/src=\{sifarSepuluhSukuArt\}/);
  assert.match(sapaan,/data-sq-sapaan-art className="block h-auto w-full /);
- assert.match(sapaan,/angka 0 dan 10/);
+ assert.match(sapaan,/angka 0 pada bekas kosong dan angka 10/);
  assert.equal((sapaan.match(/<img /g)||[]).length,1);
  assert.equal((sapaan.match(/<button /g)||[]).length,1);
  assert.doesNotMatch(sapaan,/<figure|<span|data-sq-number-illustration/);
@@ -60,7 +60,18 @@ test("mission shows the actual scene before opening; no legacy marbles or duplic
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  const mission=page.split('{stage===1&&')[1].split('{stage===2&&')[0];
  assert.match(mission,/data-sq-mystery-opening/);
- assert.match(mission,/src=\{mysteryStoryArt\} alt="Aina dan Adam melihat dua bekas tertutup di atas meja\."/);
+ assert.match(mission,/src=\{mysteryStoryArt\} alt="Aina melihat bekas bintang\. Adam menunjuk ke bekas bulan\. Kedua-duanya tertutup\."/);
  assert.doesNotMatch(mission,/MISSION\.art\.story|Kp2027MissionStory|<Package|<Tokens|NumberLabel/);
  assert.match(mission,/Jom buka bekas/);
+});
+test("lesson reveals an empty tray only after opening and keeps result cues out of exercises",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ assert.match(page,/step===0&&!shown\?<button type="button" data-sq-closed-box/);
+ assert.match(page,/setShown\(true\);listen\("zero"\)/);
+ assert.match(page,/<Question key=\{q.id\}/);
+ assert.match(page,/old.includes\(i\)\?old:old.concat\(i\)/);
+ assert.match(page,/data-sq-mission-results/);
+ assert.doesNotMatch(page,/onClick=\{\(\)=>advance\(1,"mission"\)\}/);
+ assert.match(page,/onLoad=\{startGreeting\}/);
+ assert.match(page,/motion-safe:animate-pulse/);
 });
