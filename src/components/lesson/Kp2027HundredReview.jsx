@@ -33,7 +33,7 @@ function Place({trays,loose}) {
  </div>;
 }
 function Label({n}){
- const name=n===20?"dua puluh":modelHundred(n).word;
+ const name=n===10?"sepuluh":n===20?"dua puluh":modelHundred(n).word;
  return <p role="status" className="kh27-number"><strong>{n}</strong><span>{name}</span></p>;
 }
 function Bridge({onNext}){
@@ -48,8 +48,9 @@ function Count({n,onNext}){
  const total=trays*10+loose,done=total===n, countTray=trays<m.trays;
  return <><p>{done?"Sebut nombor ini.":countTray?"Ketik dulang bertanda. Bilang sepuluh-sepuluh.":"Ketik benih bertanda. Bilang satu-satu."}</p>
    <div className={n===79?"kh27-board-tall":undefined}><Board {...m} interactive trayCount={trays} seedCount={loose} onTray={i=>{if(i===trays)T(i+1)}} onSeed={i=>{if(!countTray&&i===loose)L(i+1)}}/></div>
-   <Place trays={trays} loose={loose}/><Line values={n===24?[20,21,22,23,24]:[70,75,77,78,79]} current={total}/>
-   {total>=20&&<Label n={total}/>}
+   <Place trays={trays} loose={loose}/>{total>=20&&n===24&&<Line values={[20,21,22,23,24]} current={total}/>}
+   {total>=70&&n===79&&<Line values={total<75?[70,71,72,73,74]:[75,76,77,78,79]} current={total}/>}
+   {total>=10&&<Label n={total}/>}
    {done&&<Action onClick={onNext}>{n===24?"Ke nombor 51–100":"Lihat cara menjadi seratus"}</Action>}</>;
 }
 function Transfer({onNext}){
@@ -73,7 +74,7 @@ function Transfer({onNext}){
        </div>
      </div>
    </>}
-   {phase==="done"?<p className="kh27-number"><strong>100</strong><span>Sepuluh puluh. Tiada sa di luar.</span></p>:<><Place trays={frame.trays} loose={frame.loose}/><Label n={frame.total}/></>}
+   {phase==="done"?<p className="kh27-number"><strong>100</strong><span>10 kumpulan sepuluh. Tiada sa di luar.</span></p>:<><Place trays={frame.trays} loose={frame.loose}/><Label n={frame.total}/></>}
    <Action disabled={phase==="moving"} onClick={()=>phase==="start"?P("loaded"):phase==="loaded"?accept():onNext()}>{phase==="start"?"Letak satu benih lagi":phase==="loaded"?"Pindahkan sepuluh benih":phase==="moving"?"Benih sedang dipindahkan":"Bilang ke belakang"}</Action>
  </div>;
 }
