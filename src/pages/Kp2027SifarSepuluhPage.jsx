@@ -98,6 +98,14 @@ function TenGrouping({grouped,onGroup,disabled,groupButton,playCue,muted}){
    if(!locked&&!grouped)setPhase("gather");
  };
  return <section data-sq-ten-group data-sq-house-step={grouped?"puluh":gathering?"gathering":travelling?"travel":focusTen?"focus-ten":focusZero?"focus-zero":tenth?"ten":"nine"} className="space-y-3 rounded-2xl border border-teal-200 bg-white p-3 text-center">
+   <style>{`
+     [data-sq-moving-marbles]>[data-sq-bundle], [data-sq-moving-marbles]>[data-sq-marble-home] {
+       transition: top var(--sq-marble-ms,650ms) ease-in-out, left var(--sq-marble-ms,650ms) ease-in-out;
+     }
+     @media (prefers-reduced-motion: reduce) {
+       [data-sq-moving-marbles]>[data-sq-bundle], [data-sq-moving-marbles]>[data-sq-marble-home] { transition: none; }
+     }
+   `}</style>
    <h3 className="font-bold text-teal-950">Dari 9 ke 10</h3>
    <p aria-live="polite">{landed?"Satu kumpulan sepuluh sudah di Rumah Puluh.":travelling?"Lihat semua 10 guli bergerak bersama.":gathering?"Kumpulkan semua 10 guli bersama.":tenth?"Satu lagi tiba di ruang depan. Semuanya ada 10 guli.":"Kira 9 guli di Rumah Sa. Semua 9 tempat terisi."}</p>
    <div className="mx-auto max-w-sm" data-sq-houses>
@@ -118,12 +126,12 @@ function TenGrouping({grouped,onGroup,disabled,groupButton,playCue,muted}){
          <p className="ml-1 mt-1 w-fit rounded bg-white px-1 text-xs font-semibold">Ruang depan</p>
        </div>
        <div className="pointer-events-none absolute inset-0" data-sq-moving-marbles aria-hidden="true">
-         {packet&&<div data-sq-bundle className="absolute h-12 w-[47%] -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 border-teal-800 bg-teal-100 motion-safe:transition-[top,left] motion-safe:duration-[var(--sq-marble-ms)]" style={{left:inTen?"25%":"75%",top:inTen?42:126,"--sq-marble-ms":(travelling?groupingBeats.travel.ms:groupingBeats.gather.ms)+"ms"}}/>}
+         {packet&&<div data-sq-bundle className="absolute h-12 w-[47%] -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 border-teal-800 bg-teal-100" style={{left:inTen?"25%":"75%",top:inTen?42:126,"--sq-marble-ms":(travelling?groupingBeats.travel.ms:groupingBeats.gather.ms)+"ms"}}/>}
          {Array.from({length:count},(_,i)=>{
            const target=packet?{left:(inTen?25:75)+(i%5-2)*8+"%",top:(inTen?42:126)+(i<5?-10:10)}:
              i===9?{left:"75%",top:126}:{left:"calc(75% + "+((i%3-1)*29)+"px)",top:16+Math.floor(i/3)*26};
            return <img key={i} data-sq-marble-home={packet?(inTen?"puluh":"front"):i===9?"front":"sa"} src={glassMarble} alt="" width={20} height={20}
-            className={"absolute size-5 -translate-x-1/2 -translate-y-1/2 object-contain motion-safe:transition-[top,left] motion-safe:duration-[var(--sq-marble-ms)] "+(i===9&&!packet?"rounded-full ring-2 ring-amber-700":"")} style={{...target,"--sq-marble-ms":(travelling?groupingBeats.travel.ms:groupingBeats.gather.ms)+"ms"}}/>;
+            className={"absolute size-5 -translate-x-1/2 -translate-y-1/2 object-contain "+(i===9&&!packet?"rounded-full ring-2 ring-amber-700":"")} style={{...target,"--sq-marble-ms":(travelling?groupingBeats.travel.ms:groupingBeats.gather.ms)+"ms"}}/>;
          })}
        </div>
      </div>
