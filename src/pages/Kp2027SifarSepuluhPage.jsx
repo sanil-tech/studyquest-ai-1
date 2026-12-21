@@ -10,7 +10,7 @@ import {MISSION} from "@/lib/kp2027Chapter1";
 import {createQaPlayer} from "@/lib/kp2027QaAudioQueue";
 import {sifarSepuluhVoice} from "@/lib/kp2027SifarSepuluhAudio.mjs";
 import {recordedSifarVoice} from "@/lib/kp2027SifarSepuluhRecorded.mjs";
-import {feedbackCue,questionCueTracks} from "@/lib/kp2027SifarSepuluhVoicePlan.mjs";
+import {feedbackCue,pictureOptionLabels,questionCueTracks} from "@/lib/kp2027SifarSepuluhVoicePlan.mjs";
 import glassMarble from "@/assets/kp2027GlassMarble";
 import applause from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import {canOpenKp2027Kenali} from "@/lib/kp2027KenaliRoute.mjs";
@@ -33,10 +33,10 @@ function CountObject({object,size=29}){
  const Icon=object==="butang"?CircleDot:object==="batang"?RectangleHorizontal:Pencil;
  return <Icon size={size} aria-hidden="true" className="mx-auto text-amber-800"/>;
 }
-function Tokens({count,object="guli",guided=false,marks=0,disabled=false,onMark,onTap,tapped=[],chest=false,layout="grid"}){
+function Tokens({count,object="guli",guided=false,marks=0,disabled=false,onMark,onTap,tapped=[],chest=false,layout="grid",boxed=false}){
  const visible=guided?10:count;
- return <div role="group" aria-label={"Bekas "+objectNames[object]} data-sq-ten-frame
-   className={chest?"grid h-full w-full grid-cols-5 grid-rows-2":"mx-auto grid w-full max-w-[280px] grid-cols-5 gap-px rounded-xl border-2 border-teal-600 bg-teal-50 p-1"} data-sq-token-layout={layout}>
+ return <div role="group" aria-label={(boxed?"Kotak ":"Bekas ")+objectNames[object]} data-sq-ten-frame data-sq-kotak={boxed?"true":undefined}
+   className={chest?"grid h-full w-full grid-cols-5 grid-rows-2":boxed?"mx-auto grid w-full max-w-[280px] grid-cols-5 gap-px rounded-md border-4 border-amber-800 bg-amber-100 p-2 shadow-inner":"mx-auto grid w-full max-w-[280px] grid-cols-5 gap-px rounded-xl border-2 border-teal-600 bg-teal-50 p-1"} data-sq-token-layout={layout}>
    {Array.from({length:layout==="scattered"?15:Math.max(10,visible)},(_,i)=>{
      const present=layout==="scattered"?[0,2,4,5,6,8,9,10,12,14].includes(i):i<visible, active=guided&&i===marks;
      const token=present?(object==="guli"?<img src={glassMarble} alt="" width={144} height={144}
@@ -242,14 +242,14 @@ function Question({q,choice,onChoose,disabled,hint,voiceOption,playFeedback,feed
      {q.options?.map((value,i)=><button type="button" aria-pressed={choice===value} key={value} data-sq-voice-focus={voiceOption===i?"true":undefined} className={secondary+" min-w-[64px] text-xl "+(voiceOption===i?" ring-4 ring-indigo-600 ring-offset-2 ":"")+(choice===value?(value===q.answer?"!bg-emerald-100":"!bg-amber-100"):"")}
        disabled={disabled||choice===q.answer} onClick={()=>onChoose(value)}>{q.place?placeLabel(value,q.object):value}</button>)}
    </div>}
-   {q.pictures&&<div ref={choicesRef} role="group" aria-label="Pilih bekas" className="mx-auto grid max-w-sm gap-2" data-sq-picture-choices>
+   {q.pictures&&<div ref={choicesRef} role="group" aria-label="Pilih kotak" className="mx-auto grid max-w-sm gap-2" data-sq-picture-choices>
       {q.pictures.map((n,i)=><button type="button" key={n} aria-pressed={choice===n} data-sq-voice-focus={voiceOption===i?"true":undefined} className={secondary+" !block !px-2 "+(voiceOption===i?" ring-4 ring-indigo-600 ring-offset-2 ":"")+(choice===n?(n===q.answer?"!bg-emerald-100":"!bg-amber-100"):"")}
-        disabled={disabled||choice===q.answer} onClick={()=>onChoose(n)}><span className="block pb-1">Bekas {["A","B","C"][i]}</span><Tokens count={n}/></button>)}
+        disabled={disabled||choice===q.answer} onClick={()=>onChoose(n)}><span className="block pb-1">{pictureOptionLabels[i]}</span><Tokens boxed count={n}/></button>)}
     </div>}
    {choice!==null&&<div className="rounded-xl bg-teal-50 p-3" data-sq-feedback>
      <p role="status" className="flex items-start gap-2 font-semibold">
       {choice===q.answer?<Check aria-hidden="true" className="size-5 shrink-0"/>:<RotateCcw aria-hidden="true" className="size-5 shrink-0"/>}
-      {choice===q.answer?(q.place?(q.object==="guli"?"Betul! Satu kumpulan 10 guli ialah 1 puluh. Tiada guli di luar, jadi 0 sa.":"Betul! Satu ikat sepuluh ialah 1 puluh. Tiada yang di luar ikatan, jadi 0 sa."):q.digit===undefined?(q.count===0?"Betul! Bekas masih ada, tetapi tiada isi. Bilangannya sifar.":"Wah, betul! Jumlahnya "+word[q.count]+"."):"Bijak! Bekas ini sepadan dengan angka "+q.answer+"."):hint||"Cuba lagi. Lihat soalan sekali lagi."}
+      {choice===q.answer?(q.place?(q.object==="guli"?"Betul! Satu kumpulan 10 guli ialah 1 puluh. Tiada guli di luar, jadi 0 sa.":"Betul! Satu ikat sepuluh ialah 1 puluh. Tiada yang di luar ikatan, jadi 0 sa."):q.digit===undefined?(q.count===0?"Betul! Bekas masih ada, tetapi tiada isi. Bilangannya sifar.":"Wah, betul! Jumlahnya "+word[q.count]+"."):"Bijak! Kotak ini sepadan dengan angka "+q.answer+"."):hint||"Cuba lagi. Lihat soalan sekali lagi."}
      </p>
      {playFeedback&&<button type="button" data-sq-feedback-audio className={secondary+" mt-2 gap-2"} disabled={disabled} onClick={playFeedback}>
        <Volume2 size={18} aria-hidden="true"/>{feedbackPlaying?"Suku sedang bercakap…":voiceMuted?"Hidupkan dan dengar maklum balas":"Dengar maklum balas"}
@@ -420,7 +420,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
      {!muted&&!hideWriting&&<button type="button" className={secondary+" mx-auto gap-2"} disabled={speaking} onClick={()=>listen(step===0?"write-0":"write-10")}><Volume2 size={18} aria-hidden="true"/>Dengar cara menulis</button>}
      <button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard("write-10"):advance(5,audio["q1-ask"]?undefined:"core-intro")}>{step===0?"Kad seterusnya":"Ke Pengukuhan"}</button>
    </Kp2027ActivityCard>}
-   {stage===5&&reasonStep===null&&<Kp2027ActivityCard kind="pengukuhan" title={q.place?"Berapa ikat? Berapa batang di luar?":q.digit===undefined?(q.object==="pensel"?"Berapa batang pensel?":"Berapa biji guli?"):"Bekas mana sepadan dengan angka ini?"}
+   {stage===5&&reasonStep===null&&<Kp2027ActivityCard kind="pengukuhan" title={q.place?"Berapa ikat? Berapa batang di luar?":q.digit===undefined?(q.object==="pensel"?"Berapa batang pensel?":"Berapa biji guli?"):"Kotak mana sepadan dengan angka ini?"}
        step={(step+1)+" daripada "+reinforcement.length} lead={q.place?"Lihat rajah. Pilih jawapan.":undefined}>
      <Question key={q.id} q={q} choice={choice} {...answerVoice} voiceOption={voiceOption} onChoose={value=>{
        setChoice(value);

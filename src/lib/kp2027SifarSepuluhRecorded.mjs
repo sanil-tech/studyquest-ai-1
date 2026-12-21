@@ -17,12 +17,12 @@ export const recordedSifarVoice=Object.freeze({
     "playbackRate": 0.93
   },
   "feedback-match": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a9703be635ea9e916d356da089da261e_speech_c30293b3.audio",
-    "script": "Bijak! Bekas ini sepadan dengan angka itu.",
-    "mimeType": "audio/wav",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/52665b2c27b2fa2d2e899b5c22cf5f8b_speech_72e8505f.audio",
+    "script": "Bijak! Kotak ini sepadan dengan angka itu.",
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",
-    "playbackRate": 0.93
+    "mimeType": "audio/wav",
+    "playbackRate": 0.94
   },
   "feedback-nine": {
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f6fbde5b3a2867ee9333198c6006aeb_speech_78527c85.audio",
@@ -138,28 +138,28 @@ export const recordedSifarVoice=Object.freeze({
     "playbackRate": 0.93
   },
   "opt-box-A": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c2d6aa9c649291d6d0c72a23463ae58_speech_065fa833.audio",
-    "script": "Bekas é.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8772c85498691864f901949e32c467de_speech_32dea38c.audio",
+    "script": "Kotak pertama.",
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",
     "mimeType": "audio/wav",
-    "playbackRate": 0.9
+    "playbackRate": 0.94
   },
   "opt-box-B": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/138157e74a948abafbd0a42b5697783c_speech_c6c9c9b0.audio",
-    "script": "Bekas bi.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c2b1ea78246f51908cec259253bb4655_speech_6f03d88b.audio",
+    "script": "Kotak kedua.",
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",
     "mimeType": "audio/wav",
-    "playbackRate": 0.9
+    "playbackRate": 0.94
   },
   "opt-box-C": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a00a788a5b74468d76664470699a1b37_speech_0801fb9f.audio",
-    "script": "Bekas si.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1bc5f70a19f26361a915cf02dc4a1c44_speech_6d999511.audio",
+    "script": "Kotak ketiga.",
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",
     "mimeType": "audio/wav",
-    "playbackRate": 0.9
+    "playbackRate": 0.94
   },
   "opt-guli-0-1": {
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e394c310660d82b8cf3dbb253c05319e_speech_0e63f749.audio",
@@ -322,19 +322,19 @@ export const recordedSifarVoice=Object.freeze({
     "playbackRate": 0.94
   },
   "q4-ask": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/92cce41e968132556d1b5aa9f3eb6e34_speech_4f7dfea1.audio",
-    "script": "Bekas mana sepadan dengan angka sifar?",
-    "mimeType": "audio/wav",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d75b1162ba58cb74dc64aac33168f909_speech_7145c214.audio",
+    "script": "Pilih kotak yang sepadan dengan angka sifar.",
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",
+    "mimeType": "audio/wav",
     "playbackRate": 0.94
   },
   "q5-ask": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/42b9bd9cd28a366c24449c3da1e595b5_speech_35801a30.audio",
-    "script": "Bekas mana sepadan dengan angka sepuluh?",
-    "mimeType": "audio/wav",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a00385e81469c17a80f54e903dfbe455_speech_5677b7a4.audio",
+    "script": "Pilih kotak yang sepadan dengan angka sepuluh.",
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",
+    "mimeType": "audio/wav",
     "playbackRate": 0.94
   },
   "q6-ask": {

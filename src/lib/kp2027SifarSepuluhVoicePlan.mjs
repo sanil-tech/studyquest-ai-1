@@ -28,7 +28,7 @@ export const replaceVoiceScripts={
  "feedback-ten":"Wah, betul! Semuanya sepuluh.",
  "feedback-nine":"Betul! Semuanya sembilan.",
  "feedback-place":"Betul! Satu kumpulan sepuluh ialah satu puluh. Tiada yang tinggal di luar. Jadi, sifar sa.",
- "feedback-match":"Bijak! Bekas ini sepadan dengan angka itu.",
+ "feedback-match":"Bijak! Kotak ini sepadan dengan angka itu.",
  "reason-a":"Tunjuk dalam peti Aina. Macam mana kamu tahu bilangannya sifar?",
  "reason-b":"Susun sepuluh pensel dengan dua cara. Adakah bilangannya berubah? Kira dan terangkan kepada rakan atau penjaga.",
  "story-finish":sifarSukuDialogue.finish,
@@ -39,11 +39,10 @@ export const replaceVoiceScripts={
  "p-place-hint":practiceHints["p-place"],
 };
 const names={guli:"biji guli",pensel:"batang pensel",butang:"biji butang",batang:"batang aiskrim"};
-// Audio-only spelling of letter names; keep printed labels A, B, C. See DBP Pedoman Umum Ejaan Bahasa Melayu §1.A.
-const labels={A:"é",B:"bi",C:"si"};
+export const pictureOptionLabels=Object.freeze(["Kotak pertama","Kotak kedua","Kotak ketiga"]);
 const all=[...practice,...practiceTransfer,...reinforcement];
 function optionFor(q,v,idx) {
- if(q.pictures)return ["opt-box-"+Object.keys(labels)[idx],"Bekas "+Object.values(labels)[idx]+"."];
+ if(q.pictures)return ["opt-box-"+"ABC"[idx],pictureOptionLabels[idx]+"."];
  if(q.place){
    const [t,u]=v.split(":").map(Number);
    const group=q.object==="guli";
@@ -61,7 +60,7 @@ export function feedbackCue(q,value,{guided=false}={}) {
 }
 for(const q of all) {
  replaceVoiceScripts[q.id+"-ask"]=q.place?(q.object==="guli"?"Lihat rajah. Berapa kumpulan guli? Berapa biji guli di luar?":"Lihat rajah. Berapa ikat? Berapa batang di luar?"):
- q.pictures?"Bekas mana sepadan dengan angka "+word[q.digit]+"?":"Berapa "+names[q.object||"guli"]+" di dalam bekas?";
+ q.pictures?"Pilih kotak yang sepadan dengan angka "+word[q.digit]+".":"Berapa "+names[q.object||"guli"]+" di dalam bekas?";
  (q.pictures??q.options).forEach((v,i)=>{const [key,script]=optionFor(q,v,i);if(!key.startsWith("number-"))replaceVoiceScripts[key]=script;});
 }
 Object.freeze(replaceVoiceScripts);

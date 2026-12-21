@@ -264,17 +264,18 @@ test("correct and incorrect grouping feedback can be replayed without replaying 
  assert.match(page,/listen\(chosenFeedback,true\)/);
  assert.match(page,/Dengar soalan/);
 });
-test("Pengukuhan 4 and 5 reuse balanced BM letter-name clips without changing printed labels",async()=>{
+test("Pengukuhan 4 and 5 use ordinal names for all three boxes",async()=>{
  const {questionCueTracks}=await import("../src/lib/kp2027SifarSepuluhVoicePlan.mjs");
  const {recordedSifarVoice}=await import("../src/lib/kp2027SifarSepuluhRecorded.mjs");
  for(const id of ["q4","q5"]){
    const tracks=questionCueTracks(reinforcement.find(q=>q.id===id));
-   assert.deepEqual(tracks.slice(2).map(({key})=>recordedSifarVoice[key].script),["Bekas é.","Bekas bi.","Bekas si."]);
+   assert.deepEqual(tracks.slice(2).map(({key})=>recordedSifarVoice[key].script),["Kotak pertama.","Kotak kedua.","Kotak ketiga."]);
    assert.deepEqual(tracks.slice(2).map(({option})=>option),[0,1,2]);
-   assert.deepEqual(tracks.slice(2).map(({key})=>recordedSifarVoice[key].playbackRate),[.9,.9,.9]);
+   assert.deepEqual(tracks.slice(2).map(({key})=>recordedSifarVoice[key].playbackRate),[.94,.94,.94]);
  }
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
- assert.match(page,/"A","B","C"/);
+ assert.match(page,/pictureOptionLabels\[i\]/);
+ assert.match(page,/<Tokens boxed count=\{n\}/);
 });
 
 test("reasoning cards separate Aina and pencils and use independent audio with a quiet pause",async()=>{
