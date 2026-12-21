@@ -26,7 +26,7 @@ export function Kp2027MysteryChest(props){
  return props.emptyShotSrc?<CinematicChest {...props}/>:<StoryCountingChest {...props}/>;
 }
 
-function CinematicChest({name,variant,storySrc,emptyShotSrc,onOpened,children}){
+function CinematicChest({name,variant,storySrc,emptyShotSrc,onOpened,openingDisabled=false,children}){
  const isAdam=variant==="moon";
  const [state,setState]=useState("closed");
  const [loaded,setLoaded]=useState(false);
@@ -89,9 +89,14 @@ function CinematicChest({name,variant,storySrc,emptyShotSrc,onOpened,children}){
    {state==="opening"&&<div aria-hidden="true" className="sq-aina-lid pointer-events-none absolute inset-0 z-30">
     <StoryCrop src={storySrc} crop={crop} segment="lid" className="h-full"/>
    </div>}
+   {state==="closed"&&<svg data-sq-lid-cue viewBox={[crop.x,crop.y,crop.w,crop.h].join(" ")}
+     aria-hidden="true" focusable="false" className="pointer-events-none absolute inset-0 z-30 h-full w-full">
+     <path d={crop.lid} fill="none" stroke="#422006" strokeWidth="7" vectorEffect="non-scaling-stroke" strokeLinejoin="round"/>
+     <path d={crop.lid} fill="#fef3c7" fillOpacity=".13" stroke="#fef3c7" strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinejoin="round"/>
+   </svg>}
    {state==="closed"&&<button type="button" data-sq-closed-box aria-label={"Buka bekas "+name}
      className="absolute inset-0 z-40 rounded-2xl focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-white disabled:cursor-wait"
-     disabled={!loaded&&!failed} onClick={open}><span className="absolute bottom-2 left-1/2 grid min-h-9 min-w-[152px] -translate-x-1/2 place-items-center whitespace-nowrap rounded-lg bg-teal-900 px-3 py-2 text-sm font-extrabold text-white">Buka bekas {name}</span></button>}
+     disabled={openingDisabled||(!loaded&&!failed)} onClick={open}><span className="absolute bottom-2 left-1/2 grid min-h-9 min-w-[152px] -translate-x-1/2 place-items-center whitespace-nowrap rounded-lg bg-teal-900 px-3 py-2 text-sm font-extrabold text-white">Buka bekas {name}</span></button>}
    {state==="open"&&isAdam&&!failed&&<div className="sq-adam-count" data-sq-adam-count>{children}</div>}
    {state==="open"&&failed&&<p role="status" className={"absolute inset-x-0 top-0 grid place-items-center p-4 text-center font-semibold text-white"+(isAdam?"":" bottom-0")}>{isAdam?"Gambar peti tidak dapat dimuatkan. Kamu masih boleh kira guli di bawah.":"Gambar peti tidak dapat dimuatkan. Bekas Aina kosong."}</p>}
   </div>
