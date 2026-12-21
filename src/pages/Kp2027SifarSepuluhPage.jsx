@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import {Link} from "react-router-dom";
-import {Pencil,Volume2,PackageClosed,HelpCircle} from "lucide-react";
+import {Pencil,Volume2,Package,HelpCircle} from "lucide-react";
 import {base44} from "@/api/base44Client";
 import {getChildSessionToken} from "@/lib/childSessionToken";
 import {useStudentData} from "@/hooks/useStudentData";
@@ -51,10 +51,10 @@ function NumberLabel({n}) {
 function Question({q,choice,onChoose,disabled}) {
  return <>
    {q.digit===undefined?<Tokens count={q.count} object={q.object}/>:<strong className="block text-center text-5xl text-teal-950">{q.digit}</strong>}
-   <div role="group" aria-label="Pilihan jawapan" className="flex flex-wrap justify-center gap-2">
+   {q.options&&<div role="group" aria-label="Pilihan jawapan" className="flex flex-wrap justify-center gap-2">
      {q.options?.map(value=><button type="button" aria-pressed={choice===value} key={value} className={secondary+" min-w-[64px] text-xl "+(choice===value?(value===q.answer?"!bg-emerald-100":"!bg-amber-100"):"")}
        disabled={disabled||choice===q.answer} onClick={()=>onChoose(value)}>{value}</button>)}
-   </div>
+   </div>}
    {q.pictures&&<div role="group" aria-label="Pilih bekas" className="mx-auto grid max-w-sm gap-2" data-sq-picture-choices>
       {q.pictures.map((n,i)=><button type="button" key={n} aria-pressed={choice===n} className={secondary+" !block !px-2 "+(choice===n?(n===q.answer?"!bg-emerald-100":"!bg-amber-100"):"")}
         disabled={disabled||choice===q.answer} onClick={()=>onChoose(n)}><span className="block pb-1">Bekas {["A","B","C"][i]}</span><Tokens count={n}/></button>)}
@@ -133,7 +133,7 @@ function Journey({lesson,mapTo,subjectId,topicId}){
      <Kp2027MissionStory src={MISSION.art.story}/>
      <div className="grid grid-cols-2 gap-2" aria-label="Dua bekas misteri">
        {[["Aina","1. Semak isi"],["Adam","2. Kira guli"]].map(([name,action])=><div key={name} className="rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-center">
-         <span className="relative mx-auto mb-1 grid size-12 place-items-center"><PackageClosed size={36} aria-hidden="true"/><HelpCircle size={17} className="absolute right-0 top-0 rounded-full bg-white" aria-hidden="true"/></span>
+         <span className="relative mx-auto mb-1 grid size-12 place-items-center"><Package size={36} aria-hidden="true"/><HelpCircle size={17} className="absolute right-0 top-0 rounded-full bg-white" aria-hidden="true"/></span>
          <p className="font-extrabold">Bekas {name}</p><p className="text-sm">{action}</p>
        </div>)}
      </div>

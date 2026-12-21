@@ -167,7 +167,7 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
             {segment.map(({lesson,stop,name,mission,status,kp2027})=>{
               const [art,hint,mark] = bentuk?[BENTUK_APPROVED_COVER,"Padankan objek dengan nama bentuknya.",<Box size={18} aria-hidden="true"/>]:sukatan?[null,SUKATAN_STORY[mission]?.opening,<Ruler size={18} aria-hidden="true"/>]:time?[...TIME_ART[mission],CLOCK_MARK]:addSub
                 ? [ADD_SUB_STORY_MEDIA[mission].opening,ADD_SUB_STORIES[mission].title,index===0?"+":index===1?"−":"+ −"]
-                : NUMBER_ART[stop-1];
+                : kp2027&&lesson.id===KSSR_KENALI_SIFAR_ID?[guli,"Bantu Aina dan Adam periksa dua bekas guli.","0 · 10"]:kp2027?[guli,"Bilang guli satu demi satu.","1–9"]:NUMBER_ART[stop-1];
               const action=islandMissionAction(subjectId,topicId,lesson.id,status,chapter);
               return <li key={lesson.id} value={stop} className="pm-mission-card" data-tone={TONES[(stop-1)%TONES.length]}>
                 <div className="pm-mission-art">
