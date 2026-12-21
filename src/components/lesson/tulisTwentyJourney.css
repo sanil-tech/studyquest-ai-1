@@ -91,3 +91,9 @@
   .sq-tulis-stroke-frame[data-active="true"], .sq-tulis-label-preview > span[data-active="true"] { animation: sq-tulis-reveal-cue .23s ease-out both; }
   @keyframes sq-tulis-reveal-cue { from { opacity: .35; } to { opacity: 1; } }
 }
+
+.sq-tulis-trace { fill: none; stroke: #9a4a0a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .sq-tulis-trace { stroke-dasharray: 1; animation: sq-tulis-trace .55s linear both; }
+  @keyframes sq-tulis-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}

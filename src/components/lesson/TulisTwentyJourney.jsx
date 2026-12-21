@@ -16,7 +16,8 @@ import "./studyquestNoteLayout.css";
 const guidedPaper=[11,14,20];
 const paperWords=WRITING_WORDS;
 const greetingTitle="Tulis 11 hingga 20";
-const greetingScript="Hai, saya Suku Penyu! Hari ini kita belajar tulis nombor sebelas hingga dua puluh. Kita tulis angka di atas label dan nama nombor di bawah. Jom bantu saya siapkan label bekas guli!";
+const greetingScript="Tadi kita dah kira guli bersama. Eh, bekas guli kita belum ada label! Boleh bantu Suku buat label? Hari ini kita belajar tulis nombor sebelas hingga dua puluh.";
+const labelInvitation="Ini kertas label kita. Mula-mula, tulis angka di atas. Di bawah, tulis nombor itu dalam perkataan. Jom tulis bersama Suku!";
 
 function PaperMission({play,preview}){
   const [review,setReview]=useState("");
@@ -168,7 +169,7 @@ export function PaperWritingExample({number,guided=false,focus=null}){
       <path d="M6 67H134" stroke="#a3c9c1" strokeDasharray="3 3"/>
       {digits.map((digit,i)=><g key={i} transform={`translate(${12+62*i} 0)`}>
         {guided&&<rect x="-7" y="3" width="61" height="70" rx="7" className="sq-tulis-stroke-frame" data-active={focus===i}/>}
-        {paperStrokes[digit].map(([d,[x,y]])=><g key={d}><path d={d} fill="none" stroke="#03665a" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round" markerEnd={`url(#${mark})`}/><circle cx={x} cy={y} r="3.2" fill="#d97706"/></g>)}
+        {paperStrokes[digit].map(([d,[x,y]])=><g key={d}><path d={d} fill="none" stroke="#03665a" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round" markerEnd={`url(#${mark})`}/>{guided&&focus===i&&<path d={d} pathLength="1" aria-hidden="true" className="sq-tulis-trace"/>}<circle cx={x} cy={y} r="3.2" fill="#d97706"/></g>)}
       </g>)}
     </svg>
     <p>Mulakan pada titik jingga. Tulis <strong>{digits[0]}</strong> dahulu, kemudian <strong>{digits[1]}</strong>. Ikut anak panah.</p>
@@ -205,10 +206,10 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
   const runGuide=(phase)=>{voice.play(null);setGuide(phase);};
   const go=(s,i=0)=>{
     cancelGuide();
-    if(guided&&s!==1)setExtraExample(null);
+    if(guided)setExtraExample(null);
     S(s);I(i);V(false);
     if(!guided&&s===0 && heardInvitation && !voice.failed) return;
-    voice.play(s===0?"misi":s===1?"model-"+modelNumber(i):s===2?"try-"+i:s===3?"paper-"+guidedPaper[i]:s===4?"flash-"+i:"quiz-"+i);
+    voice.play(s===0?(guided?null:"misi"):s===1?"model-"+modelNumber(i):s===2?"try-"+i:s===3?"paper-"+guidedPaper[i]:s===4?"flash-"+i:"quiz-"+i);
   };
   const finish=()=>{D(true);voice.play("finish");};
   const nextAnswer=async (value)=>{
@@ -239,7 +240,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
     <h2 tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold">{step===-1?(guided?greetingTitle:data(0).title):done?"Pengembaraan selesai":titles[stages[step]]}</h2>
     </div>{Object.keys(voice.urls).length>0&&<SukuVoiceToggle enabled={voice.enabled} onToggle={voice.toggle} dark/>}</div>
     {Object.keys(voice.urls).length>0&&<div className="flex flex-wrap gap-2">
-      {step>=0&&voice.enabled&&voice.urls[voice.last]&&<button type="button" onClick={voice.replay} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Dengar lagi</button>}
+      {step>=0&&voice.enabled&&voice.urls[voice.last]&&<button type="button" onClick={()=>{cancelGuide();voice.replay();}} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Dengar lagi</button>}
     </div>}
     </header>
     <div className="sq-tulis-body space-y-4 p-4">
@@ -249,7 +250,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
       <img src={storyImage} alt="Suku Penyu melihat kertas label dan meletakkan hujung pensel padanya." width="1080" height="720" className="sq-tulis-hero-image" />
       <div className="sq-tulis-hero-copy">
         <span className="sq-tulis-tag"><span aria-hidden="true">✦</span> Misi Label Suku</span>
-        <h3 className="sq-tulis-display">Jom jadi pembuat label!</h3>
+        <h3 className="sq-tulis-display">{guided?"Jom sambung pengembaraan guli!":"Jom jadi pembuat label!"}</h3>
         {guided?<p className="sq-tulis-goal">{greetingScript}</p>:<>
           <MissionPersonalGreeting invitation="Bekas guli saya belum berlabel. Boleh kamu bantu?"/>
           <p className="sq-tulis-goal">Misi kamu: tulis nombor 11 hingga 20 dalam angka dan perkataan.</p>
@@ -269,8 +270,10 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
       </figure>
       <div className="mx-auto w-full max-w-md rounded-2xl border border-amber-200 bg-white p-3 text-left">
         <p className="mb-1 text-sm font-extrabold text-teal-900">Suku berkata</p>
-        <p>“Bekas guli saya belum berlabel. Boleh kamu bantu?”</p>
-        <p className="mt-2">Tulis angka di atas. Tulis nama nombor di bawah.</p>
+        {guided?<p>“{labelInvitation}”</p>:<>
+          <p>“Bekas guli saya belum berlabel. Boleh kamu bantu?”</p>
+          <p className="mt-2">Tulis angka di atas. Tulis nama nombor di bawah.</p>
+        </>}
       </div>
       <div className="sq-note-label sq-tulis-label-pattern" aria-label="Contoh susun atur label: angka di atas, nama nombor di bawah"><span>Angka</span><span>Nama nombor</span></div>
       <div className="sq-note-action w-full">{next("Jom tulis label",()=>go(1))}</div>
@@ -283,7 +286,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
           <button type="button" key={value} className={secondary} aria-pressed={guide===value}
             onClick={()=>runGuide(value)}>{label}</button>)}
       </div>}
-      <details className="sq-paper-disclosure rounded-xl border border-teal-200 bg-white" onToggle={e=>{if(e.currentTarget.open){cancelGuide();voice.play("extra-open");}else if(guided){cancelGuide();setExtraExample(null);voice.play(null);}}}>
+      <details key={guided?index:"all-models"} className="sq-paper-disclosure rounded-xl border border-teal-200 bg-white" onToggle={e=>{if(e.currentTarget.open){cancelGuide();voice.play("extra-open");}else if(guided){cancelGuide();setExtraExample(null);voice.play(null);}}}>
         <summary className="sq-paper-summary px-3 font-bold text-teal-950">Lihat semua contoh 11 hingga 20</summary>
         <div className="space-y-3 border-t border-teal-100 p-3">
           <p>Pilih nombor untuk lihat cara menulisnya.</p>
