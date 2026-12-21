@@ -251,3 +251,16 @@ test("every required pre-recorded script is installed with the expected voice",a
  }
  assert.equal(recordedSifarVoice["group-travel"].durationMs,4360);
 });
+test("correct and incorrect grouping feedback can be replayed without replaying the question",async()=>{
+ const {feedbackCue}=await import("../src/lib/kp2027SifarSepuluhVoicePlan.mjs");
+ const {recordedSifarVoice}=await import("../src/lib/kp2027SifarSepuluhRecorded.mjs");
+ const grouping=practice.find(q=>q.place);
+ assert.equal(feedbackCue(grouping,grouping.answer,{guided:true}),"feedback-place");
+ assert.equal(feedbackCue(grouping,"0:1",{guided:true}),"p-place-hint");
+ assert.equal(feedbackCue(reinforcement.at(-1),"0:1"),"feedback-retry");
+ for(const key of ["feedback-place","p-place-hint","feedback-retry"])assert.ok(recordedSifarVoice[key].url);
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ assert.match(page,/data-sq-feedback-audio/);
+ assert.match(page,/listen\(chosenFeedback,true\)/);
+ assert.match(page,/Dengar soalan/);
+});

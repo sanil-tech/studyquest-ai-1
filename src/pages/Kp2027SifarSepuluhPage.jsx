@@ -215,7 +215,7 @@ function PackedObjects({object="pensel"}){
   </div>
  </figure>;
 }
-function Question({q,choice,onChoose,disabled,hint,voiceOption}) {
+function Question({q,choice,onChoose,disabled,hint,voiceOption,playFeedback,feedbackPlaying,voiceMuted}) {
  const [tapped,setTapped]=useState([]);
  const choicesRef=useRef(null);
  const onTap=i=>setTapped(old=>old.includes(i)?old:old.concat(i));
@@ -238,10 +238,15 @@ function Question({q,choice,onChoose,disabled,hint,voiceOption}) {
       {q.pictures.map((n,i)=><button type="button" key={n} aria-pressed={choice===n} data-sq-voice-focus={voiceOption===i?"true":undefined} className={secondary+" !block !px-2 "+(voiceOption===i?" ring-4 ring-indigo-600 ring-offset-2 ":"")+(choice===n?(n===q.answer?"!bg-emerald-100":"!bg-amber-100"):"")}
         disabled={disabled||choice===q.answer} onClick={()=>onChoose(n)}><span className="block pb-1">Bekas {["A","B","C"][i]}</span><Tokens count={n}/></button>)}
     </div>}
-   {choice!==null&&<p role="status" className="flex items-start gap-2 rounded-xl bg-teal-50 p-3 font-semibold">
+   {choice!==null&&<div className="rounded-xl bg-teal-50 p-3" data-sq-feedback>
+     <p role="status" className="flex items-start gap-2 font-semibold">
       {choice===q.answer?<Check aria-hidden="true" className="size-5 shrink-0"/>:<RotateCcw aria-hidden="true" className="size-5 shrink-0"/>}
       {choice===q.answer?(q.place?(q.object==="guli"?"Betul! Satu kumpulan 10 guli ialah 1 puluh. Tiada guli di luar, jadi 0 sa.":"Betul! Satu ikat sepuluh ialah 1 puluh. Tiada yang di luar ikatan, jadi 0 sa."):q.digit===undefined?(q.count===0?"Betul! Bekas masih ada, tetapi tiada isi. Bilangannya sifar.":"Wah, betul! Jumlahnya "+word[q.count]+"."):"Bijak! Bekas ini sepadan dengan angka "+q.answer+"."):hint||"Cuba lagi. Lihat soalan sekali lagi."}
-   </p>}
+     </p>
+     {playFeedback&&<button type="button" data-sq-feedback-audio className={secondary+" mt-2 gap-2"} disabled={disabled} onClick={playFeedback}>
+       <Volume2 size={18} aria-hidden="true"/>{feedbackPlaying?"Suku sedang bercakap…":voiceMuted?"Hidupkan dan dengar maklum balas":"Dengar maklum balas"}
+     </button>}
+   </div>}
  </>;
 }
 export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
@@ -320,10 +325,16 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
    playTracks([...intro,...questionCueTracks(q)]);
    // Each card owns a single narration sequence, not a restart on choosing or muting.
  },[qId]);
+ const chosenFeedback=qIsActive&&choice!==null?feedbackCue(q,choice,{guided:stage===3&&!transfer}):null;
+ const answerVoice=chosenFeedback&&audio[chosenFeedback]?{
+   playFeedback:()=>{if(muted)setMuted(false);listen(chosenFeedback,true);},
+   feedbackPlaying:speaking&&last.current===chosenFeedback,
+   voiceMuted:muted,
+ }:null;
  const result=revealCount(step,step===0?observedZero:shown,marks);
  return <NumberMissionFrame name={title} stageLabel={steps[stage]} headingRef={heading} trailStage={frameStep[stage]} completed={stage===6}
    voice={{enabled:!muted,toggle:()=>{if(!muted)queue.current?.stop();setMuted(v=>!v);setMessage("");setCue(true);}}}
-   replay={!muted&&!(stage===4&&hideWriting)&&replayKey&&<button type="button" className={secondary+" gap-2"} disabled={speaking} onClick={()=>qIsActive&&choice===null&&audio[qId+"-ask"]?playTracks(questionCueTracks(q)):listen(replayKey,true)}><Volume2 size={18} aria-hidden="true"/>{stage===0?"Dengar suara Suku":"Dengar lagi"}</button>}
+   replay={!muted&&!(stage===4&&hideWriting)&&replayKey&&<button type="button" className={secondary+" gap-2"} disabled={speaking} onClick={()=>qIsActive&&audio[qId+"-ask"]?playTracks(questionCueTracks(q)):listen(replayKey,true)}><Volume2 size={18} aria-hidden="true"/>{stage===0?"Dengar suara Suku":qIsActive?"Dengar soalan":"Dengar lagi"}</button>}
    top={<audio ref={player} preload="none"/>}>
    {message&&!muted&&<p role="status" className="rounded-lg bg-amber-50 p-2 text-sm text-amber-950">{message}</p>}
    {stage===0&&<Kp2027ActivityCard kind="sapaan" title="Hai! Saya Suku Penyu" lead="Hari ini kita kenal sifar dan sepuluh.">
@@ -359,7 +370,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
    </Kp2027ActivityCard>}
    {stage===3&&<Kp2027ActivityCard kind="cuba" title={q.place?(q.object==="guli"?"Berapa kumpulan? Berapa guli di luar?":"Berapa ikat? Berapa batang di luar?"):"Berapa biji "+objectNames[q.object||"guli"]+"?"} step={transfer?"Contoh baharu":(step+1)+" daripada "+practice.length}
        lead={transfer?"Lihat rajah. Pilih jawapan.":q.place?"Lihat rajah. Pilih jawapan.":q.count===0?"Lihat di dalam bekas. Pilih angka.":"Ketik setiap guli sekali. Pilih angka bagi jumlahnya."}>
-     <Question key={q.id} q={q} choice={choice} hint={transfer?undefined:practiceHints[q.id]} voiceOption={voiceOption} onChoose={value=>{
+     <Question key={q.id} q={q} choice={choice} {...answerVoice} hint={transfer?undefined:practiceHints[q.id]} voiceOption={voiceOption} onChoose={value=>{
        setChoice(value);
        if(value!==q.answer&&!transfer)setNeedsPractice(true);
        const key=feedbackCue(q,value,{guided:!transfer});
@@ -385,7 +396,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
    </Kp2027ActivityCard>}
    {stage===5&&<Kp2027ActivityCard kind="pengukuhan" title={q.place?"Berapa ikat? Berapa batang di luar?":q.digit===undefined?(q.object==="pensel"?"Berapa batang pensel?":"Berapa biji guli?"):"Bekas mana sepadan dengan angka ini?"}
        step={(step+1)+" daripada "+reinforcement.length} lead={q.place?"Lihat rajah. Pilih jawapan.":undefined}>
-     <Question key={q.id} q={q} choice={choice} voiceOption={voiceOption} onChoose={value=>{
+     <Question key={q.id} q={q} choice={choice} {...answerVoice} voiceOption={voiceOption} onChoose={value=>{
        setChoice(value);
        const key=feedbackCue(q,value);
        if(value===q.answer&&step===reinforcement.length-1&&audio["reason-a"])playTracks([{key},{key:"reason-a"},{key:"reason-b"}]);
