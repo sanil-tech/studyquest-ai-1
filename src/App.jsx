@@ -136,6 +136,7 @@ const AuthenticatedApp = () => {
             <Route path="/admin/premium-access" element={<AdminPremiumAccess />} />
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
             <Route path="/admin/content-studio/banyak-sedikit-pilot" element={<SukuActionGuide><AdminPadananPreview /></SukuActionGuide>} />
+            {/* KP2027 number QA drafts: never exposed on student routes. */}
             <Route path="/admin/content-studio/kp2027-nombor/:unit" element={<Kp2027NumberAuditDraft />} />
             <Route path="/admin/content-studio/peta-pulau" element={<AdminIslandPreview />} />
             <Route path="/admin/content-studio/wang" element={<SukuActionGuide><AdminWangPreview /></SukuActionGuide>} />
