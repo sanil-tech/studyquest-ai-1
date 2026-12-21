@@ -9,15 +9,10 @@ export default function Kp2027RecallCard({ index, total, children }) {
           <span className="inline-flex items-center gap-2 text-sm font-extrabold text-teal-950">
             <Sparkles size={18} aria-hidden="true"/> Kad Ingat
           </span>
-          <div className="flex items-center gap-2 text-sm font-bold text-teal-900">
-            <span>Kad {index + 1} daripada {total}</span>
-            <span className="inline-flex gap-1" aria-hidden="true">
-              {Array.from({length:total}, (_, i) => <span key={i} className={"h-2 rounded-full "+(i===index?"w-4 bg-teal-800":"w-2 border border-teal-500 bg-white")}/>)}
-            </span>
-          </div>
+          <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-950" aria-label={"Kad "+(index+1)+" daripada "+total}>{index+1} daripada {total}</span>
         </div>
         <h2 id="kp-recall-question" className="mt-2 text-xl font-extrabold leading-tight text-teal-950 sm:text-2xl">Berapa biji semuanya?</h2>
-        <p className="mt-1 text-base leading-snug text-slate-800">Ketik guli yang bercahaya. Kira satu demi satu.</p>
+        <p className="mt-1 text-base leading-snug text-slate-800">Ketik guli yang disorot. Kira satu demi satu.</p>
       </header>
       <div className="space-y-3 p-3 sm:p-5">{children}</div>
     </section>

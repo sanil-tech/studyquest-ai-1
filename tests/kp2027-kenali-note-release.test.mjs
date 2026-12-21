@@ -43,7 +43,7 @@ test("reuses the original Jejak Suku and voice controls without a second lesson 
 
 test("Teroka gives a balanced count layout and a contrasting regroup without changing the count",()=>{
   const lesson=source("src/pages/Kp2027KenaliSembilanPage.jsx");
-  assert.match(lesson,/<section data-teroka-card aria-labelledby="kp-teroka-title"/);
+  assert.match(lesson,/<Kp2027ActivityCard kind="teroka"/);
   assert.match(lesson,/rearranged\?"max-w-44 grid-cols-2":"max-w-64 grid-cols-3"/);
   assert.match(lesson,/<Marbles teroka count=\{count\} marks=\{marks\}/);
   assert.match(lesson,/const next=ordered && i===marks.length/);
@@ -54,4 +54,18 @@ test("Teroka gives a balanced count layout and a contrasting regroup without cha
     counted=tenCountStep(counted,i,6,true);
   }
   assert.deepEqual(counted,[0,1,2,3,4,5]);
+});
+
+test("lesson cards share a single responsive shell without changing answers or audio gates",()=>{
+  const lesson=source("src/pages/Kp2027KenaliSembilanPage.jsx");
+  const shell=source("src/components/Kp2027ActivityCard.jsx");
+  assert.match(shell,/data-kp-activity-card=\{kind\} aria-labelledby=\{titleId\}/);
+  assert.match(shell,/flex flex-wrap items-start/);
+  for (const name of ["misi","teroka","cuba","tulis","pengukuhan","pilihan"])
+    assert.ok(lesson.includes('kind="'+name+'"'),name);
+  assert.match(lesson,/<Kp2027RecallCard[\s\S]+Ke Pengukuhan[\s\S]+<\/Kp2027RecallCard>/);
+  assert.match(lesson,/locked=speaking\|\|pending/);
+  assert.match(lesson,/\{choice!==null&&<p role="status"/);
+  assert.match(lesson,/\{correctChoice\(q,choice\)&&<button/);
+  assert.match(lesson,/\{choice===pcorrect&&<button/);
 });
