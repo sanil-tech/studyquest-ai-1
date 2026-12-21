@@ -343,7 +343,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
        {(step===0||grouped)&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard(audio["story-open-adam"]?"story-open-adam":undefined):advance(3,sifarPracticeClip(practice[0]))}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button>}</>}
    </Kp2027ActivityCard>}
    {stage===3&&<Kp2027ActivityCard kind="cuba" title={q.place?(q.object==="guli"?"Berapa kumpulan? Berapa guli di luar?":"Berapa ikat? Berapa batang di luar?"):"Berapa biji "+objectNames[q.object||"guli"]+"?"} step={transfer?"Contoh baharu":(step+1)+" daripada "+practice.length}
-       lead={transfer?"Lihat rajah. Pilih jawapan.":q.place?"Lihat kumpulan guli. Pilih jawapan.":q.count===0?"Lihat di dalam bekas. Pilih angka.":"Ketik setiap guli sekali. Pilih angka bagi jumlahnya."}>
+       lead={transfer?"Lihat rajah. Pilih jawapan.":q.place?"Lihat rajah. Pilih jawapan.":q.count===0?"Lihat di dalam bekas. Pilih angka.":"Ketik setiap guli sekali. Pilih angka bagi jumlahnya."}>
      <Question key={q.id} q={q} choice={choice} hint={transfer?undefined:practiceHints[q.id]} voiceOption={voiceOption} onChoose={value=>{
        setChoice(value);
        if(value!==q.answer&&!transfer)setNeedsPractice(true);
@@ -364,6 +364,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
      {hideWriting?<Tokens count={step===0?0:10}/>:<DigitGuide key={step} n={step===0?0:10} word={step===0?"sifar":"sepuluh"}/>}
      {!hideWriting&&<p className="mx-auto w-fit rounded-lg bg-teal-50 px-3 py-2 text-center font-semibold">{step===0?"Sifar: tiada guli.":"Sepuluh: 1 kumpulan puluh dan 0 guli di luar."}</p>}
      <button type="button" className={secondary+" mx-auto"} disabled={speaking} aria-pressed={hideWriting} onClick={()=>{setHideWriting(v=>!v);listen(hideWriting?(step===0?"write-0":"write-10"):"writing-try");}}>{hideWriting?"Semak dengan contoh":"Cuba tanpa contoh"}</button>
+     {!muted&&hideWriting&&audio["writing-try"]&&<button type="button" className={secondary+" mx-auto gap-2"} disabled={speaking} onClick={()=>listen("writing-try")}><Volume2 size={18} aria-hidden="true"/>Dengar arahan menulis</button>}
      {!muted&&!hideWriting&&<button type="button" className={secondary+" mx-auto gap-2"} disabled={speaking} onClick={()=>listen(step===0?"write-0":"write-10")}><Volume2 size={18} aria-hidden="true"/>Dengar cara menulis</button>}
      <button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard("write-10"):advance(5,audio["q1-ask"]?undefined:"core-intro")}>{step===0?"Kad seterusnya":"Ke Pengukuhan"}</button>
    </Kp2027ActivityCard>}

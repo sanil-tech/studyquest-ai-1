@@ -124,7 +124,7 @@ test("Adam counts actual guli within the open peti, not a second opaque tray",()
 test("concrete task precedes digital exploration without giving away the story",()=>{
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  const mission=page.split('{stage===1&&')[1].split('{stage===2&&')[0];
- assert.match(mission,/<RealObjectsPrompt\/>[\s\S]*advance\(2,/);
+ assert.match(mission,/<RealObjectsPrompt[^>]*\/>[\s\S]*advance\(2,/);
  assert.match(page,/Ambil dua bekas dan sepuluh pensel/);
 });
 test("only the finished count enables grouping; 10 is one ten with no loose ones",()=>{
@@ -218,4 +218,25 @@ test("Suku names each peti and its lid outline appears only while it is closed",
  const chest=read("src/components/Kp2027MysteryChest.jsx");
  assert.match(chest,/state==="closed"&&<svg data-sq-lid-cue/);
  assert.match(chest,/<path d=\{crop.lid\} fill="none"/);
+});
+
+
+test("question tracks read choices in displayed order, without varying by the correct answer",async()=>{
+ const {replaceVoiceScripts,questionCueTracks,feedbackCue}=await import("../src/lib/kp2027SifarSepuluhVoicePlan.mjs");
+ for(const q of [...practice,...practiceTransfer,...reinforcement]){
+   const tracks=questionCueTracks(q);
+   assert.equal(tracks[0].key,q.id+"-ask");
+   assert.deepEqual(tracks.slice(2).map(t=>t.option),[0,1,2]);
+   assert.deepEqual(tracks,questionCueTracks({...q,answer:null}));
+   for(const t of tracks)assert.ok(t.key.startsWith("number-")||replaceVoiceScripts[t.key],t.key);
+   assert.ok(replaceVoiceScripts[feedbackCue(q,q.answer)]);
+ }
+});
+test("the grouping question distinguishes inside and outside without labelling the answer",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ const diagram=page.split("function PackedObjects(")[1].split("function Question(")[0];
+ assert.match(diagram,/data-sq-packed-inner/);
+ assert.match(diagram,/data-sq-packed-outside/);
+ assert.doesNotMatch(diagram,/Satu kumpulan|Satu ikat|sepuluh/);
+ assert.match(page,/data-sq-voice-focus/);
 });
