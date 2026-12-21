@@ -13,6 +13,7 @@ import { matchingMissionMapChapter, missionMapPath } from "@/lib/missionMapNavig
 import { getStudentEducationLevel } from "@/lib/childUtils";
 import { schoolGrade, mathTopicForGrade, openedStudentSubject, studentSubjectCatalog } from "@/lib/studentSubjectCatalog.mjs";
 import { useStudentData } from "@/hooks/useStudentData";
+import { canOpenKp2027Kenali } from "@/lib/kp2027KenaliRoute.mjs";
 import { getChildSessionToken } from "@/lib/childSessionToken";
 import { kenaliSifarPublishedVersion, readKenaliSifarCatalogStatus } from "@/lib/kenaliSifarCatalogStatus.mjs";
 import { tulisTwentyPublishedVersion, readTulisTwentyCatalogStatus } from "@/lib/tulisTwentyCatalogStatus.mjs";
@@ -96,7 +97,7 @@ export default function StudyPage() {
   const [levels, setLevels] = useState([]);
   const [loading, setLoading] = useState(true);
   const [failedImages, setFailedImages] = useState({});
-  const { studentId, studentUser: hookStudentUser, loading: hookLoading } = useStudentData();
+  const { studentId, studentUser: hookStudentUser, data: studentData, loading: hookLoading } = useStudentData();
   const [zeroProgress, setZeroProgress] = useState(null);
 
   useEffect(() => {
@@ -561,6 +562,7 @@ export default function StudyPage() {
     if (islandTopic) return <section ref={returnMarker} tabIndex={-1} data-map-chapter="current"
       className="pb-8 scroll-mt-20 rounded-xl focus-visible:outline focus-visible:outline-emerald-700">
       <NumberAdventureTrail chapter={chapterFor(islandTopic.id)}
+        showKp2027Kenali={isFirstIsland(islandTopic.id) && canOpenKp2027Kenali(studentId,studentData)}
         lessons={publishedLessonsByTopic[islandTopic.id]} subjectId={selectedSubject.id}
         topicId={islandTopic.id} statusForLesson={statusForLesson} />
     </section>;
