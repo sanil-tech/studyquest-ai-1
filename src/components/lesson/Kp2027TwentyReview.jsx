@@ -5,7 +5,7 @@ import NumberMissionFrame from "./NumberMissionFrame";
 import KenaliTwentyStory from "./KenaliTwentyStory";
 import { Link } from "react-router-dom";
 import {createQaPlayer} from "@/lib/kp2027QaAudioQueue";
-import {stages,lessonTopic,word,place,realSteps,scripts,quiz,optionLabel,right,retry,voiceScripts,reviewQuestionTracks,twentyNextCue} from "@/lib/kp2027KenaliTwenty.mjs";
+import {stages,lessonTopic,word,place,realSteps,scripts,quiz,optionLabel,right,retry,voiceScripts,reviewQuestionTracks,twentyOptionAudioKey,twentyNextCue} from "@/lib/kp2027KenaliTwenty.mjs";
 import {twentyRecorded} from "@/lib/kp2027KenaliTwentyRecorded.mjs";
 import snapshots from "@/data/numberPublishedReviewSnapshots.json";
 import {twentyAsset,twentyAudioPlan} from "../../../base44/shared/kenaliTwentyAudio.mjs";
@@ -291,7 +291,7 @@ export default function Kp2027TwentyReview(){
         <button type="button" aria-pressed={pick===i} disabled={pick===q.answer||audio.speaking} className={secondary+" w-full break-words "+(pick===i?"!bg-amber-50":"")} onClick={()=>P(i)}>
           {q.picture?<><span>{optionLabel(i)}</span><Homes compact tens={1} loose={place(n).ones} spread/></>:n}
         </button>
-        {listen(q.picture?"picture-"+i:"number-"+n,"Dengar "+optionLabel(i).toLowerCase(),i)}
+        {listen(twentyOptionAudioKey(q,n,i),"Dengar "+optionLabel(i).toLowerCase(),i)}
        </div>)}
      </div>
      {pick!==-1&&cue(pick===q.answer?"right-"+q.id:"retry-"+q.id,pick===q.answer?right(q):retry(q))}

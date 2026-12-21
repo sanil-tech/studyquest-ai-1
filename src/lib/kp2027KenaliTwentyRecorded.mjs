@@ -256,5 +256,23 @@ export const twentyRecorded=Object.freeze({
     "script": "Dah sedia untuk menulis? Kamu boleh sambung ke Tulis sebelas hingga dua puluh sekarang, atau berehat dahulu.",
     "voice": "Leda",
     "playbackRate": 0.94
+  },
+  "ordinal-2": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2d494b12820074f8bf380abee673c512_speech_6e46a21d.audio",
+    "script": "Pilihan ketiga.",
+    "voice": "Leda",
+    "playbackRate": 0.94
+  },
+  "ordinal-1": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f0a86e08dae3f5feb49fa2fc96a2191a_speech_674a76be.audio",
+    "script": "Pilihan kedua.",
+    "voice": "Leda",
+    "playbackRate": 0.94
+  },
+  "ordinal-0": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0317694362fad67870037f6ff6dc862e_speech_72f38763.audio",
+    "script": "Pilihan pertama.",
+    "voice": "Leda",
+    "playbackRate": 0.94
   }
 });

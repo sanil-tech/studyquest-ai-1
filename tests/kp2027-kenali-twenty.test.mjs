@@ -64,7 +64,7 @@ test("Manifest lengkap dan setiap klip baharu tepat dengan teks yang diluluskan"
    const tracks=reviewQuestionTracks(q);
    assert.equal(tracks[0].key,"question-"+q.id);
    assert.deepEqual(tracks.slice(1).map(x=>x.option),[0,1,2]);
-   assert.deepEqual(tracks.slice(1).map(x=>x.key),q.options.map((n,i)=>q.picture?"picture-"+i:"number-"+n));
+   assert.deepEqual(tracks.slice(1).map(x=>x.key),q.options.map((n,i)=>q.picture?"picture-"+i:q.id==="symbol"?"ordinal-"+i:"number-"+n));
    assert.ok(tracks.every(t=>!t.key.startsWith("right-")&&!t.key.startsWith("retry-")));
  }
 });
@@ -126,4 +126,17 @@ test("Sorotan tindakan seterusnya tidak mendahului arahan semasa",async()=>{
  assert.match(page,/data-suku-next=\{disabled\|\|secondaryAction\?undefined:nextCue\}/);
  assert.match(page,/Lihat guli di luar/);
  assert.match(page,/heardCue===stepCueToken/);
+});
+
+test("Soalan 4 membaca kedudukan pilihan, bukan nama angka sasaran",async()=>{
+ const {reviewQuestionTracks,twentyOptionAudioKey}=await import("../src/lib/kp2027KenaliTwenty.mjs");
+ const {twentyRecorded}=await import("../src/lib/kp2027KenaliTwentyRecorded.mjs");
+ const q=quiz[3];
+ assert.equal(q.id,"symbol");
+ assert.match(q.ask,/lima belas/i);
+ const keys=["ordinal-0","ordinal-1","ordinal-2"];
+ assert.deepEqual(reviewQuestionTracks(q).slice(1).map(x=>x.key),keys);
+ assert.deepEqual(q.options.map((n,i)=>twentyOptionAudioKey(q,n,i)),keys);
+ assert.deepEqual(keys.map(k=>twentyRecorded[k].script),["Pilihan pertama.","Pilihan kedua.","Pilihan ketiga."]);
+ assert.match(code("src/components/lesson/Kp2027TwentyReview.jsx"),/listen\(twentyOptionAudioKey\(q,n,i\)/);
 });

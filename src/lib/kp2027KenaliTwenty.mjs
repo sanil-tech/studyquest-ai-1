@@ -39,7 +39,7 @@ export const quiz=[
  {id:"sticks",n:16,object:"batang",ask:"Berapa batang aiskrim semuanya?",options:[15,16,17],answer:1,why:"Satu kumpulan sepuluh dan enam batang lepas ialah enam belas.",hint:"Mula daripada sepuluh. Bilang batang yang di luar kumpulan."},
  {id:"picture",n:18,ask:"Dengar nombor: lapan belas. Gambar manakah menunjukkan nombor itu?",options:[18,17,19],answer:0,picture:true,why:"Lapan belas ada satu puluh dan lapan sa.",hint:"Lihat setiap bingkai. Bilang guli yang berada di luar kumpulan."},
  {id:"twenty",n:20,object:"batang",ask:"Berapa batang aiskrim semuanya?",options:[19,18,20],answer:2,why:"Dua kumpulan sepuluh dan tiada batang lepas ialah dua puluh.",hint:"Lihat kedua-dua kumpulan. Ada berapa batang dalam setiap kumpulan?"},
- {id:"symbol",n:15,ask:"Pilih angka bagi nombor lima belas.",options:[15,14,16],answer:0,why:"Lima belas ditulis 15.",hint:"Fikirkan satu puluh dan lima sa."},
+ {id:"symbol",n:15,optionMode:"ordinal",ask:"Pilih angka bagi nombor lima belas.",options:[15,14,16],answer:0,why:"Lima belas ditulis 15.",hint:"Fikirkan satu puluh dan lima sa."},
  {id:"marbles",n:12,object:"guli",ask:"Berapa biji guli semuanya?",options:[11,13,12],answer:2,why:"Satu puluh dan dua sa ialah dua belas.",hint:"Mula daripada sepuluh. Bilang guli di luar bingkai penuh."}
 ];
 export const optionLabel=i=>["Pilihan pertama","Pilihan kedua","Pilihan ketiga"][i];
@@ -52,11 +52,17 @@ export function voiceScripts(){
   ...Object.fromEntries(realSteps.map((line,i)=>["real-"+i,line])),
   ...Object.fromEntries(quiz.flatMap(q=>[["question-"+q.id,q.ask],["right-"+q.id,right(q)],["retry-"+q.id,retry(q)]])),
   ...Object.fromEntries(["Gambar pertama.","Gambar kedua.","Gambar ketiga."].map((line,i)=>["picture-"+i,line])),
+  ...Object.fromEntries([0,1,2].map(i=>["ordinal-"+i,optionLabel(i)+"."])),
   "number-20":"Dua puluh."
  };
 }
+export function twentyOptionAudioKey(q,n,option){
+ if(q.picture)return "picture-"+option;
+ if(q.optionMode==="ordinal")return "ordinal-"+option;
+ return "number-"+n;
+}
 export function reviewQuestionTracks(q){
- return [{key:"question-"+q.id},...q.options.map((n,option)=>({key:q.picture?"picture-"+option:"number-"+n,option}))];
+ return [{key:"question-"+q.id},...q.options.map((n,option)=>({key:twentyOptionAudioKey(q,n,option),option}))];
 }
 
 // Use the existing short attention cue only after the active instruction finishes.
