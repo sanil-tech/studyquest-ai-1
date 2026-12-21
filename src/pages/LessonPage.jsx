@@ -36,6 +36,8 @@ import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
 import TulisTwentyJourney from "@/components/lesson/TulisTwentyJourney";
 import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows } from "../../base44/shared/tulisTwentyRelease.mjs";
 import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
+import { Kp2027TwentyStudent } from "@/components/lesson/Kp2027TwentyReview";
+import { TULIS_LESSON_ID } from "@/lib/tulisTwentyCatalogStatus.mjs";
 import { TWENTY_NAME, twentyPublishedView } from "../../base44/shared/kenaliTwentyLearning.mjs";
 import KenaliTenJourney from "@/components/lesson/KenaliTenJourney";
 import Kp2027KenaliSembilanPage from "@/pages/Kp2027KenaliSembilanPage";
@@ -333,6 +335,7 @@ function LessonPageContent() {
   const twentyView = useMemo(() => packageData?.lesson?.id === "6b1809819764159d77cc0d40" &&
     packageData?.lesson?.topic_name === TWENTY_NAME && packageData?.curriculum_context?.topic_id === "6a67751abb108f8219842e83"
     ? twentyPublishedView(packageData, sortedBlocks) : {kind:"other"}, [packageData, sortedBlocks]);
+  const showKp2027Twenty = !isPreviewMode && topicId===NUMBER_PRODUCTION_TOPIC && twentyView.kind==="twenty";
   const isTulisPackage = packageData?.lesson?.topic_name === TULIS_LIVE_NAME && packageData?.curriculum_context?.topic_id === TULIS_LIVE_TOPIC && packageData?.lesson?.year_level === "Tahun 1" && packageData?.lesson?.sp_code === "1.3.1";
   const tulisView = useMemo(()=>isTulisPackage ? readTulisRows(sortedBlocks) : null,[isTulisPackage,sortedBlocks]);
   const reviewedNumberPayload = sortedBlocks.find(b=>b.block_type==="STORY_HOOK")?.payload;
@@ -640,7 +643,7 @@ function LessonPageContent() {
         )}
         <div className="max-w-3xl mx-auto px-4 pt-5 pb-2">
           {topicId===NUMBER_PRODUCTION_TOPIC&&packageData?.lesson?.topic_name&&<h1 className="mb-2 text-xl font-extrabold" data-active-mission>{showKp2027Kenali?KP2027_KENALI_TITLE:showKp2027Sifar?SIFAR_SEPULUH_TITLE:packageData.lesson.topic_name.split(" — ").at(-1)}</h1>}
-          {(showKp2027Kenali||showKp2027Sifar)&&<p className="mb-2 text-xs font-semibold text-emerald-900">{KP2027_LABEL}</p>}
+          {(showKp2027Kenali||showKp2027Sifar||showKp2027Twenty)&&<p className="mb-2 text-xs font-semibold text-emerald-900">{KP2027_LABEL}</p>}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <button
               type="button"
@@ -698,7 +701,10 @@ function LessonPageContent() {
               {...rewardActions("completeBanyakSedikitPractice",v2LessonData.lesson_version_id)}/>) : isTulisPackage ? (tulisView ? (
             <TulisTwentyJourney key={v2LessonData.lesson_version_id} onMap={isPreviewMode?undefined:backToMissionMap} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
               {...rewardActions("completeTulisTwentyPractice",v2LessonData.lesson_version_id)}/>
-          ) : <p role="status">Pengembaraan Tulis 11 hingga 20 belum tersedia.</p>) : twentyView.kind === "twenty" ? (
+          ) : <p role="status">Pengembaraan Tulis 11 hingga 20 belum tersedia.</p>) : showKp2027Twenty ? (
+            <Kp2027TwentyStudent key={v2LessonData.lesson_version_id} mapTo={missionMapPath(subjectId,topicId)}
+              writingTo={`/study/${subjectId}/${topicId}?lessonId=${TULIS_LESSON_ID}`}/>
+          ) : twentyView.kind === "twenty" ? (
             <KenaliTwentyJourney key={v2LessonData.lesson_version_id} onMap={isPreviewMode?undefined:backToMissionMap} lesson={twentyView.lesson} preview={isPreviewMode}
               {...rewardActions("completeKenaliTwentyPractice",v2LessonData.lesson_version_id)}/>
           ) : packageData?.lesson?.id === "6b1809819764159d77cc0d40" ? (
