@@ -14,6 +14,7 @@ import applause from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import {canOpenKp2027Kenali} from "@/lib/kp2027KenaliRoute.mjs";
 import {nextCount,revealCount,practice,reinforcement,title,word} from "@/lib/kp2027SifarSepuluh.mjs";
 
+const sifarSepuluhSukuArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/76d520f5c408b6f4d1dfc0e4de041922_kp2027-suku-sifar-dan-sepuluh.png";
 const mysteryStoryArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f468de8c9e00a389d96680be9e4a3f49_kp2027-dua-bekas-misteri-pembukaan.png";
 const steps=["Sapaan","Misi","Teroka","Cuba","Ingat","Pengukuhan","Misi Berjaya"];
 const frameStep=[0,0,1,2,3,4,4];
@@ -97,30 +98,8 @@ function Journey({mapTo}){
    top={<audio ref={player} preload="none"/>}>
    {message&&!muted&&<p role="status" className="rounded-lg bg-amber-50 p-2 text-sm text-amber-950">{message}</p>}
    {stage===0&&<Kp2027ActivityCard kind="sapaan" title="Hai! Saya Suku Penyu" lead="Hari ini kita kenal sifar dan sepuluh.">
-     <div className="relative isolate overflow-hidden rounded-2xl border border-teal-200 bg-teal-950">
-       <img src={MISSION.art.suku} alt="Suku Penyu" width={1024} height={1024} data-sq-sapaan-art
-         className="block h-auto w-full"/>
-       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 flex justify-between px-3 pt-3 sm:px-5 sm:pt-5">
-         <span className="rounded-2xl border border-amber-200 bg-teal-950/90 px-3 py-1 text-3xl font-black text-amber-100 sm:px-4 sm:text-5xl">0</span>
-         <span className="rounded-2xl border border-amber-200 bg-teal-950/90 px-3 py-1 text-3xl font-black text-amber-100 sm:px-4 sm:text-5xl">10</span>
-       </div>
-     </div>
-     <div className="grid grid-cols-2 gap-2 sm:gap-4" aria-label="Kenali sifar dan sepuluh">
-       {[[0,"zero","Tiada guli"],[10,"total-10","Sepuluh biji guli"]].map(([n,key,description])=>
-         <figure key={n} data-sq-number-illustration={n}
-           className={"min-w-0 space-y-2 rounded-xl border border-teal-200 bg-gradient-to-b from-teal-50 to-white p-2 text-center sm:p-4"+(speaking&&last.current===key?" ring-2 ring-inset ring-teal-800":"")}>
-           <figcaption className="flex flex-wrap items-baseline justify-center gap-x-1.5 text-teal-950">
-             <strong className="text-3xl leading-none sm:text-4xl">{n}</strong><span className="text-sm font-bold sm:text-base">{word[n]}</span>
-           </figcaption>
-           <div role="img" aria-label={description} className="mx-auto grid w-full max-w-44 grid-cols-5 gap-0.5 rounded-lg border border-teal-400 bg-white p-1 sm:gap-1">
-             {Array.from({length:10},(_,i)=><span key={i} aria-hidden="true" className="grid aspect-square min-w-0 place-items-center rounded-sm border border-teal-100 bg-teal-50">
-               {n===10&&<img src={glassMarble} alt="" width={144} height={144} className="block h-auto w-full"/>}
-             </span>)}
-           </div>
-           {!muted&&<button type="button" className={secondary+" mx-auto w-full max-w-44 gap-1 !px-1 text-sm"} aria-label={"Dengar "+word[n]}
-             disabled={speaking} onClick={()=>listen(key)}><Volume2 size={16} className="shrink-0" aria-hidden="true"/>Dengar</button>}
-         </figure>)}
-     </div>
+     <img src={sifarSepuluhSukuArt} alt="Suku Penyu menunjukkan angka 0 pada bekas kosong dan angka 10 pada bekas berisi sepuluh biji guli." width={1312} height={1199}
+       data-sq-sapaan-art className="block h-auto w-full rounded-2xl border border-teal-200"/>
      <button type="button" className={primary} onClick={()=>advance(1,"mission")}>Mula</button>
    </Kp2027ActivityCard>}
    {stage===1&&<Kp2027ActivityCard kind="misi" title="Misi: Dua bekas misteri" lead="Aina dan Adam jumpa dua bekas guli. Mereka belum tahu isi setiap bekas. Boleh kamu bantu?">
