@@ -75,3 +75,13 @@ test("lesson reveals an empty tray only after opening and keeps result cues out 
  assert.match(page,/onLoad=\{startGreeting\}/);
  assert.match(page,/motion-safe:animate-pulse/);
 });
+test("the writing card for 10 models both digits and plays the verified writing clip",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ const guide=read("src/components/Kp2027DigitGuide.jsx");
+ assert.match(page,/advance\(4,"write-0"\)/);
+ assert.match(page,/nextCard\("write-10"\)/);
+ assert.match(page,/<DigitGuide key=\{step\} n=\{step===0\?0:10\}/);
+ assert.match(guide,/const tenStrokes=\[\s+paperStrokes\[1\]\[0\]/);
+ assert.match(guide,/n===10\?tenStrokes:paperStrokes\[n\]/);
+ assert.match(guide,/prefers-reduced-motion: reduce/);
+});

@@ -131,12 +131,12 @@ function Journey({mapTo}){
    </Kp2027ActivityCard>}
    {stage===3&&<Kp2027ActivityCard kind="cuba" title="Berapa biji guli?" step={(step+1)+" daripada "+practice.length} lead="Ketik guli untuk menanda. Kemudian pilih angka bagi jumlahnya.">
      <Question key={q.id} q={q} choice={choice} onChoose={value=>{setChoice(value);listen(value===q.answer?(q.count===0?"zero":"total-10"):"retry",false,value===q.answer?"cheer":undefined);}} disabled={speaking}/>
-     {choice===q.answer&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard("practice"):advance(4)}>Seterusnya</button>}
+     {choice===q.answer&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard("practice"):advance(4,"write-0")}>Seterusnya</button>}
    </Kp2027ActivityCard>}
    {stage===4&&<Kp2027ActivityCard kind="ingat" title="Lihat, sebut dan tulis" step={(step+1)+" daripada 2"} lead="Salin angka dan nama nombor di kertas.">
-     {step===0?<DigitGuide n={0} word="sifar"/>:<><NumberLabel n={10}/><p className="text-center">Tulis 1 dahulu. Kemudian tulis 0 di kanannya.</p></>}
-     {!muted&&audio[step===0?"zero":"total-10"]&&<button type="button" className={secondary+" mx-auto gap-2"} disabled={speaking} onClick={()=>listen(step===0?"zero":"total-10")}><Volume2 size={18} aria-hidden="true"/>Dengar nombor</button>}
-     <button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard():advance(5,"core-intro")}>{step===0?"Sudah salin · Seterusnya":"Sudah salin · Ke Pengukuhan"}</button>
+     <DigitGuide key={step} n={step===0?0:10} word={step===0?"sifar":"sepuluh"}/>
+     {!muted&&<button type="button" className={secondary+" mx-auto gap-2"} disabled={speaking} onClick={()=>listen(step===0?"write-0":"write-10")}><Volume2 size={18} aria-hidden="true"/>Dengar cara menulis</button>}
+     <button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard("write-10"):advance(5,"core-intro")}>{step===0?"Sudah salin · Seterusnya":"Sudah salin · Ke Pengukuhan"}</button>
    </Kp2027ActivityCard>}
    {stage===5&&<Kp2027ActivityCard kind="pengukuhan" title={q.digit===undefined?(q.object==="pensel"?"Berapa batang pensel?":"Berapa biji guli?"):"Bekas mana sepadan dengan angka ini?"}
        step={(step+1)+" daripada "+reinforcement.length}>
