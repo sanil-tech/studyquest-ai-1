@@ -2,6 +2,16 @@ export const hundredDraftStages=Object.freeze(["Sapaan","Misi","Teroka","Cuba","
 export const hundredDraftPhases=Object.freeze([["21–50",21,50],["51–100",51,100]]);
 export const reverseTens=Object.freeze([100,90,80,70,60,50,40,30,20,10]);
 export const hundredVoiceDraft=Object.freeze({
+ concrete:"Kalau ada penutup botol, cuba susun lima di atas dan lima di bawah. Kalau tiada, jom cuba dengan Suku.",
+ choose:"Bilang dulang penuh dan benih di luar. Pilih angka bagi jumlahnya.",
+ correct:"Wah, betul! Jumlahnya",
+ retry:"Belum tepat. Bilang semua dulang penuh dahulu. Kemudian bilang benih di luar.",
+ recall:"Bilang dahulu. Sebut jumlahnya sebelum semak.",
+ writeWrong:"Cuba semula. Bilang sepuluh-sepuluh, kemudian satu-satu.",
+ writeCorrect:"Bagus! Kamu tulis lima puluh empat.",
+ coreDone:"Syabas! Lima latihan utama selesai. Kamu boleh tamat atau cuba soalan bonus.",
+ finish:"Syabas! Kamu dah bantu Suku bilang dan labelkan benih. Sepuluh dulang penuh ada seratus benih.",
+ countLoose:"Ketik benih di luar dulang. Bilang satu-satu.",
  sapaan:"Hai! Hari ini kita kenali nombor dua puluh satu hingga seratus.",
  misi:"Tadi kita buat label bekas guli. Sekarang, Suku perlu labelkan bekalan benih di kebun pula. Boleh bantu Suku bilang benih?",
  bridge20:"Lihat dua dulang penuh. Setiap dulang ada sepuluh benih. Bilang dengan Suku: sepuluh, dua puluh.",
