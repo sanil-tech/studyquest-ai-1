@@ -153,3 +153,19 @@ test("Pengukuhan transfers zero and ten without assessing numbers above ten",()=
  assert.deepEqual(q6.place,{puluh:1,sa:0});
  assert.ok(q6.options.every(o=>{const [t,u]=o.split(":").map(Number);return 10*t+u<=10;}));
 });
+test("tenth loose marble waits outside the Sa house and all ten travel together",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ assert.match(page,/length:9[\s\S]*data-sq-front/);
+ assert.match(page,/data-sq-marble-home=\{packet\?\(grouped\?"puluh":"front"\):i===9\?"front":"sa"\}/);
+ assert.match(page,/Jumlahnya masih <strong>10 guli/);
+ assert.doesNotMatch(page,/10 guli di Rumah Sa/);
+});
+test("the same grouping skill is taught with marbles and transferred to pencils",()=>{
+ const guided=practice.find(q=>q.place);
+ const transfer=reinforcement.find(q=>q.place);
+ assert.equal(guided.object,"guli");
+ assert.deepEqual(guided.place,transfer.place);
+ assert.equal(guided.answer,transfer.answer);
+ assert.equal(sifarPracticeClip(guided),undefined);
+ assert.notDeepEqual(guided.options,transfer.options);
+});
