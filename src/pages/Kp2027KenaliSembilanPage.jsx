@@ -7,6 +7,7 @@ import {createQaPlayer,choiceTracks,questionTracks} from "@/lib/kp2027QaAudioQue
 import {useRevealReadyAction} from "@/lib/useRevealReadyAction";
 import {DigitGuide} from "@/components/Kp2027DigitGuide";
 import Kp2027RecallCard from "@/components/Kp2027RecallCard";
+import Kp2027ActivityCard from "@/components/Kp2027ActivityCard";
 import {Kp2027MissionStory} from "@/components/Kp2027MissionStory";
 import {MissionComplete} from "@/components/Kp2027MissionComplete";
 import { useStudentData } from "@/hooks/useStudentData";
@@ -30,14 +31,15 @@ const steps=MISSION.cpa.map(x=>x.count);
 function Marbles({count, marks=[], onMark, ordered=false, showLabels=false, scatter=false, rearranged=false, speaking=false, keepMarkFocus=false, teroka=false}) {
   const layout=teroka
     ? (rearranged?"max-w-44 grid-cols-2":"max-w-64 grid-cols-3")
-    : "max-w-md grid-cols-5";
+    : (count===1?"max-w-24 grid-cols-1":count===2||count===4?"max-w-44 grid-cols-2":count===7||count===8?"max-w-xs grid-cols-8":"max-w-64 grid-cols-6");
   return <div data-suku-choice-group data-teroka-layout={teroka?(rearranged?"2":"3"):undefined} role="group" aria-label="Guli"
     className={"mx-auto grid w-full rounded-2xl border border-teal-100 bg-teal-50 p-2 sm:p-3 "+(teroka?"gap-2 sm:gap-3 ":"gap-1 sm:gap-2 ")+layout}>
     {Array.from({length:count},(_,i)=>{
       const number=marks.indexOf(i)+1;
       const next=ordered && i===marks.length;
       const focus=next?"bg-white ring-2 ring-inset ring-teal-800":"";
-      const style=scatter ? {marginTop:(i*13%4)*5} : undefined;
+      const style=scatter ? {marginTop:(i*13%4)*4} : undefined;
+      const offset=teroka||count<3||count===4?"":count===5&&i===3?"col-span-2 col-start-2 ":count===7&&i===4?"col-span-2 col-start-2 ":"col-span-2 ";
       const ball=<span className="relative mx-auto block size-10 shrink-0 sm:size-12" data-glass-marble>
         <img src={glassMarble} alt="" width="144" height="144" draggable={false} className="pointer-events-none size-full object-contain"/>
         {number>0&&<span aria-hidden="true" data-count-mark className="absolute bottom-0 right-0 flex size-5 items-center justify-center rounded-full bg-amber-200 text-xs font-extrabold leading-none text-teal-950 ring-1 ring-teal-950">{showLabels?number:"✓"}</span>}
@@ -45,8 +47,8 @@ function Marbles({count, marks=[], onMark, ordered=false, showLabels=false, scat
       const unavailable=Boolean(number)||speaking||(ordered&&!next);
       return onMark ? <button key={i} type="button" style={style} aria-pressed={Boolean(number)}
         aria-label={number ? "Guli sudah dikira" : next ? "Guli seterusnya" : "Guli belum dikira"}
-        disabled={!keepMarkFocus&&unavailable} aria-disabled={keepMarkFocus?unavailable:undefined} tabIndex={keepMarkFocus&&unavailable?-1:undefined} data-teroka-next={teroka&&next?"true":undefined} className={"min-h-12 min-w-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-800 "+focus} onClick={()=>{if(!unavailable)onMark(i)}}>{ball}</button>
-      : <span key={i} style={style} className={"flex min-h-12 min-w-0 items-center rounded-xl "+focus} data-teroka-next={teroka&&next?"true":undefined} role="img" aria-label="Sebiji guli">{ball}</span>;
+        disabled={!keepMarkFocus&&unavailable} aria-disabled={keepMarkFocus?unavailable:undefined} tabIndex={keepMarkFocus&&unavailable?-1:undefined} data-teroka-next={teroka&&next?"true":undefined} className={offset+"min-h-12 min-w-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-800 "+focus} onClick={()=>{if(!unavailable)onMark(i)}}>{ball}</button>
+      : <span key={i} style={style} className={offset+"flex min-h-12 min-w-0 items-center rounded-xl "+focus} data-teroka-next={teroka&&next?"true":undefined} role="img" aria-label="Sebiji guli">{ball}</span>;
     })}
   </div>;
 }
@@ -211,29 +213,26 @@ function KenaliSembilan({mapTo}){
     </section>}
     <div className="space-y-4">
     {stage===0&&<><div ref={portrait} onLoadCapture={startGreeting} onErrorCapture={greetingFallback} className="grid gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-center sm:p-6"><img width={1024} height={1024} src={MISSION.art.suku} alt="Suku Penyu memperkenalkan diri sebagai pembimbing." className="mx-auto block aspect-square w-full max-w-[220px] rounded-2xl object-cover ring-4 ring-white sm:max-w-none"/><div className="space-y-3 text-center sm:text-left"><p className="text-sm font-bold uppercase tracking-wide text-teal-800">Kenali pembimbing kita</p><h2 className="text-2xl font-extrabold text-teal-950 sm:text-3xl">Hai! Saya Suku Penyu.</h2><p className="text-lg leading-relaxed">Saya akan menemani kamu belajar Matematik. Jom kita kira bersama!</p><p className="font-semibold text-teal-900">Tekan Mula. Jom belajar!</p></div></div><button type="button" ref={nextActionRef} className={nextClass+actionWide} disabled={locked} onClick={()=>go(1,[track("kp-misi"),track("kp-objektif")])}>Mula <ChevronRight className="inline" size={20}/></button></>}
-    {stage===1&&<><Kp2027MissionStory src={MISSION.art.story}/><h2 className="text-2xl font-extrabold text-teal-950">Jom kira guli!</h2><p className="text-lg">{KP_NARRATION_COPY["kp-misi"]}</p><p className="font-semibold">{KP_NARRATION_COPY["kp-objektif"]}</p><div className="rounded-xl border border-teal-200 bg-teal-50 p-3"><h3 className="flex items-center gap-2 font-bold"><Pencil size={22} aria-hidden="true"/> Cuba dengan pensel sebenar</h3><p>{KP_NARRATION_COPY["kp-pensel"]}</p>{enabled&&<button type="button" className={outline+actionCenter+" mt-3"} disabled={locked} onClick={()=>playOptionalNarration("kp-pensel")}><Volume2 size={18} aria-hidden="true"/> Dengar panduan pensel</button>}</div><button ref={nextActionRef} className={nextClass+actionCenter} disabled={pending} onClick={()=>go(2,"demo")}>Ke Teroka</button></>}
-    {stage===2&&<section data-teroka-card aria-labelledby="kp-teroka-title" className="space-y-4 rounded-2xl border border-emerald-200 bg-white p-3 sm:p-5">
-       <div className="flex flex-wrap items-start justify-between gap-2">
-         <h3 id="kp-teroka-title" className="text-xl font-extrabold text-teal-950">{MISSION.cpa[step].title}</h3>
-         <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-950" aria-label={`Kumpulan ${step+1} daripada ${steps.length}`}>{step+1} daripada {steps.length}</span>
-       </div>
-       <p className="text-base font-medium leading-relaxed text-teal-950">{rearranged?"Susunan guli berubah. Kira semula.":step===0?<>Ketik <strong>Kira satu lagi</strong>. Ikut sebut.</>:"Ketik guli yang disorot. Ikut sebut."}</p>
+    {stage===1&&<Kp2027ActivityCard kind="misi" title="Jom kira guli!"><Kp2027MissionStory src={MISSION.art.story}/><p className="text-lg">{KP_NARRATION_COPY["kp-misi"]}</p><p className="font-semibold">{KP_NARRATION_COPY["kp-objektif"]}</p><div className="rounded-xl border border-teal-200 bg-teal-50 p-3"><h3 className="flex items-center gap-2 font-bold"><Pencil size={22} aria-hidden="true"/> Cuba dengan pensel sebenar</h3><p>{KP_NARRATION_COPY["kp-pensel"]}</p>{enabled&&<button type="button" className={outline+actionCenter+" mt-3"} disabled={locked} onClick={()=>playOptionalNarration("kp-pensel")}><Volume2 size={18} aria-hidden="true"/> Dengar panduan pensel</button>}</div><button ref={nextActionRef} className={nextClass+actionCenter} disabled={pending} onClick={()=>go(2,"demo")}>Ke Teroka</button></Kp2027ActivityCard>}
+    {stage===2&&<Kp2027ActivityCard kind="teroka" title={MISSION.cpa[step].title}
+       step={(step+1)+" daripada "+steps.length} stepLabel={"Kumpulan "+(step+1)+" daripada "+steps.length}
+       lead={rearranged?"Susunan guli berubah. Kira semula.":step===0?<>Ketik <strong>Kira satu lagi</strong>. Ikut sebut.</>:"Ketik guli yang disorot. Ikut sebut."}>
        <Marbles teroka count={count} marks={marks} onMark={step===0?undefined:i=>mark(i,count,true,true)} ordered showLabels rearranged={rearranged} speaking={locked}/>
        <GuidedCountFeedback marked={marks.length} count={count} extra={rearranged?"Susunan berubah. Jumlahnya masih sama.":"Nombor terakhir menunjukkan jumlah semua guli."}/>
        {step===0&&marks.length<count&&<button type="button" className={nextClass+actionCenter} disabled={locked} onClick={()=>mark(latestMarks.current.length,count,true,true)}>Kira satu lagi</button>}
        {marks.length===count&&<div className={actionRow}><button className={outline} disabled={locked} onClick={()=>{resetMarks();play(step?"guided":"demo")}}>Kira semula</button>{step===1&&!rearranged?<button ref={nextActionRef} className={nextClass} disabled={locked} onClick={()=>{resetMarks();setRearranged(true);play("kp-susun")}}>Ubah susunan guli</button>:<button ref={nextActionRef} className={nextClass} disabled={locked} onClick={()=>{resetMarks();setRearranged(false);if(step===2)go(3,practiceTracks(practiceOptions(MISSION.practice[0].count)));else{setStep(v=>v+1);play("guided")}}}>{step===2?"Ke Cuba":"Kumpulan seterusnya"}</button>}</div>}
-    </section>}
-    {stage===3&&!writingMode&&<><p className="font-bold text-teal-900">Kad {practice+1} daripada {MISSION.practice.length}</p><h2 className="text-xl font-bold">Berapa biji guli?</h2><p>Kira guli. Ketik untuk menanda.</p><Marbles count={pc} marks={marks} onMark={i=>{if(choice!==pcorrect)mark(i,pc,false,false)}} scatter={practice%2===1} speaking={locked}/><Answers options={opts} selected={choice} correct={pcorrect} speaking={locked} activeOption={activeOption} onHear={hearOption} enabled={enabled} onSelect={i=>{if(isBusy())return;setChoice(i);if(i===pcorrect)playQueue([track("correct-"+pc),track("kp-next")]);else retry("practice-retry",practiceTracks(opts))}}/>
-       {choice!==null&&<p role="status" className="rounded-xl bg-teal-50 p-3 font-bold">{choice===pcorrect?"Betul! "+NUMBER_WORDS[pc]+".":"Cuba lagi. Kira setiap guli sekali."}</p>}
+    </Kp2027ActivityCard>}
+    {stage===3&&!writingMode&&<Kp2027ActivityCard kind="cuba" title="Berapa biji guli?" step={(practice+1)+" daripada "+MISSION.practice.length} stepLabel={"Kad "+(practice+1)+" daripada "+MISSION.practice.length} lead="Ketik guli untuk menanda. Kemudian pilih jawapan."><Marbles count={pc} marks={marks} onMark={i=>{if(choice!==pcorrect)mark(i,pc,false,false)}} scatter={practice%2===1} speaking={locked}/><Answers options={opts} selected={choice} correct={pcorrect} speaking={locked} activeOption={activeOption} onHear={hearOption} enabled={enabled} onSelect={i=>{if(isBusy())return;setChoice(i);if(i===pcorrect)playQueue([track("correct-"+pc),track("kp-next")]);else retry("practice-retry",practiceTracks(opts))}}/>
+       {choice!==null&&<p role="status" className={"rounded-xl p-3 font-bold "+(choice===pcorrect?"bg-emerald-50 text-emerald-950":"bg-amber-50 text-amber-950")}>{choice===pcorrect?"Betul! "+NUMBER_WORDS[pc]+".":"Cuba lagi. Kira setiap guli sekali."}</p>}
        {choice===pcorrect&&<button ref={nextActionRef} className={nextClass+actionCenter} disabled={locked} onClick={()=>{resetMarks();setChoice(null);if(practice===MISSION.practice.length-1){setWritingMode(true);play("kp-tulis-auto")}else{setPractice(v=>v+1);playQueue(practiceTracks(practiceOptions(MISSION.practice[practice+1].count)))}}}>Seterusnya{practice===MISSION.practice.length-1&&<span className="ml-2 text-sm font-medium">· Cuba tulis</span>}</button>}
-    </>}
-    {stage===3&&writingMode&&<><p className="font-bold text-teal-900">Kad tulisan {writing+1} daripada {MISSION.writingPractice.length}</p><h2 className="text-xl font-bold"><PenLine className="inline" size={20}/> Tulis nombor</h2>
-    <p className="font-semibold">{KP_NARRATION_COPY["kp-tulis-auto"]}</p><Marbles count={w.number}/>
+    </Kp2027ActivityCard>}
+    {stage===3&&writingMode&&<Kp2027ActivityCard kind="tulis" title={<><PenLine aria-hidden="true" className="inline" size={20}/> Tulis nombor</>}
+      step={(writing+1)+" daripada "+MISSION.writingPractice.length} stepLabel={"Kad tulisan "+(writing+1)+" daripada "+MISSION.writingPractice.length} lead={KP_NARRATION_COPY["kp-tulis-auto"]}>
+    <Marbles count={w.number}/>
     <DigitGuide n={w.number} word={NUMBER_WORDS[w.number]}/>
     <p>Tunjukkan tulisan di kertas kepada guru atau penjaga.</p>
     {enabled&&<button type="button" className={outline+actionCenter} disabled={locked} onClick={()=>playQueue([track("number-"+w.number)],{required:false})}><Volume2 size={20}/> Dengar nombor</button>}
     <button className={nextClass+actionWide} disabled={pending} onClick={advanceWriting}>{writing===MISSION.writingPractice.length-1?"Sudah salin · Ke Ingat":"Sudah salin · Seterusnya"}</button>
-    <p className="text-sm text-slate-700">Guru atau penjaga boleh menyemak tulisan kamu di kertas.</p>
     <details ref={typingPanel} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
       <summary className="min-h-12 cursor-pointer py-3 font-semibold text-slate-700">Pilihan: semak angka dengan menaip</summary>
       <p id="writing-note" className="text-sm">Cuma menyemak angka yang ditaip. Tulisan tangan disemak di kertas.</p>
@@ -243,33 +242,30 @@ function KenaliSembilan({mapTo}){
       <button type="submit" className={outline+actionCenter+" mt-2"} disabled={!typed.trim()}>Semak angka yang ditaip</button>
       {writingResult!==null&&<p role="status" className="font-bold">{writingResult?"Betul, angka itu sepadan.":"Cuba taip angka sekali lagi."}</p>}
       </form>
-    </details></>}
-    {stage===4&&<>
-      <Kp2027RecallCard index={flash} total={MISSION.flashcards.length}>
+    </details></Kp2027ActivityCard>}
+    {stage===4&&<Kp2027RecallCard index={flash} total={MISSION.flashcards.length}>
         <Marbles count={flashCount} marks={marks} onMark={markRecall} ordered showLabels speaking={locked} keepMarkFocus rearranged/>
         <GuidedCountFeedback marked={marks.length} count={flashCount} recall/>
-      </Kp2027RecallCard>
       {flashComplete&&<div className={actionRow}>
         <button className={outline} disabled={locked} onClick={()=>{if(isBusy())return;resetMarks();play("guided")}}>Kira semula</button>
         <button ref={nextActionRef} className={nextClass} disabled={locked} onClick={()=>{if(isBusy())return;resetMarks();if(flash===MISSION.flashcards.length-1)go(5,quizTracks(MISSION.questions[0]));else{setFlash(v=>v+1);play("guided")}}}>{flash===MISSION.flashcards.length-1?"Ke Pengukuhan":"Kad seterusnya"}</button>
       </div>}
-    </>}
-    {stage===5&&!transfer&&<><p className="font-bold text-teal-900">Soalan {quiz+1} daripada {MISSION.questions.length}</p><h2 className="text-xl font-bold">{questionPrompt}</h2>{q.stem.startsWith("Apakah nama")&&<p className="text-center text-5xl font-extrabold text-teal-900">{q.stem.match(/\d+/)?.[0]}</p>}{q.visual&&<Marbles count={q.visual.count} marks={marks} onMark={i=>{if(choice!==q.correct_index)mark(i,q.visual.count,false,false)}} scatter={q.visual.layout==="scatter"} speaking={locked}/>}<Answers options={q.options} selected={choice} correct={q.correct_index} speaking={locked} activeOption={activeOption} onHear={hearOption} enabled={enabled} onSelect={i=>{if(isBusy())return;setChoice(i);if(correctChoice(q,i))play("answer-"+q.sourceIndex);else retry(q.visual?"practice-retry":"retry",quizTracks(q))}}/>
-    {choice!==null&&<p role="status" className="rounded-xl bg-teal-50 p-3 font-bold">{correctChoice(q,choice)?q.explanation:"Cuba lagi. "+q.hint}</p>}
-    {correctChoice(q,choice)&&<button ref={nextActionRef} className={nextClass+actionCenter} disabled={locked} onClick={()=>{resetMarks();setChoice(null);if(quiz===MISSION.questions.length-1){go(6,"finish")}else{setQuiz(v=>v+1);playQueue(quizTracks(MISSION.questions[quiz+1]))}}}>{quiz===MISSION.questions.length-1?"Misi berjaya":"Soalan seterusnya"}</button>}</>}
+    </Kp2027RecallCard>}
+    {stage===5&&!transfer&&<Kp2027ActivityCard kind="pengukuhan" title={questionPrompt} step={(quiz+1)+" daripada "+MISSION.questions.length} stepLabel={"Soalan "+(quiz+1)+" daripada "+MISSION.questions.length}>{q.stem.startsWith("Apakah nama")&&<p className="text-center text-5xl font-extrabold text-teal-900">{q.stem.match(/\d+/)?.[0]}</p>}{q.visual&&<Marbles count={q.visual.count} marks={marks} onMark={i=>{if(choice!==q.correct_index)mark(i,q.visual.count,false,false)}} scatter={q.visual.layout==="scatter"} speaking={locked}/>}<Answers options={q.options} selected={choice} correct={q.correct_index} speaking={locked} activeOption={activeOption} onHear={hearOption} enabled={enabled} onSelect={i=>{if(isBusy())return;setChoice(i);if(correctChoice(q,i))play("answer-"+q.sourceIndex);else retry(q.visual?"practice-retry":"retry",quizTracks(q))}}/>
+    {choice!==null&&<p role="status" className={"rounded-xl p-3 font-bold "+(correctChoice(q,choice)?"bg-emerald-50 text-emerald-950":"bg-amber-50 text-amber-950")}>{correctChoice(q,choice)?q.explanation:"Cuba lagi. "+q.hint}</p>}
+    {correctChoice(q,choice)&&<button ref={nextActionRef} className={nextClass+actionCenter} disabled={locked} onClick={()=>{resetMarks();setChoice(null);if(quiz===MISSION.questions.length-1){go(6,"finish")}else{setQuiz(v=>v+1);playQueue(quizTracks(MISSION.questions[quiz+1]))}}}>{quiz===MISSION.questions.length-1?"Misi berjaya":"Soalan seterusnya"}</button>}</Kp2027ActivityCard>}
     {stage===6&&<>
       <MissionComplete mapTo={mapTo} art={MISSION.art} finishScript={MISSION.audio.finish.script} actionsLocked={pending} returnActionRef={nextActionRef} onRestart={()=>window.location.reload()}/>
       <LifeTransferSuggestion onListen={enabled?()=>playOptionalNarration("kp-cadangan"):null} disabled={locked}/>
       {!transfer&&<button type="button" disabled={pending} className={outline+actionCenter} onClick={()=>{resetMarks();setChoice(null);setTransfer(true);}}>Latihan pilihan: kad gambar Suku</button>}
     </>}
-    {stage===6&&transfer&&<section className="space-y-3 rounded-2xl border border-teal-200 bg-white p-3" aria-label="Latihan pilihan kad gambar Suku">
-      <h2 className="text-xl font-bold">Cuba kad gambar Suku jika mahu</h2><p className="text-lg">{KP_NARRATION_COPY["kp-pindahan"]}</p>
+    {stage===6&&transfer&&<Kp2027ActivityCard kind="pilihan" title="Kad gambar Suku" lead={KP_NARRATION_COPY["kp-pindahan"]}>
       {enabled&&<button type="button" className={outline+actionCenter} disabled={speaking} onClick={()=>playQueue(transferTracks,{required:false})}>Dengar arahan kad gambar</button>}
     <div role="group" aria-label="Kad gambar Suku" className="mx-auto grid w-full max-w-md grid-cols-4 gap-2 rounded-2xl bg-teal-50 p-2">{Array.from({length:TRANSFER.count},(_,i)=><button key={i} type="button" aria-label={marks.includes(i)?"Kad sudah dikira":"Kad belum dikira"} aria-pressed={marks.includes(i)} disabled={locked||marks.includes(i)||choice===TRANSFER.correct_index} className={"relative min-h-12 min-w-0 rounded-xl border-2 bg-white p-1 "+(marks.includes(i)?"border-teal-800":"border-slate-300")} onClick={()=>mark(i,TRANSFER.count,false,false)}><img src={MISSION.art.suku} alt="" width={1024} height={1024} loading="eager" className="block aspect-square w-full overflow-hidden rounded-lg object-contain"/>{marks.includes(i)&&<CheckCircle2 className="absolute bottom-1 right-1 rounded-full bg-white text-teal-800" size={22}/>}</button>)}</div>
     <Answers options={TRANSFER.options} selected={choice} correct={TRANSFER.correct_index} speaking={locked} activeOption={activeOption} onHear={hearOption} enabled={enabled} onSelect={i=>{if(isBusy())return;setChoice(i);if(i===TRANSFER.correct_index)playQueue([track("correct-7")],{required:false});else playQueue([track("retry"),...transferTracks],{required:false,replay:transferTracks})}}/>
     {choice!==null&&<p role="status" className="rounded-xl bg-teal-50 p-3 font-bold">{choice===TRANSFER.correct_index?"Betul! Tujuh keping kad.":"Cuba lagi. Tunjuk setiap kad sekali."}</p>}
     <button type="button" className={outline+actionCenter} onClick={()=>{pause();setTransfer(false);resetMarks();setChoice(null);setLast("finish");lastTracks.current=[track("finish")];setAudioStatus("");}}>Tutup latihan pilihan</button>
-    </section>}
+    </Kp2027ActivityCard>}
     </div>
  </NumberMissionFrame>;
 }
