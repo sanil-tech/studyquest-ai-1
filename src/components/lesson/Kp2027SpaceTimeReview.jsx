@@ -7,7 +7,6 @@ import {BentukStory} from "./BentukDiagram";
 import {KenaliWaktuScene} from "./KenaliWaktuDial";
 import {DAYS,MONTHS,WORDS,SHAPES,ROUTINE,LESSONS,calendarMonth,weekday,clockAngles} from "@/lib/kp2027SpaceTimeReview.mjs";
 import "./kp2027SpaceTimeReview.css";
-const titleCase=s=>s[0].toUpperCase()+s.slice(1);
 const button="min-h-12 rounded-xl border-2 border-emerald-700 bg-white px-3 py-2 text-center font-bold text-emerald-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
 const action=button+" bg-emerald-100";
 const shapeLabel=x=>SHAPES.find(v=>v[0]===x?.split("@")[0])?.[1]??"Ruang kosong";
@@ -18,7 +17,7 @@ function Clock({hour=7,mark="",animate=false,hiddenHour=false}){
  <circle cx="80" cy="80" r="75" fill="#fbfffd" stroke="#176657" strokeWidth="4"/>
  {Array.from({length:60},(_,i)=>{const [x1,y1]=point(i,i%5===0?65:68),[x2,y2]=point(i,72);return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={mark==="senggatan"?"#b04407":"#34675d"} strokeWidth={i%5===0?2:1}/>;})}
  {Array.from({length:12},(_,i)=>{const [x,y]=point(i*5,53);return <text key={i} x={x} y={y} textAnchor="middle" dominantBaseline="central" fill="#163e36" fontWeight="800" fontSize="14">{i||12}</text>;})}
- <g transform={"rotate("+angles.short+" 80 80)"}><line x1="80" y1="80" x2="80" y2="50" stroke="#914216" strokeWidth={mark==="jam"?10:7} strokeLinecap="round"/></g>
+ <g transform={"rotate("+angles.short+" 80 80)"} className={animate?"ks-clock-hour-turn":undefined} style={animate?{"--start":(angles.short-30)+"deg","--finish":angles.short+"deg"}:undefined}><line x1="80" y1="80" x2="80" y2="50" stroke="#914216" strokeWidth={mark==="jam"?10:7} strokeLinecap="round"/></g>
  <g className={animate?"ks-clock-turn":undefined} transform={"rotate("+angles.long+" 80 80)"}><line x1="80" y1="80" x2="80" y2="38" stroke="#15534b" strokeWidth={mark==="minit"?7:4} strokeLinecap="round"/></g>
  {mark==="saat"&&<g transform="rotate(130 80 80)"><line x1="80" y1="85" x2="80" y2="32" stroke="#99264e" strokeWidth="2.5" strokeLinecap="round"/></g>}
  <circle cx="80" cy="80" r="5" fill="#176657"/>
@@ -43,7 +42,7 @@ function Boat({guide=false}){
 function ShapeRule({shape,i,cue}){
  const [token,name,sides,corners,example]=shape;
  return <><div className="mx-auto w-fit"><ShapeMark token={token+(cue==="rotate"?"@pusing":"")} tone={i} label={name} width={126}/></div>
- <p><strong>{name}:</strong> {corners===0?"Satu sisi melengkung. Tiada bucu.":sides+" sisi lurus dan "+corners+" bucu."} Contoh: {example.toLowerCase()}.</p></>;
+ <p><strong>{name}:</strong> {corners===0?"Satu sisi melengkung. Tiada bucu.":sides+" sisi lurus dan "+corners+" bucu."} {i===0?"Keempat-empat sisinya sama panjang. ":i===1?"Pada kad ini, dua sisi panjang dan dua sisi pendek. ":""}Contoh: {example.toLowerCase()}.</p></>;
 }
 function Pattern({tokens,study=false}){
  return <div className="flex flex-wrap justify-center gap-1" aria-label="Susunan bentuk dari kiri ke kanan">{tokens.map((s,i)=><div key={i} data-unit={study&&i<2||undefined} className="ks-pattern-cell"><ShapeMark token={s} label={shapeLabel(s)} width={55}/></div>)}</div>;
@@ -65,12 +64,22 @@ function Art({kind,completed=false}){
  return <KenaliWaktuScene index={3} description="Pantai Suku Penyu menjelang malam"/>;
 }
 function Learn({kind,part,next}){
- const [step,S]=useState(0),[placed,P]=useState(0);
+ const [step,S]=useState(0),[placed,P]=useState(0),[group,G]=useState("");
  const done=<Advance onClick={next}>{part===LESSONS[kind].guide.length-1?"Ke Cuba":"Contoh seterusnya"}</Advance>;
  if(kind==="ruang"&&part===0){const s=SHAPES[step];return <><ShapeRule shape={s} i={step} cue={placed?"rotate":""}/>{s[0]==="segi-tiga"&&<Advance onClick={()=>P(!placed)}>{placed?"Kembalikan kad":"Pusing kad"}</Advance>}{step<3?<Advance onClick={()=>{P(0);S(step+1);}}>Kenali bentuk seterusnya</Advance>:done}</>;}
- if(kind==="ruang"&&part===1)return <><p>{["Kelaskan mengikut bentuk. Kedua-dua segi tiga tetap segi tiga walaupun saiz dan arah berbeza.","Kelaskan mengikut saiz. Dua bentuk berlainan boleh berkongsi saiz kad.","Kelaskan mengikut warna. Segi tiga dan segi empat sama boleh berkongsi warna."][step]}</p>
- {step===2?<Colour/>:<div className="flex flex-wrap justify-center gap-2"><ShapeMark token="segi-tiga" label="Kad segi tiga besar" width={90}/><ShapeMark token={step?"bulatan":"segi-tiga@pusing"} label={step?"Kad bulatan besar":"Kad segi tiga dipusing"} width={90}/><ShapeMark token="segi-tiga@kecil" label="Kad segi tiga kecil" width={90}/></div>}
- {step<2?<Advance onClick={()=>S(step+1)}>Cuba kaedah lain</Advance>:done}</>;
+ if(kind==="ruang"&&part===1){
+  const opts=[
+   [["segi-tiga@pusing",0,"Segi tiga dipusing"],["bulatan",0,"Bulatan"],["segi-empat-sama",0,"Segi empat sama"]],
+   [["segi-tiga",0,"Segi tiga besar"],["segi-tiga@kecil",0,"Segi tiga kecil"]],
+   [["bulatan",1,"Bulatan hijau"],["segi-empat-sama",0,"Segi empat sama jingga"],["segi-tiga",2,"Segi tiga ungu"]]
+  ][step],correct=opts[[0,0,1][step]][2],isRight=group===correct;
+  return <><p>{["Ketik kad yang sama bentuk dengan kad rujukan.","Ketik kad yang sama saiz dengan kad rujukan.","Ketik kad yang sama warna dengan kad rujukan."][step]}</p>
+   <figure className="mx-auto w-fit rounded-xl border p-2 text-center"><ShapeMark token="segi-tiga" label="Kad rujukan: segi tiga besar berwarna jingga" width={78}/><figcaption>Kad rujukan</figcaption></figure>
+   <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Kad untuk dipadankan">{opts.map(([token,tone,name])=><button key={name} type="button" className={button} aria-label={name} onClick={()=>G(name)} disabled={isRight}><ShapeMark token={token} tone={tone} width={78}/></button>)}</div>
+   {group&&<p role="status">{isRight?["Ya! Kad yang dipusing masih segi tiga.","Ya! Kedua-dua kad segi tiga sama saiz.","Ya! Warna sama walaupun bentuk berbeza."][step]:"Cuba kad lain. Lihat ciri yang diminta sahaja."}</p>}
+   {isRight&&(step<2?<Advance onClick={()=>{G("");S(step+1);}}>Cuba kaedah lain</Advance>:done)}
+  </>;
+ }
  if(kind==="ruang"&&part===2)return <><Pattern study tokens={["segi-tiga","bulatan","segi-tiga","bulatan","segi-tiga",step?"bulatan":null]}/><p>{step?"Betul, selepas segi tiga ialah bulatan.":"Lihat dua keping pertama. Segi tiga, bulatan. Apakah yang patut mengisi ruang kosong?"}</p>{step?done:<Advance onClick={()=>S(1)}>Semak dengan Suku</Advance>}</>;
  if(kind==="ruang")return <><Boat guide={step>0}/><p>{step?"Layar: satu segi tiga. Badan: satu segi empat tepat. Tingkap: tiga bulatan.":"Cari bentuk pada layar, badan dan tingkap kapal."}</p>{step?done:<Advance onClick={()=>S(1)}>Lihat bentuk asas</Advance>}</>;
  if(kind==="masa"&&part===0){const parts=["senggatan","jam","minit","saat"];return <><Clock hour={7} mark={parts[step]}/><p>{["Lihat nombor dan senggatan kecil di tepi muka jam. Jarak antara nombor mempunyai senggatan yang sama banyak.","Jarum pendek ialah jarum jam.","Jarum panjang ialah jarum minit. Pada pukul tepat, ia menunjuk 12.","Pada sesetengah jam, jarum paling halus ialah jarum saat. Hari ini kita baca pukul tepat sahaja."][step]}</p>{step<3?<Advance onClick={()=>S(step+1)}>Lihat bahagian seterusnya</Advance>:done}</>;}
