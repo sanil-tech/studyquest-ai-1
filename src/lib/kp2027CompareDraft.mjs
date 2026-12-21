@@ -1,7 +1,7 @@
 export const titles=["Sapaan","Misi","Teroka","Cuba","Ingat","Pengukuhan","Misi Berjaya"];
 export const opening={
  welcome:"Hai, saya Suku! Hari ini kita belajar membandingkan nombor hingga seratus.",
- mission:"Tadi kita sudah labelkan bekalan benih. Sekarang, boleh bantu Suku pilih bekalan yang cukup untuk kebun? Jom bandingkan jumlah benih.",
+ mission:"Tadi kita sudah labelkan bekalan benih. Sekarang, Suku belum tahu bekalan mana paling banyak dan mana paling sedikit. Boleh bantu Suku pasang label yang betul?",
  transfer:"Kalau ada penutup botol, padankan satu dari kiri dengan satu dari kanan. Ada yang tidak berpasangan?",
  finish:"Terima kasih! Kamu sudah bantu Suku membandingkan bekalan. Lihat dulang penuh dahulu. Jika sama, lihat benih di luar."
 };
@@ -14,7 +14,7 @@ export const demos=[
 export const practice={values:[64,46],kind:"besar",answer:64,options:[46,64],ask:"Digit yang sama, tetapi di tempat berbeza. Bekalan yang manakah lebih banyak?",hint:"Bandingkan bilangan dulang penuh terlebih dahulu."};
 const item=(values,kind,options)=>({values,kind,options,ask:{sama:"Adakah kedua-dua bekalan sama banyak?",besar:values.length===3?"Bekalan manakah paling banyak?":"Bekalan manakah lebih banyak?",kecil:values.length===3?"Bekalan manakah paling sedikit?":"Bekalan manakah lebih sedikit?"}[kind]});
 export const core=[item([9,9],"sama",["Sama banyak","Tidak sama banyak"]),item([25,28],"kecil",[28,25]),item([63,59],"besar",[59,63]),item([24,39,32],"kecil",[32,24,39]),item([81,76,87],"besar",[81,87,76])];
-export const bonus=[item([100,94],"besar",[100,94]),item([12,55],"kecil",[55,12]),item([40,40],"sama",["Tidak sama banyak","Sama banyak"]),item([67,33,63],"besar",[33,67,63]),item([92,98,83],"kecil",[92,98,83])];
+export const bonus=[item([100,94],"besar",[100,94]),item([12,55],"kecil",[55,12]),item([40,41],"sama",["Tidak sama banyak","Sama banyak"]),item([67,33,63],"besar",[33,67,63]),item([92,98,83],"kecil",[92,98,83])];
 export const recall=[{prompt:"Apa yang kita banding dahulu?",answer:"Bilangan dulang penuh."},{prompt:"Bagaimana jika dulang penuh sama banyak?",answer:"Bandingkan benih di luar dulang."},{prompt:"Bagaimana kita tahu dua bekalan sama banyak?",answer:"Bilangannya sama. Tiada benih yang tinggal tanpa pasangan."}];
 export function expected(q){
  return q.kind==="sama"?(q.values[0]===q.values[1]?"Sama banyak":"Tidak sama banyak"):q.kind==="besar"?Math.max(...q.values):Math.min(...q.values);

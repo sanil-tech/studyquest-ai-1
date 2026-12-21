@@ -8,7 +8,7 @@ test("all questions are within 100, have unique options and exactly one correct 
   assert.equal(q.options.filter(x=>x===expected(q)).length,1);
  }
  assert.deepEqual(core.map(expected),["Sama banyak",25,63,24,87]);
- assert.deepEqual(bonus.map(expected),[100,12,"Sama banyak",67,83]);
+ assert.deepEqual(bonus.map(expected),[100,12,"Tidak sama banyak",67,83]);
 });
 test("representation conserves quantity, including 100 and equal sets",()=>{
  for(const {values} of [...demos,...core,...bonus,practice])for(const x of values){
