@@ -23,10 +23,11 @@ function StoryCrop({src,crop,segment,className=""}){
 }
 
 export function Kp2027MysteryChest(props){
- return props.emptyShotSrc?<CinematicEmptyChest {...props}/>:<StoryCountingChest {...props}/>;
+ return props.emptyShotSrc?<CinematicChest {...props}/>:<StoryCountingChest {...props}/>;
 }
 
-function CinematicEmptyChest({name,variant,storySrc,emptyShotSrc,onOpened}){
+function CinematicChest({name,variant,storySrc,emptyShotSrc,onOpened,children}){
+ const isAdam=variant==="moon";
  const [state,setState]=useState("closed");
  const [loaded,setLoaded]=useState(false);
  const [failed,setFailed]=useState(false);
@@ -51,14 +52,14 @@ function CinematicEmptyChest({name,variant,storySrc,emptyShotSrc,onOpened}){
    .sq-aina-shot{aspect-ratio: 4/3}
    .sq-aina-shot .sq-aina-closeup{transform-origin:52% 59%}
    .sq-aina-shot[data-phase="closed"] .sq-aina-closeup{visibility:hidden}
-   .sq-aina-shot[data-phase="open"] .sq-aina-closeup{transform:scale(1.22)}
+   .sq-aina-shot[data-phase="open"] .sq-aina-closeup{transform:scale(var(--sq-shot-zoom,1.22))}
    .sq-aina-shot[data-phase="opening"] .sq-aina-closeup{animation:sqAinaPushIn 1.28s ease-out both}
    .sq-aina-shot[data-phase="opening"] .sq-aina-wide{animation:sqAinaWideOut 1.28s ease-in-out both}
    .sq-aina-shot[data-phase="opening"] .sq-aina-lid{animation:sqAinaLift 1.28s ease-in-out both;transform-origin:51% 24%}
    @keyframes sqAinaPushIn{
     0%,25%{opacity:0;transform:scale(1)}
-    55%{opacity:1;transform:scale(1.1)}
-    100%{opacity:1;transform:scale(1.22)}
+    55%{opacity:1;transform:scale(1.12)}
+    100%{opacity:1;transform:scale(var(--sq-shot-zoom,1.22))}
    }
    @keyframes sqAinaWideOut{
     0%,24%{opacity:1;transform:scale(1)}
@@ -69,13 +70,15 @@ function CinematicEmptyChest({name,variant,storySrc,emptyShotSrc,onOpened}){
     32%{opacity:.92;transform:perspective(500px) translateY(-12%) rotateX(38deg)}
     52%,100%{opacity:0;transform:perspective(500px) translateY(-23%) rotateX(55deg)}
    }
+   .sq-adam-count{position:absolute;z-index:25;left:12%;right:17%;top:51%;height:24%}
    @media(prefers-reduced-motion:reduce){
     .sq-aina-shot .sq-aina-closeup,.sq-aina-shot .sq-aina-wide,.sq-aina-shot .sq-aina-lid{animation:none!important;transform:none!important}
+    .sq-aina-shot[data-chest="moon"][data-phase="open"] .sq-aina-closeup{transform:scale(var(--sq-shot-zoom,1.22))!important}
    }
   `}</style>
-  <div data-phase={state} aria-busy={state==="opening"} className="sq-aina-shot relative isolate overflow-hidden rounded-2xl border border-amber-700 bg-amber-950">
-   {!failed&&<img data-sq-empty-chest={state==="open"?"true":undefined} src={emptyShotSrc}
-     alt={state==="open"?"Peti bintang Aina terbuka. Bahagian dalamnya kosong, tanpa sebiji guli pun.":""}
+  <div data-phase={state} data-chest={variant} style={isAdam?{"--sq-shot-zoom":1.64}:undefined} aria-busy={state==="opening"} className="sq-aina-shot relative isolate overflow-hidden rounded-2xl border border-amber-700 bg-amber-950">
+   {!failed&&<img data-sq-empty-chest={state==="open"&&!isAdam?"true":undefined} data-sq-open-adam={state==="open"&&isAdam?"true":undefined} src={emptyShotSrc}
+     alt={state==="open"?(isAdam?"Peti bulan Adam terbuka.":"Peti bintang Aina terbuka. Bahagian dalamnya kosong, tanpa sebiji guli pun."):""}
      aria-hidden={state!=="open"} width={1448} height={1086}
      className="sq-aina-closeup absolute inset-0 z-10 block h-full w-full object-cover"
      onLoad={()=>setLoaded(true)} onError={()=>{setFailed(true);if(state==="opening")finish();}}
@@ -89,8 +92,10 @@ function CinematicEmptyChest({name,variant,storySrc,emptyShotSrc,onOpened}){
    {state==="closed"&&<button type="button" data-sq-closed-box aria-label={"Buka bekas "+name}
      className="absolute inset-0 z-40 rounded-2xl focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-white disabled:cursor-wait"
      disabled={!loaded&&!failed} onClick={open}><span className="absolute bottom-2 left-1/2 grid min-h-9 min-w-[152px] -translate-x-1/2 place-items-center whitespace-nowrap rounded-lg bg-teal-900 px-3 py-2 text-sm font-extrabold text-white">Buka bekas {name}</span></button>}
-   {state==="open"&&failed&&<p role="status" className="absolute inset-0 grid place-items-center p-4 text-center font-semibold text-white">Gambar peti tidak dapat dimuatkan. Bekas Aina kosong.</p>}
+   {state==="open"&&isAdam&&!failed&&<div className="sq-adam-count" data-sq-adam-count>{children}</div>}
+   {state==="open"&&failed&&<p role="status" className={"absolute inset-x-0 top-0 grid place-items-center p-4 text-center font-semibold text-white"+(isAdam?"":" bottom-0")}>{isAdam?"Gambar peti tidak dapat dimuatkan. Kamu masih boleh kira guli di bawah.":"Gambar peti tidak dapat dimuatkan. Bekas Aina kosong."}</p>}
   </div>
+  {state==="open"&&isAdam&&failed&&<div className="mt-2 h-28 rounded-xl bg-teal-900 p-2">{children}</div>}
  </div>;
 }
 
