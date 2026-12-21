@@ -9,7 +9,9 @@ test("misi menggunakan arahan Suku; objektif tidak diambil dari kad pembukaan",(
  assert.match(journey, /NumberMissionPraise mission="ten"/);
 });
 test("peta Kenali Sifar kekal sebagai identiti Kenali 1 hingga 10",()=>{
- assert.match(journey, /<SukuTrail stage=\{stage\} furthest=\{stage\}\/>/);
+ assert.match(journey, /<NumberMissionFrame [^>]*trailStage=\{stage\}/);
+ const frame=readFileSync(new URL("../src/components/lesson/NumberMissionFrame.jsx", import.meta.url),"utf8");
+ assert.match(frame, /<SukuTrail stage=\{trailStage\} furthest=\{trailStage\}/);
  for (const label of ["Ke Teroka","Ke Cuba","Ke Ingat","Ke Pengukuhan"]) assert.ok(journey.includes(label));
  assert.match(journey, /if\(teaching && countHold\.current\) return/);
 });

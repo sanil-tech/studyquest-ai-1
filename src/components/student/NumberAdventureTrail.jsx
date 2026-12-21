@@ -1,4 +1,4 @@
-import { KP2027_KENALI_ROUTE, KSSR_KENALI_TEN_ID } from "@/lib/kp2027KenaliRoute.mjs";
+import { KP2027_KENALI_TITLE, KP2027_LABEL, KSSR_KENALI_TEN_ID } from "@/lib/kp2027KenaliRoute.mjs";
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Box, Clock3, Compass, Ruler, Sparkles } from "lucide-react";
@@ -134,7 +134,10 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
   const addSub=chapter==="add-sub", time=chapter==="time", sukatan=chapter==="sukatan", bentuk=chapter==="bentuk";
   const [island,title]=chapterInfo(chapter);
   const showPilot=showKp2027Kenali && chapter==="number";
-  const stops=islandMissionStops(lessons,chapter,topicId).filter(s=>!showPilot || s.lesson.id!==KSSR_KENALI_TEN_ID).map(s=>({...s,status:statusForLesson(s.lesson)}));
+  const stops=islandMissionStops(lessons,chapter,topicId).map(s=>{
+    const kp2027=showPilot&&s.lesson.id===KSSR_KENALI_TEN_ID;
+    return {...s,kp2027,name:kp2027?KP2027_KENALI_TITLE:s.name,status:kp2027?"new":statusForLesson(s.lesson)};
+  });
   const complete=stops.filter(s=>s.status==="completed").length;
   const loading=stops.length>0&&stops.every(s=>s.status==null||s.status==="loading"||s.status==="unknown");
   return <div className="ai-chapter" data-chapter={chapter}>
@@ -153,12 +156,6 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
         <div><p className="pm-missions-kicker">Jejak Suku</p><h2 id="ai-missions-title">Pilih misi</h2></div>
         <span className="pm-missions-count" aria-live="polite">{loading?`${stops.length} misi`:`${complete}/${stops.length} selesai`}</span>
       </div>
-      {showPilot&&<section aria-label="Matematik Tahun 1 KP2027" className="my-4 rounded-2xl border border-emerald-200 bg-white p-4">
-        <p className="text-sm font-bold text-teal-800">Matematik Tahun 1 · KP2027</p>
-        <h3 className="text-xl font-extrabold">Kenali 1–9</h3>
-        <p>Bantu Aina dan Adam kira guli bersama Suku.</p>
-        <Link to={KP2027_KENALI_ROUTE} className="pm-mission-primary mt-3" aria-label="Mula Kenali 1–9">Mula <ArrowRight size={16} aria-hidden="true"/></Link>
-      </section>}
       {GROUPS[chapter].map(([end,group],index)=>{
         const start=index===0?0:GROUPS[chapter][index-1][0];
         const segment=stops.filter(({stop})=>stop>start&&stop<=end);
@@ -166,7 +163,7 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
         return <section className="ai-mission-group" key={group} aria-labelledby={`ai-jejak-${index}`}>
           <h3 id={`ai-jejak-${index}`} data-tone={TONES[index]}>{group}</h3>
           <ol className="pm-mission-grid" start={start+1}>
-            {segment.map(({lesson,stop,name,mission,status})=>{
+            {segment.map(({lesson,stop,name,mission,status,kp2027})=>{
               const [art,hint,mark] = bentuk?[BENTUK_APPROVED_COVER,"Padankan objek dengan nama bentuknya.",<Box size={18} aria-hidden="true"/>]:sukatan?[null,SUKATAN_STORY[mission]?.opening,<Ruler size={18} aria-hidden="true"/>]:time?[...TIME_ART[mission],CLOCK_MARK]:addSub
                 ? [ADD_SUB_STORY_MEDIA[mission].opening,ADD_SUB_STORIES[mission].title,index===0?"+":index===1?"−":"+ −"]
                 : NUMBER_ART[stop-1];
@@ -179,7 +176,7 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
                 </div>
                 <div className="pm-mission-content">
                   <div className="pm-mission-status" data-state={action.state}><i aria-hidden="true">{action.state==="done"?"✓":""}</i>{action.label}</div>
-                  <h4>{name}</h4><p>{hint}</p>
+                  <h4>{name}</h4>{kp2027&&<span className="text-xs font-semibold text-emerald-900">{KP2027_LABEL}</span>}<p>{hint}</p>
                   <div className="pm-mission-actions">
                     <Link className="pm-mission-primary" to={previewDestination?.({lesson,name,mission})||action.to} aria-label={action.verb+": "+name}>{action.verb}<ArrowRight size={16} aria-hidden="true"/></Link>
                   </div>

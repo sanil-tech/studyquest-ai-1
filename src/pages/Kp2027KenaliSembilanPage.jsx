@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import {Link} from "react-router-dom";
-import {ChevronRight, Volume2, VolumeX, ArrowLeft, CheckCircle2, PenLine, Pencil} from "lucide-react";
+import {ChevronRight, Volume2, CheckCircle2, PenLine, Pencil} from "lucide-react";
 import {MISSION,tenCountStep,practiceOptions,correctChoice,TRANSFER,optionAudioKey} from "@/lib/kp2027Chapter1";
 import {KP_NARRATION_COPY,KP_QUESTION_ONLY} from "@/lib/kp2027QaNarration";
 import {createQaPlayer,choiceTracks,questionTracks} from "@/lib/kp2027QaAudioQueue";
@@ -10,7 +10,8 @@ import Kp2027RecallCard from "@/components/Kp2027RecallCard";
 import {Kp2027MissionStory} from "@/components/Kp2027MissionStory";
 import {MissionComplete} from "@/components/Kp2027MissionComplete";
 import { useStudentData } from "@/hooks/useStudentData";
-import { canOpenKp2027Kenali } from "@/lib/kp2027KenaliRoute.mjs";
+import NumberMissionFrame from "@/components/lesson/NumberMissionFrame";
+import { KP2027_KENALI_TITLE, canOpenKp2027Kenali } from "@/lib/kp2027KenaliRoute.mjs";
 import {LifeTransferSuggestion} from "@/components/Kp2027PhysicalTransfer";
 import glassMarble from "@/assets/kp2027GlassMarble";
 import applause from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
@@ -73,7 +74,7 @@ function GuidedCountFeedback({marked,count,extra,recall=false}) {
   </div>;
 }
 
-function KenaliSembilan(){
+function KenaliSembilan({mapTo}){
  const [stage,setStage]=useState(0),[step,setStep]=useState(0),[marks,setMarks]=useState([]),[practice,setPractice]=useState(0),[flash,setFlash]=useState(0),[quiz,setQuiz]=useState(0),[choice,setChoice]=useState(null),[transfer,setTransfer]=useState(false),[rearranged,setRearranged]=useState(false);
  const [writing,setWriting]=useState(0),[typed,setTyped]=useState(""),[writingResult,setWritingResult]=useState(null),[writingMode,setWritingMode]=useState(false);
  const [enabled,setEnabled]=useState(true),[speaking,setSpeaking]=useState(false),[audioStatus,setAudioStatus]=useState(""),[last,setLast]=useState(null),[cue,setCue]=useState(false),[activeOption,setActiveOption]=useState(null);
@@ -188,17 +189,12 @@ function KenaliSembilan(){
  const retry=(feedback,prompt)=>playQueue([track(feedback),...prompt],{replay:prompt});
  const writingCheck=()=>{setWritingResult(typed.trim()===String(w.number));};
  const questionPrompt=q.visual?(q.visual.layout==="scatter"?"Berapa biji guli di sini? Kira setiap guli sekali.":"Berapa biji guli di sini?"):q.stem.startsWith("Apakah nama")?"Lihat angka ini. Apakah sebutannya?":q.stem;
- return <main lang="ms" className="min-h-screen bg-gradient-to-b from-emerald-50 to-slate-50 px-3 pb-8 pt-3 text-slate-950 sm:px-6">
-  <div className="mx-auto max-w-3xl space-y-3">
-   <header className="flex flex-wrap items-center justify-between gap-2"><Link to="/study?subject=math" className="inline-flex items-center gap-2 rounded-xl px-2 py-2 font-bold text-teal-900"><ArrowLeft size={18}/> Kembali ke peta</Link><span className="rounded-full bg-amber-100 px-3 py-2 text-xs font-bold text-amber-950">Matematik Tahun 1 · KP2027</span></header>
-   <section className="rounded-3xl border border-emerald-200 bg-white p-4 shadow-sm sm:p-7">
-    <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:gap-3"><img width={1024} height={1024} src={MISSION.art.suku} alt="Suku Penyu" className="size-10 rounded-full object-cover ring-2 ring-emerald-200 min-[360px]:size-14"/><div className="min-w-0 flex-1"><p className="text-sm font-semibold text-teal-900 min-[360px]:text-base">Kenali 1 hingga 9</p><h1 ref={title} tabIndex={-1} className="break-words text-xl font-extrabold min-[360px]:text-2xl sm:text-3xl">{STAGES[stage]}</h1></div><button type="button" className={outline+" !px-3 min-[360px]:!px-4"} aria-pressed={enabled} onClick={mute}>{enabled?<Volume2 size={20}/>:<VolumeX size={20}/>}<span className="sr-only">{enabled?"Matikan suara":"Hidupkan suara"}</span></button></div>
-    <ol aria-label="Peringkat misi" className="my-4 flex gap-1">{STAGES.map((s,i)=><li key={s} title={s} aria-current={i===stage?"step":undefined} className={"h-2 flex-1 rounded-full "+(i<=stage?"bg-teal-700":"bg-slate-200")}><span className="sr-only">{s}</span></li>)}</ol>
-    <audio ref={player} preload="auto"/>
+ return <NumberMissionFrame name={KP2027_KENALI_TITLE} headingRef={title} stageLabel={STAGES[stage]} trailStage={[0,0,1,2,3,4,4][stage]}
+    completed={stage===6} voice={{enabled,toggle:mute}} top={<audio ref={player} preload="auto"/>}
+    replay={last&&enabled&&MISSION.audio[last]&&<button type="button" className={outline} disabled={speaking} onClick={repeat}>Dengar lagi</button>}>
     {audioStatus&&<p role="status" className="mb-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-950">{audioStatus}</p>}
     {pending&&<p role="status" className="mb-2 text-sm font-semibold text-teal-900">{speaking?"Dengar Suku dahulu…":"Selesaikan panduan Suku dahulu."}</p>}
     {last&&MISSION.audio[last]&&<div className={"mb-3 "+actionRow}>
-      {enabled&&<button type="button" className={outline+" inline-flex items-center justify-center gap-2 text-center"} disabled={speaking} onClick={repeat}><Volume2 size={18}/> Dengar suara Suku</button>}
       {speaking&&!pending&&<button type="button" className={outline+" text-center"} onClick={()=>{pause();setCue(true);setAudioStatus("")}}>Henti ulang dengar</button>}
       {pending&&fallbackAllowed&&visualStep===null&&<button type="button" className={outline+" text-center"} onClick={openVisual}>Buka panduan tanpa bunyi</button>}
     </div>}
@@ -253,7 +249,7 @@ function KenaliSembilan(){
     {choice!==null&&<p role="status" className="rounded-xl bg-teal-50 p-3 font-bold">{correctChoice(q,choice)?q.explanation:"Cuba lagi. "+q.hint}</p>}
     {correctChoice(q,choice)&&<button ref={nextActionRef} className={nextClass+actionCenter} disabled={locked} onClick={()=>{resetMarks();setChoice(null);if(quiz===MISSION.questions.length-1){go(6,"finish")}else{setQuiz(v=>v+1);playQueue(quizTracks(MISSION.questions[quiz+1]))}}}>{quiz===MISSION.questions.length-1?"Misi berjaya":"Soalan seterusnya"}</button>}</>}
     {stage===6&&<>
-      <MissionComplete art={MISSION.art} finishScript={MISSION.audio.finish.script} actionsLocked={pending} returnActionRef={nextActionRef} onRestart={()=>window.location.reload()}/>
+      <MissionComplete mapTo={mapTo} art={MISSION.art} finishScript={MISSION.audio.finish.script} actionsLocked={pending} returnActionRef={nextActionRef} onRestart={()=>window.location.reload()}/>
       <LifeTransferSuggestion onListen={enabled?()=>playOptionalNarration("kp-cadangan"):null} disabled={locked}/>
       {!transfer&&<button type="button" disabled={pending} className={outline+actionCenter} onClick={()=>{resetMarks();setChoice(null);setTransfer(true);}}>Latihan pilihan: kad gambar Suku</button>}
     </>}
@@ -266,21 +262,18 @@ function KenaliSembilan(){
     <button type="button" className={outline+actionCenter} onClick={()=>{pause();setTransfer(false);resetMarks();setChoice(null);setLast("finish");lastTracks.current=[track("finish")];setAudioStatus("");}}>Tutup latihan pilihan</button>
     </section>}
     </div>
-   </section>
-   <footer className="text-center text-xs text-slate-600">SP 1.1.1 (liputan separa) · m.s. 22–25 · Rekod Production tidak disambungkan.</footer>
-  </div>
- </main>
+ </NumberMissionFrame>;
 }
 
-export default function Kp2027KenaliSembilanPage() {
+export default function Kp2027KenaliSembilanPage({mapTo}) {
   const { studentId, data, loading } = useStudentData();
   if (loading) return <p role="status" className="p-5">Memuatkan nota…</p>;
   if (!canOpenKp2027Kenali(studentId, data)) {
     return <section className="mx-auto max-w-xl p-5">
       <h1 className="text-xl font-bold">Kenali 1–9</h1>
       <p>Nota ini untuk murid Tahun 1. Pastikan kamu sudah masuk ke profil murid.</p>
-      <Link className="mt-3 inline-flex min-h-12 items-center underline" to="/study">Kembali ke peta</Link>
+      <Link className="mt-3 inline-flex min-h-12 items-center underline" to={mapTo}>Kembali ke peta</Link>
     </section>;
   }
-  return <KenaliSembilan key={studentId}/>;
+  return <KenaliSembilan key={studentId} mapTo={mapTo}/>;
 }

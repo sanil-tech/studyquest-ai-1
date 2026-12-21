@@ -13,7 +13,7 @@ const confettiPieces = Array.from({ length: 16 }, (_, i) => ({
 
 // CSS only: no reward effects or persistence. Parent mounts this only after completion;
 // replaying Suku or toggling mute does not remount the celebration.
-export function MissionComplete({ art, finishScript, onRestart, actionsLocked=false, returnActionRef }) {
+export function MissionComplete({ art, finishScript, onRestart, actionsLocked=false, returnActionRef, mapTo="/study?subject=math" }) {
   const practiceSummary = finishScript.replace(/^Syabas!\s*/u, "");
   return <div data-mission-complete className="space-y-4">
     <style>{`
@@ -50,7 +50,7 @@ export function MissionComplete({ art, finishScript, onRestart, actionsLocked=fa
       </figure>
     </div>
     <nav aria-label="Selepas misi" className="flex flex-wrap items-center justify-center gap-2">
-      {actionsLocked ? <button type="button" disabled className="inline-flex min-h-12 max-w-full items-center justify-center rounded-xl bg-teal-900 px-4 py-3 text-center font-bold text-white opacity-60">Kembali ke peta</button> : <Link ref={returnActionRef} to="/study?subject=math" className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-xl text-center bg-teal-800 px-4 py-3 font-bold text-white hover:bg-teal-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800">Kembali ke peta <ChevronRight aria-hidden="true" size={20}/></Link>}
+      {actionsLocked ? <button type="button" disabled className="inline-flex min-h-12 max-w-full items-center justify-center rounded-xl bg-teal-900 px-4 py-3 text-center font-bold text-white opacity-60">Kembali ke peta</button> : <Link ref={returnActionRef} to={mapTo} className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-xl text-center bg-teal-800 px-4 py-3 font-bold text-white hover:bg-teal-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800">Kembali ke peta <ChevronRight aria-hidden="true" size={20}/></Link>}
       <button type="button" disabled={actionsLocked} onClick={onRestart} className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-xl text-center border border-teal-700 px-4 py-3 font-bold text-teal-950 hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800"><RotateCcw aria-hidden="true" size={18}/> Cuba semula</button>
     </nav>
     <aside aria-label="Nota tentang latihan" className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">Latihan ini tidak menyimpan markah atau ganjaran.</aside>
