@@ -16,3 +16,27 @@ test("learner access uses the existing verified student record",()=>{
   assert.equal(canOpenKp2027Kenali("qa",{...data,success:false}),false);
   assert.equal(canOpenKp2027Kenali("qa",{...data,user:{...data.user,education_level:"Tahun 2"}}),false);
 });
+
+import {readFileSync} from "node:fs";
+import {KP2027_KENALI_SLOT,isKp2027KenaliSlot,KSSR_KENALI_TEN_ID} from "../src/lib/kp2027KenaliRoute.mjs";
+import {islandMissionAction,islandMissionStops} from "../src/lib/adventureIslandMaps.mjs";
+import {NUMBER_PRODUCTION_TOPIC} from "../base44/shared/reviewedNumberRelease.mjs";
+import {ADD_SUB_SUBJECT} from "../base44/shared/reviewedAddSubRelease.mjs";
+const source=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
+test("KP2027 uses the original published mission's URL and card identity",()=>{
+  assert.equal(KP2027_KENALI_SLOT,islandMissionAction(ADD_SUB_SUBJECT,NUMBER_PRODUCTION_TOPIC,KSSR_KENALI_TEN_ID,"new","number").to);
+  assert.equal(isKp2027KenaliSlot(KSSR_KENALI_TEN_ID,NUMBER_PRODUCTION_TOPIC),true);
+  assert.equal(isKp2027KenaliSlot(KSSR_KENALI_TEN_ID,"not-numbers"),false);
+  assert.equal(isKp2027KenaliSlot("neighbor",NUMBER_PRODUCTION_TOPIC),false);
+  assert.match(source("src/App.jsx"),/kenali-1-9" element={<Navigate to={KP2027_KENALI_SLOT} replace/);
+  assert.match(source("src/components/student/NumberAdventureTrail.jsx"),/name:kp2027\?KP2027_KENALI_TITLE:s.name/);
+  assert.match(source("src/pages/LessonPage.jsx"),/!isPreviewMode && isKenaliTenPackage && isKp2027KenaliSlot/);
+});
+test("reuses the original Jejak Suku and voice controls without a second lesson shell",()=>{
+  for(const file of ["src/pages/Kp2027KenaliSembilanPage.jsx","src/components/lesson/KenaliTenJourney.jsx"])
+    assert.match(source(file),/return <NumberMissionFrame /);
+  const frame=source("src/components/lesson/NumberMissionFrame.jsx");
+  assert.match(frame,/<SukuTrail /);
+  assert.match(frame,/<SukuVoiceToggle /);
+  assert.doesNotMatch(source("src/pages/Kp2027KenaliSembilanPage.jsx"),/<main |processReward|completeKenaliTenPractice/);
+});
