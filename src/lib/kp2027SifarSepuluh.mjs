@@ -32,7 +32,7 @@ export const sifarSukuDialogue=Object.freeze({
  openAina:"Ini peti Aina! Nak tengok apa yang ada di dalam? Ketik penutup untuk buka.",
  openAdam:"Ini peti Adam! Nak tengok apa yang ada di dalam? Ketik penutup untuk buka.",
  ainaLook:"Hmm… tengok dalam peti Aina. Kamu nampak guli tak?",
- ainaReveal:"Oh, tiada guli! Petinya masih ada, tapi bilangannya sifar.",
+ ainaReveal:"Oh, tiada guli! Petinya masih ada, tapi bilangan gulinya sifar.",
  adamLook:"Wah, ada guli dalam peti Adam! Hmm… berapa biji agaknya? Jom kita kira sama-sama.",
  adamTotal:"Dah kira semuanya! Nombor terakhir yang kamu sebut ialah sepuluh. Jadi, ada sepuluh biji guli.",
  finish:"Kita berjaya bantu Aina dan Adam! Peti Aina tiada guli. Peti Adam ada sepuluh biji. Terima kasih kerana membantu!",

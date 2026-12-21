@@ -394,8 +394,8 @@ export const recordedSifarVoice=Object.freeze({
     "playbackRate": 0.93
   },
   "story-aina-reveal": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/043f7f80f70a3961c1b57fbd532bdee0_speech_30f63121.audio",
-    "script": "Oh, tiada guli! Petinya masih ada, tapi bilangannya sifar.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3d8289e367da873a9584c20b693ddddb_speech_f1e4c9ce.audio",
+    "script": "Oh, tiada guli! Petinya masih ada, tapi bilangan gulinya sifar.",
     "mimeType": "audio/wav",
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",
