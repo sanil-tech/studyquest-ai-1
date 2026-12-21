@@ -10,7 +10,7 @@ export function createQaPlayer({audio, element, schedule=setTimeout, cancel=clea
     }
     if(notify)update({speaking:false,activeOption:null});
   }
-  function start(clips,{audible=true,onComplete,onFailure,required=false}={}) {
+  function start(clips,{audible=true,onComplete,onFailure,onStarted,required=false}={}) {
     stop();
     update({cue:false,status:""});
     if(!audible){update({cue:true});return;}
@@ -25,7 +25,7 @@ export function createQaPlayer({audio, element, schedule=setTimeout, cancel=clea
       const {key,option=null,windows}=clips[index];
       const record=audio[key];
       if(!record){finish("Klip suara belum tersedia. Kamu boleh teruskan.");return;}
-      let waiting=null,deadline=null,current=true,playing=false;
+      let waiting=null,deadline=null,current=true,playing=false,started=false;
       cancelItem=()=>{current=false;cancel(waiting);cancel(deadline);};
       const valid=()=>current&&token===generation;
       const wait=()=>{
@@ -37,7 +37,7 @@ export function createQaPlayer({audio, element, schedule=setTimeout, cancel=clea
         const position=media.currentTime;
         update({activeOption:windows ? (windows.find(w=>w.start<=position&&position<w.end)?.option??null) : option});
       };
-      media.onplaying=()=>{if(valid()){playing=true;cancel(waiting);waiting=null;focus();}};
+      media.onplaying=()=>{if(valid()){playing=true;cancel(waiting);waiting=null;if(!started){started=true;onStarted?.(index,key);}focus();}};
       media.ontimeupdate=focus;
       media.onseeking=()=>{
         if(!valid())return;
