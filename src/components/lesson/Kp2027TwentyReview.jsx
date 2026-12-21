@@ -21,27 +21,28 @@ function ObjectPicture({object}){
  return object==="batang"?<span aria-hidden="true" className="mx-auto block h-8 w-2 rounded-full border border-amber-700 bg-amber-300 shadow-sm"/>:
  <img aria-hidden="true" alt="" src={glassMarble} width="144" height="144" draggable={false} className="pointer-events-none mx-auto w-full max-w-9 object-contain"/>;
 }
-function Tokens({count=10,object="guli",marks=0,onToken,spread=false}){
+function Tokens({count=10,object="guli",marks=0,onToken,onAdd,spread=false}){
  const indexes=spread?[0,2,3,5,6,8,1,4,7,9]:[0,1,2,3,4,5,6,7,8,9];
  return <div className="grid grid-cols-5 gap-1" data-tokens={count}>
   {Array.from({length:10},(_,i)=>{
    const j=indexes.indexOf(i), present=j<count;
    const item=present?<ObjectPicture object={object}/>:null;
    const cls="relative grid min-h-11 min-w-0 place-items-center rounded-md";
+   if(onAdd&&i===9&&!present)return <button key={i} type="button" aria-label="Ketik guli baharu" onClick={onAdd} className={cls+" "+focus}>{<ObjectPicture object={object}/>}</button>;
    if(onToken&&j===marks&&present)return <button key={i} type="button" aria-label="Ketik guli seterusnya" onClick={onToken} className={cls+" "+focus}>{item}</button>;
    return <span key={i} className={cls} role={present?"img":undefined} aria-label={present?(object==="batang"?"Sebatang aiskrim":"Sebiji guli"):undefined} aria-hidden={present?undefined:true}>{item}{present&&j<marks&&<Check aria-hidden="true" size={15} className="absolute bottom-0 right-0 rounded-full bg-white text-teal-900"/>}</span>;
   })}
  </div>;
 }
-function Homes({tens,loose,marks,onToken,highlight,object="guli",spread=false,moving=false,compact=false}){
+function Homes({tens,loose,marks,onToken,onAdd,highlight,target,object="guli",spread=false,moving=false,compact=false}){
  return <div className={"mx-auto grid w-full max-w-xl gap-2 "+(compact?"":"sm:grid-cols-2")} data-homes data-moving={moving?"true":undefined}>
    <div className={"min-w-0 rounded-xl border-2 border-teal-200 bg-teal-50 p-2 "+(highlight==="puluh"?focus:"")} data-home="puluh">
     <p className="mb-1 font-bold">Rumah Puluh</p>
-    <div className="grid gap-2">{Array.from({length:tens},(_,i)=><div key={i} data-ten-frame className="rounded-lg border-2 border-teal-800 bg-white px-1"><Tokens object={object}/></div>)}</div>
+    <div className="grid gap-2">{Array.from({length:tens},(_,i)=><div key={i} data-ten-frame className="rounded-lg border-2 border-teal-800 bg-white px-1"><Tokens object={object}/></div>)}{target&&<div ref={target} aria-hidden="true" className="h-[100px] rounded-lg border-2 border-dashed border-teal-500"/>}</div>
    </div>
    <div className={"min-w-0 rounded-xl border-2 border-dashed border-amber-700 bg-amber-50 p-2 "+(highlight==="sa"?focus:"")} data-home="sa">
     <p className="mb-1 font-bold">Rumah Sa</p>
-    {loose===0?<p className="py-2">Tiada {object==="guli"?"guli lepas":"batang lepas"}.</p>:<div data-loose-group className={moving?"rounded-lg border-2 border-teal-800 bg-white":""}><Tokens count={loose} object={object} marks={marks} onToken={onToken} spread={spread}/></div>}
+    {loose===0?<p className="py-2">Tiada {object==="guli"?"guli lepas":"batang lepas"}.</p>:<div data-loose-group className={moving?"relative z-10 rounded-lg border-2 border-teal-800 bg-white px-1":""}><Tokens count={loose} object={object} marks={marks} onToken={onToken} onAdd={onAdd} spread={spread}/></div>}
    </div>
  </div>;
 }
@@ -85,22 +86,22 @@ export default function Kp2027TwentyReview(){
  const [stage,S]=useState(0),[step,T]=useState(0),[marks,M]=useState(0),[built,B]=useState(0),[result,R]=useState(""),[real,A]=useState(-1),[question,Q]=useState(0),[pick,P]=useState(-1);
  const [travel,V]=useState("idle");
  const [recalled,C]=useState(false);
- const head=useRef(null),cueRef=useRef(null),move=useRef(null),travelTimer=useRef(0);
+ const head=useRef(null),move=useRef(null),travelTimer=useRef(0);
+ const [browse,D]=useState(11);
  const audio=useReviewAudio();
- const [speakingKey,setSpeakingKey]=useState(null);
- const go=(n)=>{audio.stop();setSpeakingKey(null);S(n);T(0);M(0);if(n===6){setSpeakingKey("finish");audio.play("finish")}};
+ const go=(n)=>{audio.stop();S(n);T(0);M(0);if(n===6){audio.play("finish")}};
  useEffect(()=>{head.current?.focus({preventScroll:true});head.current?.scrollIntoView({block:"nearest"});},[stage]);
  useEffect(()=>()=>clearTimeout(travelTimer.current),[]);
  const cue=(key,text=scripts[key])=><div className="mx-auto flex w-full max-w-xl gap-2 rounded-xl border border-teal-200 bg-teal-50 p-3" data-suku-cue={key}>
-    <Speech className="mt-1 size-5 shrink-0" aria-hidden="true"/><p ref={cueRef} aria-live="polite"><strong>Suku: </strong>{text}</p>
+    <Speech className="mt-1 size-5 shrink-0" aria-hidden="true"/><p aria-live="polite"><strong>Suku: </strong>{text}</p>
  </div>;
- const listen=(key,label,index=null)=>audio.enabled&&audio.clips[key]?<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} onClick={()=>{setSpeakingKey(key);audio.play(key,index)}}><Volume2 size={17} aria-hidden="true"/>{label}</button>:null;
+ const listen=(key,label,index=null)=>audio.enabled&&audio.clips[key]?<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} onClick={()=>{audio.play(key,index)}}><Volume2 size={17} aria-hidden="true"/>{label}</button>:null;
  const compare20=()=>{
-   V("move");setSpeakingKey(null);audio.stop();
+   V("move");audio.stop();
    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
    travelTimer.current=window.setTimeout(()=>V("puluh"),reduced?0:1750);
  };
- const from=useRef(null),to=useRef(null);
+ const to=useRef(null);
  useEffect(()=>{
    if(travel!=="move"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
    const panel=move.current, group=panel?.querySelector("[data-loose-group]"), home=panel?.querySelector('[data-home="puluh"]'), empty=to.current;
@@ -133,14 +134,24 @@ export default function Kp2027TwentyReview(){
    </div>}
    {stage===2&&step===2&&<div className={card} ref={move}>
      {cue(travel==="idle"?(marks===0?"add20":"gather"):travel==="move"?"travel":travel==="puluh"?"tens20":"zero20")}
-     <div className="relative" ref={from}>
+     <div className="relative">
        <Homes tens={travel==="puluh"||travel==="sa"?2:1} loose={travel==="puluh"||travel==="sa"?0:9+marks}
-         highlight={travel==="puluh"?"puluh":"sa"} moving={travel==="move"}/>
-       {travel==="move"&&<div ref={to} aria-hidden="true" className="pointer-events-none absolute left-2 right-2 top-[132px] h-24 sm:right-[51%]"/>}
+         highlight={travel==="puluh"?"puluh":"sa"} moving={travel==="move"} target={travel==="move"?to:undefined} onAdd={travel==="idle"&&marks===0?()=>M(1):undefined}/>
      </div>
-     {travel==="idle"&&(marks===0?<Next onClick={()=>M(1)}>Ketik guli baharu <span className="inline-block w-8 align-middle"><ObjectPicture object="guli"/></span></Next>:<Next onClick={compare20}>Kumpulkan sepuluh guli</Next>)}
+     {travel==="idle"&&marks===1&&<Next onClick={compare20}>Kumpulkan sepuluh guli</Next>}
      {travel==="puluh"&&<Next onClick={()=>V("sa")}>Lihat Rumah Sa</Next>}
-     {travel==="sa"&&<><Label n={20}/><p className="text-center font-bold">2 puluh · 0 sa</p><Next onClick={()=>{R("");go(3)}}>Cuba sendiri</Next></>}
+     {travel==="sa"&&<><Label n={20}/><p className="text-center font-bold">2 puluh · 0 sa</p><Next onClick={()=>{T(3);D(11)}}>Lihat nombor 11 hingga 20</Next></>}
+   </div>}
+   {stage===2&&step===3&&<div className={card}>
+     {cue("catalog",scripts.catalog)}
+     <div role="group" aria-label="Pilih nombor" className="mx-auto grid max-w-sm grid-cols-5 gap-1">
+       {Array.from({length:10},(_,i)=>i+11).map(n=><button key={n} type="button" aria-pressed={browse===n}
+        className={secondary+" !px-1 "+(browse===n?"!bg-amber-100":"")} onClick={()=>{D(n);audio.play("number-"+n)}}>{n}</button>)}
+     </div>
+     <Homes tens={place(browse).tens} loose={place(browse).ones}/>
+     <Label n={browse}/><p className="text-center font-bold">{place(browse).tens} puluh · {place(browse).ones} sa</p>
+     {listen("number-"+browse,"Dengar nombor")}
+     <Next onClick={()=>{R("");go(3)}}>Cuba sendiri</Next>
    </div>}
    {stage===3&&<div className={card}>
      {cue(step===0?(result==="right"?"buildRight":result==="wrong"?"buildRetry":"build"):"explain")}

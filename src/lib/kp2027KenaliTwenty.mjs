@@ -23,6 +23,7 @@ export const scripts={
  travel:"Kita pindahkan kesemua sepuluh guli ini ke rumah Puluh.",
  tens20:"Lihat rumah Puluh. Sekarang ada dua kumpulan sepuluh. Itu dua puluh.",
  zero20:"Lihat rumah Sa. Tiada guli yang tinggal di luar kumpulan. Itu sifar sa. Jumlahnya tetap dua puluh.",
+ catalog:"Ketik satu nombor. Lihat kumpulan sepuluh dan guli lepas.",
  build:"Jom bina empat belas. Ketik guli lepas satu demi satu. Berhenti bila jumlahnya empat belas.",
  buildCheck:"Kamu sudah sedia? Ketik Semak jumlah.",
  buildRetry:"Kita sudah ada satu puluh. Kira guli di luar kumpulan semula.",
