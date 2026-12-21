@@ -43,8 +43,26 @@ test("Suku dan bekas guli kelihatan sejak Sapaan; Misi tidak menyebut sebiji ata
  const preview=code("src/components/lesson/Kp2027TwentyReview.jsx");
  assert.match(preview,/stage===0[^\n]*<KenaliTwentyStory/);
  assert.match(preview,/<KenaliTwentyStory focusMarbles\/>/);
- assert.match(scripts.mission,/bekas sebelah/);
+ assert.match(scripts.mission,/bekas kanan/);
  assert.doesNotMatch(scripts.mission,/sebiji|tiga belas|\b13\b/i);
  assert.match(scripts.tap11,/sebiji dahulu/);
  assert.match(scripts.tap13,/bekas Suku tadi/);
+});
+
+test("Manifest lengkap dan setiap klip baharu tepat dengan teks yang diluluskan",async()=>{
+ const {voiceScripts,reviewQuestionTracks}=await import("../src/lib/kp2027KenaliTwenty.mjs");
+ const {twentyRecorded}=await import("../src/lib/kp2027KenaliTwentyRecorded.mjs");
+ const scripts=voiceScripts();
+ assert.deepEqual(Object.keys(twentyRecorded).sort(),Object.keys(scripts).sort());
+ for(const [key, line] of Object.entries(scripts)){
+   assert.equal(twentyRecorded[key].script,line);
+   assert.equal(twentyRecorded[key].voice,"Leda");
+ }
+ for(const q of quiz){
+   const tracks=reviewQuestionTracks(q);
+   assert.equal(tracks[0].key,"question-"+q.id);
+   assert.deepEqual(tracks.slice(1).map(x=>x.option),[0,1,2]);
+   assert.deepEqual(tracks.slice(1).map(x=>x.key),q.options.map((n,i)=>q.picture?"picture-"+i:"number-"+n));
+   assert.ok(tracks.every(t=>!t.key.startsWith("right-")&&!t.key.startsWith("retry-")));
+ }
 });
