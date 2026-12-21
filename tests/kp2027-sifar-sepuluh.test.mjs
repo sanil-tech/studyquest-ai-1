@@ -124,7 +124,7 @@ test("Adam counts actual guli within the open peti, not a second opaque tray",()
 test("concrete task precedes digital exploration without giving away the story",()=>{
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  const mission=page.split('{stage===1&&')[1].split('{stage===2&&')[0];
- assert.match(mission,/<RealObjectsPrompt[^>]*\/>[\s\S]*advance\(2,/);
+ assert.match(mission,/<RealObjectsPrompt[\s\S]*?\/>[\s\S]*advance\(2,/);
  assert.match(page,/Ambil dua bekas dan sepuluh pensel/);
 });
 test("only the finished count enables grouping; 10 is one ten with no loose ones",()=>{
@@ -239,4 +239,15 @@ test("the grouping question distinguishes inside and outside without labelling t
  assert.match(diagram,/data-sq-packed-outside/);
  assert.doesNotMatch(diagram,/Satu kumpulan|Satu ikat|sepuluh/);
  assert.match(page,/data-sq-voice-focus/);
+});
+
+test("every required pre-recorded script is installed with the expected voice",async()=>{
+ const {replaceVoiceScripts}=await import("../src/lib/kp2027SifarSepuluhVoicePlan.mjs");
+ const {recordedSifarVoice}=await import("../src/lib/kp2027SifarSepuluhRecorded.mjs");
+ for(const [key,script] of Object.entries(replaceVoiceScripts)){
+   assert.equal(recordedSifarVoice[key]?.script,script,key);
+   assert.equal(recordedSifarVoice[key]?.voice,"Leda",key);
+   assert.match(recordedSifarVoice[key]?.url,/^https:/,key);
+ }
+ assert.equal(recordedSifarVoice["group-travel"].durationMs,4360);
 });

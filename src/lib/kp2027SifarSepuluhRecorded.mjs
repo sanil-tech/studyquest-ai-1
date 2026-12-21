@@ -115,6 +115,7 @@ export const recordedSifarVoice=Object.freeze({
   "group-travel": {
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9c2b739ef3830f3ebd138f289619b7d0_speech_2ef18199.audio",
     "script": "Satu kumpulan sepuluh bergerak ke Rumah Puluh.",
+    "durationMs": 4360,
     "mimeType": "audio/wav",
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",

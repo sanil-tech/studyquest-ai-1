@@ -86,8 +86,8 @@ function RealObjectsPrompt({listen,hasVoice,disabled}){
    <p className="mt-2 text-sm">Tiada bahan? Teruskan buka bekas Aina dan Adam pada skrin.</p>
  </section>;
 }
-function TenGrouping({grouped,onGroup,disabled,groupButton,playCue,listen,muted}){
- const [tenth,setTenth]=useState(false),[phase,setPhase]=useState("idle");
+function TenGrouping({grouped,onGroup,disabled,groupButton,playCue,listen,muted,travelMs}){
+ const [tenth,setTenth]=useState(false),[phase,setPhase]=useState("idle"),[moving,setMoving]=useState(false);
  const groupedResult=useRef(null), actions=useRef({onGroup,playCue}), releaseVoice=useRef(null);
  actions.current={onGroup,playCue};
  useEffect(()=>{if(grouped)groupedResult.current?.focus({preventScroll:true});},[grouped]);
@@ -96,25 +96,30 @@ function TenGrouping({grouped,onGroup,disabled,groupButton,playCue,listen,muted}
    const beat=groupingBeats[phase];
    if(!beat)return;
    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-   let active=true, visualDone=false, voiceDone=false;
+   let active=true, visualDone=false, voiceDone=false, timer=null;
    const advance=()=>{
      if(!active||!visualDone||!voiceDone)return;
      active=false;
      setPhase(beat.next);
      if(beat.next==="done")actions.current.onGroup();
    };
-   const visualMs=reduced&&(phase==="gather"||phase==="travel")?180:beat.ms;
-   const settleVoice=()=>{voiceDone=true;advance();};
+   const visualMs=reduced&&(phase==="gather"||phase==="travel")?180:phase==="travel"?travelMs:beat.ms;
+   const startVisual=()=>{
+     if(!active||timer!==null)return;
+     if(phase==="travel")setMoving(true);
+     timer=window.setTimeout(()=>{visualDone=true;advance();},visualMs);
+   };
+   const settleVoice=()=>{voiceDone=true;startVisual();advance();};
    releaseVoice.current=settleVoice;
-   const playing=actions.current.playCue(beat.cue,settleVoice);
+   if(phase!=="travel")startVisual();
+   const playing=actions.current.playCue(beat.cue,settleVoice,startVisual);
    if(!playing)settleVoice();
-   const timer=window.setTimeout(()=>{visualDone=true;advance();},visualMs);
    return ()=>{active=false;window.clearTimeout(timer);if(releaseVoice.current===settleVoice)releaseVoice.current=null;};
- },[phase]);
+ },[phase,travelMs]);
  const gathering=phase==="gather", travelling=phase==="travel";
  const focusTen=phase==="focus-ten", focusZero=phase==="focus-zero";
  const landed=focusTen||focusZero||grouped;
- const inTen=travelling||landed, packet=phase!=="idle"||grouped;
+ const inTen=(travelling&&moving)||landed, packet=phase!=="idle"||grouped;
  const locked=phase!=="idle"&&!grouped;
  const count=tenth?10:9;
  const bringTogether=()=>{
@@ -150,12 +155,12 @@ function TenGrouping({grouped,onGroup,disabled,groupButton,playCue,listen,muted}
          <p className="ml-1 mt-1 w-fit rounded bg-white px-1 text-xs font-semibold">Ruang depan</p>
        </div>
        <div className="pointer-events-none absolute inset-0" data-sq-moving-marbles aria-hidden="true">
-         {packet&&<div data-sq-bundle className="absolute h-12 w-[47%] -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 border-teal-800 bg-teal-100" style={{left:inTen?"25%":"75%",top:inTen?42:126,"--sq-marble-ms":(travelling?groupingBeats.travel.ms:groupingBeats.gather.ms)+"ms"}}/>}
+         {packet&&<div data-sq-bundle className="absolute h-12 w-[47%] -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 border-teal-800 bg-teal-100" style={{left:inTen?"25%":"75%",top:inTen?42:126,"--sq-marble-ms":(travelling?travelMs:groupingBeats.gather.ms)+"ms"}}/>}
          {Array.from({length:count},(_,i)=>{
            const target=packet?{left:(inTen?25:75)+(i%5-2)*8+"%",top:(inTen?42:126)+(i<5?-10:10)}:
              i===9?{left:"75%",top:126}:{left:"calc(75% + "+((i%3-1)*29)+"px)",top:16+Math.floor(i/3)*26};
            return <img key={i} data-sq-marble-home={packet?(inTen?"puluh":"front"):i===9?"front":"sa"} src={glassMarble} alt="" width={20} height={20}
-            className={"absolute size-5 -translate-x-1/2 -translate-y-1/2 object-contain "+(i===9&&!packet?"rounded-full ring-2 ring-amber-700":"")} style={{...target,"--sq-marble-ms":(travelling?groupingBeats.travel.ms:groupingBeats.gather.ms)+"ms"}}/>;
+            className={"absolute size-5 -translate-x-1/2 -translate-y-1/2 object-contain "+(i===9&&!packet?"rounded-full ring-2 ring-amber-700":"")} style={{...target,"--sq-marble-ms":(travelling?travelMs:groupingBeats.gather.ms)+"ms"}}/>;
          })}
        </div>
      </div>
@@ -276,9 +281,9 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
     marks===0?(audio["story-adam-look"]?"story-adam-look":"guided"):marks<10?"guided":null):
    stage===3&&!transfer?sifarPracticeClip(practice[step]):stage===4&&!hideWriting?(step===0?"write-0":"write-10"):stage===5&&step===0?"core-intro":stage===6?(audio["story-finish"]?"story-finish":"finish"):null;
  const replayKey=instructionKey||last.current;
- function playGroupingCue(key,onSettled){
+ function playGroupingCue(key,onSettled,onStarted){
    if(muted||!audio[key]?.url)return false;
-   getQueue().start([{key}],{onComplete:onSettled,onFailure:onSettled});
+   getQueue().start([{key}],{onComplete:onSettled,onFailure:onSettled,onStarted});
    return true;
  }
  function startGreeting(){
@@ -339,7 +344,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
      </Kp2027MysteryChest>
      {shown&&step===0&&!observedZero&&<button type="button" data-sq-observe-zero className={nextButton} disabled={speaking} onClick={()=>{setObservedZero(true);listen(audio["story-aina-reveal"]?"story-aina-reveal":"zero");}}>Dah lihat</button>}
      {result!==null&&<><NumberLabel n={result}/><SukuSays>{step===0?sifarSukuDialogue.ainaReveal:sifarSukuDialogue.adamTotal}</SukuSays>
-       {step===1&&<TenGrouping grouped={grouped} onGroup={()=>{setGrouped(true);listen("group-result");}} disabled={speaking} groupButton={groupButton} muted={muted} playCue={playGroupingCue} listen={listen}/>}
+       {step===1&&<TenGrouping grouped={grouped} onGroup={()=>{setGrouped(true);listen("group-result");}} disabled={speaking} groupButton={groupButton} muted={muted} playCue={playGroupingCue} listen={listen} travelMs={audio["group-travel"]?.durationMs?Math.round(audio["group-travel"].durationMs/(audio["group-travel"].playbackRate||1)):groupingBeats.travel.ms}/>}
        {(step===0||grouped)&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard(audio["story-open-adam"]?"story-open-adam":undefined):advance(3,sifarPracticeClip(practice[0]))}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button>}</>}
    </Kp2027ActivityCard>}
    {stage===3&&<Kp2027ActivityCard kind="cuba" title={q.place?(q.object==="guli"?"Berapa kumpulan? Berapa guli di luar?":"Berapa ikat? Berapa batang di luar?"):"Berapa biji "+objectNames[q.object||"guli"]+"?"} step={transfer?"Contoh baharu":(step+1)+" daripada "+practice.length}
