@@ -73,7 +73,7 @@ test("lesson reveals an empty tray only after opening and keeps result cues out 
  assert.match(chest,/rotateX\(-110deg\)/);
  assert.match(chest,/prefers-reduced-motion: reduce/);
  assert.match(page,/onOpened=\{\(\)=>\{setShown\(true\);listen\(step===0\?"zero":"guided"\);\}\}/);
- assert.match(page,/data-sq-empty-chest/);
+ assert.match(chest,/data-sq-empty-chest/);
  assert.match(page,/<Question key=\{q.id\}/);
  assert.match(page,/old.includes\(i\)\?old:old.concat\(i\)/);
  assert.match(page,/data-sq-mission-results/);
@@ -101,4 +101,15 @@ test("Teroka crops the actual Misi illustration for both boxes and their moving 
  assert.match(chest,/segment="lid"/);
  assert.match(chest,/segment="front"/);
  assert.match(chest,/data-sq-closed-box[\s\S]*?<StoryCrop src=\{storySrc\} crop=\{crop\}/);
+});
+test("Aina's empty reveal is a real illustrated closeup with an optional camera move",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ const chest=read("src/components/Kp2027MysteryChest.jsx");
+ assert.match(page,/emptyShotSrc=\{step===0\?ainaEmptyShot:undefined\}/);
+ assert.match(chest,/<img data-sq-empty-chest=\{state==="open"\?"true":undefined\} src=\{emptyShotSrc\}/);
+ assert.match(chest,/sqAinaLift/);
+ assert.match(chest,/@keyframes sqAinaPushIn/);
+ assert.match(chest,/animationName==="sqAinaPushIn"/);
+ assert.match(chest,/prefers-reduced-motion:reduce/);
+ assert.doesNotMatch(page,/data-sq-empty-chest role="img"/);
 });
