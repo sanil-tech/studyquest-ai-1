@@ -35,7 +35,7 @@ export const LESSONS={
  q("rb1","Berapa sisi melengkung pada kad bulat ini?",["4","0","1"],"1",["shape","bulatan"],"Bulatan ada satu sisi melengkung dan tiada bucu."),
  q("rb2","Kad manakah sepadan mengikut warna?",["Kad A","Kad B","Kad C"],"Kad C",["colour"],"Kad C dan kad rujukan sama warna walaupun bentuknya berbeza."),
  q("rb3","Bentuk apakah yang hilang pada hujung jalur?",["segi-empat-tepat","bulatan","segi-tiga"],"segi-tiga",["pattern",["segi-empat-tepat","bulatan","segi-tiga","segi-empat-tepat","bulatan",null]],"Satu kumpulan mengandungi segi empat tepat, bulatan, kemudian segi tiga."),
- q("rb4","Apakah bentuk badan kapal?",["segi-empat-sama","segi-empat-tepat","bulatan"],"segi-empat-tepat",["boat"],"Badan kapal mempunyai dua sisi panjang dan dua sisi pendek."),
+ q("rb4","Apakah bentuk dua tingkap pada rumah?",["segi-empat-sama","segi-empat-tepat","bulatan"],"segi-empat-sama",["house"],"Kedua-dua tingkap mempunyai empat sisi sama panjang."),
  q("rb5","Kad manakah tiada bucu?",["segi-empat-sama","segi-tiga","bulatan"],"bulatan",null,"Bulatan tiada bucu.") ]},
  masa:{title:"Masa dalam Sehari",code:"5.1.1–5.1.2",mission:"Suku perlu sampai ke pantai pada waktunya. Mari baca jam dan bantu Suku susun aktiviti pagi hingga malam.",
  guide:["Kenali muka jam dan tiga jarumnya.","Perhatikan satu jam berlalu pada muka jam.","Susun urutan empat waktu berdasarkan jadual Suku."],

@@ -39,6 +39,19 @@ function Boat({guide=false}){
  {[69,110,151].map(x=><circle key={x} cx={x} cy="106" r="10" fill="#fff6d7" stroke="#17384c" strokeWidth="3"/>)}
  </svg>;
 }
+function ShapeGallery(){
+ return <div className="flex flex-wrap justify-center gap-2" aria-label="Contoh tiga segi tiga yang berlainan">
+ {["37,8 8,63 66,63","10,10 10,64 64,64","20,10 9,65 69,48"].map((points,i)=><svg key={points} width="68" height="68" viewBox="0 0 74 74" role="img" aria-label={"Segi tiga "+(i+1)+", tiga sisi dan tiga bucu"}><polygon points={points} fill="#f9aa66" stroke="#17384c" strokeWidth="3" strokeLinejoin="round"/></svg>)}
+ </div>;
+}
+function House({guide=false}){
+ return <svg viewBox="0 0 230 155" className="mx-auto w-full max-w-xs" role="img" aria-label={guide?"Bumbung segi tiga, badan segi empat tepat, dua tingkap segi empat sama, satu lubang bulat.":"Rajah rumah dengan bumbung, badan, dua tingkap dan satu lubang di bumbung."}>
+ <path d="M114 14L212 78H16Z" fill="#f9aa66" stroke="#17384c" strokeWidth="3"/>
+ <rect x="28" y="79" width="172" height="60" fill="#69d5c3" stroke="#17384c" strokeWidth="3"/>
+ <circle cx="115" cy="56" r="11" fill="#fff6d7" stroke="#17384c" strokeWidth="3"/>
+ {[52,146].map(x=><rect key={x} x={x} y="93" width="26" height="26" fill="#fff6d7" stroke="#17384c" strokeWidth="3"/>)}
+ </svg>;
+}
 function ShapeRule({shape,i,cue}){
  const [token,name,sides,corners,example]=shape;
  return <><div className="mx-auto w-fit"><ShapeMark token={token+(cue==="rotate"?"@pusing":"")} tone={i} label={name} width={126}/></div>
@@ -52,6 +65,7 @@ function Visual({spec}){if(!spec)return null;const [kind,...args]=spec;
  if(kind==="shape")return <div className="mx-auto w-fit"><ShapeMark token={args[0]} label="Kad soalan" width={118}/></div>;
  if(kind==="pattern")return <Pattern tokens={args[0]}/>;
  if(kind==="boat")return <Boat/>;
+ if(kind==="house")return <House/>;
  if(kind==="clock")return <Clock hour={args[0]} hiddenHour/>;
  if(kind==="clockset")return <div className="grid grid-cols-3 gap-2">{args.map((h,i)=><figure key={h}><Clock hour={h} hiddenHour/><figcaption className="text-center">Jam {["A","B","C"][i]}</figcaption></figure>)}</div>;
  if(kind==="routine"){const x=ROUTINE[args[0]];return <><KenaliWaktuScene index={args[0]}/><p className="text-center">{x.icon} {x.activity}</p><Clock hour={x.hour} hiddenHour/></>;}
@@ -66,7 +80,7 @@ function Art({kind,completed=false}){
 function Learn({kind,part,next}){
  const [step,S]=useState(0),[placed,P]=useState(0),[group,G]=useState("");
  const done=<Advance onClick={next}>{part===LESSONS[kind].guide.length-1?"Ke Cuba":"Contoh seterusnya"}</Advance>;
- if(kind==="ruang"&&part===0){const s=SHAPES[step];return <><ShapeRule shape={s} i={step} cue={placed?"rotate":""}/>{s[0]==="segi-tiga"&&<Advance onClick={()=>P(!placed)}>{placed?"Kembalikan kad":"Pusing kad"}</Advance>}{step<3?<Advance onClick={()=>{P(0);S(step+1);}}>Kenali bentuk seterusnya</Advance>:done}</>;}
+ if(kind==="ruang"&&part===0){const s=SHAPES[step];return <><ShapeRule shape={s} i={step} cue={placed?"rotate":""}/>{s[0]==="segi-tiga"&&<><ShapeGallery/><p>Walaupun rupanya berbeza, setiap segi tiga ada tiga sisi dan tiga bucu.</p><Advance onClick={()=>P(!placed)}>{placed?"Kembalikan kad":"Pusing kad"}</Advance></>}{step<3?<Advance onClick={()=>{P(0);S(step+1);}}>Kenali bentuk seterusnya</Advance>:done}</>;}
  if(kind==="ruang"&&part===1){
   const opts=[
    [["segi-tiga@pusing",0,"Segi tiga dipusing"],["bulatan",0,"Bulatan"],["segi-empat-sama",0,"Segi empat sama"]],
@@ -81,7 +95,9 @@ function Learn({kind,part,next}){
   </>;
  }
  if(kind==="ruang"&&part===2)return <><Pattern study tokens={["segi-tiga","bulatan","segi-tiga","bulatan","segi-tiga",step?"bulatan":null]}/><p>{step?"Betul, selepas segi tiga ialah bulatan.":"Lihat dua keping pertama. Segi tiga, bulatan. Apakah yang patut mengisi ruang kosong?"}</p>{step?done:<Advance onClick={()=>S(1)}>Semak dengan Suku</Advance>}</>;
- if(kind==="ruang")return <><Boat guide={step>0}/><p>{step?"Layar: satu segi tiga. Badan: satu segi empat tepat. Tingkap: tiga bulatan.":"Cari bentuk pada layar, badan dan tingkap kapal."}</p>{step?done:<Advance onClick={()=>S(1)}>Lihat bentuk asas</Advance>}</>;
+ if(kind==="ruang")return <>{step<2?<Boat guide={step===1}/>:<House guide={step===3}/>}
+ <p>{["Cari bentuk pada layar, badan dan tingkap kapal.","Layar: satu segi tiga. Badan: satu segi empat tepat. Tingkap: tiga bulatan.","Sekarang lihat rumah. Bentuk yang mana muncul dua kali?","Tingkap persegi muncul dua kali. Ada juga satu segi tiga, satu segi empat tepat dan satu bulatan."][step]}</p>
+ {step===3?done:<Advance onClick={()=>S(step+1)}>{step===1?"Lihat gambar rumah":"Semak bentuk asas"}</Advance>}</>;
  if(kind==="masa"&&part===0){const parts=["senggatan","jam","minit","saat"];return <><Clock hour={7} mark={parts[step]}/><p>{["Lihat nombor dan senggatan kecil di tepi muka jam. Jarak antara nombor mempunyai senggatan yang sama banyak.","Jarum pendek ialah jarum jam.","Jarum panjang ialah jarum minit. Pada pukul tepat, ia menunjuk 12.","Pada sesetengah jam, jarum paling halus ialah jarum saat. Hari ini kita baca pukul tepat sahaja."][step]}</p>{step<3?<Advance onClick={()=>S(step+1)}>Lihat bahagian seterusnya</Advance>:done}</>;}
  if(kind==="masa"&&part===1)return <><Clock hour={step?2:1} animate={step>0}/><p>{step?"Pukul dua · Pukul 2. Jarum minit membuat satu pusingan dan kembali ke 12. Jarum jam bergerak dari 1 ke 2.":"Pukul satu · Pukul 1. Perhatikan kedua-dua jarum sebelum ia bergerak."}</p>{step?done:<Advance onClick={()=>S(1)}>Gerak satu jam</Advance>}</>;
  if(kind==="masa"){const x=ROUTINE[step];return <><KenaliWaktuScene index={step}/><Clock hour={x.hour}/><p>{x.icon} <strong>Pukul {x.hour} {x.period.toLowerCase()}</strong> · {x.activity}</p>{step<3?<Advance onClick={()=>S(step+1)}>Lihat waktu seterusnya</Advance>:done}</>;}
