@@ -29,7 +29,7 @@ test("KP2027 uses the original published mission's URL and card identity",()=>{
   assert.equal(isKp2027KenaliSlot(KSSR_KENALI_TEN_ID,"not-numbers"),false);
   assert.equal(isKp2027KenaliSlot("neighbor",NUMBER_PRODUCTION_TOPIC),false);
   assert.match(source("src/App.jsx"),/kenali-1-9" element={<Navigate to={KP2027_KENALI_SLOT} replace/);
-  assert.match(source("src/components/student/NumberAdventureTrail.jsx"),/name:kp2027\?KP2027_KENALI_TITLE:s.name/);
+  assert.match(source("src/components/student/NumberAdventureTrail.jsx"),/name:kp2027\?KP2027_KENALI_TITLE:sifar\?SIFAR_SEPULUH_TITLE:s\.name/);
   assert.match(source("src/pages/LessonPage.jsx"),/!isPreviewMode && isKenaliTenPackage && isKp2027KenaliSlot/);
 });
 test("reuses the original Jejak Suku and voice controls without a second lesson shell",()=>{
