@@ -24,8 +24,8 @@ export const twentyRecorded=Object.freeze({
     "playbackRate": 0.94
   },
   "add20": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ba6e0a794d80d7abfc6f56609fa22609_speech_750ebaea.audio",
-    "script": "Ada satu puluh dan sembilan sa. Ketik guli yang baharu untuk melengkapkan kiraan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a49f22973c64a18d92b088bc4a95a4b1_speech_5861b6aa.audio",
+    "script": "Dalam rumah Sa ada sembilan guli. Ketik guli di luar rumah untuk masukkan satu lagi.",
     "voice": "Leda",
     "playbackRate": 0.94
   },
@@ -36,8 +36,8 @@ export const twentyRecorded=Object.freeze({
     "playbackRate": 0.94
   },
   "gather": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7880f18803d8430ec1bd2e43a5a35da6_speech_7f65e142.audio",
-    "script": "Lihat sepuluh guli lepas ini. Tekan Kumpulkan sepuluh guli.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/74c696aa44f8d0002017745f42de67f0_speech_2aa11479.audio",
+    "script": "Kita kumpulkan kesemua sepuluh guli. Kemudian kita pindahkan satu kumpulan itu ke rumah Puluh.",
     "voice": "Leda",
     "playbackRate": 0.94
   },
@@ -242,6 +242,12 @@ export const twentyRecorded=Object.freeze({
   "picture-1": {
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b44c4da6a906ee083035d13a8f1316d0_speech_e7179249.audio",
     "script": "Gambar kedua.",
+    "voice": "Leda",
+    "playbackRate": 0.94
+  },
+  "gatherRecall": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/da5eb188b8548c096052e8236324b644_speech_043732a1.audio",
+    "script": "Sembilan guli, tambah satu, jadi sepuluh guli di rumah Sa. Ingat tak apa kita buat apabila ada sepuluh guli di rumah Sa?",
     "voice": "Leda",
     "playbackRate": 0.94
   }

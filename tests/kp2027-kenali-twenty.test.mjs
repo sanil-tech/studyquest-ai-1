@@ -66,3 +66,14 @@ test("Manifest lengkap dan setiap klip baharu tepat dengan teks yang diluluskan"
    assert.ok(tracks.every(t=>!t.key.startsWith("right-")&&!t.key.startsWith("retry-")));
  }
 });
+
+test("Guli baharu di luar sebelum tindakan; soalan ingat semula mendahului pindahan",()=>{
+ const page=code("src/components/lesson/Kp2027TwentyReview.jsx");
+ assert.match(page,/travel==="idle"&&marks===0&&[\s\S]*?data-sa-before[\s\S]*?Ketik guli baharu/);
+ assert.match(page,/marks===0\?"add20":thought\?"gather":"gatherRecall"/);
+ assert.match(page,/marks===1&&!thought[\s\S]*?Saya sudah fikir/);
+ assert.match(page,/marks===1&&thought[\s\S]*?Kumpulkan sepuluh guli/);
+ assert.match(scripts.add20,/sembilan guli/);
+ assert.match(scripts.gatherRecall,/tambah satu, jadi sepuluh/);
+ assert.match(scripts.gather,/kesemua sepuluh/);
+});
