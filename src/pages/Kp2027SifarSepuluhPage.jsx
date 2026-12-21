@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from "react";
 import {Link} from "react-router-dom";
-import {Pencil,Volume2} from "lucide-react";
+import {Pencil,Volume2,PackageClosed,HelpCircle} from "lucide-react";
 import {base44} from "@/api/base44Client";
 import {getChildSessionToken} from "@/lib/childSessionToken";
 import {useStudentData} from "@/hooks/useStudentData";
@@ -23,7 +23,8 @@ const frameStep=[0,0,1,2,3,4,4];
 const control="flex min-h-12 min-w-0 items-center justify-center rounded-xl px-3 py-2 text-center font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 disabled:opacity-60";
 const primary=control+" mx-auto bg-teal-800 text-white hover:bg-teal-900";
 const secondary=control+" border border-teal-700 bg-white text-teal-950 hover:bg-teal-50";
-const baseAudio={...MISSION.audio,cheer:{url:applause,volume:0.35}};
+const baseAudio=Object.fromEntries(["kp-sapaan","guided","practice","retry",...Array.from({length:9},(_,i)=>"number-"+(i+1))].map(k=>[k,MISSION.audio[k]]));
+baseAudio.cheer={url:applause,volume:0.35};
 
 function Tokens({count,object="guli",guided=false,marks=0,disabled=false,onMark}){
  const visible=guided?10:count;
@@ -51,11 +52,15 @@ function Question({q,choice,onChoose,disabled}) {
  return <>
    {q.digit===undefined?<Tokens count={q.count} object={q.object}/>:<strong className="block text-center text-5xl text-teal-950">{q.digit}</strong>}
    <div role="group" aria-label="Pilihan jawapan" className="flex flex-wrap justify-center gap-2">
-     {q.options.map(value=><button type="button" aria-pressed={choice===value} key={value} className={secondary+" min-w-[64px] text-xl "+(choice===value?(value===q.answer?"!bg-emerald-100":"!bg-amber-100"):"")}
+     {q.options?.map(value=><button type="button" aria-pressed={choice===value} key={value} className={secondary+" min-w-[64px] text-xl "+(choice===value?(value===q.answer?"!bg-emerald-100":"!bg-amber-100"):"")}
        disabled={disabled||choice===q.answer} onClick={()=>onChoose(value)}>{value}</button>)}
    </div>
+   {q.pictures&&<div role="group" aria-label="Pilih bekas" className="mx-auto grid max-w-sm gap-2" data-sq-picture-choices>
+      {q.pictures.map((n,i)=><button type="button" key={n} aria-pressed={choice===n} className={secondary+" !block !px-2 "+(choice===n?(n===q.answer?"!bg-emerald-100":"!bg-amber-100"):"")}
+        disabled={disabled||choice===q.answer} onClick={()=>onChoose(n)}><span className="block pb-1">Bekas {["A","B","C"][i]}</span><Tokens count={n}/></button>)}
+    </div>}
    {choice!==null&&<p role="status" className="rounded-xl bg-teal-50 p-3 font-semibold">
-      {choice===q.answer?(q.digit===undefined?(q.count===0?"Betul! Bekas masih ada, tetapi tiada isi. Bilangannya sifar.":"Wah, betul! Jumlahnya "+word[q.count]+"."):"Bijak! Angka ini disebut "+q.answer+"."):"Cuba lagi. Lihat soalan sekali lagi."}
+      {choice===q.answer?(q.digit===undefined?(q.count===0?"Betul! Bekas masih ada, tetapi tiada isi. Bilangannya sifar.":"Wah, betul! Jumlahnya "+word[q.count]+"."):"Bijak! Angka ini sepadan dengan "+word[q.answer]+". "):"Cuba lagi. Lihat soalan sekali lagi."}
    </p>}
  </>;
 }
@@ -65,7 +70,9 @@ function Journey({lesson,mapTo,subjectId,topicId}){
  const [extra,setExtra]=useState({});
  const player=useRef(null),queue=useRef(null),heading=useRef(null),last=useRef(null);
  const audio={...baseAudio,...extra};
- const getQueue=()=>queue.current??=(createQaPlayer({audio,element:()=>player.current,update:v=>{if(v.speaking!==undefined)setSpeaking(v.speaking);if(v.status!==undefined)setMessage(v.status);}}));
+ const currentAudio=useRef(audio),marksRef=useRef(0);
+ currentAudio.current=audio;
+ const getQueue=()=>queue.current??=(createQaPlayer({audio:new Proxy({}, {get:(_,key)=>currentAudio.current[key]}),element:()=>player.current,update:v=>{if(v.speaking!==undefined)setSpeaking(v.speaking);if(v.status!==undefined)setMessage(v.status);}}));
  function listen(key,force=false){
    if(!audio[key])return;
    last.current=key;
@@ -73,9 +80,6 @@ function Journey({lesson,mapTo,subjectId,topicId}){
  }
  useEffect(()=>{heading.current?.focus({preventScroll:true});},[stage,step]);
  useEffect(()=>()=>queue.current?.stop(false),[]);
- useEffect(()=>{
-   queue.current?.stop(false);queue.current=null;setSpeaking(false);
- },[extra]);
  useEffect(()=>{
    let live=true;
    const validate=(manifest,h,id)=>validZeroAudioAsset(manifest[id],h?.[id],appId)?manifest[id]:null;
@@ -104,15 +108,15 @@ function Journey({lesson,mapTo,subjectId,topicId}){
    if(stage===0&&!last.current)listen("kp-sapaan");
  },[stage]);
  const advance=(next,key)=>{
-   queue.current?.stop();last.current=null;setMessage("");setStep(0);setMarks(0);setChoice(null);setShown(false);setStage(next);if(key)listen(key);
+   queue.current?.stop();last.current=null;setMessage("");setStep(0);marksRef.current=0;setMarks(0);setChoice(null);setShown(false);setStage(next);if(key)listen(key);
  };
  const nextCard=(key)=>{
-   queue.current?.stop();last.current=null;setMessage("");setStep(step+1);setMarks(0);setChoice(null);setShown(false);if(key)listen(key);
+   queue.current?.stop();last.current=null;setMessage("");setStep(step+1);marksRef.current=0;setMarks(0);setChoice(null);setShown(false);if(key)listen(key);
  };
  const mark=i=>{
-   const next=nextCount(marks,i);
-   if(speaking||next===marks)return;
-   setMarks(next);listen(next===10?"total-10":"number-"+next);
+   const next=nextCount(marksRef.current,i);
+   if(queue.current?.running||next===marksRef.current)return;
+   marksRef.current=next;setMarks(next);listen(next===10?"total-10":"number-"+next);
  };
  const q=(stage===3?practice:reinforcement)[step];
  const result=revealCount(step,shown,marks);
@@ -125,11 +129,17 @@ function Journey({lesson,mapTo,subjectId,topicId}){
      <img src={MISSION.art.suku} alt="Suku Penyu" width={1024} height={1024} className="mx-auto w-36 max-w-full rounded-2xl"/>
      <button type="button" className={primary} onClick={()=>advance(1,"mission")}>Mula</button>
    </Kp2027ActivityCard>}
-   {stage===1&&<Kp2027ActivityCard kind="misi" title="Bantu Aina dan Adam" lead="Aina dan Adam mahu tahu bilangan guli dalam bekas. Jom bantu mereka!">
+   {stage===1&&<Kp2027ActivityCard kind="misi" title="Misi: Dua bekas misteri" lead="Aina dan Adam jumpa dua bekas guli. Mereka belum tahu isi setiap bekas. Boleh kamu bantu?">
      <Kp2027MissionStory src={MISSION.art.story}/>
-     <button type="button" className={primary} onClick={()=>advance(2)}>Ke Teroka</button>
+     <div className="grid grid-cols-2 gap-2" aria-label="Dua bekas misteri">
+       {[["Aina","1. Semak isi"],["Adam","2. Kira guli"]].map(([name,action])=><div key={name} className="rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-center">
+         <span className="relative mx-auto mb-1 grid size-12 place-items-center"><PackageClosed size={36} aria-hidden="true"/><HelpCircle size={17} className="absolute right-0 top-0 rounded-full bg-white" aria-hidden="true"/></span>
+         <p className="font-extrabold">Bekas {name}</p><p className="text-sm">{action}</p>
+       </div>)}
+     </div>
+     <button type="button" className={primary} onClick={()=>advance(2)}>Jom buka bekas</button>
    </Kp2027ActivityCard>}
-   {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Lihat bekas ini":"Kira guli satu demi satu"}
+   {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
        step={(step+1)+" daripada 2"} lead={step===0?"Ada guli di dalam bekas ini?":"Ketik guli yang disorot. Ikut sebut."}>
      <Tokens count={step===0?0:10} guided={step===1} marks={marks} onMark={mark} disabled={speaking}/>
      {step===0&&!shown&&<button type="button" className={primary} onClick={()=>{setShown(true);listen("zero");}}>Semak bekas</button>}
@@ -145,13 +155,13 @@ function Journey({lesson,mapTo,subjectId,topicId}){
      {!muted&&audio[step===0?"zero":"total-10"]&&<button type="button" className={secondary+" mx-auto gap-2"} disabled={speaking} onClick={()=>listen(step===0?"zero":"total-10")}><Volume2 size={18} aria-hidden="true"/>Dengar nombor</button>}
      <button type="button" className={primary} disabled={speaking} onClick={()=>step===0?nextCard():advance(5)}>{step===0?"Sudah salin · Seterusnya":"Sudah salin · Ke Pengukuhan"}</button>
    </Kp2027ActivityCard>}
-   {stage===5&&<Kp2027ActivityCard kind="pengukuhan" title={q.digit===undefined?(q.object==="pensel"?"Berapa batang pensel?":"Berapa biji guli?"):"Apakah sebutan angka ini?"}
+   {stage===5&&<Kp2027ActivityCard kind="pengukuhan" title={q.digit===undefined?(q.object==="pensel"?"Berapa batang pensel?":"Berapa biji guli?"):"Bekas mana sepadan dengan angka ini?"}
        step={(step+1)+" daripada "+reinforcement.length}>
      <Question q={q} choice={choice} onChoose={value=>{setChoice(value);if(value!==q.answer)listen("retry");}} disabled={speaking}/>
      {choice===q.answer&&<button type="button" className={primary} disabled={speaking}
        onClick={()=>step===reinforcement.length-1?advance(6,audio.finish?"finish":"cheer"):nextCard()}>{step===reinforcement.length-1?"Misi berjaya":"Soalan seterusnya"}</button>}
    </Kp2027ActivityCard>}
-   {stage===6&&<Kp2027ActivityCard kind="tamat" title="Syabas! Misi berjaya" lead="Kamu sudah membantu Aina dan Adam mengenal sifar dan sepuluh.">
+   {stage===6&&<Kp2027ActivityCard kind="tamat" title="Syabas! Misi berjaya" lead="Bekas Aina kosong: sifar biji. Bekas Adam ada sepuluh biji guli. Kamu berjaya membantu mereka!">
       <Kp2027MissionStory src={MISSION.art.story}/>
       <p>Cuba cari satu bekas kosong dan kumpulkan sepuluh benda sebenar bersama guru atau penjaga.</p>
       <div className="flex flex-wrap justify-center gap-2"><Link className={primary+" !mx-0"} to={mapTo}>Kembali ke peta</Link>
