@@ -156,7 +156,7 @@ test("Pengukuhan transfers zero and ten without assessing numbers above ten",()=
 test("tenth loose marble waits outside the Sa house and all ten travel together",()=>{
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  assert.match(page,/length:9[\s\S]*data-sq-front/);
- assert.match(page,/data-sq-marble-home=\{packet\?\(grouped\?"puluh":"front"\):i===9\?"front":"sa"\}/);
+ assert.match(page,/data-sq-marble-home=\{packet\?\(inTen\?"puluh":"front"\):i===9\?"front":"sa"\}/);
  assert.match(page,/Jumlahnya masih <strong>10 guli/);
  assert.doesNotMatch(page,/10 guli di Rumah Sa/);
 });
