@@ -29,6 +29,8 @@ export const sifarPracticeClip=q=>q?.id==="p10"?"practice":undefined;
 // Speaker copy is also the script for review. No audio is generated here.
 export const sifarSukuDialogue=Object.freeze({
  mission:"Aina dan Adam jumpa dua peti misteri. Nak bantu kami tengok apa yang ada di dalam?",
+ openAina:"Ini peti Aina! Nak tengok apa yang ada di dalam? Ketik penutup untuk buka.",
+ openAdam:"Ini peti Adam! Nak tengok apa yang ada di dalam? Ketik penutup untuk buka.",
  ainaLook:"Hmm… tengok dalam peti Aina. Kamu nampak guli tak?",
  ainaReveal:"Oh, tiada guli! Petinya masih ada, tapi bilangannya sifar.",
  adamLook:"Wah, ada guli dalam peti Adam! Hmm… berapa biji agaknya? Jom kita kira sama-sama.",

@@ -250,7 +250,8 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
  }
  useEffect(()=>{heading.current?.focus({preventScroll:true});},[stage,step]);
  useEffect(()=>()=>queue.current?.stop(false),[]);
- const instructionKey=stage===0?"kp-sapaan":stage===1&&audio["story-mission"]?"story-mission":stage===2&&shown&&!grouped?
+ const petiCue=step===0?"story-open-aina":"story-open-adam";
+ const instructionKey=stage===0?"kp-sapaan":stage===1&&audio["story-mission"]?"story-mission":stage===2&&!shown&&audio[petiCue]?petiCue:stage===2&&shown&&!grouped?
    (step===0?(observedZero?(audio["story-aina-reveal"]?"story-aina-reveal":"zero"):audio["story-aina-look"]?"story-aina-look":null):
     marks===0?(audio["story-adam-look"]?"story-adam-look":"guided"):marks<10?"guided":null):
    stage===3&&!transfer?sifarPracticeClip(practice[step]):stage===4&&!hideWriting?(step===0?"write-0":"write-10"):stage===5&&step===0?"core-intro":stage===6?(audio["story-finish"]?"story-finish":"finish"):null;
@@ -292,13 +293,14 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
      </figure>
      <SukuSays>{sifarSukuDialogue.mission}</SukuSays>
      <RealObjectsPrompt/>
-     <button type="button" className={nextButton} disabled={speaking} onClick={()=>advance(2)}>Jom buka bekas</button>
+     <button type="button" className={nextButton} disabled={speaking} onClick={()=>advance(2,audio["story-open-aina"]?"story-open-aina":undefined)}>Jom buka bekas</button>
    </Kp2027ActivityCard>}
    {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
-       step={(step+1)+" daripada 2"} lead={!shown?"Ketik penutup.":undefined}>
+       step={(step+1)+" daripada 2"}>
+     {!shown&&<SukuSays>{step===0?sifarSukuDialogue.openAina:sifarSukuDialogue.openAdam}</SukuSays>}
      {shown&&step===0&&!observedZero&&<SukuSays>{sifarSukuDialogue.ainaLook}</SukuSays>}
      {shown&&step===1&&marks<10&&<SukuSays>{sifarSukuDialogue.adamLook}</SukuSays>}
-     <Kp2027MysteryChest key={step} storySrc={mysteryStoryArt} emptyShotSrc={step===0?ainaEmptyShot:adamOpenShot} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"}
+     <Kp2027MysteryChest key={step} storySrc={mysteryStoryArt} emptyShotSrc={step===0?ainaEmptyShot:adamOpenShot} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"} openingDisabled={speaking}
        onOpened={()=>{
          setShown(true);
          if(step===0)listen("story-aina-look");
@@ -309,7 +311,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
      {shown&&step===0&&!observedZero&&<button type="button" data-sq-observe-zero className={nextButton} disabled={speaking} onClick={()=>{setObservedZero(true);listen(audio["story-aina-reveal"]?"story-aina-reveal":"zero");}}>Dah lihat</button>}
      {result!==null&&<><NumberLabel n={result}/><SukuSays>{step===0?sifarSukuDialogue.ainaReveal:sifarSukuDialogue.adamTotal}</SukuSays>
        {step===1&&<TenGrouping grouped={grouped} onGroup={()=>setGrouped(true)} disabled={speaking} groupButton={groupButton} muted={muted} playCue={playGroupingCue}/>}
-       {(step===0||grouped)&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard():advance(3,sifarPracticeClip(practice[0]))}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button>}</>}
+       {(step===0||grouped)&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard(audio["story-open-adam"]?"story-open-adam":undefined):advance(3,sifarPracticeClip(practice[0]))}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button>}</>}
    </Kp2027ActivityCard>}
    {stage===3&&<Kp2027ActivityCard kind="cuba" title={q.place?(q.object==="guli"?"Berapa kumpulan? Berapa guli di luar?":"Berapa ikat? Berapa batang di luar?"):"Berapa biji "+objectNames[q.object||"guli"]+"?"} step={transfer?"Contoh baharu":(step+1)+" daripada "+practice.length}
        lead={transfer?"Lihat rajah. Pilih jawapan.":q.place?"Lihat kumpulan guli. Pilih jawapan.":q.count===0?"Lihat di dalam bekas. Pilih angka.":"Ketik setiap guli sekali. Pilih angka bagi jumlahnya."}>
