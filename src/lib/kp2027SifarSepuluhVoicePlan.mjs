@@ -59,7 +59,7 @@ export function feedbackCue(q,value,{guided=false}={}) {
  return q.place?"feedback-place":q.pictures?"feedback-match":q.count===0?"feedback-zero":q.count===9?"feedback-nine":"feedback-ten";
 }
 for(const q of all) {
- replaceVoiceScripts[q.id+"-ask"]=q.place?(q.object==="guli"?"Lihat kumpulan guli. Berapa kumpulan? Berapa biji guli di luar?":"Lihat ikatan itu. Berapa ikat? Berapa batang di luar?"):
+ replaceVoiceScripts[q.id+"-ask"]=q.place?(q.object==="guli"?"Lihat rajah. Berapa kumpulan guli? Berapa biji guli di luar?":"Lihat rajah. Berapa ikat? Berapa batang di luar?"):
  q.pictures?"Bekas mana sepadan dengan angka "+word[q.digit]+"?":"Berapa "+names[q.object||"guli"]+" di dalam bekas?";
  (q.pictures??q.options).forEach((v,i)=>{const [key,script]=optionFor(q,v,i);if(!key.startsWith("number-"))replaceVoiceScripts[key]=script;});
 }
