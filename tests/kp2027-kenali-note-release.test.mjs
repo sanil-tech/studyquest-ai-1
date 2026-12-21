@@ -40,3 +40,18 @@ test("reuses the original Jejak Suku and voice controls without a second lesson 
   assert.match(frame,/<SukuVoiceToggle /);
   assert.doesNotMatch(source("src/pages/Kp2027KenaliSembilanPage.jsx"),/<main |processReward|completeKenaliTenPractice/);
 });
+
+test("Teroka gives a balanced count layout and a contrasting regroup without changing the count",()=>{
+  const lesson=source("src/pages/Kp2027KenaliSembilanPage.jsx");
+  assert.match(lesson,/<section data-teroka-card aria-labelledby="kp-teroka-title"/);
+  assert.match(lesson,/rearranged\?"max-w-44 grid-cols-2":"max-w-64 grid-cols-3"/);
+  assert.match(lesson,/<Marbles teroka count=\{count\} marks=\{marks\}/);
+  assert.match(lesson,/const next=ordered && i===marks.length/);
+  assert.match(lesson,/const complete=marked===count/);
+  let counted=[];
+  for(let i=0;i<6;i++){
+    assert.equal(tenCountStep(counted,(i+1)%6,6,true),counted);
+    counted=tenCountStep(counted,i,6,true);
+  }
+  assert.deepEqual(counted,[0,1,2,3,4,5]);
+});
