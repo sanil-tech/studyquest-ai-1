@@ -43,7 +43,7 @@ export function Kp2027MysteryChest({name,variant,storySrc,onOpened,children}){
  return <div data-sq-chest={state} data-sq-story-variant={variant} className="mx-auto w-full max-w-sm">
    <div className="relative isolate" style={{perspective:750}}>
      <div className={"relative mb-1 rounded-2xl border-2 border-amber-700 p-1.5 pt-[24%] shadow-md bg-gradient-to-b "+crop.body}>
-       <div className={"relative z-10 grid min-h-28 items-center rounded-xl border border-amber-400/80 bg-gradient-to-b shadow-inner "+crop.inner}>
+       <div className={"relative z-10 mx-1 grid min-h-28 items-center rounded-lg border-2 border-amber-400/80 bg-gradient-to-b shadow-inner "+crop.inner}>
          {state==="open"?children:<div aria-hidden="true" className="min-h-24"/>}
        </div>
        <div aria-hidden="true" className="relative mt-1 h-14 overflow-hidden rounded-b-xl">
@@ -51,16 +51,16 @@ export function Kp2027MysteryChest({name,variant,storySrc,onOpened,children}){
        </div>
        <div aria-hidden="true" data-sq-story-lid
          className={"pointer-events-none absolute inset-x-0 top-0 origin-top transition-transform duration-500 ease-out motion-reduce:transition-none "+
-           (state==="closed"?"z-20":state==="opening"?"z-20 [transform:rotateX(-110deg)]":"z-0 [transform:translateY(-2%)_scaleY(.85)]")}
+           (state==="closed"?"z-20":state==="opening"?"z-20 [transform:rotateX(-110deg)]":"z-0 [transform:translateY(11%)_scaleY(.96)]")}
          onTransitionEnd={e=>{if(e.target===e.currentTarget&&e.propertyName==="transform")done();}}>
          <StoryCrop src={storySrc} crop={crop} segment="lid"/>
        </div>
      </div>
      {state==="closed"&&<button type="button" data-sq-closed-box aria-label={"Buka bekas "+name}
-       className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-amber-700 bg-amber-50 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+       className="absolute inset-0 z-30 block overflow-hidden rounded-2xl border border-amber-700 bg-amber-50 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-800"
        onClick={open}>
-       <StoryCrop src={storySrc} crop={crop} className="min-h-0 grow"/>
-       <span className="mb-1 rounded-xl bg-teal-900 px-4 py-2 font-extrabold text-white">Buka bekas {name}</span>
+       <StoryCrop src={storySrc} crop={crop} className="absolute inset-0 h-full w-full"/>
+       <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-teal-900 px-3 py-2 text-sm font-extrabold leading-none text-white">Buka bekas {name}</span>
      </button>}
    </div>
  </div>;
