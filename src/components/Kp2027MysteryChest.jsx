@@ -60,7 +60,7 @@ export function Kp2027MysteryChest({name,variant,storySrc,onOpened,children}){
        className="absolute inset-0 z-30 block overflow-hidden rounded-2xl border border-amber-700 bg-amber-50 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-800"
        onClick={open}>
        <StoryCrop src={storySrc} crop={crop} className="absolute inset-0 h-full w-full"/>
-       <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-teal-900 px-3 py-2 text-sm font-extrabold leading-none text-white">Buka bekas {name}</span>
+       <span className="absolute bottom-2 left-1/2 -translate-x-1/2 grid min-h-9 min-w-[152px] place-items-center whitespace-nowrap rounded-lg bg-teal-900 px-3 py-2 text-sm font-extrabold leading-none text-white">Buka bekas {name}</span>
      </button>}
    </div>
  </div>;
