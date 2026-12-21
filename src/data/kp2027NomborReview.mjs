@@ -50,7 +50,9 @@ export const friends=[
 export const ordinalPractice=[1,3,5,8,10,2,4,6,7,9];
 export function ordinalOptions(n){
  const choices=n===1?[2,1,3]:n===10?[9,8,10]:[n-1,n+1,n];
- return choices.map(i=>names[i-1]);
+ // Vary the position of the correct option without changing the words.
+ const shift=n%3;
+ return [...choices.slice(shift),...choices.slice(0,shift)].map(i=>names[i-1]);
 }
 export const pairs=(t)=>{
  if(!Number.isInteger(t)||t<1||t>18)throw new Error("Jumlah mesti dalam lingkungan 1–18");

@@ -3,7 +3,7 @@ import {Link, useParams} from "react-router-dom";
 import Card from "@/components/Kp2027ActivityCard";
 import SukuTrail from "./SukuTrail";
 import art from "@/assets/images/kenali-21-100-bekalan-benih.webp";
-import {lessons,arrangements,orderDemos,orderPractice,names,friends,ordinalPractice,ordinalOptions,pairs,bondPractice} from "@/data/kp2027NomborReview.mjs";
+import {lessons,arrangements,orderDemos,orderPractice,names,friends,ordinalPractice,ordinalOptions,pairs,bondPractice,sequence} from "@/data/kp2027NomborReview.mjs";
 import "./kp2027NumberAuditDraft.css";
 
 const base="/admin/content-studio/kp2027-nombor";
@@ -33,21 +33,21 @@ function OrdinalLine({target,focus,onPick,described=false}){
   <figcaption className="font-bold">🚪 Mula di pintu. Ikut anak panah →</figcaption>
   <div className="nqa-friends" aria-label="Barisan rakan mengikut laluan">
   {friends.map(([name,icon],i)=>onPick?<button key={name} className={option} type="button" onClick={()=>onPick(i+1)} aria-label={name} data-focus={focus===i+1||undefined}><b aria-hidden="true">{icon}</b><span>{name}</span></button>
-  :<div key={name} className="nqa-friend" data-focus={focus===i+1||undefined}><b aria-hidden="true">{icon}</b><span>{name}</span>{described&&focus===i+1&&<strong>{names[i]}</strong>}</div>)}</div>
+  :<React.Fragment key={name}>{i===5&&<p className="col-span-5 font-bold">Sambung di sini →</p>}<div className="nqa-friend" data-focus={focus===i+1||undefined}><b aria-hidden="true">{icon}</b><span>{name}</span>{described&&focus===i+1&&<strong>{names[i]}</strong>}</div></React.Fragment>)}</div>
  </figure>;
 }
 function BondDemo({total,next}){
  const ways=pairs(total);
- const [index,I]=useState(total===6?2:0),[seen,Z]=useState(0);const [left,right]=ways[index];
- return <><p>Ketik “Cara lain”. Lihat apa yang berubah dan apa yang kekal.</p>
+ const [index,I]=useState(total===6?5:0),[seen,Z]=useState(0);const [left,right]=ways[index];
+ return <><p>{ways.length>1?"Ketik Cara lain. Lihat apa yang berubah dan apa yang kekal.":"Lihat dua bahagian. Setiap bahagian ada sembilan benih. Ketik Semak jumlah."}</p>
  <div className="nqa-panel text-center"><strong>Keseluruhan: {total}</strong><Seeds n={total} label="Keseluruhan"/></div>
  <div className="nqa-parts"><section className="nqa-panel" data-focus={true}><h4>Bahagian kiri: {left}</h4><Seeds n={left} label="Bahagian kiri"/></section><section className="nqa-panel" data-focus={true}><h4>Bahagian kanan: {right}</h4><Seeds n={right} label="Bahagian kanan"/></section></div>
  <p role="status">{left} dan {right} membentuk {total}. Jumlah tidak berubah.</p>
- <div className="flex flex-wrap justify-center gap-2"><button className={option} type="button" onClick={()=>{I((index+1)%ways.length);Z(seen+1);}}>Cara lain</button>{seen>0&&<button className={button} type="button" onClick={next}>Seterusnya</button>}</div></>;
+ <div className="flex flex-wrap justify-center gap-2"><button className={option} type="button" onClick={()=>{I((index+1)%ways.length);Z(seen+1);}}>{ways.length>1?"Cara lain":"Semak jumlah"}</button>{seen>0&&<button className={button} type="button" onClick={next}>Seterusnya</button>}</div></>;
 }
 function Question({kind,index,next,guided=false}){
  const [pick,P]=useState(null);
- const q=kind==="susunan"?orderPractice[index]:kind==="ikatan"?bondPractice[index]:null;
+ const q=kind==="susunan"?(guided?sequence(40,10,2,[50,80]):orderPractice[index]):kind==="ikatan"?(guided?{total:8,left:5,wrong:[2,4]}:bondPractice[index]):null;
  const n=kind==="kedudukan"?ordinalPractice[index]:null;
  const correct=kind==="susunan"?q.answer:kind==="kedudukan"?names[n-1]:q.total-q.left;
  const options=kind==="kedudukan"?ordinalOptions(n):[...q.wrong.slice(0,index%3),correct,...q.wrong.slice(index%3)];
@@ -56,7 +56,7 @@ function Question({kind,index,next,guided=false}){
  {kind==="susunan"?<OrderLine q={q} reveal={solved}/>:kind==="kedudukan"?<OrdinalLine target={n} focus={n}/>:guided?<div className="nqa-parts"><div className="nqa-panel">Bahagian kiri <Seeds n={q.left} label="Bahagian kiri"/></div><div className="nqa-panel">Bahagian kanan <strong>{solved?correct:"□"}</strong></div></div>:null}
  {kind==="ikatan"&&!guided&&<p>Fikir dalam hati dahulu. Kamu boleh guna jari jika perlu.</p>}
  <div role="group" aria-label="Pilihan jawapan" className="flex flex-wrap justify-center gap-2">{options.map(x=><button type="button" className={option} key={x} disabled={solved} data-correct={solved&&x===pick||undefined} onClick={()=>P(x)}>{x}</button>)}</div>
- {pick!==null&&<p role="status" className="nqa-panel">{solved?(kind==="ikatan"?`Betul! ${q.left} dan ${correct} membentuk ${q.total}.`:"Bagus! Jawapannya "+correct+"."):(kind==="susunan"?"Cuba lagi. Ikut arah dan jarak yang diberi.":kind==="kedudukan"?"Cuba lagi. Mula dari pintu dan Kira seorang demi seorang.":"Cuba lagi. Kira daripada bahagian kiri sehingga cukup jumlah.")}</p>}
+ {pick!==null&&<p role="status" className="nqa-panel">{solved?(kind==="ikatan"?`Betul! ${q.left} dan ${correct} membentuk ${q.total}.`:"Bagus! Jawapannya "+correct+"."):(kind==="susunan"?"Cuba lagi. Ikut arah dan jarak yang diberi.":kind==="kedudukan"?"Cuba lagi. Mula dari pintu dan kira seorang demi seorang.":"Cuba lagi. Kira daripada bahagian kiri sehingga cukup jumlah.")}</p>}
  {solved&&<Action onClick={next}>Seterusnya</Action>}</>;
 }
 function Recall({row,next}){
