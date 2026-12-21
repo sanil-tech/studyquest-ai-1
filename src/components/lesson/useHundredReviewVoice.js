@@ -20,10 +20,12 @@ export function useHundredReviewVoice(){
  const play=useCallback((requested,options={})=>{
   stop();F(false);
   const items=(Array.isArray(requested)?requested:[requested]).map(x=>typeof x==="string"?{key:x}:x).filter(Boolean);
-  if(options.remember!==false)last.current=items.map(({key})=>key);
+  if(options.remember!==false){
+   last.current=options.onCue?{items,options}:{items:items.map(({key})=>key),options:{}};
+  }
   if(!allowed.current||!items.length||items.some(x=>!asset(x.key)))return false;
   const ticket=serial.current;
-  B(true);
+  B(true);options.onQueueStart?.();
   const finish=success=>{
    if(ticket!==serial.current)return;
    dispose();B(false);F(!success);options.onCue?.(null);options.onFinish?.(success);
@@ -50,7 +52,7 @@ export function useHundredReviewVoice(){
   return true;
  },[dispose,stop]);
  const toggle=()=>{allowed.current=!allowed.current;E(allowed.current);if(!allowed.current){stop();F(false);}};
- return {enabled,busy,failed,play,stop,toggle,replay:()=>{if(last.current?.length)play(last.current);},can:key=>Boolean(asset(key))};
+ return {enabled,busy,failed,play,stop,toggle,replay:()=>{if(last.current?.items.length)play(last.current.items,last.current.options);},can:key=>Boolean(asset(key))};
 }
 export function useHundredVoice(){return useContext(HundredVoice);}
 export function useHundredPrompt(key){
