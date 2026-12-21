@@ -259,19 +259,19 @@ function Question({q,choice,onChoose,disabled,hint,voiceOption,playFeedback,feed
  </>;
 }
 function CountBackTeroka({onNext}){
- const [left,L]=useState(countBackStart),[removed,R]=useState(null);
+ const [left,L]=useState(countBackStart),[removed,R]=useState(null),[ready,B]=useState(true);
  return <div className="space-y-3">
-   <SukuSays>{left===0?countBackVoice.afterZero:left===10?countBackVoice.intro:countBackVoice.prompt}</SukuSays>
+   <SukuSays>{!ready?countBackVoice.prompt:left===0?countBackVoice.afterZero:countBackVoice.intro}</SukuSays>
    <div className="rounded-xl border border-amber-300 bg-amber-50 p-3">
     <h4 className="mb-2 font-bold">Bekas Adam</h4>
     <div className="grid grid-cols-5 gap-1.5" aria-label="Guli dalam bekas">
      {Array.from({length:10},(_,i)=><span key={i} className="flex min-h-12 items-center justify-center rounded-lg border border-amber-200 bg-white/70">{i>=left?null:i===left-1?
-       <button type="button" aria-label={"Keluarkan guli "+(i+1)} onClick={()=>{R(i);L(removeOne(left));}} className="flex min-h-12 w-full min-w-0 items-center justify-center rounded-lg border-2 border-teal-700"><CountObject object="guli"/></button>:<CountObject object="guli"/>}</span>)}
+       <button type="button" aria-label="Keluarkan satu guli" disabled={!ready} onClick={()=>{R(i);L(removeOne(left));B(false);}} className="flex min-h-12 w-full min-w-0 items-center justify-center rounded-lg border-2 border-teal-700"><CountObject object="guli"/></button>:<CountObject object="guli"/>}</span>)}
     </div>
    </div>
    {removed!==null&&<div className="flex items-center gap-2"><div key={removed} className="motion-safe:animate-in motion-safe:slide-in-from-top-2"><CountObject object="guli"/></div><span>Satu guli dikeluarkan.</span></div>}
-   <p className="rounded-lg bg-teal-50 p-2 text-center font-bold" role="status">Guli yang tinggal: {left}</p>
-   {left===0&&<button type="button" className={primary} onClick={onNext}>Ke Cuba</button>}
+   {ready?<p className="rounded-lg bg-teal-50 p-2 text-center font-bold" role="status">Guli yang tinggal: {left}</p>:<button type="button" className={secondary} onClick={()=>B(true)}>Semak bilangan</button>}
+   {ready&&left===0&&<button type="button" className={primary} onClick={onNext}>Ke Cuba</button>}
  </div>;
 }
 export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta",reviewCountBack=false}){
