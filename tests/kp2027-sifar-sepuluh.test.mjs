@@ -210,3 +210,12 @@ test("Suku asks before revealing the result and waits for pupil action",()=>{
  assert.match(page,/data-sq-observe-zero[\s\S]*setObservedZero\(true\)/);
  assert.match(page,/shown&&step===1&&marks<10&&<SukuSays>/);
 });
+
+test("Suku names each peti and its lid outline appears only while it is closed",()=>{
+ assert.match(sifarSukuDialogue.openAina,/peti Aina/);
+ assert.match(sifarSukuDialogue.openAdam,/peti Adam/);
+ assert.match(sifarSukuDialogue.openAdam,/Ketik penutup/);
+ const chest=read("src/components/Kp2027MysteryChest.jsx");
+ assert.match(chest,/state==="closed"&&<svg data-sq-lid-cue/);
+ assert.match(chest,/<path d=\{crop.lid\} fill="none"/);
+});
