@@ -1,4 +1,4 @@
-import { KP2027_KENALI_TITLE, KP2027_LABEL, KSSR_KENALI_TEN_ID } from "@/lib/kp2027KenaliRoute.mjs";
+import { KP2027_KENALI_TITLE, KP2027_LABEL, KSSR_KENALI_TEN_ID, KSSR_KENALI_SIFAR_ID, SIFAR_SEPULUH_TITLE } from "@/lib/kp2027KenaliRoute.mjs";
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Box, Clock3, Compass, Ruler, Sparkles } from "lucide-react";
@@ -136,7 +136,8 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
   const showPilot=showKp2027Kenali && chapter==="number";
   const stops=islandMissionStops(lessons,chapter,topicId).map(s=>{
     const kp2027=showPilot&&s.lesson.id===KSSR_KENALI_TEN_ID;
-    return {...s,kp2027,name:kp2027?KP2027_KENALI_TITLE:s.name,status:kp2027?"new":statusForLesson(s.lesson)};
+    const sifar=showPilot&&s.lesson.id===KSSR_KENALI_SIFAR_ID;
+    return {...s,kp2027:kp2027||sifar,name:kp2027?KP2027_KENALI_TITLE:sifar?SIFAR_SEPULUH_TITLE:s.name,status:kp2027||sifar?"new":statusForLesson(s.lesson)};
   });
   const complete=stops.filter(s=>s.status==="completed").length;
   const loading=stops.length>0&&stops.every(s=>s.status==null||s.status==="loading"||s.status==="unknown");

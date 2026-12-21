@@ -39,7 +39,8 @@ import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
 import { TWENTY_NAME, twentyPublishedView } from "../../base44/shared/kenaliTwentyLearning.mjs";
 import KenaliTenJourney from "@/components/lesson/KenaliTenJourney";
 import Kp2027KenaliSembilanPage from "@/pages/Kp2027KenaliSembilanPage";
-import { KP2027_KENALI_TITLE, KP2027_LABEL, isKp2027KenaliSlot } from "@/lib/kp2027KenaliRoute.mjs";
+import Kp2027SifarSepuluhPage from "@/pages/Kp2027SifarSepuluhPage";
+import { KP2027_KENALI_TITLE, KP2027_LABEL, isKp2027KenaliSlot, isKp2027SifarSlot, SIFAR_SEPULUH_TITLE } from "@/lib/kp2027KenaliRoute.mjs";
 import { TEN_REVISION } from "../../base44/shared/kenaliTenLearning.mjs";
 import { TEN_LESSON_NAME, studioBlockContent } from "../../base44/shared/studioSubtopicDraft.mjs";
 import { isKenaliSifarStory } from "@/lib/kenaliSifarStory";
@@ -326,6 +327,7 @@ function LessonPageContent() {
     (packageData?.lesson?.status === "published" || isDraftPreview) &&
     studioBlockContent(v2LessonData?.blocks?.find(b => b.block_type === "STORY_HOOK")).ten_revision === TEN_REVISION;
 
+  const showKp2027Sifar = !isPreviewMode && isPublishedKenaliSifar && isKp2027SifarSlot(packageData?.lesson?.id,topicId);
   const showKp2027Kenali = !isPreviewMode && isKenaliTenPackage && isKp2027KenaliSlot(packageData?.lesson?.id,topicId);
 
   const twentyView = useMemo(() => packageData?.lesson?.id === "6b1809819764159d77cc0d40" &&
@@ -637,8 +639,8 @@ function LessonPageContent() {
           </div>
         )}
         <div className="max-w-3xl mx-auto px-4 pt-5 pb-2">
-          {topicId===NUMBER_PRODUCTION_TOPIC&&packageData?.lesson?.topic_name&&<h1 className="mb-2 text-xl font-extrabold" data-active-mission>{showKp2027Kenali?KP2027_KENALI_TITLE:packageData.lesson.topic_name.split(" — ").at(-1)}</h1>}
-          {showKp2027Kenali&&<p className="mb-2 text-xs font-semibold text-emerald-900">{KP2027_LABEL}</p>}
+          {topicId===NUMBER_PRODUCTION_TOPIC&&packageData?.lesson?.topic_name&&<h1 className="mb-2 text-xl font-extrabold" data-active-mission>{showKp2027Kenali?KP2027_KENALI_TITLE:showKp2027Sifar?SIFAR_SEPULUH_TITLE:packageData.lesson.topic_name.split(" — ").at(-1)}</h1>}
+          {(showKp2027Kenali||showKp2027Sifar)&&<p className="mb-2 text-xs font-semibold text-emerald-900">{KP2027_LABEL}</p>}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <button
               type="button"
@@ -701,6 +703,8 @@ function LessonPageContent() {
               {...rewardActions("completeKenaliTwentyPractice",v2LessonData.lesson_version_id)}/>
           ) : packageData?.lesson?.id === "6b1809819764159d77cc0d40" ? (
             <p role="status">Pengembaraan Kenali 11 hingga 20 belum tersedia.</p>
+          ) : showKp2027Sifar ? (
+            <Kp2027SifarSepuluhPage lesson={v2LessonData} mapTo={missionMapPath(subjectId,topicId)} subjectId={subjectId} topicId={topicId}/>
           ) : showKp2027Kenali ? (
             <Kp2027KenaliSembilanPage mapTo={missionMapPath(subjectId,topicId)}/>
           ) : isKenaliTenPackage ? (

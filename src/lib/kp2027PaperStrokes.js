@@ -1,5 +1,6 @@
 // Original teaching paths, preserved for teacher validation of stroke direction.
 export const paperStrokes={
+  0:[["M31 16 C14 16 12 34 12 43 C12 56 17 66 31 66 C45 66 50 55 50 42 C50 30 45 16 31 16 Z",[31,16]]],
   1:[["M30 16 V65",[30,16]]],
   2:[["M14 28 C14 9 51 11 46 31 C43 44 24 54 14 65 H49",[14,28]]],
   3:[["M13 24 C30 8 58 18 45 32 C41 37 33 39 28 39 C47 37 55 49 45 60 C36 69 22 68 13 59",[13,24]]],
