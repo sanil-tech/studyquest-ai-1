@@ -36,7 +36,7 @@ test("Pratonton menggunakan slot asal di bawah AdminRoute tanpa hook rekod murid
  assert.match(preview,/TWENTY_LESSON_ID/);
  assert.doesNotMatch(preview,/onCoreComplete|onBonusComplete|saveProgress|base44\.entities/i);
  assert.match(preview,/twentyAsset\(v,hashes\[k\]\)/);
- assert.match(preview,/NumberMissionFrame/);assert.match(preview,/PaperWritingExample/);
+ assert.match(preview,/NumberMissionFrame/);assert.doesNotMatch(preview,/PaperWritingExample/);
 });
 
 test("Suku dan bekas guli kelihatan sejak Sapaan; Misi tidak menyebut sebiji atau membocorkan 13",()=>{
@@ -85,4 +85,23 @@ test("Sapaan menyatakan tajuk secara visual dan dalam audio sebelum Misi",async(
  assert.match(scripts.start,/hari ini kita belajar nombor sebelas hingga dua puluh/i);
  assert.match(page,/data-sapaan-topic[\s\S]*lessonTopic.title/);
  assert.match(page,/audio.play\("start",null,\{onComplete:finishGreeting/);
+});
+
+test("Kenali menyemak kuantiti; pratonton Tulis menggunakan kad asal secara pilihan",async()=>{
+ const app=code("src/App.jsx"),kenal=code("src/components/lesson/Kp2027TwentyReview.jsx");
+ const tulis=code("src/components/lesson/Kp2027TulisTwentyReview.jsx");
+ const catalog=await import("../src/lib/tulisTwentyCatalogStatus.mjs");
+ const review=await import("../src/lib/numberChapterReview.mjs");
+ const rows=JSON.parse(code("src/data/numberPublishedReviewSnapshots.json"));
+ const {readTulisRows}=await import("../base44/shared/tulisTwentyRelease.mjs");
+ const saved=review.NUMBER_REVIEW["Tulis 11 hingga 20"];
+ assert.equal(saved.id,catalog.TULIS_LESSON_ID);
+ assert.notEqual(saved.id,review.NUMBER_REVIEW["Kenali 11 hingga 20"].id);
+ assert.ok(readTulisRows(rows[saved.version]));
+ assert.match(kenal,/Kad Ingat · Kira dan sebut/);
+ assert.match(kenal,/Semak nombor/);
+ assert.match(kenal,/stage===6[\s\S]*Sambung ke Tulis 11–20/);
+ assert.match(tulis,/TulisTwentyJourney[\s\S]*sukuAudio=[\s\S]*preview/);
+ assert.doesNotMatch(tulis,/onCoreComplete|onBonusComplete/);
+ assert.match(app.slice(app.indexOf("<Route element={<AdminRoute"),app.indexOf("{/* Shared layout routes */}")),/content-studio\/tulis-11-20/);
 });

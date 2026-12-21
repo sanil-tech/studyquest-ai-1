@@ -90,14 +90,14 @@ export const twentyRecorded=Object.freeze({
     "playbackRate": 0.94
   },
   "recallCheck": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/61737c91b68f20d29ac14530612fc478_speech_7e5d34c4.audio",
-    "script": "Lihat contoh. Semak angka dahulu, kemudian perkataan.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/867426e4bf724d3ab46b805cc2b14d34_speech_abc83e19.audio",
+    "script": "Betul jika kamu sebut dua belas. Ada satu puluh dan dua sa.",
     "voice": "Leda",
     "playbackRate": 0.94
   },
   "recall": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6863f6bcdbf9f8b6e7de8e2beb1a6dc3_speech_c410556a.audio",
-    "script": "Kira batang aiskrim. Tulis angka dan nama nombor di kertas. Apabila sudah cuba, tekan Buka contoh untuk semak.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fff04d9994cf0b257aaa1be14d456143_speech_6feeb86e.audio",
+    "script": "Lihat kumpulan sepuluh dan guli lepas. Kira semuanya dan sebut nombornya. Bila sudah, tekan Semak nombor.",
     "voice": "Leda",
     "playbackRate": 0.94
   },
@@ -248,6 +248,12 @@ export const twentyRecorded=Object.freeze({
   "gatherRecall": {
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/da5eb188b8548c096052e8236324b644_speech_043732a1.audio",
     "script": "Sembilan guli, tambah satu, jadi sepuluh guli di rumah Sa. Ingat tak apa kita buat apabila ada sepuluh guli di rumah Sa?",
+    "voice": "Leda",
+    "playbackRate": 0.94
+  },
+  "nextWriting": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5f2851296efaa4e763dc99577af4605b_speech_874c9544.audio",
+    "script": "Dah sedia untuk menulis? Kamu boleh sambung ke Tulis sebelas hingga dua puluh sekarang, atau berehat dahulu.",
     "voice": "Leda",
     "playbackRate": 0.94
   }

@@ -1,9 +1,9 @@
 import React,{useEffect,useRef,useState} from "react";
-import { Check, PackageOpen, Pencil, Speech, Volume2 } from "lucide-react";
+import { Check, PackageOpen, Layers, Speech, Volume2 } from "lucide-react";
 import glassMarble from "@/assets/kp2027GlassMarble";
 import NumberMissionFrame from "./NumberMissionFrame";
 import KenaliTwentyStory from "./KenaliTwentyStory";
-import {PaperWritingExample} from "./TulisTwentyJourney";
+import { Link } from "react-router-dom";
 import {createQaPlayer} from "@/lib/kp2027QaAudioQueue";
 import {stages,lessonTopic,word,place,realSteps,scripts,quiz,optionLabel,right,retry,voiceScripts,reviewQuestionTracks} from "@/lib/kp2027KenaliTwenty.mjs";
 import {twentyRecorded} from "@/lib/kp2027KenaliTwentyRecorded.mjs";
@@ -230,11 +230,11 @@ export default function Kp2027TwentyReview(){
      {step===1&&<><Label n={14}/><p className="text-center">1 puluh · 4 sa</p><Next onClick={()=>go(4)}>Saya sudah terangkan</Next></>}
    </div>}
    {stage===4&&<div className={card+" border-amber-300 bg-amber-50"}>
-     <p className="flex items-center gap-2 font-bold"><Pencil aria-hidden="true" size={20}/>Kad Ingat · Cuba tulis dahulu</p>
+     <p className="flex items-center gap-2 font-bold"><Layers aria-hidden="true" size={20}/>Kad Ingat · Kira dan sebut</p>
      {cue(recalled?"recallCheck":"recall")}
-     <Homes tens={1} loose={2} object="batang"/>
-     {recalled?<><PaperWritingExample number={12}/>{listen("number-12","Dengar nombor")}<Next onClick={()=>go(5)}>Ke Pengukuhan</Next></>:
-       <Next onClick={()=>C(true)}>Buka contoh untuk semak</Next>}
+     <Homes tens={1} loose={2}/>
+     {recalled?<><Label n={12}/>{listen("number-12","Dengar nombor")}<Next onClick={()=>go(5)}>Ke Pengukuhan</Next></>:
+       <Next onClick={()=>C(true)}>Semak nombor</Next>}
    </div>}
    {stage===5&&<div className={card}>
      <p className="font-bold">Soalan {question+1} daripada {quiz.length}</p>
@@ -251,7 +251,11 @@ export default function Kp2027TwentyReview(){
      {pick!==-1&&cue(pick===q.answer?"right-"+q.id:"retry-"+q.id,pick===q.answer?right(q):retry(q))}
      {pick===q.answer&&<Next onClick={()=>{audio.stop();P(-1);if(question+1===quiz.length)go(6);else Q(question+1)}}>{question+1===quiz.length?"Tamatkan misi":"Soalan seterusnya"}</Next>}
    </div>}
-   {stage===6&&<div className={card}><KenaliTwentyStory/>{cue("finish")}<Next onClick={()=>{Q(0);P(-1);B(0);R("");A(-1);V("idle");C(false);setThought(false);introHeard.current=false;go(0)}}>Ulang pratonton</Next></div>}
+   {stage===6&&<div className={card}><KenaliTwentyStory/>{cue("finish")}
+     <aside className="space-y-2 rounded-xl border border-teal-200 p-3" aria-label="Latihan menulis pilihan">
+       {cue("nextWriting")}
+       <Link to="/admin/content-studio/tulis-11-20" className={primary+" w-fit"}>Sambung ke Tulis 11–20</Link>
+     </aside><Next onClick={()=>{Q(0);P(-1);B(0);R("");A(-1);V("idle");C(false);setThought(false);introHeard.current=false;go(0)}}>Ulang pratonton</Next></div>}
    <p className="text-sm text-slate-700" data-review-slot={TWENTY_LESSON_ID}>Pratonton nota sedia ada. Kemajuan tidak disimpan.</p>
  </NumberMissionFrame>;
 }

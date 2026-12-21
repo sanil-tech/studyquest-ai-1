@@ -30,8 +30,9 @@ export const scripts={
  buildRetry:"Kita sudah ada satu puluh. Kira guli di luar kumpulan semula.",
  buildRight:"Wah, betul! Satu puluh dan empat sa ialah empat belas.",
  explain:"Bagaimana kamu tahu jumlahnya empat belas? Tunjuk kumpulan dan guli lepas. Sebut jawapan kamu. Bila sudah, tekan Saya sudah terangkan.",
- recall:"Kira batang aiskrim. Tulis angka dan nama nombor di kertas. Apabila sudah cuba, tekan Buka contoh untuk semak.",
- recallCheck:"Lihat contoh. Semak angka dahulu, kemudian perkataan.",
+ recall:"Lihat kumpulan sepuluh dan guli lepas. Kira semuanya dan sebut nombornya. Bila sudah, tekan Semak nombor.",
+ recallCheck:"Betul jika kamu sebut dua belas. Ada satu puluh dan dua sa.",
+ nextWriting:"Dah sedia untuk menulis? Kamu boleh sambung ke Tulis sebelas hingga dua puluh sekarang, atau berehat dahulu.",
  finish:"Syabas! Kamu sudah membilang dan menyebut nombor sebelas hingga dua puluh."
 };
 export const quiz=[

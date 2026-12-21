@@ -22,6 +22,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 // Lazy-loaded Admin Page Imports
 const AdminDashboard = React.lazy(() => import("@/pages/AdminDashboard"));
 const Kp2027TwentyReview = React.lazy(() => import("@/components/lesson/Kp2027TwentyReview"));
+const Kp2027TulisTwentyReview = React.lazy(() => import("@/components/lesson/Kp2027TulisTwentyReview"));
 
 // Lazy-loaded public & auth pages
 const Login = React.lazy(() => import('@/pages/Login'));
@@ -136,6 +137,7 @@ const AuthenticatedApp = () => {
             <Route path="/admin/premium-access" element={<AdminPremiumAccess />} />
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
             <Route path="/admin/content-studio/kenali-11-20" element={<Kp2027TwentyReview />} />
+            <Route path="/admin/content-studio/tulis-11-20" element={<Kp2027TulisTwentyReview />} />
             <Route path="/admin/content-studio/banyak-sedikit-pilot" element={<SukuActionGuide><AdminPadananPreview /></SukuActionGuide>} />
             <Route path="/admin/content-studio/peta-pulau" element={<AdminIslandPreview />} />
             <Route path="/admin/content-studio/wang" element={<SukuActionGuide><AdminWangPreview /></SukuActionGuide>} />
