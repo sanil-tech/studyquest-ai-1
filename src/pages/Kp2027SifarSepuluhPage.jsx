@@ -63,6 +63,8 @@ function RealObjectsPrompt(){
  </details>;
 }
 function TenGrouping({grouped,onGroup,disabled}){
+ const groupedResult=useRef(null);
+ useEffect(()=>{if(grouped)groupedResult.current?.focus({preventScroll:true});},[grouped]);
  return <section data-sq-ten-group className="space-y-3 rounded-2xl border border-teal-200 bg-white p-3 text-center">
    <h3 className="font-bold text-teal-950">Rajah kiraan guli Adam</h3>
    <div className={grouped?"grid grid-cols-[3fr_2fr] gap-2":"mx-auto max-w-[260px]"} >
@@ -77,7 +79,7 @@ function TenGrouping({grouped,onGroup,disabled}){
      </div>}
    </div>
    {!grouped?<button type="button" className={primary} disabled={disabled} onClick={onGroup}>Kumpulkan 10 guli</button>:
-     <><p role="status">Sepuluh guli menjadi satu kumpulan puluh. Tiada guli yang tinggal di luar kumpulan.</p>
+     <><p role="status" tabIndex={-1} ref={groupedResult}>Sepuluh guli menjadi satu kumpulan puluh. Tiada guli yang tinggal di luar kumpulan.</p>
        <figure className="mx-auto max-w-[260px] rounded-lg bg-teal-50 p-2" data-sq-number-line>
          <figcaption className="text-sm font-semibold">Selepas sembilan ialah sepuluh.</figcaption>
          <div className="relative mx-auto mt-4 grid max-w-[160px] grid-cols-2 border-t-2 border-teal-800 text-lg font-bold">
@@ -203,7 +205,7 @@ function Journey({mapTo}){
           <figcaption className="text-center font-bold">Bekas {name} · {n} {word[n]}</figcaption>
           <div className="relative overflow-hidden rounded-lg">
             <img src={n===0?ainaEmptyShot:adamOpenShot} alt={n===0?"Peti bintang Aina terbuka dan kosong":"Peti bulan Adam terbuka"} className="block h-auto w-full"/>
-            {n===10&&<div className="absolute left-[32.7%] top-[55%] grid h-[19%] w-[36%] grid-cols-5 grid-rows-2 place-items-center" aria-label="Sepuluh biji guli di dalam peti" role="img">
+            {n===10&&<div className="absolute left-[28%] top-[54%] grid h-[15%] w-[43%] grid-cols-5 grid-rows-2 place-items-center" aria-label="Sepuluh biji guli di dalam peti" role="img">
               {Array.from({length:10},(_,i)=><img key={i} src={glassMarble} alt="" className="max-h-full w-full object-contain"/>)}
             </div>}
           </div>
