@@ -1,9 +1,10 @@
 import React,{useEffect,useRef,useState} from "react";
 import {Link} from "react-router-dom";
-import {Pencil,Volume2,Package} from "lucide-react";
+import {Pencil,Volume2} from "lucide-react";
 import {useStudentData} from "@/hooks/useStudentData";
 import NumberMissionFrame from "@/components/lesson/NumberMissionFrame";
 import Kp2027ActivityCard from "@/components/Kp2027ActivityCard";
+import {Kp2027MysteryChest} from "@/components/Kp2027MysteryChest";
 import {DigitGuide} from "@/components/Kp2027DigitGuide";
 import {MISSION} from "@/lib/kp2027Chapter1";
 import {createQaPlayer} from "@/lib/kp2027QaAudioQueue";
@@ -121,13 +122,15 @@ function Journey({mapTo}){
      <button type="button" className={nextButton} disabled={speaking} onClick={()=>advance(2)}>Jom buka bekas</button>
    </Kp2027ActivityCard>}
    {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
-       step={(step+1)+" daripada 2"} lead={step===0?"Ada guli di dalam bekas ini?":"Ketik guli yang disorot. Ikut sebut."}>
-     {step===0&&!shown?<button type="button" data-sq-closed-box
-       className={secondary+" mx-auto w-full max-w-56 flex-col gap-2 !py-4 ring-2 ring-amber-500"} onClick={()=>{setShown(true);listen("zero");}}>
-       <Package size={44} aria-hidden="true" className="text-amber-800"/><span>Buka bekas Aina</span>
-     </button>:<Tokens count={step===0?0:10} guided={step===1} marks={marks} onMark={mark} disabled={speaking}/>}
+       step={(step+1)+" daripada 2"} lead={!shown?"Ketik penutup untuk buka bekas.":step===0?"Lihat di dalam bekas. Ada guli?":"Ketik guli yang disorot. Ikut sebut."}>
+     <Kp2027MysteryChest key={step} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"}
+       onOpened={()=>{setShown(true);listen(step===0?"zero":"guided");}}>
+       {step===0?<div data-sq-empty-chest role="img" aria-label="Bahagian dalam bekas Aina kosong"
+         className="min-h-28 rounded-md bg-gradient-to-b from-[#4b242a] to-[#84424b] shadow-inner"/>:
+         <Tokens count={10} guided marks={marks} onMark={mark} disabled={speaking}/>}
+     </Kp2027MysteryChest>
      {result!==null&&<><NumberLabel n={result}/><p className="text-center">{step===0?"Bekas masih ada. Tiada guli di dalamnya.":"Bingkai ini penuh. Ada sepuluh biji guli. Sepuluh ialah satu puluh dan sifar sa."}</p>
-       <button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard("guided"):advance(3,"practice")}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button></>}
+       <button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard():advance(3,"practice")}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button></>}
    </Kp2027ActivityCard>}
    {stage===3&&<Kp2027ActivityCard kind="cuba" title="Berapa biji guli?" step={(step+1)+" daripada "+practice.length} lead="Ketik guli untuk menanda. Kemudian pilih angka bagi jumlahnya.">
      <Question key={q.id} q={q} choice={choice} onChoose={value=>{setChoice(value);listen(value===q.answer?(q.count===0?"zero":"total-10"):"retry",false,value===q.answer?"cheer":undefined);}} disabled={speaking}/>

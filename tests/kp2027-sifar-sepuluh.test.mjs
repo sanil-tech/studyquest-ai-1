@@ -66,8 +66,14 @@ test("mission shows the actual scene before opening; no legacy marbles or duplic
 });
 test("lesson reveals an empty tray only after opening and keeps result cues out of exercises",()=>{
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
- assert.match(page,/step===0&&!shown\?<button type="button" data-sq-closed-box/);
- assert.match(page,/setShown\(true\);listen\("zero"\)/);
+ const chest=read("src/components/Kp2027MysteryChest.jsx");
+ assert.match(chest,/useState\("closed"\)/);
+ assert.match(chest,/state==="open"\?children:/);
+ assert.match(chest,/origin-top/);
+ assert.match(chest,/rotateX\(108deg\)/);
+ assert.match(chest,/prefers-reduced-motion: reduce/);
+ assert.match(page,/onOpened=\{\(\)=>\{setShown\(true\);listen\(step===0\?"zero":"guided"\);\}\}/);
+ assert.match(page,/data-sq-empty-chest/);
  assert.match(page,/<Question key=\{q.id\}/);
  assert.match(page,/old.includes\(i\)\?old:old.concat\(i\)/);
  assert.match(page,/data-sq-mission-results/);
