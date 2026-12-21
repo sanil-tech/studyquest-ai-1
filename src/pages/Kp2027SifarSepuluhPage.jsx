@@ -16,6 +16,7 @@ import {nextCount,revealCount,practice,reinforcement,title,word} from "@/lib/kp2
 
 const sifarSepuluhSukuArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/76d520f5c408b6f4d1dfc0e4de041922_kp2027-suku-sifar-dan-sepuluh.png";
 const ainaEmptyShot="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/9224c5b26902053d44979f37e15de0e6_kp2027-aina-close-up-peti-kosong.png";
+const adamOpenShot="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/0166a13618deac6abe84d70abdf41e57_kp2027-adam-close-up-peti-bulan.png";
 const mysteryStoryArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/f468de8c9e00a389d96680be9e4a3f49_kp2027-dua-bekas-misteri-pembukaan.png";
 const steps=["Sapaan","Misi","Teroka","Cuba","Ingat","Pengukuhan","Misi Berjaya"];
 const frameStep=[0,0,1,2,3,4,4];
@@ -25,16 +26,16 @@ const secondary=control+" border border-teal-700 bg-white text-teal-950 hover:bg
 const baseAudio=Object.fromEntries(["kp-sapaan","guided","practice","retry",...Array.from({length:9},(_,i)=>"number-"+(i+1))].map(k=>[k,MISSION.audio[k]]));
 baseAudio.cheer={url:applause,volume:0.35};
 
-function Tokens({count,object="guli",guided=false,marks=0,disabled=false,onMark,onTap,tapped=[]}){
+function Tokens({count,object="guli",guided=false,marks=0,disabled=false,onMark,onTap,tapped=[],chest=false}){
  const visible=guided?10:count;
  return <div role="group" aria-label={object==="guli"?"Bekas guli":"Bekas pensel"} data-sq-ten-frame
-   className="mx-auto grid w-full max-w-[280px] grid-cols-5 gap-px rounded-xl border-2 border-teal-600 bg-teal-50 p-1">
+   className={chest?"grid h-full w-full grid-cols-5 grid-rows-2":"mx-auto grid w-full max-w-[280px] grid-cols-5 gap-px rounded-xl border-2 border-teal-600 bg-teal-50 p-1"}>
    {Array.from({length:Math.max(10,visible)},(_,i)=>{
      const present=i<visible, active=guided&&i===marks;
      const token=present?(object==="guli"?<img src={glassMarble} alt="" width={144} height={144}
-       className="pointer-events-none mx-auto aspect-square w-full max-w-10 object-contain"/>:<Pencil size={29} aria-hidden="true" className="mx-auto text-amber-800"/>):null;
-     const cell="relative grid min-h-11 min-w-0 place-items-center rounded-md border border-teal-200 bg-white";
-     return guided?<button type="button" key={i} className={cell+" "+(active?"z-10 ring-2 ring-inset ring-teal-800":"")} disabled={disabled||!active}
+       className={"pointer-events-none mx-auto aspect-square w-full object-contain "+(chest?"h-[84%] !w-auto max-w-full max-h-10 drop-shadow-md":"max-w-10")}/>:<Pencil size={29} aria-hidden="true" className="mx-auto text-amber-800"/>):null;
+     const cell=chest?"relative grid min-w-0 min-h-0 place-items-center rounded-full":"relative grid min-h-11 min-w-0 place-items-center rounded-md border border-teal-200 bg-white";
+     return guided?<button type="button" key={i} className={cell+" "+(active?(chest?"z-10 ring-2 ring-inset ring-amber-200 after:absolute after:left-1/2 after:top-1/2 after:size-11 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']":"z-10 ring-2 ring-inset ring-teal-800"):"")} disabled={disabled||!active}
        aria-label={i<marks?"Guli sudah dikira":active?"Kira guli seterusnya":"Guli belum dikira"} onClick={()=>onMark(i)}>
          {token}{i<marks&&<span className="absolute bottom-0 right-0 rounded bg-amber-100 px-1 text-xs font-bold text-teal-950">{i+1}</span>}
        </button>:present&&onTap?<button type="button" key={i} disabled={disabled} aria-pressed={tapped.includes(i)}
@@ -124,9 +125,9 @@ function Journey({mapTo}){
    </Kp2027ActivityCard>}
    {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
        step={(step+1)+" daripada 2"} lead={!shown?"Ketik penutup untuk buka bekas.":step===0?"Lihat di dalam bekas. Ada guli?":"Ketik guli yang disorot. Ikut sebut."}>
-     <Kp2027MysteryChest key={step} storySrc={mysteryStoryArt} emptyShotSrc={step===0?ainaEmptyShot:undefined} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"}
+     <Kp2027MysteryChest key={step} storySrc={mysteryStoryArt} emptyShotSrc={step===0?ainaEmptyShot:adamOpenShot} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"}
        onOpened={()=>{setShown(true);listen(step===0?"zero":"guided");}}>
-       {step===1&&<Tokens count={10} guided marks={marks} onMark={mark} disabled={speaking}/>}
+       {step===1&&<Tokens count={10} chest guided marks={marks} onMark={mark} disabled={speaking}/>}
      </Kp2027MysteryChest>
      {result!==null&&<><NumberLabel n={result}/><p className="text-center">{step===0?"Bekas masih ada. Tiada guli di dalamnya.":"Bingkai ini penuh. Ada sepuluh biji guli. Sepuluh ialah satu puluh dan sifar sa."}</p>
        <button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard():advance(3,"practice")}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button></>}

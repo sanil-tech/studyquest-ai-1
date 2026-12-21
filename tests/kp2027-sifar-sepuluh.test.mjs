@@ -105,11 +105,19 @@ test("Teroka crops the actual Misi illustration for both boxes and their moving 
 test("Aina's empty reveal is a real illustrated closeup with an optional camera move",()=>{
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  const chest=read("src/components/Kp2027MysteryChest.jsx");
- assert.match(page,/emptyShotSrc=\{step===0\?ainaEmptyShot:undefined\}/);
- assert.match(chest,/<img data-sq-empty-chest=\{state==="open"\?"true":undefined\} src=\{emptyShotSrc\}/);
+ assert.match(page,/emptyShotSrc=\{step===0\?ainaEmptyShot:adamOpenShot\}/);
+ assert.match(chest,/<img data-sq-empty-chest=\{state==="open"&&!isAdam\?"true":undefined\}/);
  assert.match(chest,/sqAinaLift/);
  assert.match(chest,/@keyframes sqAinaPushIn/);
  assert.match(chest,/animationName==="sqAinaPushIn"/);
  assert.match(chest,/prefers-reduced-motion:reduce/);
  assert.doesNotMatch(page,/data-sq-empty-chest role="img"/);
+});
+test("Adam counts actual guli within the open peti, not a second opaque tray",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ const chest=read("src/components/Kp2027MysteryChest.jsx");
+ assert.match(page,/ainaEmptyShot:adamOpenShot/);
+ assert.match(chest,/state==="open"&&isAdam&&!failed&&<div className="sq-adam-count" data-sq-adam-count/);
+ assert.match(page,/<Tokens count=\{10\} chest guided marks=\{marks\}/);
+ assert.match(page,/chest\?"grid h-full w-full grid-cols-5 grid-rows-2"/);
 });
