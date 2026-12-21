@@ -151,7 +151,7 @@ function OptionTask({q,onNext,stepLabel}) {
  useEffect(()=>{if(!voice.enabled){A(null);R(false);}},[voice.enabled]);
  const read=()=>{
   if(reading){stop();return;}
-  const started=voice.play(q.options.map((n,i)=>({key:"n"+n,cue:i})),{onCue:A,onFinish:()=>{A(null);R(false);}});
+  const started=voice.play(q.options.map((n,i)=>({key:"n"+n,cue:i})),{remember:false,onCue:A,onFinish:()=>{A(null);R(false);}});
   R(started);
  };
  return <div className="space-y-3">
