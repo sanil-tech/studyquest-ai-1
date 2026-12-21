@@ -60,14 +60,14 @@ export const twentyRecorded=Object.freeze({
     "playbackRate": 0.94
   },
   "tens20": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4fb42a9e2583c322b47f36f62bebd185_speech_78094a03.audio",
-    "script": "Lihat rumah Puluh. Sekarang ada dua kumpulan sepuluh. Itu dua puluh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2dd335203d45b10fad387650f75dde49_speech_ced2b3fa.audio",
+    "script": "Lihat rumah Puluh. Ada dua kumpulan. Setiap kumpulan ada sepuluh guli.",
     "voice": "Leda",
     "playbackRate": 0.94
   },
   "zero20": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a783421541b38449e78ab873ef1ccc81_speech_910a64c6.audio",
-    "script": "Lihat rumah Sa. Tiada guli yang tinggal di luar kumpulan. Itu sifar sa. Jumlahnya tetap dua puluh.",
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/42a65134723b4ecd1add6ecdfdc0498f_speech_922c2e10.audio",
+    "script": "Lihat rumah Sa. Tiada guli di sini. Itu sifar sa. Semuanya masih dua puluh guli.",
     "voice": "Leda",
     "playbackRate": 0.94
   },

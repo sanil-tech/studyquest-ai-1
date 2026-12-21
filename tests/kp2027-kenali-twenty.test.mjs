@@ -15,7 +15,9 @@ test("Guli tidak bertukar bilangan ketika kumpul; sa kosong pada 20",()=>{
  const before=10+place(19).ones+1;
  assert.deepEqual(place(before),{tens:2,ones:0});
  assert.match(scripts.travel,/kesemua sepuluh/);
- assert.match(scripts.zero20,/tiada guli yang tinggal di luar kumpulan/i);
+ assert.match(scripts.zero20,/tiada guli di sini/i);
+ assert.match(scripts.zero20,/sifar sa.*dua puluh guli/i);
+ assert.match(scripts.tens20,/setiap kumpulan ada sepuluh guli/i);
  assert.throws(()=>place(21));assert.throws(()=>place(16.5));
 });
 test("Soalan unik, pilihan sah, jawapan bercampur dan maklum balas khusus",()=>{

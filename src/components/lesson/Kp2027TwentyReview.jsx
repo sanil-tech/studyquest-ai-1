@@ -44,7 +44,7 @@ function Homes({tens,loose,marks,onToken,newTenth,highlight,target,object="guli"
    </div>
    <div className={"min-w-0 rounded-xl border-2 border-dashed border-amber-700 bg-amber-50 p-2 "+(highlight==="sa"?focus:"")} data-home="sa">
     <p className="mb-1 font-bold">Rumah Sa</p>
-    {loose===0?<p className="py-2">Tiada {object==="guli"?"guli lepas":"batang lepas"}.</p>:<div data-loose-group className={moving?"relative z-10 rounded-lg border-2 border-teal-800 bg-white px-1":""}><Tokens count={loose} object={object} marks={marks} onToken={onToken} newTenth={newTenth} spread={spread}/></div>}
+    {loose===0?<p className="py-2">Tiada {object==="guli"?"guli":"batang aiskrim"} di Rumah Sa.</p>:<div data-loose-group className={moving?"relative z-10 rounded-lg border-2 border-teal-800 bg-white px-1":""}><Tokens count={loose} object={object} marks={marks} onToken={onToken} newTenth={newTenth} spread={spread}/></div>}
    </div>
  </div>;
 }
