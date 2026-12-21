@@ -251,7 +251,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
  useEffect(()=>{heading.current?.focus({preventScroll:true});},[stage,step]);
  useEffect(()=>()=>queue.current?.stop(false),[]);
  const instructionKey=stage===0?"kp-sapaan":stage===1&&audio["story-mission"]?"story-mission":stage===2&&shown&&!grouped?
-   (step===0?(observedZero?"zero":audio["story-aina-look"]?"story-aina-look":null):
+   (step===0?(observedZero?(audio["story-aina-reveal"]?"story-aina-reveal":"zero"):audio["story-aina-look"]?"story-aina-look":null):
     marks===0?(audio["story-adam-look"]?"story-adam-look":"guided"):marks<10?"guided":null):
    stage===3&&!transfer?sifarPracticeClip(practice[step]):stage===4&&!hideWriting?(step===0?"write-0":"write-10"):stage===5&&step===0?"core-intro":stage===6?(audio["story-finish"]?"story-finish":"finish"):null;
  const replayKey=instructionKey||last.current;
@@ -272,7 +272,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
  const mark=i=>{
    const next=nextCount(marksRef.current,i);
    if(queue.current?.running||next===marksRef.current)return;
-   marksRef.current=next;setMarks(next);listen(next===10?"total-10":"number-"+next);
+   marksRef.current=next;setMarks(next);listen(next===10?(audio["story-adam-total"]?"story-adam-total":"total-10"):"number-"+next);
  };
  const q=(stage===3?(transfer?practiceTransfer:practice):reinforcement)[step];
  const result=revealCount(step,step===0?observedZero:shown,marks);
@@ -295,9 +295,9 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
      <button type="button" className={nextButton} disabled={speaking} onClick={()=>advance(2)}>Jom buka bekas</button>
    </Kp2027ActivityCard>}
    {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
-       step={(step+1)+" daripada 2"} lead={!shown?"Ketik penutup.":step===1&&marks>0&&marks<10?"Ketik guli yang disorot.":undefined}>
+       step={(step+1)+" daripada 2"} lead={!shown?"Ketik penutup.":undefined}>
      {shown&&step===0&&!observedZero&&<SukuSays>{sifarSukuDialogue.ainaLook}</SukuSays>}
-     {shown&&step===1&&marks===0&&<SukuSays>{sifarSukuDialogue.adamLook}</SukuSays>}
+     {shown&&step===1&&marks<10&&<SukuSays>{sifarSukuDialogue.adamLook}</SukuSays>}
      <Kp2027MysteryChest key={step} storySrc={mysteryStoryArt} emptyShotSrc={step===0?ainaEmptyShot:adamOpenShot} name={step===0?"Aina":"Adam"} variant={step===0?"star":"moon"}
        onOpened={()=>{
          setShown(true);

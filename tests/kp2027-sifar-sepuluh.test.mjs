@@ -208,5 +208,5 @@ test("Suku asks before revealing the result and waits for pupil action",()=>{
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  assert.match(page,/step===0\?observedZero:shown/);
  assert.match(page,/data-sq-observe-zero[\s\S]*setObservedZero\(true\)/);
- assert.match(page,/shown&&step===1&&marks===0&&<SukuSays>/);
+ assert.match(page,/shown&&step===1&&marks<10&&<SukuSays>/);
 });
