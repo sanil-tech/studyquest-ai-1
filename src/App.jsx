@@ -41,6 +41,7 @@ const WangStudent = React.lazy(() => import("@/pages/WangStudent"));
 const Bentuk3dStudent = React.lazy(() => import("@/pages/Bentuk3dStudent"));
 const AdminWangPreview = React.lazy(() => import("@/pages/AdminWangPreview"));
 const StudyPage = React.lazy(() => import('@/pages/StudyPage'));
+const Kp2027KenaliSembilanPage = React.lazy(() => import('@/pages/Kp2027KenaliSembilanPage'));
 const LessonPage = React.lazy(() => import('@/pages/LessonPage'));
 const AdventurePreviewPage = React.lazy(() => import('@/pages/AdventurePreviewPage'));
 const QuizPage = React.lazy(() => import('@/pages/QuizPage'));
@@ -154,6 +155,7 @@ const AuthenticatedApp = () => {
 
                 {/* Canonical Study Routes */}
                 <Route path="/study" element={<StudyPage />} />
+                <Route path="/study/kp2027/kenali-1-9" element={<Kp2027KenaliSembilanPage />} />
                 <Route path="/study/pecahan" element={<SukuActionGuide><PecahanStudent /></SukuActionGuide>} />
                 <Route path="/study/wang" element={<SukuActionGuide><WangStudent /></SukuActionGuide>} />
                 <Route path="/study/bentuk" element={<SukuActionGuide><Bentuk3dStudent /></SukuActionGuide>} />

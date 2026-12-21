@@ -1,3 +1,4 @@
+import { KP2027_KENALI_ROUTE, KSSR_KENALI_TEN_ID } from "@/lib/kp2027KenaliRoute.mjs";
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Box, Clock3, Compass, Ruler, Sparkles } from "lucide-react";
@@ -129,10 +130,11 @@ function MissionPicture({src}) {
     decoding="async" onError={()=>setFailed(true)} />;
 }
 
-export default function NumberAdventureTrail({lessons,subjectId,topicId,statusForLesson,chapter="number",mapTo,previewDestination}) {
+export default function NumberAdventureTrail({lessons,subjectId,topicId,statusForLesson,chapter="number",mapTo,previewDestination,showKp2027Kenali=false}) {
   const addSub=chapter==="add-sub", time=chapter==="time", sukatan=chapter==="sukatan", bentuk=chapter==="bentuk";
   const [island,title]=chapterInfo(chapter);
-  const stops=islandMissionStops(lessons,chapter,topicId).map(s=>({...s,status:statusForLesson(s.lesson)}));
+  const showPilot=showKp2027Kenali && chapter==="number";
+  const stops=islandMissionStops(lessons,chapter,topicId).filter(s=>!showPilot || s.lesson.id!==KSSR_KENALI_TEN_ID).map(s=>({...s,status:statusForLesson(s.lesson)}));
   const complete=stops.filter(s=>s.status==="completed").length;
   const loading=stops.length>0&&stops.every(s=>s.status==null||s.status==="loading"||s.status==="unknown");
   return <div className="ai-chapter" data-chapter={chapter}>
@@ -151,6 +153,12 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
         <div><p className="pm-missions-kicker">Jejak Suku</p><h2 id="ai-missions-title">Pilih misi</h2></div>
         <span className="pm-missions-count" aria-live="polite">{loading?`${stops.length} misi`:`${complete}/${stops.length} selesai`}</span>
       </div>
+      {showPilot&&<section aria-label="Matematik Tahun 1 KP2027" className="my-4 rounded-2xl border border-emerald-200 bg-white p-4">
+        <p className="text-sm font-bold text-teal-800">Matematik Tahun 1 · KP2027</p>
+        <h3 className="text-xl font-extrabold">Kenali 1–9</h3>
+        <p>Bantu Aina dan Adam kira guli bersama Suku.</p>
+        <Link to={KP2027_KENALI_ROUTE} className="pm-mission-primary mt-3" aria-label="Mula Kenali 1–9">Mula <ArrowRight size={16} aria-hidden="true"/></Link>
+      </section>}
       {GROUPS[chapter].map(([end,group],index)=>{
         const start=index===0?0:GROUPS[chapter][index-1][0];
         const segment=stops.filter(({stop})=>stop>start&&stop<=end);
