@@ -37,6 +37,7 @@ import TulisTwentyJourney from "@/components/lesson/TulisTwentyJourney";
 import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows } from "../../base44/shared/tulisTwentyRelease.mjs";
 import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
 import { Kp2027TwentyStudent } from "@/components/lesson/Kp2027TwentyReview";
+import {isTulisKp2027Slot,TULIS_KP2027_OPENING,TULIS_KP2027_ORDER} from "@/lib/kp2027TulisTwentyRecorded.mjs";
 import { TULIS_LESSON_ID } from "@/lib/tulisTwentyCatalogStatus.mjs";
 import { TWENTY_NAME, twentyPublishedView } from "../../base44/shared/kenaliTwentyLearning.mjs";
 import KenaliTenJourney from "@/components/lesson/KenaliTenJourney";
@@ -337,6 +338,7 @@ function LessonPageContent() {
     ? twentyPublishedView(packageData, sortedBlocks) : {kind:"other"}, [packageData, sortedBlocks]);
   const showKp2027Twenty = !isPreviewMode && topicId===NUMBER_PRODUCTION_TOPIC && twentyView.kind==="twenty";
   const isTulisPackage = packageData?.lesson?.topic_name === TULIS_LIVE_NAME && packageData?.curriculum_context?.topic_id === TULIS_LIVE_TOPIC && packageData?.lesson?.year_level === "Tahun 1" && packageData?.lesson?.sp_code === "1.3.1";
+  const showTulisKp2027=isTulisPackage&&isTulisKp2027Slot({lesson:packageData?.lesson,context:packageData?.curriculum_context,version:v2LessonData?.lesson_version_id,topic:topicId,isPreview:isPreviewMode});
   const tulisView = useMemo(()=>isTulisPackage ? readTulisRows(sortedBlocks) : null,[isTulisPackage,sortedBlocks]);
   const reviewedNumberPayload = sortedBlocks.find(b=>b.block_type==="STORY_HOOK")?.payload;
   const numberRelease = useMemo(()=>{
@@ -700,6 +702,7 @@ function LessonPageContent() {
               onReviewComplete={canPublishComparison?()=>setCompletedComparisonReview(comparisonVersionId):undefined}
               {...rewardActions("completeBanyakSedikitPractice",v2LessonData.lesson_version_id)}/>) : isTulisPackage ? (tulisView ? (
             <TulisTwentyJourney key={v2LessonData.lesson_version_id} onMap={isPreviewMode?undefined:backToMissionMap} blocks={tulisView.blocks} sukuAudio={tulisView.sukuAudio} preview={isPreviewMode}
+              opening={showTulisKp2027?TULIS_KP2027_OPENING:undefined} workedExampleOrder={showTulisKp2027?TULIS_KP2027_ORDER:undefined}
               {...rewardActions("completeTulisTwentyPractice",v2LessonData.lesson_version_id)}/>
           ) : <p role="status">Pengembaraan Tulis 11 hingga 20 belum tersedia.</p>) : showKp2027Twenty ? (
             <Kp2027TwentyStudent key={v2LessonData.lesson_version_id} mapTo={missionMapPath(subjectId,topicId)}

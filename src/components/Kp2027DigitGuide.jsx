@@ -12,6 +12,19 @@ const digitOrigin = "translate(5 2)";
 const digitCanvas = "mx-auto block h-auto w-full max-w-[106px]";
 const ink = {fill:"none", stroke:"#08665a", strokeWidth:3.7, strokeLinecap:"round"};
 
+export function WritingGuidePanels({demonstration, example}) {
+  return <div className="mt-2 grid grid-cols-2 gap-2" data-digit-panels>
+    <div className="min-w-0 rounded-xl border border-amber-200 bg-white p-1.5" data-writing-panel="demonstration">
+      <p className="text-center text-sm font-bold text-teal-950">Cara menulis</p>
+      {demonstration}
+    </div>
+    <div className="min-w-0 rounded-xl border border-amber-200 bg-white p-1.5" data-writing-panel="example">
+      <p className="text-center text-sm font-bold text-teal-950">Contoh angka</p>
+      {example}
+    </div>
+  </div>;
+}
+
 export function DigitGuide({ n, word }) {
   const marker = useId().replaceAll(":", "");
   const lines = useRef([]);
@@ -90,10 +103,7 @@ export function DigitGuide({ n, word }) {
   const status = phase.phase==="lift" ? "Angkat pensel" : phase.phase==="drawing" ? (multi?"Strok "+(phase.index+1):"Ikut titik yang bergerak") : phase.phase==="done"?"Contoh tulisan lengkap":"Lihat arah tulisan";
   return <figure data-digit={n} data-stroke-phase={phase.phase} data-active-stroke={phase.index} className="mx-auto w-full max-w-sm rounded-2xl border border-amber-200 bg-amber-50 p-3 text-center">
     <figcaption className="break-words text-2xl font-extrabold text-teal-950">{n} · {word}</figcaption>
-    <div className="mt-2 grid grid-cols-2 gap-2" data-digit-panels>
-      <div className="min-w-0 rounded-xl border border-amber-200 bg-white p-1.5">
-        <p className="text-sm font-bold text-teal-950">Cara menulis</p>
-    <svg viewBox={viewport} role="img" aria-label={"Cara menulis angka "+n+". "+direction} className={digitCanvas} data-digit-demo>
+    <WritingGuidePanels demonstration={<svg viewBox={viewport} role="img" aria-label={"Cara menulis angka "+n+". "+direction} className={digitCanvas} data-digit-demo>
       <defs><marker id={marker} viewBox="0 0 9 9" refX="7" refY="4.5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#08665a"/></marker></defs>
       <g transform={digitOrigin}>
         {strokes.map(([d],i)=><path key={"jejak-"+i} d={d} fill="none" stroke="#849b91" strokeWidth="2" strokeDasharray="2 3"/>)}
@@ -105,17 +115,11 @@ export function DigitGuide({ n, word }) {
         </g>)}
         <circle ref={pointer} r="3.7" fill="#153b79" stroke="white" strokeWidth="1" visibility="hidden"/>
       </g>
-    </svg>
-      </div>
-      <div className="min-w-0 rounded-xl border border-amber-200 bg-white p-1.5">
-        <p className="text-sm font-bold text-teal-950">Contoh angka</p>
-        <svg viewBox={viewport} role="img" aria-label={"Contoh angka "+n+" siap ditulis"} className={digitCanvas} data-digit-example>
+    </svg>} example={<svg viewBox={viewport} role="img" aria-label={"Contoh angka "+n+" siap ditulis"} className={digitCanvas} data-digit-example>
           <g transform={digitOrigin}>
             {strokes.map(([d],i)=><path key={"contoh-"+i} d={d} {...ink}/>)}
           </g>
-        </svg>
-      </div>
-    </div>
+        </svg>}/>
     <p className="mt-2 text-sm font-semibold">{direction}</p>
     <p className="min-h-6 text-sm font-bold text-teal-900">{status}</p>
     <button type="button" className="mt-1 inline-flex min-h-12 items-center gap-2 rounded-xl border border-teal-700 bg-white motion-reduce:hidden px-3 py-2 font-bold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" onClick={()=>replay(value=>value+1)}><RotateCcw size={18} aria-hidden="true"/> Tunjuk cara sekali lagi</button>

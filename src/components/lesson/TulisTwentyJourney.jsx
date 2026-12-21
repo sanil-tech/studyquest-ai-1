@@ -1,3 +1,5 @@
+import {WritingGuidePanels} from "@/components/Kp2027DigitGuide";
+import Kp2027ActivityCard from "@/components/Kp2027ActivityCard";
 import SukuVoiceToggle from "@/components/lesson/SukuVoiceToggle";
 import {MissionPersonalGreeting,NumberMissionPraise} from "./SukuMissionPersonal";
 import SubtopicRewardNotice from "./SubtopicRewardNotice";
@@ -15,6 +17,9 @@ import "./studyquestNoteLayout.css";
 
 const guidedPaper=[11,14,20];
 const paperWords=WRITING_WORDS;
+const greetingTitle="Tulis 11 hingga 20";
+const greetingScript="Tadi kita dah kira guli bersama. Eh, bekas guli kita belum ada label! Boleh bantu Suku buat label? Hari ini kita belajar tulis nombor sebelas hingga dua puluh.";
+const labelInvitation="Ini kertas label kita. Mula-mula, tulis angka di atas. Di bawah, tulis nombor itu dalam perkataan. Jom tulis bersama Suku!";
 
 function PaperMission({play,preview}){
   const [review,setReview]=useState("");
@@ -152,38 +157,71 @@ const paperStrokes={
   9:[["M47 36 C40 45 24 45 15 37 C6 27 15 15 29 15 C42 15 48 25 48 38 C48 52 42 62 29 66",[47,36]]],
 };
 
-function PaperWritingExample({number}){
+export function PaperWritingExample({number,guided=false,focus=null}){
   const mark=useId();
   const word=paperWords[number-11];
   const [first,last]=word.split(" ");
   const digits=String(number).split("");
-  return <figure className="sq-note-object w-full max-w-md space-y-2 rounded-2xl border border-teal-200 bg-white p-3">
-    <figcaption className="sq-note-label font-bold text-teal-950">Contoh: {number} · {word}</figcaption>
-    <svg viewBox="0 0 140 80" className="sq-note-object block w-full max-w-[220px] rounded-lg bg-teal-50" role="img"
+  const directionGraphic=<svg viewBox="0 0 140 80" className="sq-note-object block w-full max-w-[220px] rounded-lg bg-teal-50" role="img"
       aria-label={`Bentuk angka ${number}. Titik jingga menunjukkan tempat mula. Anak panah menunjukkan arah.`}>
       <defs><marker id={mark} viewBox="0 0 9 9" refX="7" refY="4.5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#03665a"/></marker></defs>
       <path d="M6 67H134" stroke="#a3c9c1" strokeDasharray="3 3"/>
       {digits.map((digit,i)=><g key={i} transform={`translate(${12+62*i} 0)`}>
-        {paperStrokes[digit].map(([d,[x,y]])=><g key={d}><path d={d} fill="none" stroke="#03665a" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round" markerEnd={`url(#${mark})`}/><circle cx={x} cy={y} r="3.2" fill="#d97706"/></g>)}
+        {guided&&<rect x="-7" y="3" width="61" height="70" rx="7" className="sq-tulis-stroke-frame" data-active={focus===i}/>}
+        {paperStrokes[digit].map(([d,[x,y]])=><g key={d}><path d={d} fill="none" stroke="#03665a" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round" markerEnd={`url(#${mark})`}/>{guided&&focus===i&&<path d={d} pathLength="1" aria-hidden="true" className="sq-tulis-trace"/>}<circle cx={x} cy={y} r="3.2" fill="#d97706"/></g>)}
       </g>)}
-    </svg>
-    <p>Mulakan pada titik jingga. Tulis <strong>{digits[0]}</strong> dahulu, kemudian <strong>{digits[1]}</strong>. Ikut anak panah.</p>
+    </svg>;
+  const finishedExample=<svg viewBox="0 0 140 80" className="sq-tulis-side-glyph" role="img" aria-label={`Contoh angka ${number} siap ditulis`}>
+    {digits.map((digit,i)=><g key={i} transform={`translate(${12+62*i} 0)`}>
+      {paperStrokes[digit].map(([d])=><path key={d} d={d} fill="none" stroke="#03665a" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round"/>)}
+    </g>)}
+  </svg>;
+  return <figure data-writing-focus={guided?focus??"all":undefined} className={guided?"sq-tulis-side-card sq-note-object w-full max-w-md space-y-2 rounded-2xl border border-amber-200 bg-amber-50 p-3":"sq-note-object w-full max-w-md space-y-2 rounded-2xl border border-teal-200 bg-white p-3"}>
+    <figcaption className={guided?"sq-note-label text-xl font-extrabold text-teal-950":"sq-note-label font-bold text-teal-950"}>{guided?`Nombor ${number}`:`Contoh: ${number} · ${word}`}</figcaption>
+    {guided?<WritingGuidePanels demonstration={directionGraphic} example={finishedExample}/>:directionGraphic}
+    <p>{guided?<>Mula di titik jingga. Tulis <strong>{digits[0]}</strong> dahulu. Angkat pensel. Tulis <strong>{digits[1]}</strong> di sebelah kanan.</>:<>Mulakan pada titik jingga. Tulis <strong>{digits[0]}</strong> dahulu, kemudian <strong>{digits[1]}</strong>. Ikut anak panah.</>}</p>
+    {guided&&<div className="sq-tulis-label-preview" aria-label="Nombor dalam perkataan">
+      <span className="sq-tulis-word-focus" data-active={focus==="word"}><small>Dalam perkataan</small> <strong>{word}</strong></span>
+    </div>}
     <p>{last?<>Tulis <strong>{first}</strong>, tinggalkan satu ruang, kemudian tulis <strong>{last}</strong>.</>:<>Tulis <strong>sebelas</strong> sebagai satu perkataan.</>}</p>
   </figure>;
 }
 
-export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCoreComplete,onBonusComplete,onMap}){
+export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,workedExampleOrder,guidedReview=false,opening,onCoreComplete,onBonusComplete,onMap}){
   const [step,S]=useState(-1), [index,I]=useState(0), [seen,V]=useState(false), [bonus,B]=useState(false), [done,D]=useState(false);
   const [extraExample,setExtraExample]=useState(null);
   const [heardInvitation,setHeardInvitation]=useState(false);
   const heading=useRef(null), answer=useRef(null), coreAnswers=useRef([]), lock=useRef(false);
   const bonusAnswers=useRef([]),[reward,setReward]=useState(null);
   const [saving,setSaving]=useState(false),[saveError,setSaveError]=useState("");
-  const voice=useTulisVoice(blocks,sukuAudio);
+  const guided=(preview&&guidedReview)||Boolean(opening);
+  const voice=useTulisVoice(blocks,sukuAudio,guided?opening:undefined);
+  const greetingAttempted=useRef(false);
+  useEffect(()=>{
+    if(!opening||step!==-1||greetingAttempted.current||!voice.enabled||!voice.urls.sapaan)return;
+    greetingAttempted.current=true;
+    voice.play("sapaan");
+  },[opening,step,voice.enabled,voice.urls.sapaan]);
+  const [guide,setGuide]=useState(null);
+  const [voiceTiming,setVoiceTiming]=useState(null);
+  const currentExample=step===1?modelNumber(index):null;
+  function modelNumber(i){return (guided?workedExampleOrder?.[i]:null)??blocks[2].content.models[i].number;}
+  const trackFocus=n=>voice.enabled&&!voice.failed&&voice.last==="model-"+n?voiceTiming:null;
+  const updateGuide=e=>{
+    if(!guided)return;
+    const a=e.currentTarget;
+    const t=a.currentTime/a.duration;
+    // Provisional landmarks for the existing full-length narration. Refine by ear before release.
+    setVoiceTiming(a.paused||!(a.duration>0)?null:t<.18?null:t<.34?0:t<.61?1:"word");
+  };
+  const cancelGuide=()=>{if(guided){setVoiceTiming(null);setGuide(null);}};
+  const runGuide=(phase)=>{voice.play(null);setGuide(phase);};
   const go=(s,i=0)=>{
+    cancelGuide();
+    if(guided)setExtraExample(null);
     S(s);I(i);V(false);
-    if(s===0 && heardInvitation && !voice.failed) return;
-    voice.play(s===0?"misi":s===1?"model-"+blocks[2].content.models[i].number:s===2?"try-"+i:s===3?"paper-"+guidedPaper[i]:s===4?"flash-"+i:"quiz-"+i);
+    if(!guided&&s===0 && heardInvitation && !voice.failed) return;
+    voice.play(s===0?(guided&&!opening?null:"misi"):s===1?"model-"+modelNumber(i):s===2?"try-"+i:s===3?"paper-"+guidedPaper[i]:s===4?"flash-"+i:"quiz-"+i);
   };
   const finish=()=>{D(true);voice.play("finish");};
   const nextAnswer=async (value)=>{
@@ -206,15 +244,38 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
   const next=(caption,fn)=> <button type="button" className={primary} onClick={fn}>{caption}</button>;
   const card=step===4?data(6).cards[index]:null;
   const q=step===5?data(5).questions[index]:null;
+  const exploreContent=step===1&&<>
+      <PaperWritingExample number={currentExample} guided={guided} focus={guide??(extraExample===null?trackFocus(currentExample):null)}/>
+      {guided&&<div className="sq-tulis-visual-controls" role="group" aria-label="Lihat tulisan langkah demi langkah">
+        {[["Angka kiri",0],["Angka kanan",1],["Perkataan","word"]].map(([label,value])=>
+          <button type="button" key={value} className={secondary} aria-pressed={guide===value}
+            onClick={()=>runGuide(value)}>{label}</button>)}
+      </div>}
+      <details key={guided?index:"all-models"} className="sq-paper-disclosure rounded-xl border border-teal-200 bg-white" onToggle={e=>{if(e.currentTarget.open){cancelGuide();voice.play("extra-open");}else if(guided){cancelGuide();setExtraExample(null);voice.play(null);}}}>
+        <summary className="sq-paper-summary px-3 font-bold text-teal-950">Lihat semua contoh 11 hingga 20</summary>
+        <div className="space-y-3 border-t border-teal-100 p-3">
+          <p>Pilih nombor untuk lihat cara menulisnya.</p>
+          <div className="grid grid-cols-5 gap-1" role="group" aria-label="Pilih contoh nombor">
+            {paperWords.map((_,i)=><button key={i} type="button" aria-pressed={extraExample===11+i}
+              className={`min-h-11 rounded-lg border px-1 text-lg font-bold ${extraExample===11+i?"border-teal-950 bg-teal-800 text-white":"border-teal-300 bg-teal-50 text-teal-950"}`}
+              onClick={()=>{cancelGuide();setExtraExample(11+i);voice.play("model-"+(11+i));}}>{11+i}</button>)}
+          </div>
+          {extraExample!==null&&<div aria-live="polite"><PaperWritingExample number={extraExample} guided={guided} focus={trackFocus(extraExample)}/></div>}
+        </div>
+      </details>
+      {guided?<div className="sq-note-action">{next(index<2?"Contoh seterusnya":"Cuba sendiri",()=>index<2?go(1,index+1):go(2))}</div>:
+        next(index<2?"Contoh seterusnya":"Cuba sendiri",()=>index<2?go(1,index+1):go(2))}
+    </>;
   return <section aria-label={preview?"Pratonton Tulis 11 hingga 20":"Tulis 11 hingga 20"} className="sq-tulis min-w-0 rounded-3xl border border-teal-200 bg-[#f9faf1] text-slate-950">
-    <audio data-suku-voice ref={voice.player} preload="none" onError={voice.mediaError}/>
+    <audio data-suku-voice ref={voice.player} preload="none" onError={voice.mediaError} onPlaying={updateGuide} onTimeUpdate={updateGuide} onPause={()=>{if(guided)setVoiceTiming(null);}} onEnded={()=>{if(guided)setVoiceTiming(null);}}/>
     <header className="sq-tulis-header space-y-2 rounded-t-3xl bg-teal-950 p-4 text-white">
     <div className="flex items-center justify-between gap-3"><div className="min-w-0">
-    <p className="text-sm font-semibold text-teal-100">Tulis 11 hingga 20 · Suku Penyu</p>
-    <h2 tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold">{step===-1?data(0).title:done?"Pengembaraan selesai":titles[stages[step]]}</h2>
+    {opening&&<p className="text-sm font-semibold text-teal-100">KP2027 · Standard Kurikulum</p>}
+    {!opening&&<p className="text-sm font-semibold text-teal-100">Tulis 11 hingga 20 · Suku Penyu</p>}
+    <h2 tabIndex={-1} ref={heading} className="break-words text-2xl font-extrabold">{step===-1?(guided?greetingTitle:data(0).title):done?"Pengembaraan selesai":titles[stages[step]]}</h2>
     </div>{Object.keys(voice.urls).length>0&&<SukuVoiceToggle enabled={voice.enabled} onToggle={voice.toggle} dark/>}</div>
     {Object.keys(voice.urls).length>0&&<div className="flex flex-wrap gap-2">
-      {step>=0&&voice.enabled&&voice.urls[voice.last]&&<button type="button" onClick={voice.replay} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Dengar lagi</button>}
+      {step>=0&&voice.enabled&&voice.urls[voice.last]&&<button type="button" onClick={()=>{cancelGuide();voice.replay();}} className="min-h-11 rounded-xl border border-teal-100 px-3 font-semibold">Dengar lagi</button>}
     </div>}
     </header>
     <div className="sq-tulis-body space-y-4 p-4">
@@ -224,12 +285,15 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       <img src={storyImage} alt="Suku Penyu melihat kertas label dan meletakkan hujung pensel padanya." width="1080" height="720" className="sq-tulis-hero-image" />
       <div className="sq-tulis-hero-copy">
         <span className="sq-tulis-tag"><span aria-hidden="true">✦</span> Misi Label Suku</span>
-        <h3 className="sq-tulis-display">Jom jadi pembuat label!</h3>
-        <MissionPersonalGreeting invitation="Bekas guli saya belum berlabel. Boleh kamu bantu?"/>
-        <p className="sq-tulis-goal">Misi kamu: tulis nombor 11 hingga 20 dalam angka dan perkataan.</p>
+        <h3 className="sq-tulis-display">{guided?"Jom sambung pengembaraan guli!":"Jom jadi pembuat label!"}</h3>
+        {guided?<p className="sq-tulis-goal">{opening?.sapaan.script??greetingScript}</p>:<>
+          <MissionPersonalGreeting invitation="Bekas guli saya belum berlabel. Boleh kamu bantu?"/>
+          <p className="sq-tulis-goal">Misi kamu: tulis nombor 11 hingga 20 dalam angka dan perkataan.</p>
+        </>}
         <div className="sq-note-action flex w-full flex-wrap items-center justify-center gap-2">
-          {voice.enabled&&voice.urls.misi&&<button type="button" className={secondary} onClick={()=>{setHeardInvitation(true);voice.play("misi");}}>Dengar Suku</button>}
-          {next("Mula pengembaraan",()=>go(0))}
+          {opening&&voice.enabled&&voice.urls.sapaan&&<button type="button" className={secondary} onClick={()=>{greetingAttempted.current=true;voice.play("sapaan");}}>{voice.failed?"Dengar sapaan Suku":"Dengar semula sapaan"}</button>}
+          {!guided&&voice.enabled&&voice.urls.misi&&<button type="button" className={secondary} onClick={()=>{setHeardInvitation(true);voice.play("misi");}}>Dengar Suku</button>}
+          {next(guided?"Ke Misi":"Mula pengembaraan",()=>go(0))}
         </div>
       </div>
     </div>}
@@ -242,41 +306,32 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,onCore
       </figure>
       <div className="mx-auto w-full max-w-md rounded-2xl border border-amber-200 bg-white p-3 text-left">
         <p className="mb-1 text-sm font-extrabold text-teal-900">Suku berkata</p>
-        <p>“Bekas guli saya belum berlabel. Boleh kamu bantu?”</p>
-        <p className="mt-2">Tulis angka di atas. Tulis nama nombor di bawah.</p>
+        {guided?<p>“{opening?.misi.script??labelInvitation}”</p>:<>
+          <p>“Bekas guli saya belum berlabel. Boleh kamu bantu?”</p>
+          <p className="mt-2">Tulis angka di atas. Tulis nama nombor di bawah.</p>
+        </>}
       </div>
       <div className="sq-note-label sq-tulis-label-pattern" aria-label="Contoh susun atur label: angka di atas, nama nombor di bawah"><span>Angka</span><span>Nama nombor</span></div>
       <div className="sq-note-action w-full">{next("Jom tulis label",()=>go(1))}</div>
     </div>}
-    {step===1&&<>
-      <h3 className="text-lg font-bold">Tulis bersama Suku</h3><p>Lihat cara menulis nombor ini dalam angka dan perkataan.</p>
-      <PaperWritingExample number={data(2).models[index].number}/>
-      <details className="sq-paper-disclosure rounded-xl border border-teal-200 bg-white" onToggle={e=>{if(e.currentTarget.open)voice.play("extra-open");}}>
-        <summary className="sq-paper-summary px-3 font-bold text-teal-950">Lihat semua contoh 11 hingga 20</summary>
-        <div className="space-y-3 border-t border-teal-100 p-3">
-          <p>Pilih nombor untuk lihat cara menulisnya.</p>
-          <div className="grid grid-cols-5 gap-1" role="group" aria-label="Pilih contoh nombor">
-            {paperWords.map((_,i)=><button key={i} type="button" aria-pressed={extraExample===11+i}
-              className={`min-h-11 rounded-lg border px-1 text-lg font-bold ${extraExample===11+i?"border-teal-950 bg-teal-800 text-white":"border-teal-300 bg-teal-50 text-teal-950"}`}
-              onClick={()=>{setExtraExample(11+i);voice.play("model-"+(11+i));}}>{11+i}</button>)}
-          </div>
-          {extraExample!==null&&<div aria-live="polite"><PaperWritingExample number={extraExample}/></div>}
-        </div>
-      </details>
-      {next(index<2?"Contoh seterusnya":"Cuba sendiri",()=>index<2?go(1,index+1):go(2))}
-    </>}
+    {step===1&&(guided?<Kp2027ActivityCard kind="tulis" title="Tulis nombor bersama Suku"
+      step={(index+1)+" daripada 3"} stepLabel={"Kad tulisan "+(index+1)+" daripada 3"}
+      lead="Lihat cara menulis di kiri. Contoh angka yang sudah siap ada di sebelah kanan.">
+        {exploreContent}
+      </Kp2027ActivityCard>:<><h3 className="text-lg font-bold">Tulis bersama Suku</h3><p>Lihat cara menulis nombor ini dalam angka dan perkataan.</p>{exploreContent}</>)}
     {step===2&&<WritingBox touchDigits key={"try"+index} question={data(4).examples[index]} onFeedback={result=>feedback(data(4).examples[index],result)} onNext={()=>index===0?go(2,1):go(3)} nextLabel={index===0?"Latihan seterusnya":"Tulis di kertas"}/>}
     {step===3&&<div className="space-y-3">
       <h3 className="text-lg font-bold">Cuba di kertas</h3>
       <p>Latihan {index+1} / {guidedPaper.length}</p>
-      <p>Tulis angka <strong>{guidedPaper[index]}</strong>. Tulis nama nombor di bawah.</p>
+      {guided?<p>Tulis nombor <strong>{guidedPaper[index]}</strong>. Tulis dalam angka di atas dan dalam perkataan di bawah.</p>:
+        <p>Tulis angka <strong>{guidedPaper[index]}</strong>. Tulis nama nombor di bawah.</p>}
       {!seen?next("Saya dah cuba · Lihat contoh",()=>{V(true);voice.play("model-"+guidedPaper[index]);}):<>
-        <PaperWritingExample number={guidedPaper[index]}/>
+        <PaperWritingExample number={guidedPaper[index]} guided={guided} focus={trackFocus(guidedPaper[index])}/>
         <p>Bandingkan tulisan kamu. Semak bentuk angka, ejaan dan ruang.</p>
         {index+1<guidedPaper.length&&next("Nombor seterusnya",()=>go(3,index+1))}
       </>}
-      <button type="button" className={seen&&index+1===guidedPaper.length?primary:secondary} onClick={()=>go(4)}>Teruskan ke kad imbas</button>
-      {!seen&&<p className="text-sm text-slate-700">Tiada kertas? Kamu boleh teruskan ke kad imbas.</p>}
+      <button type="button" className={seen&&index+1===guidedPaper.length?primary:secondary} onClick={()=>go(4)}>{guided&&!seen?"Tiada kertas · Ke kad imbas":"Teruskan ke kad imbas"}</button>
+      {!seen&&!guided&&<p className="text-sm text-slate-700">Tiada kertas? Kamu boleh teruskan ke kad imbas.</p>}
     </div>}
     {card&&<>
       <p>Kad {index+1} / {data(6).cards.length}</p>
