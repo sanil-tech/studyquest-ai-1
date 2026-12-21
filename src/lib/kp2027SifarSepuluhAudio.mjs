@@ -6,11 +6,6 @@ export const sifarSepuluhVoice={
     "hash": "e49bb9a1ab718359d522b470bd6bc4c15fa0e368e50c4e79f82149a630845f85",
     "voice": "leda"
   },
-  "zero-question": {
-    "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/b3a910fce83b3c2d4c72084815886984_suku-dd862b92d8ea127d8fd090da6b30be9414da185bcf5153307e69f6993c69f40b.wav",
-    "hash": "dd862b92d8ea127d8fd090da6b30be9414da185bcf5153307e69f6993c69f40b",
-    "voice": "leda"
-  },
   "core-intro": {
     "url": "https://base44.app/api/apps/6a3f271e41dc4ee0d0d5abdf/files/mp/public/6a3f271e41dc4ee0d0d5abdf/31d77e6c6c041f9711b3c40250854450_suku-de53a625b8496d43ecbff6c39fb0ce54d2108167236666515dea62b67053642d.wav",
     "hash": "de53a625b8496d43ecbff6c39fb0ce54d2108167236666515dea62b67053642d",

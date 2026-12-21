@@ -107,7 +107,7 @@ function Journey({mapTo}){
          <p className="font-extrabold">Bekas {name}</p><p className="text-sm">{action}</p>
        </div>)}
      </div>
-     <button type="button" className={primary} onClick={()=>advance(2,"zero-question")}>Jom buka bekas</button>
+     <button type="button" className={primary} onClick={()=>advance(2)}>Jom buka bekas</button>
    </Kp2027ActivityCard>}
    {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
        step={(step+1)+" daripada 2"} lead={step===0?"Ada guli di dalam bekas ini?":"Ketik guli yang disorot. Ikut sebut."}>
