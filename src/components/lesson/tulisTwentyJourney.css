@@ -97,3 +97,11 @@
   .sq-tulis-trace { stroke-dasharray: 1; animation: sq-tulis-trace .55s linear both; }
   @keyframes sq-tulis-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 }
+
+/* Same two-column pattern as the Tulis 1–9 card, including on small phones. */
+.sq-tulis-side-card [data-digit-panels] > div { display: grid; grid-template-rows: auto 1fr; align-items: center; }
+.sq-tulis-side-card [data-digit-panels] svg { display: block; width: 100%; max-width: 152px; height: auto; margin-inline: auto; }
+.sq-tulis-side-card .sq-tulis-label-preview, .sq-tulis-visual-controls { justify-content: center; }
+.sq-tulis-side-card .sq-tulis-word-focus { display: grid; gap: .2rem; text-align: center; }
+.sq-tulis-side-card .sq-tulis-word-focus small { font-size: .8rem; }
+.sq-tulis-side-card .sq-tulis-word-focus strong { font-size: 1.2rem; }
