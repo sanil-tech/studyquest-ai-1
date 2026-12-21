@@ -107,3 +107,18 @@ test("Kenali menyemak kuantiti; pratonton Tulis menggunakan kad asal secara pili
  assert.doesNotMatch(tulis,/onCoreComplete|onBonusComplete/);
  assert.match(app.slice(app.indexOf("<Route element={<AdminRoute"),app.indexOf("{/* Shared layout routes */}")),/content-studio\/tulis-11-20/);
 });
+
+test("Sorotan tindakan seterusnya tidak mendahului arahan semasa",async()=>{
+ const {twentyNextCue}=await import("../src/lib/kp2027KenaliTwenty.mjs");
+ const base={ready:true,enabled:true,hasClip:true,heard:false,failed:false,speaking:false};
+ assert.equal(twentyNextCue(base),undefined);
+ assert.equal(twentyNextCue({...base,heard:true,speaking:true}),undefined);
+ assert.equal(twentyNextCue({...base,heard:true}),"ready");
+ assert.equal(twentyNextCue({...base,enabled:false}),"quiet");
+ assert.equal(twentyNextCue({...base,failed:true}),"quiet");
+ assert.equal(twentyNextCue({...base,heard:true,disabled:true}),undefined);
+ const page=code("src/components/lesson/Kp2027TwentyReview.jsx");
+ assert.match(page,/data-suku-next=\{disabled\|\|secondaryAction\?undefined:nextCue\}/);
+ assert.match(page,/Lihat guli di luar/);
+ assert.match(page,/heardCue===stepCueToken/);
+});

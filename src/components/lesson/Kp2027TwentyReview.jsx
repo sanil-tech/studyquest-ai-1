@@ -1,15 +1,16 @@
-import React,{useEffect,useRef,useState} from "react";
+import React,{createContext,useContext,useEffect,useRef,useState} from "react";
 import { Check, PackageOpen, Layers, Speech, Volume2 } from "lucide-react";
 import glassMarble from "@/assets/kp2027GlassMarble";
 import NumberMissionFrame from "./NumberMissionFrame";
 import KenaliTwentyStory from "./KenaliTwentyStory";
 import { Link } from "react-router-dom";
 import {createQaPlayer} from "@/lib/kp2027QaAudioQueue";
-import {stages,lessonTopic,word,place,realSteps,scripts,quiz,optionLabel,right,retry,voiceScripts,reviewQuestionTracks} from "@/lib/kp2027KenaliTwenty.mjs";
+import {stages,lessonTopic,word,place,realSteps,scripts,quiz,optionLabel,right,retry,voiceScripts,reviewQuestionTracks,twentyNextCue} from "@/lib/kp2027KenaliTwenty.mjs";
 import {twentyRecorded} from "@/lib/kp2027KenaliTwentyRecorded.mjs";
 import snapshots from "@/data/numberPublishedReviewSnapshots.json";
 import {twentyAsset,twentyAudioPlan} from "../../../base44/shared/kenaliTwentyAudio.mjs";
 import {MISSION} from "@/lib/kp2027Chapter1";
+import "./suku-next-cue.css";
 import {TWENTY_LESSON_ID} from "@/lib/kenaliTwentyCatalogStatus.mjs";
 
 const expectedScripts=voiceScripts();
@@ -60,8 +61,11 @@ function NumberLine({position,end}){
 function Label({n}){
  return <p className="mx-auto w-fit rounded-xl bg-amber-100 px-4 py-2 font-bold text-teal-950" data-number={n}><strong className="text-3xl">{n}</strong> · {word(n)}</p>;
 }
-function Next({children,onClick,disabled}){
- return <button type="button" className={primary+" disabled:opacity-50"} onClick={onClick} disabled={disabled}>{children}</button>;
+const NextCueContext=createContext();
+function Next({children,onClick,disabled,secondaryAction=false}){
+ const nextCue=useContext(NextCueContext);
+ return <button type="button" data-suku-next={disabled||secondaryAction?undefined:nextCue}
+   className={secondaryAction?secondary+" mx-auto block":primary+" disabled:opacity-50"} onClick={onClick} disabled={disabled}>{children}</button>;
 }
 function useReviewAudio(){
  const audioRef=useRef(null),engine=useRef(null);
@@ -93,6 +97,7 @@ export default function Kp2027TwentyReview(){
  const [stage,S]=useState(0),[step,T]=useState(0),[marks,M]=useState(0),[built,B]=useState(0),[result,R]=useState(""),[real,A]=useState(-1),[question,Q]=useState(0),[pick,P]=useState(-1);
  const [travel,V]=useState("idle");
  const introHeard=useRef(false);
+ const [heardCue,setHeardCue]=useState(null),[failedCue,setFailedCue]=useState(null);
  const [joining,setJoining]=useState(false);
  const [recalled,C]=useState(false), [travelMs,setTravelMs]=useState(1750), [thought,setThought]=useState(false);
  const head=useRef(null),move=useRef(null),travelTimer=useRef(0);
@@ -116,8 +121,17 @@ export default function Kp2027TwentyReview(){
    if(!audio.play("start",null,{onComplete:finishGreeting,onFailure:finishGreeting}))finishGreeting();
  };
  useEffect(()=>{if(stage===0&&joining&&!audio.enabled)finishGreeting();},[stage,joining,audio.enabled]);
- const replayCue=(key)=>key==="question-"+q.id?audio.sequence(reviewQuestionTracks(q)):
-   audio.play(key,null,key==="start"?{onComplete:()=>{introHeard.current=true;}}:undefined);
+ const stepCueToken=JSON.stringify([stage,step,cueKey,real,question,pick]);
+ const replayCue=(key)=>{
+   setHeardCue(null);setFailedCue(null);
+   const callbacks={
+     onComplete:()=>{if(key==="start")introHeard.current=true;setHeardCue(stepCueToken);},
+     onFailure:()=>setFailedCue(stepCueToken)
+   };
+   return key==="question-"+q.id?audio.sequence(reviewQuestionTracks(q),callbacks):audio.play(key,null,callbacks);
+ };
+ const nextCue=twentyNextCue({ready:audio.ready,enabled:audio.enabled,speaking:audio.speaking||travelActive,
+   hasClip:!!audio.clips[cueKey],heard:heardCue===stepCueToken,failed:failedCue===stepCueToken,sapaan:stage===0});
  useEffect(()=>{
    if(!audio.ready||!audio.enabled||stage===0||cueKey==="travel")return;
    replayCue(cueKey);
@@ -162,7 +176,7 @@ export default function Kp2027TwentyReview(){
    return ()=>animation.cancel();
  },[travel,travelMs]);
  const stageTitle=stages[stage];
- return <NumberMissionFrame name="Kenali 11–20" stageLabel={stageTitle} headingRef={head} trailStage={[0,0,1,2,3,4,4][stage]} completed={stage===6}
+ return <NextCueContext.Provider value={nextCue}><NumberMissionFrame name="Kenali 11–20" stageLabel={stageTitle} headingRef={head} trailStage={[0,0,1,2,3,4,4][stage]} completed={stage===6}
    top={<p className="text-sm font-bold text-teal-900">KP2027 · Pratonton guru · Tiada rekod murid disimpan</p>}
    voice={Object.keys(audio.clips).length?audio:undefined}>
    <audio ref={audio.audioRef} preload="none"/>{audio.status&&<p role="status" className="text-sm">{audio.status}</p>}
@@ -180,7 +194,7 @@ export default function Kp2027TwentyReview(){
      {real<0?<button type="button" className={secondary+" mx-auto block"} onClick={()=>A(0)}>Cuba dengan benda sebenar</button>:
      <div className="rounded-xl border border-amber-300 bg-amber-50 p-3"><p className="flex gap-2"><PackageOpen aria-hidden="true" size={24}/><span>{real+1} / {realSteps.length}</span></p>{cue("real-"+real,realSteps[real])}
       {real<realSteps.length-1&&<Next onClick={()=>A(real+1)}>Langkah seterusnya</Next>}</div>}
-     <Next onClick={()=>go(2)}>{real<0?"Kira guli bersama Suku":"Teruskan pada skrin"}</Next>
+     <Next secondaryAction={real>=0&&real<realSteps.length-1} onClick={()=>go(2)}>{real<0?"Kira guli bersama Suku":"Teruskan pada skrin"}</Next>
    </div>}
    {stage===2&&step<2&&<div className={card}>
      {step===0&&marks===0&&result!=="group"?<>{cue("group")}<Homes tens={1} loose={1} highlight="puluh"/><Next onClick={()=>R("group")}>Lihat guli di luar</Next></>:<>
@@ -257,5 +271,5 @@ export default function Kp2027TwentyReview(){
        <Link to="/admin/content-studio/tulis-11-20" className={primary+" w-fit"}>Sambung ke Tulis 11–20</Link>
      </aside><Next onClick={()=>{Q(0);P(-1);B(0);R("");A(-1);V("idle");C(false);setThought(false);introHeard.current=false;go(0)}}>Ulang pratonton</Next></div>}
    <p className="text-sm text-slate-700" data-review-slot={TWENTY_LESSON_ID}>Pratonton nota sedia ada. Kemajuan tidak disimpan.</p>
- </NumberMissionFrame>;
+ </NumberMissionFrame></NextCueContext.Provider>;
 }

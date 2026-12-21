@@ -58,3 +58,10 @@ export function voiceScripts(){
 export function reviewQuestionTracks(q){
  return [{key:"question-"+q.id},...q.options.map((n,option)=>({key:q.picture?"picture-"+option:"number-"+n,option}))];
 }
+
+// Use the existing short attention cue only after the active instruction finishes.
+export function twentyNextCue({ready,enabled,speaking,hasClip,heard,failed,sapaan=false,disabled=false}){
+ if(disabled||!ready||speaking)return undefined;
+ if(sapaan||!enabled||!hasClip||failed)return "quiet";
+ return heard?"ready":undefined;
+}
