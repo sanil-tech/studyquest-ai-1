@@ -12,24 +12,23 @@ export const realSteps=[
 ];
 export const scripts={
  start:"Hai, saya Suku Penyu. Jom sambung pengembaraan guli kita!",
- mission:"Ingat kumpulan sepuluh guli kita? Eh, ada guli lagi di bekas sebelah! Boleh bantu saya kira semuanya?",
+ mission:"Lihat dua bekas Suku. Bekas kiri ada sepuluh guli. Eh, ada guli lagi di bekas kanan! Jom kita kira semuanya.",
  group:"Lihat bingkai penuh ini. Sepuluh guli dalam satu kumpulan ialah satu puluh.",
  tap11:"Kita cuba dengan sebiji dahulu. Ketik guli di luar kumpulan.",
  tap13:"Sekarang, jom kira guli dalam bekas Suku tadi. Ketik guli di luar kumpulan satu demi satu.",
  sum11:"Satu puluh dan satu sa. Semuanya sebelas.",
  sum13:"Satu puluh dan tiga sa. Semuanya tiga belas.",
  add20:"Ada satu puluh dan sembilan sa. Ketik guli yang baharu untuk melengkapkan kiraan.",
- gather:"Lihat sepuluh guli lepas ini. Ketik bingkai untuk kumpulkan kesemuanya.",
+ gather:"Lihat sepuluh guli lepas ini. Tekan Kumpulkan sepuluh guli.",
  travel:"Kita pindahkan kesemua sepuluh guli ini ke rumah Puluh.",
  tens20:"Lihat rumah Puluh. Sekarang ada dua kumpulan sepuluh. Itu dua puluh.",
  zero20:"Lihat rumah Sa. Tiada guli yang tinggal di luar kumpulan. Itu sifar sa. Jumlahnya tetap dua puluh.",
  catalog:"Ketik satu nombor. Lihat kumpulan sepuluh dan guli lepas.",
- build:"Jom bina empat belas. Ketik guli lepas satu demi satu. Berhenti bila jumlahnya empat belas.",
- buildCheck:"Kamu sudah sedia? Ketik Semak jumlah.",
+ build:"Jom bina empat belas. Tekan Letak guli satu demi satu. Berhenti bila jumlahnya empat belas.",
  buildRetry:"Kita sudah ada satu puluh. Kira guli di luar kumpulan semula.",
  buildRight:"Wah, betul! Satu puluh dan empat sa ialah empat belas.",
- explain:"Bagaimana kamu tahu jumlahnya empat belas? Tunjuk kumpulan dan guli lepas. Sebut jawapan kamu.",
- recall:"Bilang objek ini. Tulis angka dan nama nombor di kertas. Apabila sudah cuba, buka kad untuk semak.",
+ explain:"Bagaimana kamu tahu jumlahnya empat belas? Tunjuk kumpulan dan guli lepas. Sebut jawapan kamu. Bila sudah, tekan Saya sudah terangkan.",
+ recall:"Kira batang aiskrim. Tulis angka dan nama nombor di kertas. Apabila sudah cuba, tekan Buka contoh untuk semak.",
  recallCheck:"Lihat contoh. Semak angka dahulu, kemudian perkataan.",
  finish:"Syabas! Kamu sudah membilang dan menyebut nombor sebelas hingga dua puluh."
 };
@@ -43,3 +42,16 @@ export const quiz=[
 export const optionLabel=i=>["Pilihan pertama","Pilihan kedua","Pilihan ketiga"][i];
 export const right=q=>"Betul! "+q.why;
 export const retry=q=>"Cuba lagi. "+q.hint;
+
+export function voiceScripts(){
+ const {finish,...newDialogue}=scripts;
+ return {...newDialogue,
+  ...Object.fromEntries(realSteps.map((line,i)=>["real-"+i,line])),
+  ...Object.fromEntries(quiz.flatMap(q=>[["question-"+q.id,q.ask],["right-"+q.id,right(q)],["retry-"+q.id,retry(q)]])),
+  ...Object.fromEntries(["Gambar pertama.","Gambar kedua.","Gambar ketiga."].map((line,i)=>["picture-"+i,line])),
+  "number-20":"Dua puluh."
+ };
+}
+export function reviewQuestionTracks(q){
+ return [{key:"question-"+q.id},...q.options.map((n,option)=>({key:q.picture?"picture-"+option:"number-"+n,option}))];
+}
