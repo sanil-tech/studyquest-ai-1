@@ -12,7 +12,7 @@ import {sifarSepuluhVoice} from "@/lib/kp2027SifarSepuluhAudio.mjs";
 import glassMarble from "@/assets/kp2027GlassMarble";
 import applause from "@/assets/audio/kenali-sifar-kids-yeah.mp3";
 import {canOpenKp2027Kenali} from "@/lib/kp2027KenaliRoute.mjs";
-import {nextCount,revealCount,practice,reinforcement,sifarPracticeClip,title,word} from "@/lib/kp2027SifarSepuluh.mjs";
+import {nextCount,revealCount,practice,reinforcement,sifarPracticeClip,groupingBeats,title,word} from "@/lib/kp2027SifarSepuluh.mjs";
 
 const sifarSepuluhSukuArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/76d520f5c408b6f4d1dfc0e4de041922_kp2027-suku-sifar-dan-sepuluh.png";
 const ainaEmptyShot="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/9224c5b26902053d44979f37e15de0e6_kp2027-aina-close-up-peti-kosong.png";
@@ -62,23 +62,44 @@ function RealObjectsPrompt(){
    </ol>
  </details>;
 }
-function TenGrouping({grouped,onGroup,disabled,groupButton}){
- const [tenth,setTenth]=useState(false),[gathering,setGathering]=useState(false);
- const groupedResult=useRef(null), transferTimer=useRef(null);
- useEffect(()=>()=>window.clearTimeout(transferTimer.current),[]);
+function TenGrouping({grouped,onGroup,disabled,groupButton,playCue,muted}){
+ const [tenth,setTenth]=useState(false),[phase,setPhase]=useState("idle");
+ const groupedResult=useRef(null), actions=useRef({onGroup,playCue}), releaseVoice=useRef(null);
+ actions.current={onGroup,playCue};
  useEffect(()=>{if(grouped)groupedResult.current?.focus({preventScroll:true});},[grouped]);
- const packet=gathering||grouped;
+ useEffect(()=>{if(muted)releaseVoice.current?.();},[muted]);
+ useEffect(()=>{
+   const beat=groupingBeats[phase];
+   if(!beat)return;
+   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+   let active=true, visualDone=false, voiceDone=false;
+   const advance=()=>{
+     if(!active||!visualDone||!voiceDone)return;
+     active=false;
+     setPhase(beat.next);
+     if(beat.next==="done")actions.current.onGroup();
+   };
+   const visualMs=reduced&&(phase==="gather"||phase==="travel")?180:beat.ms;
+   const settleVoice=()=>{voiceDone=true;advance();};
+   releaseVoice.current=settleVoice;
+   const playing=actions.current.playCue(beat.cue,settleVoice);
+   if(!playing)settleVoice();
+   const timer=window.setTimeout(()=>{visualDone=true;advance();},visualMs);
+   return ()=>{active=false;window.clearTimeout(timer);if(releaseVoice.current===settleVoice)releaseVoice.current=null;};
+ },[phase]);
+ const gathering=phase==="gather", travelling=phase==="travel";
+ const focusTen=phase==="focus-ten", focusZero=phase==="focus-zero";
+ const landed=focusTen||focusZero||grouped;
+ const inTen=travelling||landed, packet=phase!=="idle"||grouped;
+ const locked=phase!=="idle"&&!grouped;
  const count=tenth?10:9;
  const bringTogether=()=>{
    if(!tenth){setTenth(true);return;}
-   if(transferTimer.current||grouped)return;
-   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){onGroup();return;}
-   setGathering(true);
-   transferTimer.current=window.setTimeout(()=>{transferTimer.current=null;onGroup();},420);
+   if(!locked&&!grouped)setPhase("gather");
  };
- return <section data-sq-ten-group data-sq-house-step={grouped?"puluh":gathering?"gathering":tenth?"ten":"nine"} className="space-y-3 rounded-2xl border border-teal-200 bg-white p-3 text-center">
+ return <section data-sq-ten-group data-sq-house-step={grouped?"puluh":gathering?"gathering":travelling?"travel":focusTen?"focus-ten":focusZero?"focus-zero":tenth?"ten":"nine"} className="space-y-3 rounded-2xl border border-teal-200 bg-white p-3 text-center">
    <h3 className="font-bold text-teal-950">Dari 9 ke 10</h3>
-   <p aria-live="polite">{grouped?"Satu kumpulan sepuluh masuk ke Rumah Puluh.":gathering?"Kumpulkan semua 10 guli bersama.":tenth?"Satu lagi tiba di ruang depan. Semuanya ada 10 guli.":"Kira 9 guli di Rumah Sa. Semua 9 tempat terisi."}</p>
+   <p aria-live="polite">{landed?"Satu kumpulan sepuluh sudah di Rumah Puluh.":travelling?"Lihat semua 10 guli bergerak bersama.":gathering?"Kumpulkan semua 10 guli bersama.":tenth?"Satu lagi tiba di ruang depan. Semuanya ada 10 guli.":"Kira 9 guli di Rumah Sa. Semua 9 tempat terisi."}</p>
    <div className="mx-auto max-w-sm" data-sq-houses>
      <div className="grid grid-cols-2 gap-2 text-sm font-bold">
        <p className="rounded-t-xl bg-teal-800 px-1 py-2 text-white">Rumah Puluh</p>
@@ -86,8 +107,8 @@ function TenGrouping({grouped,onGroup,disabled,groupButton}){
      </div>
      <div className="relative h-[160px]">
        <div className="grid h-[84px] grid-cols-2 gap-2">
-         <div data-sq-puluh className="rounded-b-xl border-2 border-teal-700 bg-teal-50"/>
-         <div data-sq-sa className="rounded-b-xl border-2 border-dashed border-amber-600 bg-amber-50">
+         <div data-sq-puluh data-sq-focus={focusTen?"true":undefined} className={"rounded-b-xl border-2 border-teal-700 bg-teal-50 "+(focusTen?"ring-4 ring-teal-700 ring-offset-2":"")}/>
+         <div data-sq-sa data-sq-focus={focusZero?"true":undefined} className={"rounded-b-xl border-2 border-dashed border-amber-600 bg-amber-50 "+(focusZero?"ring-4 ring-amber-700 ring-offset-2":"")}>
            <div className="m-auto grid h-full w-24 grid-cols-3 grid-rows-3 place-items-center px-1 py-1" aria-hidden="true">
              {Array.from({length:9},(_,i)=><span key={i} className="size-5 rounded-full border border-amber-600/50 bg-white"/>)}
            </div>
@@ -97,21 +118,21 @@ function TenGrouping({grouped,onGroup,disabled,groupButton}){
          <p className="ml-1 mt-1 w-fit rounded bg-white px-1 text-xs font-semibold">Ruang depan</p>
        </div>
        <div className="pointer-events-none absolute inset-0" data-sq-moving-marbles aria-hidden="true">
-         {packet&&<div data-sq-bundle className="absolute h-12 w-[47%] -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 border-teal-800 bg-teal-100 motion-safe:transition-[top,left] motion-safe:duration-[380ms]" style={{left:grouped?"25%":"75%",top:grouped?42:126}}/>}
+         {packet&&<div data-sq-bundle className="absolute h-12 w-[47%] -translate-x-1/2 -translate-y-1/2 rounded-xl border-2 border-teal-800 bg-teal-100 motion-safe:transition-[top,left] motion-safe:duration-[var(--sq-marble-ms)]" style={{left:inTen?"25%":"75%",top:inTen?42:126,"--sq-marble-ms":(travelling?groupingBeats.travel.ms:groupingBeats.gather.ms)+"ms"}}/>}
          {Array.from({length:count},(_,i)=>{
-           const target=packet?{left:(grouped?25:75)+(i%5-2)*8+"%",top:(grouped?42:126)+(i<5?-10:10)}:
+           const target=packet?{left:(inTen?25:75)+(i%5-2)*8+"%",top:(inTen?42:126)+(i<5?-10:10)}:
              i===9?{left:"75%",top:126}:{left:"calc(75% + "+((i%3-1)*29)+"px)",top:16+Math.floor(i/3)*26};
-           return <img key={i} data-sq-marble-home={packet?(grouped?"puluh":"front"):i===9?"front":"sa"} src={glassMarble} alt="" width={20} height={20}
-            className={"absolute size-5 -translate-x-1/2 -translate-y-1/2 object-contain motion-safe:transition-[top,left] motion-safe:duration-[380ms] "+(i===9&&!packet?"rounded-full ring-2 ring-amber-700":"")} style={target}/>;
+           return <img key={i} data-sq-marble-home={packet?(inTen?"puluh":"front"):i===9?"front":"sa"} src={glassMarble} alt="" width={20} height={20}
+            className={"absolute size-5 -translate-x-1/2 -translate-y-1/2 object-contain motion-safe:transition-[top,left] motion-safe:duration-[var(--sq-marble-ms)] "+(i===9&&!packet?"rounded-full ring-2 ring-amber-700":"")} style={{...target,"--sq-marble-ms":(travelling?groupingBeats.travel.ms:groupingBeats.gather.ms)+"ms"}}/>;
          })}
        </div>
      </div>
      <div className="grid grid-cols-2 gap-2 text-sm font-bold" aria-live="polite">
-       <p>{grouped?"1 puluh":"0 kumpulan puluh"}</p>
-       <p>{grouped?"0 sa":gathering?"Semua guli dikumpulkan":"9 sa"}</p>
+       <p className={focusTen?"rounded-md bg-teal-800 px-1 py-1 text-lg text-white":"py-1"}>{landed?"1 puluh":packet?"":"0 kumpulan puluh"}</p>
+       <p className={focusZero?"rounded-md bg-amber-200 px-1 py-1 text-lg text-amber-950":"py-1"}>{(focusZero||grouped)?"0 sa":packet?"":"9 sa"}</p>
      </div>
    </div>
-   {!grouped?<button ref={groupButton} type="button" className={primary+" scroll-m-5 gap-2"} disabled={disabled||gathering} onClick={bringTogether}><Hand aria-hidden="true" className="size-5"/>{tenth?"Kumpulkan 10 guli":"Tambah satu guli"}</button>:
+   {!grouped?<button ref={groupButton} type="button" className={primary+" scroll-m-5 gap-2"} disabled={disabled||locked} onClick={bringTogether}><Hand aria-hidden="true" className="size-5"/>{tenth?"Kumpulkan 10 guli":"Tambah satu guli"}</button>:
      <><p role="status" tabIndex={-1} ref={groupedResult}>Rumah Puluh: 1. Rumah Sa: 0. Jumlahnya masih <strong>10 guli</strong>.</p>
        <figure className="mx-auto max-w-[260px] rounded-lg bg-teal-50 p-2" data-sq-number-line>
          <figcaption className="text-sm font-semibold">Selepas 9 ialah 10.</figcaption>
@@ -203,6 +224,11 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
  const instructionKey=stage===0?"kp-sapaan":stage===2&&shown&&!grouped?(step===0?"zero":marks<10?"guided":null):
    stage===3?sifarPracticeClip(practice[step]):stage===4&&!hideWriting?(step===0?"write-0":"write-10"):stage===5&&step===0?"core-intro":stage===6?"finish":null;
  const replayKey=instructionKey||last.current;
+ function playGroupingCue(key,onSettled){
+   if(muted||!audio[key]?.url)return false;
+   getQueue().start([{key}],{onComplete:onSettled,onFailure:onSettled});
+   return true;
+ }
  function startGreeting(){
    if(!last.current)listen("kp-sapaan");
  }
@@ -244,7 +270,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
        {step===1&&<Tokens count={10} chest guided marks={marks} onMark={mark} disabled={speaking}/>}
      </Kp2027MysteryChest>
      {result!==null&&<><NumberLabel n={result}/><p className="text-center">{step===0?"Bekas Aina masih ada. Tiada guli di dalamnya. Bilangannya sifar.":"Nombor terakhir yang kamu sebut ialah sepuluh. Itulah jumlah semua guli Adam."}</p>
-       {step===1&&<TenGrouping grouped={grouped} onGroup={()=>setGrouped(true)} disabled={speaking} groupButton={groupButton}/>}
+       {step===1&&<TenGrouping grouped={grouped} onGroup={()=>setGrouped(true)} disabled={speaking} groupButton={groupButton} muted={muted} playCue={playGroupingCue}/>}
        {(step===0||grouped)&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard():advance(3,sifarPracticeClip(practice[0]))}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button>}</>}
    </Kp2027ActivityCard>}
    {stage===3&&<Kp2027ActivityCard kind="cuba" title={q.place?"Berapa kumpulan? Berapa guli di luar?":"Berapa biji guli?"} step={(step+1)+" daripada "+practice.length} lead={q.place?"Lihat kumpulan guli. Pilih jawapan.":q.count===0?"Lihat di dalam bekas. Pilih angka bagi bilangan guli.":"Ketik setiap guli sekali. Kemudian pilih angka bagi jumlahnya."}>

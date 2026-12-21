@@ -16,6 +16,14 @@ export const reinforcement=[
 ];
 export const sifarPracticeClip=q=>q?.id==="p10"?"practice":undefined;
 
+// Cue IDs describe the four beats. Missing approved recordings use the visual hold.
+export const groupingBeats=Object.freeze({
+ gather:{ms:650,cue:"group-gather",next:"travel"},
+ travel:{ms:1700,cue:"group-travel",next:"focus-ten"},
+ "focus-ten":{ms:1150,cue:"group-one-ten",next:"focus-zero"},
+ "focus-zero":{ms:1150,cue:"group-zero-ones",next:"done"},
+});
+
 export function nextCount(current,index){
  return Number.isInteger(current)&&current>=0&&current<10&&current===index?current+1:current;
 }

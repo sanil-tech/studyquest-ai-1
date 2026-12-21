@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nextCount,revealCount,practice,reinforcement,sifarPracticeClip} from "../src/lib/kp2027SifarSepuluh.mjs";
+import {nextCount,revealCount,practice,reinforcement,sifarPracticeClip,groupingBeats} from "../src/lib/kp2027SifarSepuluh.mjs";
 import {isKp2027SifarSlot,KSSR_KENALI_SIFAR_ID,KSSR_KENALI_TEN_ID} from "../src/lib/kp2027KenaliRoute.mjs";
 import {NUMBER_PRODUCTION_TOPIC} from "../base44/shared/reviewedNumberRelease.mjs";
 import {paperStrokes} from "../src/lib/kp2027PaperStrokes.js";
@@ -168,4 +168,14 @@ test("the same grouping skill is taught with marbles and transferred to pencils"
  assert.equal(guided.answer,transfer.answer);
  assert.equal(sifarPracticeClip(guided),undefined);
  assert.notDeepEqual(guided.options,transfer.options);
+});
+test("movement is held before separate, ordered numeral focus cues",()=>{
+ assert.equal(groupingBeats.gather.next,"travel");
+ assert.ok(groupingBeats.travel.ms>=1500);
+ assert.equal(groupingBeats.travel.next,"focus-ten");
+ assert.equal(groupingBeats["focus-ten"].next,"focus-zero");
+ assert.equal(groupingBeats["focus-zero"].next,"done");
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ assert.match(page,/!visualDone\|\|!voiceDone/);
+ assert.match(page,/onComplete:onSettled,onFailure:onSettled/);
 });
