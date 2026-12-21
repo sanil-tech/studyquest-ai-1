@@ -150,7 +150,7 @@ export default function Kp2027TwentyReview(){
    if(stage===2&&step===1&&(marks===1||marks===2))audio.play("number-"+(10+marks));
  },[stage,step,marks]);
  const replayButton=(key,label="Dengar semula",option=null)=>audio.enabled&&audio.clips[key]?
-   <button type="button" className={utility+" flex"} onClick={()=>option===null?replayCue(key):audio.play(key,option)}>
+   <button type="button" className={utility+" flex"} onClick={()=>option===null&&key===cueKey?replayCue(key):audio.play(key,option)}>
      <Volume2 size={17} className="shrink-0" aria-hidden="true"/><span>{label}</span>
    </button>:null;
  const cue=(key,text=scripts[key],showReplay=true)=><div className="mx-auto w-full max-w-xl space-y-1 rounded-xl border border-teal-200 bg-teal-50 p-3" data-suku-cue={key}>
