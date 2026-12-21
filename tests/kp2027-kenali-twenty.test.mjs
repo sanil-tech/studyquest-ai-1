@@ -38,3 +38,13 @@ test("Pratonton menggunakan slot asal di bawah AdminRoute tanpa hook rekod murid
  assert.match(preview,/twentyAsset\(v,hashes\[k\]\)/);
  assert.match(preview,/NumberMissionFrame/);assert.match(preview,/PaperWritingExample/);
 });
+
+test("Suku dan bekas guli kelihatan sejak Sapaan; Misi tidak menyebut sebiji atau membocorkan 13",()=>{
+ const preview=code("src/components/lesson/Kp2027TwentyReview.jsx");
+ assert.match(preview,/stage===0[^\n]*<KenaliTwentyStory/);
+ assert.match(preview,/<KenaliTwentyStory focusMarbles\/>/);
+ assert.match(scripts.mission,/bekas sebelah/);
+ assert.doesNotMatch(scripts.mission,/sebiji|tiga belas|\b13\b/i);
+ assert.match(scripts.tap11,/sebiji dahulu/);
+ assert.match(scripts.tap13,/bekas Suku tadi/);
+});
