@@ -1,4 +1,4 @@
-import React,{useEffect,useId,useRef,useState} from "react";
+import React,{useEffect,useId,useMemo,useRef,useState} from "react";
 import {Link} from "react-router-dom";
 import plan from "@/data/kenali-21-100-draf-disemak.json";
 import Kp2027ActivityCard from "@/components/Kp2027ActivityCard";
@@ -146,24 +146,35 @@ function OptionTask({q,onNext,stepLabel}) {
  const [selected,S]=useState(null),[speaking,A]=useState(null),[reading,R]=useState(false);
  const voice=useHundredVoice();
  const correct=selected===q.correctIndex;
- useHundredPrompt("choose");
- const stop=()=>{voice.stop();A(null);R(false);};
- useEffect(()=>{if(!voice.enabled){A(null);R(false);}},[voice.enabled]);
+ const {enabled,play,stop:stopAudio}=voice;
+ const answered=useRef(false);
+ const optionKeys=q.options.join(",");
+ const optionClips=useMemo(()=>optionKeys.split(",").map((n,i)=>({key:"n"+n,cue:i})),[optionKeys]);
+ const cues=useMemo(()=>({
+  onQueueStart:()=>{A(null);R(true);},
+  onCue:A,
+  onFinish:()=>{A(null);R(false);}
+ }),[]);
+ const stop=()=>{stopAudio();A(null);R(false);};
+ useEffect(()=>{
+  if(!enabled){A(null);R(false);return;}
+  if(!answered.current)play(["choose",...optionClips],cues);
+  return stopAudio;
+ },[enabled,play,stopAudio,optionClips,cues]);
  const read=()=>{
   if(reading){stop();return;}
-  const started=voice.play(q.options.map((n,i)=>({key:"n"+n,cue:i})),{remember:false,onCue:A,onFinish:()=>{A(null);R(false);}});
-  R(started);
+  play(["choose",...optionClips],cues);
  };
  return <div className="space-y-3">
    {stepLabel&&<p className="text-sm font-bold">{stepLabel}</p>}
    <p>{words.choose}</p>
    <Board {...q}/>
    {voice.enabled&&!correct&&<button type="button" className={secondary} onClick={read}>{reading?"Henti bacaan pilihan":"Dengar pilihan"}</button>}
-   {voice.failed&&<p role="status">Bacaan belum dapat dimainkan. Cuba dengar lagi atau ikut arahan pada kad.</p>}
+   {voice.failed&&<p role="status">Bacaan tidak bermula. Tekan Dengar pilihan untuk mencuba lagi.</p>}
    <div className="sq-choice-row" role="group" aria-label="Pilihan jawapan">{q.options.map((x,i)=><button type="button" key={x}
     className={correct&&selected===i?primary:secondary} data-kh27-spoken={speaking===i?true:undefined}
     aria-label={"Pilihan "+ordinals[i]+": "+x} disabled={correct}
-    onClick={()=>{stop();S(i);voice.play(i===q.correctIndex?["correct","n"+q.number]:"retry");}}>{x}</button>)}</div>
+    onClick={()=>{stop();const right=i===q.correctIndex;answered.current=right;S(i);play(right?["correct","n"+q.number]:["retry","choose",...optionClips],right?{}:cues);}}>{x}</button>)}</div>
    <p role="status">{selected!==null&&(correct?"Wah, betul! Jumlahnya "+q.number+".":words.retry)}</p>
    {correct&&<Action onClick={onNext}>Seterusnya</Action>}
  </div>;
