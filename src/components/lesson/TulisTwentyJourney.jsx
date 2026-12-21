@@ -14,6 +14,8 @@ import { checkWriting } from "../../../base44/shared/tulisTwenty.mjs";
 
 import "./tulisTwentyJourney.css";
 import "./studyquestNoteLayout.css";
+import "./suku-next-cue.css";
+import {tulisTwentyActionCue} from "@/lib/tulisTwentyActionCue.mjs";
 
 const guidedPaper=[11,14,20];
 const paperWords=WRITING_WORDS;
@@ -121,17 +123,17 @@ function WritingTrail({stage,done}){
 }
 
 
-function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya",saving=false,touchDigits=false}){
+function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya",saving=false,touchDigits=false,cueMode,waitForVoice=false}){
   const id=useId();
   const nextRef=useRef(null);
   const [draft,setDraft]=useState("");
   const [result,setResult]=useState(null);
-  useEffect(()=>{if(result?.correct)nextRef.current?.focus();},[result]);
+  useEffect(()=>{if(result?.correct&&!waitForVoice&&!saving)nextRef.current?.focus();},[result,waitForVoice,saving]);
   return <form className="space-y-3" onSubmit={e=>{e.preventDefault();if(!result?.correct){const outcome=checkWriting(question,draft);setResult(outcome);onFeedback?.(outcome);}}}>
     <h3 id={id+"prompt"} className="text-lg font-bold">{question.instruction}</h3>
     <p id={id+"cue"} className="sq-note-label w-fit rounded-lg bg-teal-50 px-4 py-2 text-2xl font-bold">{question.cue}</p>
     <label htmlFor={id} className="block font-medium">Jawapan kamu</label>
-    <input id={id} aria-describedby={id+"prompt "+id+"cue"} value={draft} onChange={e=>{setDraft(e.target.value);setResult(null);}}
+    <input id={id} data-tulis-field-cue={!result?.correct?cueMode:undefined} aria-describedby={id+"prompt "+id+"cue"} value={draft} onChange={e=>{setDraft(e.target.value);setResult(null);}}
       inputMode={question.format==="angka"?"numeric":"text"} enterKeyHint="done" autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false}
       maxLength={40} readOnly={Boolean(result?.correct)} className="block min-h-12 w-full rounded-xl border border-teal-800 px-3 text-lg focus:outline focus:outline-2"/>
     {touchDigits&&question.format==="angka"&&!result?.correct&&<div className="grid grid-cols-5 gap-2" role="group" aria-label="Papan digit">
@@ -140,7 +142,7 @@ function WritingBox({question,onNext,onFeedback,nextLabel="Seterusnya",saving=fa
     </div>}
     {!result?.correct&&<button type="submit" className={primary}>Semak jawapan</button>}
     <p role="status" aria-atomic="true" className="min-h-6 font-medium">{result?.message}</p>
-    {result?.correct&&<button type="button" className={primary} ref={nextRef} onClick={()=>onNext(draft)} disabled={saving}>{nextLabel}</button>}
+    {result?.correct&&<button type="button" className={primary} data-suku-next={!saving?cueMode:undefined} ref={nextRef} onClick={()=>onNext(draft)} disabled={saving}>{nextLabel}</button>}
   </form>;
 }
 
@@ -241,7 +243,8 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
   useEffect(()=>{if(step>=0)heading.current?.focus();},[step,index,bonus,done]);
   useEffect(()=>{if(step===4&&seen)answer.current?.focus();},[step,seen]);
   const data=i=>blocks[i].content;
-  const next=(caption,fn)=> <button type="button" className={primary} onClick={fn}>{caption}</button>;
+  const cueMode=tulisTwentyActionCue({active:guided,enabled:voice.enabled,speaking:voice.speaking,failed:voice.failed,hasClip:Boolean(voice.urls[voice.last])});
+  const next=(caption,fn)=> <button type="button" data-suku-next={step===-1&&opening&&voice.enabled&&voice.failed?undefined:cueMode} className={primary} onClick={fn}>{caption}</button>;
   const card=step===4?data(6).cards[index]:null;
   const q=step===5?data(5).questions[index]:null;
   const exploreContent=step===1&&<>
@@ -267,7 +270,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
         next(index<2?"Contoh seterusnya":"Cuba sendiri",()=>index<2?go(1,index+1):go(2))}
     </>;
   return <section aria-label={preview?"Pratonton Tulis 11 hingga 20":"Tulis 11 hingga 20"} className="sq-tulis min-w-0 rounded-3xl border border-teal-200 bg-[#f9faf1] text-slate-950">
-    <audio data-suku-voice ref={voice.player} preload="none" onError={voice.mediaError} onPlaying={updateGuide} onTimeUpdate={updateGuide} onPause={()=>{if(guided)setVoiceTiming(null);}} onEnded={()=>{if(guided)setVoiceTiming(null);}}/>
+    <audio data-suku-voice ref={voice.player} preload="none" onError={voice.mediaError} onPlaying={updateGuide} onTimeUpdate={updateGuide} onPause={()=>{if(guided)setVoiceTiming(null);}} onEnded={()=>{voice.finish();if(guided)setVoiceTiming(null);}}/>
     <header className="sq-tulis-header space-y-2 rounded-t-3xl bg-teal-950 p-4 text-white">
     <div className="flex items-center justify-between gap-3"><div className="min-w-0">
     {opening&&<p className="text-sm font-semibold text-teal-100">KP2027 · Standard Kurikulum</p>}
@@ -291,7 +294,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
           <p className="sq-tulis-goal">Misi kamu: tulis nombor 11 hingga 20 dalam angka dan perkataan.</p>
         </>}
         <div className="sq-note-action flex w-full flex-wrap items-center justify-center gap-2">
-          {opening&&voice.enabled&&voice.urls.sapaan&&<button type="button" className={secondary} onClick={()=>{greetingAttempted.current=true;voice.play("sapaan");}}>{voice.failed?"Dengar sapaan Suku":"Dengar semula sapaan"}</button>}
+          {opening&&voice.enabled&&voice.urls.sapaan&&<button type="button" data-suku-next={voice.failed?"quiet":undefined} className={secondary} onClick={()=>{greetingAttempted.current=true;voice.play("sapaan");}}>{voice.failed?"Dengar sapaan Suku":"Dengar semula sapaan"}</button>}
           {!guided&&voice.enabled&&voice.urls.misi&&<button type="button" className={secondary} onClick={()=>{setHeardInvitation(true);voice.play("misi");}}>Dengar Suku</button>}
           {next(guided?"Ke Misi":"Mula pengembaraan",()=>go(0))}
         </div>
@@ -319,7 +322,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
       lead="Lihat cara menulis di kiri. Contoh angka yang sudah siap ada di sebelah kanan.">
         {exploreContent}
       </Kp2027ActivityCard>:<><h3 className="text-lg font-bold">Tulis bersama Suku</h3><p>Lihat cara menulis nombor ini dalam angka dan perkataan.</p>{exploreContent}</>)}
-    {step===2&&<WritingBox touchDigits key={"try"+index} question={data(4).examples[index]} onFeedback={result=>feedback(data(4).examples[index],result)} onNext={()=>index===0?go(2,1):go(3)} nextLabel={index===0?"Latihan seterusnya":"Tulis di kertas"}/>}
+    {step===2&&<WritingBox touchDigits cueMode={cueMode} waitForVoice={guided&&voice.speaking} key={"try"+index} question={data(4).examples[index]} onFeedback={result=>feedback(data(4).examples[index],result)} onNext={()=>index===0?go(2,1):go(3)} nextLabel={index===0?"Latihan seterusnya":"Tulis di kertas"}/>}
     {step===3&&<div className="space-y-3">
       <h3 className="text-lg font-bold">Cuba di kertas</h3>
       <p>Latihan {index+1} / {guidedPaper.length}</p>
@@ -330,7 +333,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
         <p>Bandingkan tulisan kamu. Semak bentuk angka, ejaan dan ruang.</p>
         {index+1<guidedPaper.length&&next("Nombor seterusnya",()=>go(3,index+1))}
       </>}
-      <button type="button" className={seen&&index+1===guidedPaper.length?primary:secondary} onClick={()=>go(4)}>{guided&&!seen?"Tiada kertas · Ke kad imbas":"Teruskan ke kad imbas"}</button>
+      <button type="button" data-suku-next={seen&&index+1===guidedPaper.length?cueMode:undefined} className={seen&&index+1===guidedPaper.length?primary:secondary} onClick={()=>go(4)}>{guided&&!seen?"Tiada kertas · Ke kad imbas":"Teruskan ke kad imbas"}</button>
       {!seen&&!guided&&<p className="text-sm text-slate-700">Tiada kertas? Kamu boleh teruskan ke kad imbas.</p>}
     </div>}
     {card&&<>
@@ -338,7 +341,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
       <p>{card.format==="angka"?"Tulis dalam angka.":"Tulis dalam perkataan."} Cuba dahulu, kemudian ketik kad.</p>
       <div className="sq-note-object sq-tulis-flip" data-revealed={seen}>
         <div className="sq-tulis-flip-inner">
-          <button type="button" aria-hidden={seen} tabIndex={seen?-1:0} disabled={seen} onClick={()=>{V(true);voice.play("answer-"+card.number);}} className="sq-tulis-face rounded-2xl border-2 border-teal-800 bg-teal-50 p-4 text-center focus-visible:outline focus-visible:outline-offset-2">
+          <button type="button" data-suku-next={!seen?cueMode:undefined} aria-hidden={seen} tabIndex={seen?-1:0} disabled={seen} onClick={()=>{V(true);voice.play("answer-"+card.number);}} className="sq-tulis-face rounded-2xl border-2 border-teal-800 bg-teal-50 p-4 text-center focus-visible:outline focus-visible:outline-offset-2">
             <strong className="block text-3xl">{card.cue}</strong><span>Ketik kad untuk semak</span>
           </button>
           <div hidden={!seen} ref={answer} tabIndex={-1} className="sq-tulis-face sq-tulis-back rounded-2xl border-2 border-teal-800 bg-teal-800 p-4 text-center font-bold text-white">
@@ -367,7 +370,7 @@ export default function TulisTwentyJourney({blocks,sukuAudio,preview=true,worked
       <PaperMission play={voice.play} preview={preview}/></>:q&&<>
       <p>{index<5?"Latihan":"Pilihan"} · Soalan {index%5+1} / 5</p>
       {saveError&&<p role="alert">{saveError}</p>}
-      <WritingBox saving={saving} key={"quiz"+index} question={q} onFeedback={result=>feedback(q,result)} onNext={nextAnswer} nextLabel={index===9?"Tamat pengembaraan":"Soalan seterusnya"}/>
+      <WritingBox saving={saving} cueMode={cueMode} waitForVoice={guided&&voice.speaking} key={"quiz"+index} question={q} onFeedback={result=>feedback(q,result)} onNext={nextAnswer} nextLabel={index===9?"Tamat pengembaraan":"Soalan seterusnya"}/>
     </>)}
     </div>
     <p className="m-4 border-t border-teal-100 pt-3 text-sm text-slate-600">{preview&&"Pratonton sahaja. "}Tulisan di kertas tidak dinilai atau disimpan oleh aplikasi.</p>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { tulisAudioPlan, tulisAsset } from "../../../base44/shared/tulisTwentyAudio.mjs";
 export function useTulisVoice(blocks,manifest,opening){
  const player=useRef(null), cancel=useRef(null), ticket=useRef(0);
+ const [speaking,setSpeaking]=useState(false);
  const [urls,U]=useState({}),[enabled,E]=useState(true),[last,L]=useState(null),[failed,F]=useState(false);
  useEffect(()=>{
   let current=true;
@@ -22,7 +23,8 @@ export function useTulisVoice(blocks,manifest,opening){
   }).catch(()=>{if(current) U({});});
   return ()=>{current=false};
  },[blocks,manifest,opening]);
- const stop=()=>{ticket.current++;cancel.current?.();cancel.current=null;player.current?.pause()};
+ const finish=()=>{cancel.current?.();cancel.current=null;setSpeaking(false);};
+ const stop=()=>{ticket.current++;finish();player.current?.pause()};
  useEffect(()=>{
   const el=player.current;
   return ()=>{ticket.current++;cancel.current?.();el?.pause()};
@@ -33,13 +35,17 @@ export function useTulisVoice(blocks,manifest,opening){
   if(!id||(!enabled&&!force)||!el||!urls[id])return;
   const run=ticket.current;
   el.src=urls[id];
+  setSpeaking(true);
+  // Do not leave cues hidden if a media request stalls without an error.
+  const timeout=setTimeout(()=>{if(run===ticket.current){stop();F(true);}},42000);
+  cancel.current=()=>clearTimeout(timeout);
   el.play().catch(err=>{
     if(run!==ticket.current)return;
     stop();
     if(err.name!=="AbortError")F(true);
   });
  };
- return {player,urls,enabled,last,failed,play,toggle:()=>{
+ return {player,urls,enabled,last,failed,speaking,finish,play,toggle:()=>{
    if(enabled)stop();
    E(!enabled);
    if(!enabled&&last)play(last,{force:true});
