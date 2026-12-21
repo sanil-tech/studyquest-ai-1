@@ -17,7 +17,7 @@ export function readHundredPlan(input){
   if(new Set(items.map(i=>i.number)).size!==10||!p.some(i=>i.number===100)||!p.some(i=>i.number>=21&&i.number<=29)||!p.some(i=>i.number>=30&&i.number<=90&&i.number%10===0)||!p.some(i=>i.number>=31&&i.number<=98&&i.number%10!==0)||!q.some(i=>i.number===99)||[p,q].some(a=>new Set(a.map(i=>i.format)).size!==2))return null;
   return items.map(({number,format})=>({number,format}));
 }
-export function makeHundredQuestions(input){
+export function makeHundredQuestions(input,{includeAllNumeric=false}={}){
   const plan=readHundredPlan(input);
   if(!plan)throw new Error("Pelan Kenali 21 hingga 100 belum melepasi syarat pengukuhan.");
   return plan.map(({number,format},i)=>{
@@ -27,7 +27,7 @@ export function makeHundredQuestions(input){
     const distinct=[...new Set(candidates.filter(validNumber))].slice(0,3);
     const correctIndex=(i+1)%3;
     const arranged=[...distinct.slice(1)];arranged.splice(correctIndex,0,number);
-    const options=arranged.map(n=>format==="angka"?String(n):modelHundred(n).word);
+    const options=arranged.map(n=>includeAllNumeric||format==="angka"?String(n):modelHundred(n).word);
     const instruction=format==="angka"?"Bilang benih. Pilih angka yang sepadan.":"Bilang benih. Pilih nama nombor yang sepadan.";
     return {...model,format,instruction,options,correctIndex,hint:"Bilang dulang penuh dahulu. Selepas itu, bilang benih di luar dulang."};
   });
