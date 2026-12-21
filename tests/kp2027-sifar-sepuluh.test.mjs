@@ -121,3 +121,23 @@ test("Adam counts actual guli within the open peti, not a second opaque tray",()
  assert.match(page,/<Tokens count=\{10\} chest guided marks=\{marks\}/);
  assert.match(page,/chest\?"grid h-full w-full grid-cols-5 grid-rows-2"/);
 });
+test("concrete task precedes digital exploration without giving away the story",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ const mission=page.split('{stage===1&&')[1].split('{stage===2&&')[0];
+ assert.match(mission,/<RealObjectsPrompt\/>[\s\S]*advance\(2\)/);
+ assert.match(page,/penutup botol/);
+});
+test("only the finished count enables grouping; 10 is one ten with no loose ones",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ assert.match(page,/\{result!==null&&[\s\S]*?<TenGrouping grouped=/);
+ assert.match(page,/\(step===0\|\|grouped\)&&/);
+ assert.match(page,/data-sq-puluh[\s\S]*1 puluh[\s\S]*data-sq-sa[\s\S]*0 sa/);
+ assert.match(page,/data-sq-number-line/);
+});
+test("independent writing does not show the model and reasoning follows scored practice",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ assert.match(page,/hideWriting\?<Tokens[\s\S]*?:<DigitGuide/);
+ assert.match(page,/stage===4&&hideWriting/);
+ assert.match(page,/choice===q.answer&&step===reinforcement.length-1&&<ReasoningPrompt/);
+ assert.match(page,/susun pensel yang sama dalam dua baris/);
+});

@@ -154,7 +154,7 @@ function Journey({mapTo}){
  const result=revealCount(step,shown,marks);
  return <NumberMissionFrame name={title} stageLabel={steps[stage]} headingRef={heading} trailStage={frameStep[stage]} completed={stage===6}
    voice={{enabled:!muted,toggle:()=>{if(!muted)queue.current?.stop();setMuted(v=>!v);setMessage("");setCue(true);}}}
-   replay={!muted&&last.current&&<button type="button" className={secondary} disabled={speaking} onClick={()=>listen(last.current,true)}>Dengar lagi</button>}
+   replay={!muted&&!(stage===4&&hideWriting)&&last.current&&<button type="button" className={secondary} disabled={speaking} onClick={()=>listen(last.current,true)}>Dengar lagi</button>}
    top={<audio ref={player} preload="none"/>}>
    {message&&!muted&&<p role="status" className="rounded-lg bg-amber-50 p-2 text-sm text-amber-950">{message}</p>}
    {stage===0&&<Kp2027ActivityCard kind="sapaan" title="Hai! Saya Suku Penyu" lead="Hari ini kita kenal sifar dan sepuluh.">
