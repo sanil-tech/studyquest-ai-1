@@ -1,3 +1,4 @@
+import { KP2027_KENALI_SLOT } from "@/lib/kp2027KenaliRoute.mjs";
 import SukuActionGuide from "@/components/lesson/SukuActionGuide";
 // src/App.jsx
 import React, { Suspense } from 'react';
@@ -41,7 +42,6 @@ const WangStudent = React.lazy(() => import("@/pages/WangStudent"));
 const Bentuk3dStudent = React.lazy(() => import("@/pages/Bentuk3dStudent"));
 const AdminWangPreview = React.lazy(() => import("@/pages/AdminWangPreview"));
 const StudyPage = React.lazy(() => import('@/pages/StudyPage'));
-import { KP2027_KENALI_SLOT } from "@/lib/kp2027KenaliRoute.mjs";
 const LessonPage = React.lazy(() => import('@/pages/LessonPage'));
 const AdventurePreviewPage = React.lazy(() => import('@/pages/AdventurePreviewPage'));
 const QuizPage = React.lazy(() => import('@/pages/QuizPage'));

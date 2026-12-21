@@ -19,7 +19,7 @@ test("learner access uses the existing verified student record",()=>{
 
 import {readFileSync} from "node:fs";
 import {KP2027_KENALI_SLOT,isKp2027KenaliSlot,KSSR_KENALI_TEN_ID} from "../src/lib/kp2027KenaliRoute.mjs";
-import {islandMissionAction,islandMissionStops} from "../src/lib/adventureIslandMaps.mjs";
+import {islandMissionAction} from "../src/lib/adventureIslandMaps.mjs";
 import {NUMBER_PRODUCTION_TOPIC} from "../base44/shared/reviewedNumberRelease.mjs";
 import {ADD_SUB_SUBJECT} from "../base44/shared/reviewedAddSubRelease.mjs";
 const source=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");

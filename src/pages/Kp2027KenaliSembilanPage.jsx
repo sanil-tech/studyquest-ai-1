@@ -190,7 +190,7 @@ function KenaliSembilan({mapTo}){
  const writingCheck=()=>{setWritingResult(typed.trim()===String(w.number));};
  const questionPrompt=q.visual?(q.visual.layout==="scatter"?"Berapa biji guli di sini? Kira setiap guli sekali.":"Berapa biji guli di sini?"):q.stem.startsWith("Apakah nama")?"Lihat angka ini. Apakah sebutannya?":q.stem;
  return <NumberMissionFrame name={KP2027_KENALI_TITLE} headingRef={title} stageLabel={STAGES[stage]} trailStage={[0,0,1,2,3,4,4][stage]}
-    completed={stage===6} voice={{enabled,toggle:mute}} top={<audio data-suku-voice ref={player} preload="auto"/>}
+    completed={stage===6} voice={{enabled,toggle:mute}} top={<audio ref={player} preload="auto"/>}
     replay={last&&enabled&&MISSION.audio[last]&&<button type="button" className={outline} disabled={speaking} onClick={repeat}>Dengar lagi</button>}>
     {audioStatus&&<p role="status" className="mb-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-950">{audioStatus}</p>}
     {pending&&<p role="status" className="mb-2 text-sm font-semibold text-teal-900">{speaking?"Dengar Suku dahulu…":"Selesaikan panduan Suku dahulu."}</p>}
