@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from "react";
+import {countBackStart,countBackVoice,removeOne} from "@/lib/kp2027CountBackDraft.mjs";
 import {Link} from "react-router-dom";
 import {ArrowDown,Check,CircleDot,Hand,Package,PackageOpen,Pencil,RectangleHorizontal,RotateCcw,Speech,Volume2} from "lucide-react";
 import {useStudentData} from "@/hooks/useStudentData";
@@ -257,7 +258,23 @@ function Question({q,choice,onChoose,disabled,hint,voiceOption,playFeedback,feed
    </div>}
  </>;
 }
-export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
+function CountBackTeroka({onNext}){
+ const [left,L]=useState(countBackStart),[removed,R]=useState(null);
+ return <div className="space-y-3">
+   <SukuSays>{left===0?countBackVoice.afterZero:left===10?countBackVoice.intro:countBackVoice.prompt}</SukuSays>
+   <div className="rounded-xl border border-amber-300 bg-amber-50 p-3">
+    <h4 className="mb-2 font-bold">Bekas Adam</h4>
+    <div className="grid grid-cols-5 gap-1.5" aria-label="Guli dalam bekas">
+     {Array.from({length:10},(_,i)=><span key={i} className="flex min-h-12 items-center justify-center rounded-lg border border-amber-200 bg-white/70">{i>=left?null:i===left-1?
+       <button type="button" aria-label={"Keluarkan guli "+(i+1)} onClick={()=>{R(i);L(removeOne(left));}} className="flex min-h-12 w-full min-w-0 items-center justify-center rounded-lg border-2 border-teal-700"><CountObject object="guli"/></button>:<CountObject object="guli"/>}</span>)}
+    </div>
+   </div>
+   {removed!==null&&<div className="flex items-center gap-2"><div key={removed} className="motion-safe:animate-in motion-safe:slide-in-from-top-2"><CountObject object="guli"/></div><span>Satu guli dikeluarkan.</span></div>}
+   <p className="rounded-lg bg-teal-50 p-2 text-center font-bold" role="status">Guli yang tinggal: {left}</p>
+   {left===0&&<button type="button" className={primary} onClick={onNext}>Ke Cuba</button>}
+ </div>;
+}
+export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta",reviewCountBack=false}){
  const [stage,setStage]=useState(0),[step,setStep]=useState(0),[marks,setMarks]=useState(0),[shown,setShown]=useState(false);
  const [observedZero,setObservedZero]=useState(false);
  const [needsPractice,setNeedsPractice]=useState(false),[transfer,setTransfer]=useState(false);
@@ -309,7 +326,7 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
    (step===0?(observedZero?(audio["story-aina-reveal"]?"story-aina-reveal":"zero"):audio["story-aina-look"]?"story-aina-look":null):
     marks===0?(audio["story-adam-look"]?"story-adam-look":"guided"):marks<10?"guided":null):
    stage===3&&!transfer?sifarPracticeClip(practice[step]):stage===4&&!hideWriting?(step===0?"write-0":"write-10"):stage===5&&step===0?"core-intro":stage===6?(audio["story-finish"]?"story-finish":"finish"):null;
- const replayKey=instructionKey||last.current;
+ const replayKey=stage===2&&step===2&&reviewCountBack?null:(instructionKey||last.current);
  function playGroupingCue(key,onSettled,onStarted){
    if(muted||!audio[key]?.url)return false;
    getQueue().start([{key}],{onComplete:onSettled,onFailure:onSettled,onStarted});
@@ -376,8 +393,8 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
      <RealObjectsPrompt listen={listen} hasVoice={key=>!muted&&Boolean(audio[key])} disabled={speaking}/>
      <button type="button" className={nextButton} disabled={speaking} onClick={()=>advance(2,audio["story-open-aina"]?"story-open-aina":undefined)}>Jom buka bekas</button>
    </Kp2027ActivityCard>}
-   {stage===2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
-       step={(step+1)+" daripada 2"}>
+   {stage===2&&step<2&&<Kp2027ActivityCard kind="teroka" title={step===0?"Buka bekas Aina":"Kira guli dalam bekas Adam"}
+       step={(step+1)+(reviewCountBack?" daripada 3":" daripada 2")}>
      {!shown&&<SukuSays>{step===0?sifarSukuDialogue.openAina:sifarSukuDialogue.openAdam}</SukuSays>}
      {shown&&step===0&&!observedZero&&<SukuSays>{sifarSukuDialogue.ainaLook}</SukuSays>}
      {shown&&step===1&&marks<10&&<SukuSays>{sifarSukuDialogue.adamLook}</SukuSays>}
@@ -392,8 +409,9 @@ export function SifarSepuluhJourney({mapTo,returnLabel="Kembali ke peta"}){
      {shown&&step===0&&!observedZero&&<button type="button" data-sq-observe-zero className={nextButton} disabled={speaking} onClick={()=>{setObservedZero(true);listen(audio["story-aina-reveal"]?"story-aina-reveal":"zero");}}>Dah lihat</button>}
      {result!==null&&<><NumberLabel n={result}/><SukuSays>{step===0?sifarSukuDialogue.ainaReveal:sifarSukuDialogue.adamTotal}</SukuSays>
        {step===1&&<TenGrouping grouped={grouped} onGroup={()=>{setGrouped(true);listen("group-result");}} disabled={speaking} groupButton={groupButton} muted={muted} playCue={playGroupingCue} listen={listen} travelMs={audio["group-travel"]?.durationMs?Math.round(audio["group-travel"].durationMs/(audio["group-travel"].playbackRate||1)):groupingBeats.travel.ms}/>}
-       {(step===0||grouped)&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard(audio["story-open-adam"]?"story-open-adam":undefined):advance(3,sifarPracticeClip(practice[0]))}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button>}</>}
+       {(step===0||grouped)&&<button type="button" className={nextButton} disabled={speaking} onClick={()=>step===0?nextCard(audio["story-open-adam"]?"story-open-adam":undefined):reviewCountBack?nextCard():advance(3,sifarPracticeClip(practice[0]))}>{step===0?"Ke bekas seterusnya":reviewCountBack?"Bilang ke belakang":"Ke Cuba"}</button>}</>}
    </Kp2027ActivityCard>}
+   {stage===2&&step===2&&reviewCountBack&&<Kp2027ActivityCard kind="teroka" title="Bilang ke belakang satu-satu" step="3 daripada 3"><CountBackTeroka onNext={()=>advance(3,sifarPracticeClip(practice[0]))}/></Kp2027ActivityCard>}
    {stage===3&&<Kp2027ActivityCard kind="cuba" title={q.place?(q.object==="guli"?"Berapa kumpulan? Berapa guli di luar?":"Berapa ikat? Berapa batang di luar?"):"Berapa biji "+objectNames[q.object||"guli"]+"?"} step={transfer?"Contoh baharu":(step+1)+" daripada "+practice.length}
        lead={transfer?"Lihat rajah. Pilih jawapan.":q.place?"Lihat rajah. Pilih jawapan.":q.count===0?"Lihat di dalam bekas. Pilih angka.":"Ketik setiap guli sekali. Pilih angka bagi jumlahnya."}>
      <Question key={q.id} q={q} choice={choice} {...answerVoice} hint={transfer?undefined:practiceHints[q.id]} voiceOption={voiceOption} onChoose={value=>{

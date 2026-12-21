@@ -29,3 +29,10 @@ test("speech plan preserves option order and visual cue without revealing the ke
   assert.ok(clips.slice(1).every(x=>!/(betul|jawapannya)/i.test(x.text)));
  }
 });
+test("counting back uses one fewer object on each step from 10 to 0",async()=>{
+ const {countBackStart,removeOne}=await import("../src/lib/kp2027CountBackDraft.mjs");
+ const counts=[countBackStart];
+ for(let i=0;i<10;i++) counts.push(removeOne(counts.at(-1)));
+ assert.deepEqual(counts,[10,9,8,7,6,5,4,3,2,1,0]);
+ assert.equal(removeOne(0),0);
+});
