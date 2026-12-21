@@ -3,6 +3,11 @@ import {RotateCcw} from "lucide-react";
 import {digitStrokeFrame, paperStrokes, planDigitStrokes} from "@/lib/kp2027PaperStrokes";
 
 const digitViewport = "0 0 70 84";
+// Two contiguous, separately drawn digit paths: 1 on the left, 0 on the right.
+const tenStrokes=[
+  paperStrokes[1][0],
+  ["M69 16 C52 16 50 34 50 43 C50 56 55 66 69 66 C83 66 88 55 88 42 C88 30 83 16 69 16 Z",[69,16]]
+];
 const digitOrigin = "translate(5 2)";
 const digitCanvas = "mx-auto block h-auto w-full max-w-[106px]";
 const ink = {fill:"none", stroke:"#08665a", strokeWidth:3.7, strokeLinecap:"round"};
@@ -13,7 +18,8 @@ export function DigitGuide({ n, word }) {
   const pointer = useRef(null);
   const [run, replay] = useState(0);
   const [phase, setPhase] = useState({phase:"static", index:0});
-  const strokes = paperStrokes[n];
+  const strokes = n===10?tenStrokes:paperStrokes[n];
+  const viewport = n===10?"0 0 102 84":digitViewport;
   const multi = strokes?.length > 1;
 
   useEffect(() => {
@@ -80,14 +86,14 @@ export function DigitGuide({ n, word }) {
   },[n,run,strokes]);
 
   if (!strokes) return null;
-  const direction = multi ? "Mula di 1. Angkat pensel. Sambung di 2." : "Mula di titik jingga. Ikut anak panah.";
+  const direction = n===10?"Tulis 1 dahulu. Angkat pensel. Tulis 0 di kanannya.":multi ? "Mula di 1. Angkat pensel. Sambung di 2." : "Mula di titik jingga. Ikut anak panah.";
   const status = phase.phase==="lift" ? "Angkat pensel" : phase.phase==="drawing" ? (multi?"Strok "+(phase.index+1):"Ikut titik yang bergerak") : phase.phase==="done"?"Contoh tulisan lengkap":"Lihat arah tulisan";
   return <figure data-digit={n} data-stroke-phase={phase.phase} data-active-stroke={phase.index} className="mx-auto w-full max-w-sm rounded-2xl border border-amber-200 bg-amber-50 p-3 text-center">
     <figcaption className="break-words text-2xl font-extrabold text-teal-950">{n} · {word}</figcaption>
     <div className="mt-2 grid grid-cols-2 gap-2" data-digit-panels>
       <div className="min-w-0 rounded-xl border border-amber-200 bg-white p-1.5">
         <p className="text-sm font-bold text-teal-950">Cara menulis</p>
-    <svg viewBox={digitViewport} role="img" aria-label={"Cara menulis angka "+n+". "+direction} className={digitCanvas} data-digit-demo>
+    <svg viewBox={viewport} role="img" aria-label={"Cara menulis angka "+n+". "+direction} className={digitCanvas} data-digit-demo>
       <defs><marker id={marker} viewBox="0 0 9 9" refX="7" refY="4.5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#08665a"/></marker></defs>
       <g transform={digitOrigin}>
         {strokes.map(([d],i)=><path key={"jejak-"+i} d={d} fill="none" stroke="#849b91" strokeWidth="2" strokeDasharray="2 3"/>)}
@@ -103,7 +109,7 @@ export function DigitGuide({ n, word }) {
       </div>
       <div className="min-w-0 rounded-xl border border-amber-200 bg-white p-1.5">
         <p className="text-sm font-bold text-teal-950">Contoh angka</p>
-        <svg viewBox={digitViewport} role="img" aria-label={"Contoh angka "+n+" siap ditulis"} className={digitCanvas} data-digit-example>
+        <svg viewBox={viewport} role="img" aria-label={"Contoh angka "+n+" siap ditulis"} className={digitCanvas} data-digit-example>
           <g transform={digitOrigin}>
             {strokes.map(([d],i)=><path key={"contoh-"+i} d={d} {...ink}/>)}
           </g>

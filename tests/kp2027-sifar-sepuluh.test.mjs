@@ -45,14 +45,49 @@ test("uses the original zero slot, does not enable awards, no answers on mission
  assert.doesNotMatch(page,/processReward|completeKenaliSifarPractice|speechSynthesis/);
  assert.match(read("src/pages/LessonPage.jsx"),/!isPreviewMode && isPublishedKenaliSifar && isKp2027SifarSlot/);
 });
-test("sapaan shows the full-width portrait and separate countable illustrations with existing narration",()=>{
+test("sapaan uses one full-width story image with no overlaid digits or added cards",()=>{
  const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
  const sapaan=page.split('{stage===0&&')[1].split('{stage===1&&')[0];
- assert.match(sapaan,/data-sq-sapaan-art\s+className="block h-auto w-full"/);
- assert.match(sapaan,/\[\[0,"zero","Tiada guli"\],\[10,"total-10","Sepuluh biji guli"\]\]/);
- assert.match(sapaan,/length:10/);
- assert.match(sapaan,/n===10&&<img src={glassMarble}/);
- assert.match(sapaan,/onClick=\{\(\)=>listen\(key\)\}/);
- assert.match(sapaan,/\{!muted&&<button/);
+ assert.match(sapaan,/src=\{sifarSepuluhSukuArt\}/);
+ assert.match(sapaan,/data-sq-sapaan-art className="block h-auto w-full /);
+ assert.match(sapaan,/angka 0 pada bekas kosong dan angka 10/);
+ assert.equal((sapaan.match(/<img /g)||[]).length,1);
+ assert.equal((sapaan.match(/<button /g)||[]).length,1);
+ assert.doesNotMatch(sapaan,/<figure|<span|data-sq-number-illustration/);
  assert.match(sapaan,/Mula<\/button>/);
+});
+test("mission shows the actual scene before opening; no legacy marbles or duplicate box cards",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ const mission=page.split('{stage===1&&')[1].split('{stage===2&&')[0];
+ assert.match(mission,/data-sq-mystery-opening/);
+ assert.match(mission,/src=\{mysteryStoryArt\} alt="Aina melihat bekas bintang\. Adam menunjuk ke bekas bulan\. Kedua-duanya tertutup\."/);
+ assert.doesNotMatch(mission,/MISSION\.art\.story|Kp2027MissionStory|<Package|<Tokens|NumberLabel/);
+ assert.match(mission,/Jom buka bekas/);
+});
+test("lesson reveals an empty tray only after opening and keeps result cues out of exercises",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ const chest=read("src/components/Kp2027MysteryChest.jsx");
+ assert.match(chest,/useState\("closed"\)/);
+ assert.match(chest,/state==="open"\?children:/);
+ assert.match(chest,/origin-top/);
+ assert.match(chest,/rotateX\(108deg\)/);
+ assert.match(chest,/prefers-reduced-motion: reduce/);
+ assert.match(page,/onOpened=\{\(\)=>\{setShown\(true\);listen\(step===0\?"zero":"guided"\);\}\}/);
+ assert.match(page,/data-sq-empty-chest/);
+ assert.match(page,/<Question key=\{q.id\}/);
+ assert.match(page,/old.includes\(i\)\?old:old.concat\(i\)/);
+ assert.match(page,/data-sq-mission-results/);
+ assert.doesNotMatch(page,/onClick=\{\(\)=>advance\(1,"mission"\)\}/);
+ assert.match(page,/onLoad=\{startGreeting\}/);
+ assert.match(page,/motion-safe:animate-pulse/);
+});
+test("the writing card for 10 models both digits and plays the verified writing clip",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ const guide=read("src/components/Kp2027DigitGuide.jsx");
+ assert.match(page,/advance\(4,"write-0"\)/);
+ assert.match(page,/nextCard\("write-10"\)/);
+ assert.match(page,/<DigitGuide key=\{step\} n=\{step===0\?0:10\}/);
+ assert.match(guide,/const tenStrokes=\[\s+paperStrokes\[1\]\[0\]/);
+ assert.match(guide,/n===10\?tenStrokes:paperStrokes\[n\]/);
+ assert.match(guide,/prefers-reduced-motion: reduce/);
 });
