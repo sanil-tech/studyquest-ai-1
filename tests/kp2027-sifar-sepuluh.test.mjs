@@ -45,3 +45,14 @@ test("uses the original zero slot, does not enable awards, no answers on mission
  assert.doesNotMatch(page,/processReward|completeKenaliSifarPractice|speechSynthesis/);
  assert.match(read("src/pages/LessonPage.jsx"),/!isPreviewMode && isPublishedKenaliSifar && isKp2027SifarSlot/);
 });
+test("sapaan shows the full-width portrait and separate countable illustrations with existing narration",()=>{
+ const page=read("src/pages/Kp2027SifarSepuluhPage.jsx");
+ const sapaan=page.split('{stage===0&&')[1].split('{stage===1&&')[0];
+ assert.match(sapaan,/data-sq-sapaan-art\s+className="block h-auto w-full"/);
+ assert.match(sapaan,/\[\[0,"zero","Tiada guli"\],\[10,"total-10","Sepuluh biji guli"\]\]/);
+ assert.match(sapaan,/length:10/);
+ assert.match(sapaan,/n===10&&<img src={glassMarble}/);
+ assert.match(sapaan,/onClick=\{\(\)=>listen\(key\)\}/);
+ assert.match(sapaan,/\{!muted&&<button/);
+ assert.match(sapaan,/Mula<\/button>/);
+});

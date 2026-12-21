@@ -96,7 +96,30 @@ function Journey({mapTo}){
    top={<audio ref={player} preload="none"/>}>
    {message&&!muted&&<p role="status" className="rounded-lg bg-amber-50 p-2 text-sm text-amber-950">{message}</p>}
    {stage===0&&<Kp2027ActivityCard kind="sapaan" title="Hai! Saya Suku Penyu" lead="Hari ini kita kenal sifar dan sepuluh.">
-     <img src={MISSION.art.suku} alt="Suku Penyu" width={1024} height={1024} className="mx-auto w-36 max-w-full rounded-2xl"/>
+     <div className="relative isolate overflow-hidden rounded-2xl border border-teal-200 bg-teal-950">
+       <img src={MISSION.art.suku} alt="Suku Penyu" width={1024} height={1024} data-sq-sapaan-art
+         className="block h-auto w-full"/>
+       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 flex justify-between px-3 pt-3 sm:px-5 sm:pt-5">
+         <span className="rounded-2xl border border-amber-200 bg-teal-950/90 px-3 py-1 text-3xl font-black text-amber-100 sm:px-4 sm:text-5xl">0</span>
+         <span className="rounded-2xl border border-amber-200 bg-teal-950/90 px-3 py-1 text-3xl font-black text-amber-100 sm:px-4 sm:text-5xl">10</span>
+       </div>
+     </div>
+     <div className="grid grid-cols-2 gap-2 sm:gap-4" aria-label="Kenali sifar dan sepuluh">
+       {[[0,"zero","Tiada guli"],[10,"total-10","Sepuluh biji guli"]].map(([n,key,description])=>
+         <figure key={n} data-sq-number-illustration={n}
+           className={"min-w-0 space-y-2 rounded-xl border border-teal-200 bg-gradient-to-b from-teal-50 to-white p-2 text-center sm:p-4"+(speaking&&last.current===key?" ring-2 ring-inset ring-teal-800":"")}>
+           <figcaption className="flex flex-wrap items-baseline justify-center gap-x-1.5 text-teal-950">
+             <strong className="text-3xl leading-none sm:text-4xl">{n}</strong><span className="text-sm font-bold sm:text-base">{word[n]}</span>
+           </figcaption>
+           <div role="img" aria-label={description} className="mx-auto grid w-full max-w-44 grid-cols-5 gap-0.5 rounded-lg border border-teal-400 bg-white p-1 sm:gap-1">
+             {Array.from({length:10},(_,i)=><span key={i} aria-hidden="true" className="grid aspect-square min-w-0 place-items-center rounded-sm border border-teal-100 bg-teal-50">
+               {n===10&&<img src={glassMarble} alt="" width={144} height={144} className="block h-auto w-full"/>}
+             </span>)}
+           </div>
+           {!muted&&<button type="button" className={secondary+" mx-auto w-full max-w-44 gap-1 !px-1 text-sm"} aria-label={"Dengar "+word[n]}
+             disabled={speaking} onClick={()=>listen(key)}><Volume2 size={16} className="shrink-0" aria-hidden="true"/>Dengar</button>}
+         </figure>)}
+     </div>
      <button type="button" className={primary} onClick={()=>advance(1,"mission")}>Mula</button>
    </Kp2027ActivityCard>}
    {stage===1&&<Kp2027ActivityCard kind="misi" title="Misi: Dua bekas misteri" lead="Aina dan Adam jumpa dua bekas guli. Mereka belum tahu isi setiap bekas. Boleh kamu bantu?">
@@ -113,7 +136,7 @@ function Journey({mapTo}){
        step={(step+1)+" daripada 2"} lead={step===0?"Ada guli di dalam bekas ini?":"Ketik guli yang disorot. Ikut sebut."}>
      <Tokens count={step===0?0:10} guided={step===1} marks={marks} onMark={mark} disabled={speaking}/>
      {step===0&&!shown&&<button type="button" className={primary} onClick={()=>{setShown(true);listen("zero");}}>Semak bekas</button>}
-     {result!==null&&<><NumberLabel n={result}/><p className="text-center">{step===0?"Bekas masih ada. Tiada guli di dalamnya.":"Satu petak penuh ada sepuluh biji guli. Sepuluh ialah satu puluh dan sifar sa."}</p>
+     {result!==null&&<><NumberLabel n={result}/><p className="text-center">{step===0?"Bekas masih ada. Tiada guli di dalamnya.":"Bingkai ini penuh. Ada sepuluh biji guli. Sepuluh ialah satu puluh dan sifar sa."}</p>
        <button type="button" className={primary} disabled={speaking} onClick={()=>step===0?nextCard("guided"):advance(3,"practice")}>{step===0?"Ke bekas seterusnya":"Ke Cuba"}</button></>}
    </Kp2027ActivityCard>}
    {stage===3&&<Kp2027ActivityCard kind="cuba" title="Berapa biji guli?" step={(step+1)+" daripada "+practice.length} lead="Lihat bekas. Pilih angka yang menunjukkan jumlahnya.">
