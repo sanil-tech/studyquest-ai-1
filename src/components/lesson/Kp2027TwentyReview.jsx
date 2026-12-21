@@ -5,12 +5,15 @@ import NumberMissionFrame from "./NumberMissionFrame";
 import KenaliTwentyStory from "./KenaliTwentyStory";
 import {PaperWritingExample} from "./TulisTwentyJourney";
 import {createQaPlayer} from "@/lib/kp2027QaAudioQueue";
-import {stages,word,place,realSteps,scripts,quiz,optionLabel,right,retry} from "@/lib/kp2027KenaliTwenty.mjs";
+import {stages,word,place,realSteps,scripts,quiz,optionLabel,right,retry,voiceScripts,reviewQuestionTracks} from "@/lib/kp2027KenaliTwenty.mjs";
+import {twentyRecorded} from "@/lib/kp2027KenaliTwentyRecorded.mjs";
 import snapshots from "@/data/numberPublishedReviewSnapshots.json";
 import {twentyAsset,twentyAudioPlan} from "../../../base44/shared/kenaliTwentyAudio.mjs";
 import {MISSION} from "@/lib/kp2027Chapter1";
 import {TWENTY_LESSON_ID} from "@/lib/kenaliTwentyCatalogStatus.mjs";
 
+const expectedScripts=voiceScripts();
+const verifiedNew=Object.fromEntries(Object.entries(twentyRecorded).filter(([k,v])=>expectedScripts[k]===v.script));
 const source=snapshots["6b1809820c1d087dc462b669"];
 const btn="min-h-12 max-w-full rounded-xl px-3 py-2 text-center font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800";
 const primary=btn+" mx-auto block bg-teal-800 text-white";
@@ -63,7 +66,7 @@ function Next({children,onClick,disabled}){
 }
 function useReviewAudio(){
  const audioRef=useRef(null),engine=useRef(null);
- const [clips,setClips]=useState({}),[enabled,setEnabled]=useState(true),[state,setState]=useState({});
+ const [clips,setClips]=useState({}),[enabled,setEnabled]=useState(true),[state,setState]=useState({}),[ready,setReady]=useState(false);
  useEffect(()=>{
    let valid=true;
    const old=source.find(b=>b.block_type==="STORY_HOOK").payload.suku_audio;
@@ -71,56 +74,93 @@ function useReviewAudio(){
      if(!valid)return;
      const mapped=Object.fromEntries(Object.entries(old).filter(([k,v])=>(k==="finish"||/^number-1[1-9]$/.test(k))&&twentyAsset(v,hashes[k])).map(([k,v])=>[k,{url:v.url}]));
      if(MISSION.audio?.["number-10"])mapped["number-10"]=MISSION.audio["number-10"];
-     setClips(mapped);
-   }).catch(()=>{});
+     setClips({...verifiedNew,...mapped});setReady(true);
+   }).catch(()=>{if(valid){setClips(verifiedNew);setReady(true);}});
    return ()=>{valid=false};
  },[]);
  useEffect(()=>{
    const p=createQaPlayer({audio:clips,element:()=>audioRef.current,update:x=>setState(prev=>({...prev,...x}))});
    engine.current=p;return ()=>p.stop(false);
  },[clips]);
- return {audioRef,clips,enabled,...state,toggle:()=>{if(enabled)engine.current?.stop();setEnabled(!enabled)},
-   stop:()=>engine.current?.stop(), play:(key,option=null)=>{if(clips[key]&&enabled)engine.current?.start([{key,option}]);}};
+ const sequence=(tracks,callbacks={})=>{
+   if(!enabled||!engine.current||tracks.some(({key})=>!clips[key]))return false;
+   engine.current.start(tracks,callbacks);return true;
+ };
+ return {audioRef,clips,enabled,ready,...state,toggle:()=>{if(enabled)engine.current?.stop();setEnabled(!enabled)},
+   stop:()=>engine.current?.stop(), sequence, play:(key,option=null,callbacks)=>sequence([{key,option}],callbacks)};
+
 }
 export default function Kp2027TwentyReview(){
  const [stage,S]=useState(0),[step,T]=useState(0),[marks,M]=useState(0),[built,B]=useState(0),[result,R]=useState(""),[real,A]=useState(-1),[question,Q]=useState(0),[pick,P]=useState(-1);
  const [travel,V]=useState("idle");
- const [recalled,C]=useState(false);
+ const [recalled,C]=useState(false), [travelMs,setTravelMs]=useState(1750);
  const head=useRef(null),move=useRef(null),travelTimer=useRef(0);
  const [browse,D]=useState(11);
  const audio=useReviewAudio();
- const go=(n)=>{audio.stop();S(n);T(0);M(0);if(n===6){audio.play("finish")}};
+ const go=(n)=>{audio.stop();S(n);T(0);M(0);};
  useEffect(()=>{head.current?.focus({preventScroll:true});head.current?.scrollIntoView({block:"nearest"});},[stage]);
  useEffect(()=>()=>clearTimeout(travelTimer.current),[]);
- const cue=(key,text=scripts[key])=><div className="mx-auto flex w-full max-w-xl gap-2 rounded-xl border border-teal-200 bg-teal-50 p-3" data-suku-cue={key}>
-    <Speech className="mt-1 size-5 shrink-0" aria-hidden="true"/><p aria-live="polite"><strong>Suku: </strong>{text}</p>
+ const q=quiz[question];
+ const travelActive=travel==="waiting"||travel==="move";
+ const cueKey=stage===0?"start":stage===1?(real<0?"mission":"real-"+real):stage===2?
+   (step===0&&marks===0&&result!=="group"?"group":step<2?(marks===step*2+1?(step===0?"sum11":"sum13"):(step===0?"tap11":"tap13")):
+   step===3?"catalog":travelActive?"travel":travel==="puluh"?"tens20":travel==="sa"?"zero20":marks===0?"add20":"gather"):
+   stage===3?(step===0?(result==="right"?"buildRight":result==="wrong"?"buildRetry":"build"):"explain"):
+   stage===4?(recalled?"recallCheck":"recall"):stage===5?(pick===-1?"question-"+q.id:(pick===q.answer?"right-":"retry-")+q.id):"finish";
+ const replayCue=(key)=>key==="question-"+q.id?audio.sequence(reviewQuestionTracks(q)):audio.play(key);
+ useEffect(()=>{
+   if(!audio.ready||!audio.enabled||stage===0||cueKey==="travel")return;
+   replayCue(cueKey);
+ },[audio.ready,audio.enabled,cueKey,stage,pick]);
+ useEffect(()=>{
+   if(stage===2&&step===1&&(marks===1||marks===2))audio.play("number-"+(10+marks));
+ },[stage,step,marks]);
+ const cue=(key,text=scripts[key])=><div className="mx-auto w-full max-w-xl space-y-2 rounded-xl border border-teal-200 bg-teal-50 p-3" data-suku-cue={key}>
+    <div className="flex gap-2"><Speech className="mt-1 size-5 shrink-0" aria-hidden="true"/><p aria-live="polite"><strong>Suku: </strong>{text}</p></div>
+    {audio.enabled&&audio.clips[key]&&key!=="travel"&&<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} onClick={()=>replayCue(key)}><Volume2 size={17} aria-hidden="true"/>Dengar suara Suku</button>}
  </div>;
  const listen=(key,label,index=null)=>audio.enabled&&audio.clips[key]?<button type="button" className={secondary+" mx-auto flex items-center justify-center gap-2"} onClick={()=>{audio.play(key,index)}}><Volume2 size={17} aria-hidden="true"/>{label}</button>:null;
+ const finishTravel=()=>{clearTimeout(travelTimer.current);V("puluh");};
  const compare20=()=>{
-   V("move");audio.stop();
+   if(travel!=="idle"||marks!==1)return;
+   V("waiting");
    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-   travelTimer.current=window.setTimeout(()=>V("puluh"),reduced?0:1750);
+   const startMotion=(duration)=>{
+     clearTimeout(travelTimer.current);setTravelMs(duration);V("move");
+     travelTimer.current=window.setTimeout(finishTravel,reduced&&!audio.enabled?0:duration+300);
+   };
+   const played=audio.play("travel",null,{
+     onStarted:()=>{
+       const media=audio.audioRef.current;
+       const ms=media?.duration*1000/(media?.playbackRate||1);
+       startMotion(Number.isFinite(ms)?Math.max(450,Math.round(ms)):1750);
+     },
+     onComplete:finishTravel,
+     onFailure:()=>startMotion(1750)
+   });
+   if(!played)startMotion(reduced?0:1750);
  };
+ useEffect(()=>{if(travelActive&&!audio.enabled)finishTravel();},[audio.enabled]);
+
  const to=useRef(null);
  useEffect(()=>{
    if(travel!=="move"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
    const panel=move.current, group=panel?.querySelector("[data-loose-group]"), home=panel?.querySelector('[data-home="puluh"]'), empty=to.current;
    if(!group||!home||!empty||!group.animate)return;
    const a=group.getBoundingClientRect(),b=empty.getBoundingClientRect();
-   const animation=group.animate([{transform:"translate(0,0)"},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px)`}],{duration:1720,easing:"ease-in-out",fill:"forwards"});
+   const animation=group.animate([{transform:"translate(0,0)"},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px)`}],{duration:travelMs,easing:"ease-in-out",fill:"forwards"});
    return ()=>animation.cancel();
- },[travel]);
- const q=quiz[question];
+ },[travel,travelMs]);
  const stageTitle=stages[stage];
  return <NumberMissionFrame name="Kenali 11–20" stageLabel={stageTitle} headingRef={head} trailStage={[0,0,1,2,3,4,4][stage]} completed={stage===6}
    top={<p className="text-sm font-bold text-teal-900">KP2027 · Pratonton guru · Tiada rekod murid disimpan</p>}
    voice={Object.keys(audio.clips).length?audio:undefined}>
-   <audio ref={audio.audioRef} preload="none"/>
+   <audio ref={audio.audioRef} preload="none"/>{audio.status&&<p role="status" className="text-sm">{audio.status}</p>}
    {stage===0&&<div className={card}><KenaliTwentyStory/>{cue("start")}<Next onClick={()=>go(1)}>Mula</Next></div>}
    {stage===1&&<div className={card}>
      <KenaliTwentyStory focusMarbles/>{cue("mission")}
      {real<0?<button type="button" className={secondary+" mx-auto block"} onClick={()=>A(0)}>Cuba dengan benda sebenar</button>:
-     <div className="rounded-xl border border-amber-300 bg-amber-50 p-3"><p className="flex gap-2"><PackageOpen aria-hidden="true" size={24}/><span>{real+1} / {realSteps.length} · {realSteps[real]}</span></p>
+     <div className="rounded-xl border border-amber-300 bg-amber-50 p-3"><p className="flex gap-2"><PackageOpen aria-hidden="true" size={24}/><span>{real+1} / {realSteps.length}</span></p>{cue("real-"+real,realSteps[real])}
       {real<realSteps.length-1&&<Next onClick={()=>A(real+1)}>Langkah seterusnya</Next>}</div>}
      <Next onClick={()=>go(2)}>{real<0?"Kira guli bersama Suku":"Teruskan pada skrin"}</Next>
    </div>}
@@ -133,13 +173,13 @@ export default function Kp2027TwentyReview(){
      </>}
    </div>}
    {stage===2&&step===2&&<div className={card} ref={move}>
-     {cue(travel==="idle"?(marks===0?"add20":"gather"):travel==="move"?"travel":travel==="puluh"?"tens20":"zero20")}
+     {cue(travel==="idle"?(marks===0?"add20":"gather"):travelActive?"travel":travel==="puluh"?"tens20":"zero20")}
      <div className="relative">
        <Homes tens={travel==="puluh"||travel==="sa"?2:1} loose={travel==="puluh"||travel==="sa"?0:9+marks}
          highlight={travel==="puluh"?"puluh":"sa"} moving={travel==="move"} target={travel==="move"?to:undefined} onAdd={travel==="idle"&&marks===0?()=>M(1):undefined}/>
      </div>
      {travel==="idle"&&marks===1&&<Next onClick={compare20}>Kumpulkan sepuluh guli</Next>}
-     {travel==="puluh"&&<Next onClick={()=>V("sa")}>Lihat Rumah Sa</Next>}
+     {travel==="puluh"&&<Next disabled={audio.speaking} onClick={()=>V("sa")}>Lihat Rumah Sa</Next>}
      {travel==="sa"&&<><Label n={20}/><p className="text-center font-bold">2 puluh · 0 sa</p><Next onClick={()=>{T(3);D(11)}}>Lihat nombor 11 hingga 20</Next></>}
    </div>}
    {stage===2&&step===3&&<div className={card}>
@@ -176,16 +216,16 @@ export default function Kp2027TwentyReview(){
      {!q.picture&&q.object&&<Homes {...{tens:place(q.n).tens,loose:place(q.n).ones}} object={q.object} spread/>}
      <div className={"mx-auto grid w-full max-w-xl gap-2 "+(q.picture?"":"grid-cols-3")} role="group" aria-label="Pilihan jawapan">
        {q.options.map((n,i)=><div className={(audio.activeOption===i?"ring-2 ring-sky-700 ":"")+"rounded-xl"} key={n}>
-        <button type="button" aria-pressed={pick===i} disabled={pick===q.answer||audio.speaking} className={secondary+" w-full "+(pick===i?"!bg-amber-50":"")} onClick={()=>P(i)}>
+        <button type="button" aria-pressed={pick===i} disabled={pick===q.answer||audio.speaking} className={secondary+" w-full break-words "+(pick===i?"!bg-amber-50":"")} onClick={()=>P(i)}>
           {q.picture?<><span>{optionLabel(i)}</span><Homes compact tens={1} loose={place(n).ones} spread/></>:n}
         </button>
-        {!q.picture&&listen("number-"+n,"Dengar "+optionLabel(i).toLowerCase(),i)}
+        {listen(q.picture?"picture-"+i:"number-"+n,"Dengar "+optionLabel(i).toLowerCase(),i)}
        </div>)}
      </div>
      {pick!==-1&&cue(pick===q.answer?"right-"+q.id:"retry-"+q.id,pick===q.answer?right(q):retry(q))}
      {pick===q.answer&&<Next onClick={()=>{audio.stop();P(-1);if(question+1===quiz.length)go(6);else Q(question+1)}}>{question+1===quiz.length?"Tamatkan misi":"Soalan seterusnya"}</Next>}
    </div>}
-   {stage===6&&<div className={card}><KenaliTwentyStory/>{cue("finish")}{listen("finish","Dengar semula")}<Next onClick={()=>{Q(0);P(-1);B(0);R("");A(-1);V("idle");C(false);go(0)}}>Ulang pratonton</Next></div>}
-   <p className="text-sm text-slate-700" data-review-slot={TWENTY_LESSON_ID}>Draf slot Kenali 11–20 sedia ada. Dialog baharu masih skrip untuk semakan; butang Dengar hanya muncul untuk rakaman lama yang sepadan.</p>
+   {stage===6&&<div className={card}><KenaliTwentyStory/>{cue("finish")}<Next onClick={()=>{Q(0);P(-1);B(0);R("");A(-1);V("idle");C(false);go(0)}}>Ulang pratonton</Next></div>}
+   <p className="text-sm text-slate-700" data-review-slot={TWENTY_LESSON_ID}>Pratonton nota sedia ada. Kemajuan tidak disimpan.</p>
  </NumberMissionFrame>;
 }
