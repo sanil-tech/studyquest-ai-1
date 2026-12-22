@@ -3,6 +3,10 @@
 
 export const ENGINE_SCHEMA_VERSION = "1.0";
 export const ALLOWED_AUDIO_HOST = "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/";
+export const ALLOWED_AUDIO_HOSTS = Object.freeze([
+  ALLOWED_AUDIO_HOST,
+  "https://media.base44.com/files/public/6b2a36c57f3e8627a3520ab5/",
+]);
 export const ALLOWED_CURRICULA = Object.freeze(["KP2027", "KSSR"]);
 export const REQUIRED_STOPS = Object.freeze([
   "sapaan",
@@ -113,7 +117,7 @@ export function validateMissionSpec(spec, { audioManifest = null, requireAllAudi
         errors.push("audioManifest contains an empty text key.");
         continue;
       }
-      if (!record?.url || !String(record.url).startsWith(ALLOWED_AUDIO_HOST)) {
+      if (!record?.url || !ALLOWED_AUDIO_HOSTS.some((prefix) => String(record.url).startsWith(prefix))) {
         errors.push(`Audio clip "${text.slice(0, 40)}" has disallowed or missing URL host.`);
       }
       if (record?.voice !== "Leda") {

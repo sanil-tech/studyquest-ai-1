@@ -102,6 +102,7 @@ export async function enginePracticeOperation(db, studentId, input, grader) {
     return ok({
       correct: verdict.correct,
       reason: verdict.correct ? verdict.reason : null,
+      reasonAudio: verdict.correct ? verdict.reasonAudio ?? null : null,
       resolvedDiagram: verdict.correct ? verdict.resolvedDiagram ?? null : null,
       hint: !verdict.correct ? verdict.hint ?? null : null,
       helperDiagram: !verdict.correct ? verdict.helperDiagram ?? null : null,

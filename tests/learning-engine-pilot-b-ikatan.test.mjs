@@ -42,6 +42,8 @@ import {
   isAuthorizedPreviewAdmin,
 } from "../base44/shared/engineAdminPreviewCheck.mjs";
 import { susunanRecorded } from "../src/data/kp2027SusunanRecorded.mjs";
+import { ikatanRecorded } from "../src/data/kp2027IkatanRecorded.mjs";
+import { IKATAN_FEEDBACK_AUDIO } from "../base44/shared/engineGraders/ikatanFeedbackAudio.mjs";
 
 const publicSpec = JSON.parse(
   fs.readFileSync(path.resolve("src/data/engine/ikatanNomborPublicSpec.json"), "utf8")
@@ -417,7 +419,45 @@ test("P0 S328 Server-Authoritative Admin Preview Check: auth/role enforcement, z
 
   const pageSrc = fs.readFileSync(path.resolve("src/pages/AdminEnginePilotIkatan.jsx"), "utf8");
   assert.ok(pageSrc.includes('base44.functions.invoke("engineAdminPreviewCheck"'));
-  assert.ok(pageSrc.includes("Draf QA · Audio belum lengkap · Tiada ganjaran"));
+  assert.ok(pageSrc.includes("Draf QA · Audio S329B"));
+  assert.ok(pageSrc.includes("Tiada ganjaran"));
+});
+
+test("S329B Recorded Leda Audio Manifest: 109 public + 14 server-only feedback clips, zero client leaks, <= 29.45 cap", () => {
+  // 1. All 95 public requiredAudioTexts + 14 hint1 = 109 verified Leda clips pass requireAllAudio: true
+  const res = validateMissionSpec(publicSpec, { audioManifest: ikatanRecorded, requireAllAudio: true });
+  assert.equal(res.valid, true, res.errors.join("; "));
+  assert.equal(Object.keys(ikatanRecorded).length, 109);
+
+  // 2. Zero post-answer Pengukuhan/Misi Akhir/Bonus reasons leaked into client recorded manifest
+  for (const q of [...IKATAN_CORE_WITH_FINISH, ...IKATAN_BONUS]) {
+    assert.equal(ikatanRecorded[q.reason], undefined, `Post-answer reason must NOT be in client manifest: ${q.id}`);
+    assert.ok(IKATAN_FEEDBACK_AUDIO[q.id]?.url, `Server-only feedback audio missing for ${q.id}`);
+  }
+  assert.equal(Object.keys(IKATAN_FEEDBACK_AUDIO).length, 14);
+
+  // 3. Server check returns reasonAudio ONLY when correct === true
+  const wrong = checkIkatanSingleAnswer("ik-k7", 12, 1);
+  assert.equal(wrong.correct, false);
+  assert.equal(wrong.reasonAudio, null);
+  const right = checkIkatanSingleAnswer("ik-k7", 13, 2);
+  assert.equal(right.correct, true);
+  assert.ok(right.reasonAudio?.url?.startsWith("https://media.base44.com/files/public/6b2a36c57f3e8627a3520ab5/"));
+
+  // 4. Exact parity of synced server feedback audio file inside Deno function folder
+  assert.equal(
+    fs.readFileSync(path.resolve("base44/functions/engineAdminPreviewCheck/ikatanFeedbackAudio.js"), "utf8"),
+    fs.readFileSync(path.resolve("base44/shared/engineGraders/ikatanFeedbackAudio.mjs"), "utf8")
+  );
+
+  // 5. Verification JSON confirms hard budget cap honored (<= 29.45) and 0 waveform outliers
+  const verif = JSON.parse(
+    fs.readFileSync(path.resolve("docs/studyquest/ikatan-s329b-audio-verification.json"), "utf8")
+  );
+  assert.ok(verif.actualSpentCredits <= 29.45, `Budget cap exceeded: ${verif.actualSpentCredits}`);
+  assert.equal(verif.recordedTotal, 123);
+  assert.equal(verif.heldDueToBudgetCapClips, 14);
+  assert.equal(verif.waveformOutliers, 0);
 });
 
 test("P1 S328 Paired Story Art, Stepped 4->9 Counting-On Cues & Year-1 BM Script Hygiene", () => {

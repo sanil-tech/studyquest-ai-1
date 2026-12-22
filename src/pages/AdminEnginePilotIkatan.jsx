@@ -1,9 +1,8 @@
 // src/pages/AdminEnginePilotIkatan.jsx
 // Admin-only Preview route for Pilot B (Ikatan Nombor KP2027 · SK 1.2 · SP 1.2.1).
-// Uses build-time zero-key public JSON spec and invokes the server-authoritative
-// admin-only `engineAdminPreviewCheck` function on hosted/production builds.
-// Dev-only local fixture fallback is strictly gated by `import.meta.env.DEV` so
-// Vite dead-code-eliminates all answer keys from static dist/assets/*.js bundles.
+// Uses build-time zero-key public JSON spec, client-safe Leda manifest (109 clips),
+// and invokes the server-authoritative admin-only `engineAdminPreviewCheck` function
+// (returning post-answer `reasonAudio` ONLY upon verified correct grading).
 import React, { useCallback } from "react";
 import { Navigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
@@ -11,7 +10,7 @@ import { useAuth } from "@/lib/AuthContext";
 import LearningEngineShell from "@/components/engine/LearningEngineShell";
 import {
   IKATAN_NOMBOR_CLIENT_SPEC,
-  IKATAN_REUSED_LEDA_CLIPS,
+  IKATAN_RECORDED_CLIPS,
 } from "@/data/engine/ikatanNomborKp2027Spec.mjs";
 
 function isStrictPlatformAdmin(user) {
@@ -45,6 +44,7 @@ export default function AdminEnginePilotIkatan() {
       return {
         correct: Boolean(data.correct),
         reason: data.reason ?? null,
+        reasonAudio: data.reasonAudio ?? null,
         resolvedDiagram: data.resolvedDiagram ?? null,
         hint: data.hint ?? null,
         helperDiagram: data.helperDiagram ?? null,
@@ -73,13 +73,12 @@ export default function AdminEnginePilotIkatan() {
         data-qa-preview-banner="true"
         className="mx-auto max-w-4xl rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-semibold text-sky-950"
       >
-        <strong>Draf QA · Audio belum lengkap · Tiada ganjaran</strong> — Pilot B Ikatan Nombor
-        KP2027 (1 klip Leda diguna semula; 136 klip baharu menunggu kelulusan PO; semakan pelayan
-        baca sahaja tanpa perubahan data murid).
+        <strong>Draf QA · Audio S329B (123/137 klip Leda aktif · 14 hint2 dihentikan pada had 29.45 kredit) · Tiada ganjaran</strong>{" "}
+        — Pilot B Ikatan Nombor KP2027 (semakan audio/visual manusia PO diperlukan; baca sahaja tanpa perubahan data murid).
       </div>
       <LearningEngineShell
         spec={IKATAN_NOMBOR_CLIENT_SPEC}
-        recorded={IKATAN_REUSED_LEDA_CLIPS}
+        recorded={IKATAN_RECORDED_CLIPS}
         allowMissingClips
         mode="preview"
         onValidateChoice={handlePreviewCheck}

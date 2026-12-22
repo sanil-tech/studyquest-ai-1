@@ -12,7 +12,7 @@ const reply = (body: unknown, status: number) =>
     status,
     headers: {
       "Cache-Control": "no-store",
-      "X-StudyQuest-Revision": "ikatan-preview-s329a",
+      "X-StudyQuest-Revision": "ikatan-preview-s329b",
     },
   });
 

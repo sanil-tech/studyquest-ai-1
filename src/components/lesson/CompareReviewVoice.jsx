@@ -3,7 +3,11 @@ import {compareRecorded} from "@/lib/kp2027CompareRecorded.mjs";
 
 const CompareVoice=createContext(null);
 export const hasCompareClips=items=>items.every(x=>Boolean(compareRecorded[spoken(x).text]?.url));
-const allowedHost="https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/";
+const ALLOWED_AUDIO_HOSTS=[
+ "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/",
+ "https://media.base44.com/files/public/6b2a36c57f3e8627a3520ab5/",
+];
+const isAllowedAudioHost=url=>typeof url==="string"&&ALLOWED_AUDIO_HOSTS.some(prefix=>url.startsWith(prefix));
 export const spoken=x=>typeof x==="string"?{text:x}:x;
 export function useCompareVoice(){return useContext(CompareVoice);}
 export function useComparePrompt(items){
@@ -38,8 +42,8 @@ export function CompareVoiceProvider({children,recorded=compareRecorded}){
    if(token!==serial.current)return;
    clean();
    if(i===items.length){finish(true);return;}
-   const {text,focus=null,timeline,segment}=items[i], clip=recorded[text];
-   if(!clip?.url?.startsWith(allowedHost)){finish(false);return;}
+   const {text,focus=null,timeline,segment,clip:inlineClip}=items[i], clip=inlineClip||recorded[text];
+   if(!isAllowedAudioHost(clip?.url)){finish(false);return;}
    const a=media.current??(media.current=new Audio());
    a.src=clip.url;
    if(segment&&(!(segment.to>segment.from)||segment.from<0||segment.to>clip.seconds)){finish(false);return;}

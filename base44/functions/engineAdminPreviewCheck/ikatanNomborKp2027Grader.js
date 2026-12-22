@@ -7,6 +7,7 @@ import {
   IKATAN_BONUS,
   IKATAN_CUBA,
 } from "./kp2027IkatanModel.js";
+import { IKATAN_FEEDBACK_AUDIO } from "./ikatanFeedbackAudio.js";
 
 // Draft-only fixture identifiers (must be replaced by canonical staged IDs upon official release)
 export const IKATAN_DRAFT_LESSON = "pilot-b-ikatan-nombor-draft-lesson";
@@ -64,7 +65,7 @@ export function checkIkatanSingleAnswer(questionId, choiceValue, attempt = 1) {
     (typeof choiceValue === "string" && choiceValue.length > 0 && choiceValue.length <= 40) ||
     (typeof choiceValue === "number" && Number.isFinite(choiceValue));
   if (!q || !Array.isArray(q.answer) || !validScalar) {
-    return { valid: false, correct: false, reason: null, hint: null, helperDiagram: null, resolvedDiagram: null };
+    return { valid: false, correct: false, reason: null, reasonAudio: null, hint: null, helperDiagram: null, resolvedDiagram: null };
   }
   const correct = q.answer[0] === choiceValue;
   if (correct) {
@@ -72,6 +73,7 @@ export function checkIkatanSingleAnswer(questionId, choiceValue, attempt = 1) {
       valid: true,
       correct: true,
       reason: q.reason,
+      reasonAudio: IKATAN_FEEDBACK_AUDIO[questionId] ?? null,
       resolvedDiagram: buildResolvedDiagram(q.diagram),
       hint: null,
       helperDiagram: null,
@@ -82,6 +84,7 @@ export function checkIkatanSingleAnswer(questionId, choiceValue, attempt = 1) {
     valid: true,
     correct: false,
     reason: null,
+    reasonAudio: null,
     resolvedDiagram: null,
     hint: secondOrMore && q.hint2 ? q.hint2 : q.hint,
     helperDiagram: secondOrMore ? buildUnsolvedHelperDiagram(q.diagram) : null,

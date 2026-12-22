@@ -39,8 +39,8 @@ const rawPublic = {
     spCode: IKATAN_SCOPE.sp,
     title: IKATAN_SCOPE.title,
     source: IKATAN_SCOPE.sourceNote,
-    revision: "pilot-b-s328-audio-pending",
-    audioStatus: "pending_owner_approval",
+    revision: "pilot-b-s329b-audio-qa",
+    audioStatus: "s329b_qa_123_of_137_ready_14_hint2_held_at_budget_cap",
     includeMisiAkhirInCore: true,
   },
   theme: {
@@ -206,7 +206,7 @@ fs.writeFileSync(audioOutPath, JSON.stringify(audioPlan, null, 2) + "\n");
 // (Base44 CLI uploads *.js/*.ts/*.json/*.jsonc under the function folder, not *.mjs).
 const fnDir = path.resolve("base44/functions/engineAdminPreviewCheck");
 fs.mkdirSync(fnDir, { recursive: true });
-for (const stale of ["engineAdminPreviewCheck.mjs", "kp2027IkatanModel.mjs", "ikatanNomborKp2027Grader.mjs"]) {
+for (const stale of ["engineAdminPreviewCheck.mjs", "kp2027IkatanModel.mjs", "ikatanNomborKp2027Grader.mjs", "ikatanFeedbackAudio.mjs"]) {
   fs.rmSync(path.join(fnDir, stale), { force: true });
 }
 fs.copyFileSync(
@@ -217,9 +217,14 @@ fs.copyFileSync(
   path.resolve("base44/shared/kp2027IkatanModel.mjs"),
   path.join(fnDir, "kp2027IkatanModel.js")
 );
+fs.copyFileSync(
+  path.resolve("base44/shared/engineGraders/ikatanFeedbackAudio.mjs"),
+  path.join(fnDir, "ikatanFeedbackAudio.js")
+);
 const graderSrc = fs
   .readFileSync(path.resolve("base44/shared/engineGraders/ikatanNomborKp2027Grader.mjs"), "utf8")
-  .replace('from "../kp2027IkatanModel.mjs"', 'from "./kp2027IkatanModel.js"');
+  .replace('from "../kp2027IkatanModel.mjs"', 'from "./kp2027IkatanModel.js"')
+  .replace('from "./ikatanFeedbackAudio.mjs"', 'from "./ikatanFeedbackAudio.js"');
 fs.writeFileSync(path.join(fnDir, "ikatanNomborKp2027Grader.js"), graderSrc);
 
 console.log(

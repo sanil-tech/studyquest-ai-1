@@ -26,6 +26,8 @@ import {
   voiceScripts,
 } from "../base44/shared/kp2027SusunanModel.mjs";
 import { susunanRecorded } from "../src/data/kp2027SusunanRecorded.mjs";
+import { ikatanRecorded } from "../src/data/kp2027IkatanRecorded.mjs";
+import { IKATAN_FEEDBACK_AUDIO } from "../base44/shared/engineGraders/ikatanFeedbackAudio.mjs";
 
 const pilotASpec = {
   meta: {
@@ -70,18 +72,15 @@ const pilotBPublic = JSON.parse(
 const pilotBAudioPlan = JSON.parse(
   fs.readFileSync(path.resolve("docs/studyquest/ikatan-pilot-b-audio-plan.json"), "utf8")
 );
-const pilotBReusedAudio = {
-  [pilotBPublic.copy.wrong]: susunanRecorded[pilotBPublic.copy.wrong],
-};
 
 const resA = validateMissionSpec(pilotASpec, { audioManifest: susunanRecorded, requireAllAudio: true });
 const leakA = assertClientSpecClean(pilotASpec);
 const digestA = await computeAudioManifestDigest(susunanRecorded);
 
-// Validate Pilot B structure + reused clips + 100% coverage of requiredAudioTexts in audio plan
-const resB = validateMissionSpec(pilotBPublic, { audioManifest: pilotBReusedAudio, requireAllAudio: false });
+// Validate Pilot B structure + ALL 109 client recorded Leda clips (requireAllAudio: true on public requiredAudioTexts!)
+const resB = validateMissionSpec(pilotBPublic, { audioManifest: ikatanRecorded, requireAllAudio: true });
 const leakB = assertClientSpecClean(pilotBPublic, { strictPengukuhan: true });
-const digestB = await computeAudioManifestDigest(pilotBReusedAudio);
+const digestB = await computeAudioManifestDigest(ikatanRecorded);
 
 const planTextSet = new Set(pilotBAudioPlan.clips.map((c) => c.text));
 const missingFromAudioPlan = (pilotBPublic.requiredAudioTexts || []).filter((t) => !planTextSet.has(t));
@@ -108,9 +107,11 @@ console.log(
         {
           missionId: pilotBPublic.meta.missionId,
           requiredAudioTextsCount: pilotBPublic.requiredAudioTexts.length,
+          clientRecordedClipCount: resB.clipCount,
+          serverOnlyFeedbackAudioCount: Object.keys(IKATAN_FEEDBACK_AUDIO).length,
+          totalRecordedClips: resB.clipCount + Object.keys(IKATAN_FEEDBACK_AUDIO).length,
           audioPlanClips: pilotBAudioPlan.uniqueClips,
-          reusedClipCount: resB.clipCount,
-          reusedAudioSha256: digestB,
+          recordedAudioSha256: digestB,
           missingFromAudioPlan: missingFromAudioPlan.length,
           strictPengukuhanClientLeaks: leakB.leaks.length,
           audioStatus: pilotBPublic.meta.audioStatus,

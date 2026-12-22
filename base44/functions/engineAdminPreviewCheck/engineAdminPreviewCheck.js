@@ -100,6 +100,7 @@ export function handleEngineAdminPreviewCheck({ user, input, graders = [] }) {
       mutated: false,
       correct: Boolean(verdict.correct),
       reason: verdict.correct ? verdict.reason ?? null : null,
+      reasonAudio: verdict.correct ? verdict.reasonAudio ?? null : null,
       resolvedDiagram: verdict.correct ? verdict.resolvedDiagram ?? null : null,
       hint: !verdict.correct ? verdict.hint ?? null : null,
       helperDiagram: !verdict.correct ? verdict.helperDiagram ?? null : null,

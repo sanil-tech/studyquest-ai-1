@@ -1,17 +1,20 @@
 // src/data/engine/ikatanNomborKp2027Spec.mjs
 // Pure client-safe Pilot B MissionSpec loader.
-// Imports ONLY the build-time sanitized public JSON (ZERO imports of canonical
-// server models or server graders!).
+// Imports ONLY the build-time sanitized public JSON + client-safe recorded Leda manifest
+// (ZERO imports of canonical server models, server graders, or post-answer Pengukuhan reasons!).
 import publicSpec from "./ikatanNomborPublicSpec.json";
-import { susunanRecorded } from "@/data/kp2027SusunanRecorded.mjs";
+import { ikatanRecorded } from "@/data/kp2027IkatanRecorded.mjs";
 import sukuSapaanPortrait from "@/assets/images/kedudukan-sapaan-suku.webp";
 import ikatanOpeningScene from "@/assets/images/ikatan-kebun-pembukaan.webp";
 import ikatanClosingScene from "@/assets/images/ikatan-kebun-penutup.webp";
 
-// Reuse ONLY byte-identical Leda clips whose text, context, voice, and tempo match 100%.
-// The bonus interlude clip is NOT reused because Misi Akhir finishes before bonus choice.
+// Full client-safe verified Leda manifest (109 public clips; post-answer Pengukuhan reasons
+// are returned server-side only upon correct grading so zero answer text enters client bundles).
+export const IKATAN_RECORDED_CLIPS = ikatanRecorded;
+
+// Backwards-compatible alias
 export const IKATAN_REUSED_LEDA_CLIPS = Object.freeze({
-  [publicSpec.copy.wrong]: susunanRecorded[publicSpec.copy.wrong],
+  [publicSpec.copy.wrong]: ikatanRecorded[publicSpec.copy.wrong],
 });
 
 export const IKATAN_NOMBOR_CLIENT_SPEC = Object.freeze({

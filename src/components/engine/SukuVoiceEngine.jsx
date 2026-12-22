@@ -48,7 +48,7 @@ export function useSukuPrompt(recorded, items) {
     typeof item === "string" ? cueItemFor(recorded, item) : item
   );
   const filtered = allowMissingClips
-    ? raw.filter((item) => Boolean(item?.text && recorded?.[item.text]?.url))
+    ? raw.filter((item) => Boolean(item?.clip?.url || (item?.text && recorded?.[item.text]?.url)))
     : raw;
   return useComparePrompt(filtered);
 }

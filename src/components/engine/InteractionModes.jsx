@@ -551,6 +551,7 @@ export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice
   const [status, setStatus] = useState("idle"); // idle | wrong | right
   const [miss, setMiss] = useState(0);
   const [resolvedReason, setResolvedReason] = useState(q.reason || "");
+  const [resolvedReasonAudio, setResolvedReasonAudio] = useState(null);
   const [serverHint, setServerHint] = useState("");
   const [serverDiagram, setServerDiagram] = useState(null);
   const [netError, setNetError] = useState("");
@@ -571,7 +572,11 @@ export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice
     : [cueItemFor(recorded, q.read)];
 
   const items = done
-    ? [resolvedReason || q.reason || "Bagus!"]
+    ? [
+        resolvedReasonAudio
+          ? { text: resolvedReason || q.reason || "Bagus!", clip: resolvedReasonAudio }
+          : resolvedReason || q.reason || "Bagus!",
+      ]
     : status === "wrong"
       ? [{ ...cueItemFor(recorded, copy.wrong), attempt: miss }, cueItemFor(recorded, activeHint), ...questionPromptSequence]
       : questionPromptSequence;
@@ -605,6 +610,7 @@ export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice
         return;
       }
       if (verdict?.reason) setResolvedReason(verdict.reason);
+      if (verdict?.reasonAudio) setResolvedReasonAudio(verdict.reasonAudio);
       if (verdict?.resolvedDiagram) setServerDiagram(verdict.resolvedDiagram);
       setStatus("right");
       if (!celebratedRef.current) {
