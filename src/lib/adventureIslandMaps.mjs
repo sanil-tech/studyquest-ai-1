@@ -1,6 +1,6 @@
 import { ADD_SUB_RELEASE_ORDER, ADD_SUB_TOPIC, addSubTitle, reviewedAddSubMission } from "../../base44/shared/reviewedAddSubRelease.mjs";
 import { NUMBER_PRODUCTION_TOPIC } from "../../base44/shared/reviewedNumberRelease.mjs";
-import { numberTextbookStop } from "./numberLiveCatalog.mjs";
+import { numberAdventureStop, hasPublishedBanding } from "./numberLiveCatalog.mjs";
 import {STUDIO_SUKATAN_TOPIC,publishedSukatanMission,sukatanTitles} from "../../base44/shared/studioVerifiedContracts.mjs";
 
 export const TIME_ISLAND_TOPIC="6a67751abb108f8219842e86";
@@ -47,9 +47,10 @@ export function islandMissionStops(lessons, chapter, topicId) {
   if(chapter==="bentuk")return bentukIslandCatalog(lessons,topicId);
   if(chapter==="time")return timeIslandCatalog(lessons);
   if(chapter==="sukatan")return sukatanIslandCatalog(lessons);
+  const kp2027=chapter==="number"&&hasPublishedBanding(lessons);
   return lessons.flatMap(lesson => {
     if (chapter !== "add-sub") {
-      const place = numberTextbookStop(lesson);
+      const place = numberAdventureStop(lesson,kp2027);
       return place ? [{...place, lesson}] : [];
     }
     const mission = reviewedAddSubMission(lesson);
