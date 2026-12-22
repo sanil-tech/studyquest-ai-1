@@ -143,3 +143,12 @@ button.kd-slot:disabled{cursor:default;opacity:1}
  .kd-lane[data-reviewing] .kd-line-viewport{max-height:400px;overflow:auto}
  .kd-lane:not([data-reviewing]) .kd-line-viewport{max-height:none;overflow:visible;scrollbar-gutter:auto}
 }
+/* Identical track geometry before, during and after the direction switch. */
+.kd-lane[data-keep-slots] .kd-marker-zone{width:3.2rem;min-height:36px}
+.kd-lane[data-keep-slots] .kd-slot{min-height:115px}
+.kd-lane[data-keep-slots] .kd-line{align-items:stretch}
+.kd-lane[data-keep-slots] .kd-marker-zone{align-items:center}
+@media(max-width:850px){
+ .kd-lane[data-keep-slots] .kd-marker-zone{width:auto;height:36px;min-height:36px}
+ .kd-lane[data-keep-slots] .kd-slot{min-height:46px;height:46px}
+}

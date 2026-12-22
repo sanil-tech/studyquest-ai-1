@@ -58,7 +58,7 @@ function Bag({name,context="bag"}){
  const Icon=pictos[name];
  return <span className={"kd-bag kd-object-"+context} aria-hidden="true"><span className="kd-bag-label"><Icon strokeWidth={2.5}/></span>{context==="bag"?<i style={{backgroundImage:"url("+realSeed+")"}}/>:<><span className="kd-vehicle-window"/><span className="kd-wheel kd-wheel-front"/><span className="kd-wheel kd-wheel-back"/></>}</span>;
 }
-function Lane({items,start,context="bag",focus=null,labels=[],onPick,disabled=false,chosen=null,subject=null,options=[],reading=null,delivered=false,shift=false,showOld=false,scrollCue=false}){
+function Lane({items,start,context="bag",focus=null,labels=[],onPick,disabled=false,chosen=null,subject=null,options=[],reading=null,delivered=false,shift=false,showOld=false,scrollCue=false,keepSlots=false}){
  const fromFar=start==="far",wrap=useRef(null),scroller=useRef(null);
  const noun=CONTEXTS[context].noun;
  const active=focus?.startsWith("item:")?focus.slice(5):focus?.startsWith("subject:")?focus.slice(8):null;
@@ -71,14 +71,14 @@ function Lane({items,start,context="bag",focus=null,labels=[],onPick,disabled=fa
   if(rect.top<box.top||rect.bottom>box.bottom)list.scrollTo({top:list.scrollTop+rect.top-box.top-(box.height-rect.height)/2,behavior:"smooth"});
  },[active,reading,focus,scrollCue,fromFar]);
  const marker=<div className="kd-start" data-highlight={focus==="start"||focus==="shift-start"||undefined} data-marker-active="true"><Flag aria-hidden="true" size={19}/><strong>MULA</strong><span className="kd-arrow horizontal">{fromFar?<ArrowLeft/>:<ArrowRight/>}</span><span className="kd-arrow vertical">{fromFar?<ArrowUp/>:<ArrowDown/>}</span></div>;
- return <figure className={"kd-lane kd-context-"+context} data-start={start} data-delivered={delivered||undefined} data-shift={shift||undefined} data-reviewing={scrollCue||undefined}>
+ return <figure className={"kd-lane kd-context-"+context} data-start={start} data-delivered={delivered||undefined} data-shift={shift||undefined} data-reviewing={scrollCue||undefined} data-keep-slots={keepSlots||undefined}>
   <figcaption><span className="kd-dir-horizontal">{fromFar?"Mula di kanan. Ikut anak panah ke kiri.":"Mula di kiri. Ikut anak panah ke kanan."}</span><span className="kd-dir-vertical">{fromFar?"Mula di bawah. Ikut anak panah ke atas.":"Mula di atas. Ikut anak panah ke bawah."}</span></figcaption>
   <div ref={scroller} className="kd-line-viewport"><div ref={wrap} className="kd-line" aria-label={"Barisan "+noun}>
    <div className="kd-marker-zone kd-marker-near">{!fromFar&&marker}</div>
    <div className="kd-bags" style={{"--bag-count":items.length}}>
     {items.map(name=>{
      const selected=chosen===name,read=reading===name,marked=active===name,show=labels.includes(name),rank=positionOf(items,start,name);
-     const content=<><Bag name={name} context={context}/><span className="kd-name">{name}</span>{show&&<span className="kd-ordinal">{ORDINAL[rank]}</span>}{showOld&&name==="bunga"&&<span className="kd-old-label">Tadi: kelima</span>}{selected&&<span className="kd-check" aria-label="Pilihan tepat">✓</span>}</>;
+     const content=<><Bag name={name} context={context}/><span className="kd-name">{name}</span>{show&&<span className="kd-ordinal">{ORDINAL[rank]}</span>}{selected&&<span className="kd-check" aria-label="Pilihan tepat">✓</span>}</>;
      return onPick?<button type="button" key={name} data-bag={name} data-active={marked||read||undefined} data-chosen={selected||undefined} className="kd-slot" aria-label={objectLabel(context,name)} disabled={disabled||!options.includes(name)} onClick={()=>onPick(name)}>{content}</button>:
      <div key={name} data-bag={name} data-active={marked||read||undefined} data-chosen={selected||undefined} data-subject={subject===name||undefined} className="kd-slot">{content}</div>
     })}
@@ -116,7 +116,7 @@ function Demo({demo,next}){
  const labels=reverseDemo&&start==="near"?demo.items:introduced.filter(c=>c.focus?.startsWith("item:")).map(c=>c.focus.slice(5));
  const shifting=reverseDemo&&focus==="shift-start";
  return <><p className="text-lg font-bold">{demo.lead}</p>
- <Lane items={demo.items} start={start} focus={focus} labels={labels} shift={shifting} showOld={reverseDemo&&start==="far"} scrollCue={!review.done}/>
+ <Lane items={demo.items} start={start} focus={focus} labels={labels} shift={shifting} keepSlots={reverseDemo} scrollCue={!review.done}/>
  {demo.id==="d-bilangan"&&(review.done||review.cue?.focus==="all")&&<div className="kd-contrast"><strong>Bilangan: tiga beg</strong><strong>Kedudukan: tempat kedua</strong></div>}
  {reverseDemo&&<div className="kd-direction-compare"><div><span>Tadi</span><Bag name="bunga"/><strong>kelima</strong></div><ArrowRight aria-hidden="true"/><div><span>Sekarang</span><Bag name="bunga"/><strong>{review.done||review.index>=2?"pertama":"?"}</strong></div></div>}
  <CuePanel review={review} doneText={demo.summary}/><Action locked={!review.done} next={next}>Langkah seterusnya</Action></>;
