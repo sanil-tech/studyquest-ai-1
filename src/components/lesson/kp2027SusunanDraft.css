@@ -10,3 +10,6 @@
 .su-story-outline[data-story-focus="0"]{left:16%;top:65%;width:14%;height:12%}
 .su-story-outline[data-story-focus="1"]{left:46%;top:34%;width:17%;height:14%}
 .su-story-outline[data-story-focus="2"]{left:81%;top:53%;width:15%;height:12%}
+.su-touch-line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.25rem;border-bottom:3px solid #164c3d;padding:.5rem 0;align-items:end;text-align:center}
+.su-touch-line span{font-weight:700;align-self:center;min-width:0}
+.su-touch-line [data-start]{background:#dbece4;border:2px solid #12604c;border-radius:.5rem;padding:.2rem;line-height:1.3}

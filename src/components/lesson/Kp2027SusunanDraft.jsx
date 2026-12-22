@@ -59,14 +59,17 @@ function Demo({item,next}){
 function Choices({q,next,practiceMode=false}){
  const voice=useCompareVoice();const [picked,P]=useState([]),[miss,M]=useState(0),[bad,B]=useState(false),[hinted,H]=useState(false);
  const done=picked.length===q.answer.length;
- const items=done?[q.reason]:bad?[{...cueItem(wrong),attempt:miss},...(picked.length?[]:[cueItem(q.read)])]:picked.length?[partial]:[q.read];
+ const items=done?[q.reason]:bad?[{...cueItem(wrong),attempt:miss},cueItem(q.hint),...(picked.length?[]:[cueItem(q.read)])]:picked.length?[partial]:[q.read];
  const gate=usePrompt(items);
  const {reward}=usePracticeCelebration(q.id,false);
  function pick(n){if(done||!gate.unlocked)return;if(n!==q.answer[picked.length]){M(m=>m+1);B(true);H(true);return;}B(false);const p=[...picked,n];if(p.length===q.answer.length)reward();P(p);}
  const cells=q.kind==="sort"?q.answer.map((_,i)=>picked[i]??null):q.values.map(n=>n??(done?picked[0]:null));
  return <><p className="text-lg font-bold">{q.title}</p><NumberBoardTrack values={cells} caption={q.kind==="sort"?"Letakkan nombor mengikut urutan.":"Cari nombor yang hilang."}/>
  {practiceMode&&q.kind==="gap"&&done&&<NumberLine values={cells} step={q.step}/>}
- <div role="group" aria-label="Pilihan nombor" className="flex flex-wrap justify-center gap-3">{q.choices.map((n,i)=>!picked.includes(n)&&<button type="button" className={tile} key={n} disabled={done||!gate.unlocked} data-kc-reading={voice.cue==="option:"+i||undefined} onClick={()=>pick(n)}>{n}</button>)}</div>
+ {practiceMode&&q.id==="c3"&&!done?<div className="su-touch-line" role="group" aria-label="Pilih petak pada garis nombor">
+ {[39,40,41,42,43].map(n=>q.choices.includes(n)?<button type="button" key={n} className={tile+" !min-w-0 !px-1"} disabled={!gate.unlocked} data-kc-reading={voice.cue==="option:"+q.choices.indexOf(n)||undefined} onClick={()=>pick(n)}>{n}</button>:<span key={n} data-start={n===42||undefined}>{n===42?"Mula ":null}{n}</span>)}
+ </div>:<div role="group" aria-label="Pilihan nombor" className="flex flex-wrap justify-center gap-3">{q.choices.map((n,i)=>!picked.includes(n)&&<button type="button" className={tile} key={n} disabled={done||!gate.unlocked} data-kc-reading={voice.cue==="option:"+i||undefined} onClick={()=>pick(n)}>{n}</button>)}</div>}
+
  {bad&&<p className="rounded-lg bg-amber-50 p-3" role="status">{wrong} {q.hint}</p>}
  {done&&<><p className="rounded-lg bg-emerald-50 p-3" role="status">{q.reason}</p><Action locked={!gate.unlocked} onClick={()=>next({answer:[...picked],independent:!hinted})}>Seterusnya</Action></>}</>;
 }
