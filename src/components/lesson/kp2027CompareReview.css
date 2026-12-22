@@ -134,3 +134,4 @@
 .kc-story-basket-name{font-size:clamp(.55rem,2.3vw,.82rem);font-weight:700;line-height:1.12;}
 .kc-story-basket .kc-mini-total{line-height:1.1;font-size:1rem;}
 .kc-attached-label{margin-top:.12rem;background:#e1f7db;border:1px solid #487454;border-radius:.36rem;color:#17412b;padding:.1rem .17rem;font-size:clamp(.6rem,2vw,.8rem);font-style:normal;font-weight:800;line-height:1.16;overflow-wrap:anywhere;}
+@media (max-width:400px){.kc-story-basket-name{min-height:2.24em;display:grid;place-items:center;}.kc-attached-label{min-height:2.32em;display:grid;place-items:center;}}
