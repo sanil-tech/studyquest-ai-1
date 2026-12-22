@@ -32,7 +32,7 @@ export const guidedDemo={
  small:gap(c.small,[null,"puluh:2","angka:2"]),
  threeTie:gap(c.threeTie,["puluh:0,1","sa:0,1"]),
  large:gap(c.large,[null,"sa:1","angka:1"]),
- recap:seq(["Empat puluh tujuh paling besar.","angka:1"],["Tiga puluh lapan paling kecil.","angka:2"],["Kita lihat puluh dahulu.","puluh:0,1,2"],["Apabila puluh sama, kita lihat sa.","sa:0,1"]),
+ recap:seq(["Empat puluh tujuh paling besar.","angka:1"],["Yang paling kecil ialah nombor tiga puluh lapan.","angka:2"],["Kita lihat puluh dahulu.","puluh:0,1,2"],["Apabila puluh sama, kita lihat sa.","sa:0,1"]),
 };
 const tags={
  cuba:["puluh:0,1"],"t-sama":["supply:0,1","supply:0,1","supply:0,1"],
