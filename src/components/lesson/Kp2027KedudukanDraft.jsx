@@ -47,8 +47,11 @@ function CuePanel({review,showControls=true,doneText="Sorotan selesai. Teruskan 
  </aside>;
 }
 function Action({locked,next,children="Seterusnya"}){
- const voice=useCompareVoice();
- return <div className="flex justify-center"><button className={primary} disabled={locked||voice.busy} data-suku-next={locked||voice.busy?undefined:"ready"} onClick={next}>{children}</button></div>;
+ const voice=useCompareVoice(),ref=useRef(null);
+ useEffect(()=>{if(locked||voice.busy||!ref.current||!matchMedia("(max-width: 650px)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const rect=ref.current.getBoundingClientRect();if(rect.bottom>innerHeight-8&&rect.top>=0)ref.current.scrollIntoView({block:"nearest",behavior:"smooth"});
+ },[locked,voice.busy]);
+ return <div className="flex justify-center"><button ref={ref} className={primary} disabled={locked||voice.busy} data-suku-next={locked||voice.busy?undefined:"ready"} onClick={next}>{children}</button></div>;
 }
 function Bag({name,context="bag"}){
  const Icon=pictos[name];
