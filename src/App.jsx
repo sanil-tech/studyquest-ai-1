@@ -1,3 +1,4 @@
+import {SUSUNAN_PATH} from "../base44/shared/kp2027SusunanRelease.mjs";
 import Kp2027SusunanDraft from "@/components/lesson/Kp2027SusunanDraft";
 import { KP2027_KENALI_SLOT } from "@/lib/kp2027KenaliRoute.mjs";
 import SukuActionGuide from "@/components/lesson/SukuActionGuide";
@@ -158,6 +159,7 @@ const AuthenticatedApp = () => {
 
                 {/* Canonical Study Routes */}
                 <Route path="/study" element={<StudyPage />} />
+                <Route path="/study/kp2027/susunan-nombor" element={<Navigate to={SUSUNAN_PATH} replace />} />
                 <Route path="/study/kp2027/banding-hingga-100" element={<Navigate to={BANDING_PATH} replace />} />
                 <Route path="/study/kp2027/kenali-1-9" element={<Navigate to={KP2027_KENALI_SLOT} replace />} />
                 <Route path="/study/pecahan" element={<SukuActionGuide><PecahanStudent /></SukuActionGuide>} />

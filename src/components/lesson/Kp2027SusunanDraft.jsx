@@ -124,23 +124,23 @@ function Recall({entry,next}){
  {entry===recall[3]&&<><NumberLine values={entry.values} step={10}/><div data-kc-reading={voice.cue==="reverse"||undefined}><NumberLine values={[...entry.values].reverse()} step={10}/></div><SeedModel n={entry.values[1]}/></>}</>}
  <Action locked={!gate.unlocked} onClick={show?next:()=>S(true)}>{show?"Seterusnya":"Lihat jawapan"}</Action></>;
 }
-function EndCard({restart,onMap,award}){
+function EndCard({restart,onMap,onNext,award}){
  const voice=useCompareVoice();const [transfer,T]=useState(false),[celebrated,C]=useState(false);const gate=usePrompt([transfer?extra:finish]);const celebration=usePracticeCelebration("susunan-end",voice.enabled);
  useEffect(()=>{if(gate.unlocked&&!celebrated){C(true);celebration.reward();}},[gate.unlocked,celebrated]);
  return <><MissionStoryFrame src={NUMBER_BOOK_ART.order} alt="Laluan kebun selepas papan tanda dilengkapkan."/><NumberBoardTrack values={[29,30,31]} caption="Laluan siap"/><p>{finish}</p>
- {award&&onMap&&<MissionEndReward reward={award} onMap={onMap} hasClip voiceEnabled={voice.enabled} voiceStatus={voice.failed?"blocked":gate.unlocked?"ended":"waiting"} sound={voice.enabled}/>}
+ {award&&onMap&&<MissionEndReward reward={award} onMap={onMap} onNext={onNext} hasClip voiceEnabled={voice.enabled} voiceStatus={voice.failed?"blocked":gate.unlocked?"ended":"waiting"} sound={voice.enabled}/>}
  <button className={soft} disabled={!gate.unlocked} onClick={()=>T(v=>!v)}>Cuba di rumah (pilihan)</button>{transfer&&<p>{extra}</p>}
  <div className="flex flex-wrap justify-center gap-2"><button className={soft} disabled={!gate.unlocked&&!voice.failed} onClick={restart}>Ulang pengembaraan</button>{onMap?<button className={go} disabled={!gate.unlocked} onClick={onMap}>Kembali ke Peta</button>:<Link className={go} to="/admin/content-studio/peta-pulau">Kembali ke Peta</Link>}</div></>;
 }
 function BonusChoice({choose,skip}){const gate=usePrompt([interlude]);return <><p>{interlude}</p><div className="flex flex-wrap justify-center gap-2"><button className={go} disabled={!gate.unlocked} onClick={choose}>Cuba bonus</button><button className={soft} disabled={!gate.unlocked} onClick={skip}>Langkau bonus</button></div></>;}
-function Lesson({onMap,onCoreComplete,onBonusComplete}){
+function Lesson({live=false,onMap,onNext,onCoreComplete,onBonusComplete}){
  const voice=useCompareVoice();const [stage,S]=useState(0),[step,I]=useState(0),[set,K]=useState("core"),[award,A]=useState(null),[busy,B]=useState(false),[err,E]=useState("");
  const results=useRef([]),bonusResults=useRef([]),saving=useRef(false);
  const goStage=(s,i=0)=>{if(s===1)voice.play([cueItem(mission.story)]);if(s===0){K("core");results.current=[];bonusResults.current=[];A(null);}I(i);S(s);};
  const list=set==="bonus"?bonus:review;
  async function complete(a){if(saving.current)return;const target=set==="bonus"?bonusResults:results;target.current[step]=a;E("");if(step<list.length-1){I(step+1);return;}saving.current=true;B(true);try{if(set==="core"){const val=onCoreComplete?await onCoreComplete([...target.current]):null;A(val);K("choice");}else{if(onBonusComplete)await onBonusComplete([...target.current]);goStage(6);}}catch(e){E("Kemajuan belum disimpan. Cuba sekali lagi.");}finally{B(false);saving.current=false;}}
  return <main className="kc su-lesson mx-auto max-w-4xl space-y-3 p-3 sm:p-5">
- <p className="rounded-xl bg-amber-50 p-3 text-sm">Draf KP2027 · SP {SCOPE.sp} · Tiada perubahan rekod murid.</p>
+ {!live&&<p className="rounded-xl bg-amber-50 p-3 text-sm">Draf KP2027 · SP {SCOPE.sp} · Tiada perubahan rekod murid.</p>}
  <header className="rounded-2xl bg-emerald-950 p-4 text-white"><p>Kebun Suku Penyu</p><h1 className="text-2xl font-black">Susunan Nombor</h1></header><Controls/>
  {stage>0&&<SukuTrail stage={Math.min(stage-1,4)} furthest={Math.min(stage-1,4)} complete={stage===7}/>}
  {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><LessonIntro text={mission.greeting} onNext={()=>goStage(1)} label="Ke Misi"><div role="img" aria-label="Suku Penyu di kebun" className="kc-sapaan-avatar su-garden-portrait" style={{backgroundImage:`url(${storyArt})`}}/></LessonIntro></Card>}
@@ -151,7 +151,7 @@ function Lesson({onMap,onCoreComplete,onBonusComplete}){
  {stage===5&&<Card key={set+step} kind="pengukuhan" title={set==="choice"?"Syabas!":set==="bonus"?"Bonus":"Pengukuhan"} step={set==="choice"?null:(step+1)+" / "+list.length}>
  {set==="choice"?<BonusChoice choose={()=>{K("bonus");I(0);}} skip={()=>goStage(6)}/>:<><Choices q={list[step]} next={complete}/>{busy&&<p role="status">Menyimpan kemajuan...</p>}{err&&<p role="alert">{err}</p>}</>}</Card>}
  {stage===6&&<Card kind="misi-akhir" title="Selesaikan papan tanda Suku"><MissionStoryFrame src={storyArt} alt="Suku dan papan tanda kosong"/><Choices q={finishQuestion} next={()=>goStage(7)}/></Card>}
- {stage===7&&<Card kind="penutup" title="Misi Berjaya!"><EndCard restart={()=>goStage(0)} onMap={onMap} award={award}/></Card>}
+ {stage===7&&<Card kind="penutup" title="Misi Berjaya!"><EndCard restart={()=>goStage(0)} onMap={onMap} onNext={onNext} award={award}/></Card>}
  </main>;
 }
 export default function Kp2027SusunanDraft(props){return <CompareVoiceProvider recorded={susunanRecorded}><Lesson {...props}/></CompareVoiceProvider>;}
