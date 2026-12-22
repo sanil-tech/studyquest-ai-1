@@ -9,7 +9,7 @@ const titleFor = (name) => `${NUMBER_CHAPTER} — ${name}`;
 export const NUMBER_TEXTBOOK_STOPS = Object.freeze([
   "Banyak dan Sedikit", "Kenali 1 hingga 10", "Kenali Sifar", "Tulis 0 hingga 10", "Kombinasi Nombor",
   "Kenali 11 hingga 20", "Tulis 11 hingga 20", "Kenali 21 hingga 100", "Kenali Nilai Tempat dan Nilai Digit",
-  "Lebih atau Kurang", "Susunan Nombor", "Pola Nombor", "Kenali Anggaran", "Kenali Bundar", "Kedudukan Nombor",
+  "Lebih atau Kurang", "Susunan Nombor", "Pola Nombor", "Kenali Anggaran", "Kenali Bundar",
 ]);
 export const NUMBER_LESSON_TOTAL = NUMBER_TEXTBOOK_STOPS.length;
 
@@ -18,6 +18,7 @@ export function numberTextbookStop(lesson) {
   const prefix = NUMBER_CHAPTER + " — ";
   const name = title.startsWith(prefix) ? title.slice(prefix.length) : title;
   if(lesson?.id===BANDING_LESSON&&name===BANDING_TITLE)return {name:BANDING_TITLE,stop:1};
+  if(lesson?.id===KEDUDUKAN_LESSON&&name==="Kedudukan Nombor")return {name,stop:15};
   const index = NUMBER_TEXTBOOK_STOPS.indexOf(name);
   return index < 0 ? null : { name, stop: index + 1 };
 }
@@ -45,7 +46,7 @@ export function numberAdventureStop(lesson,kp2027){
 
 // A chapter shell, draft or duplicate does not count as a released subtopic.
 export function numberLiveCatalog(lessons) {
-  const live=NUMBER_TEXTBOOK_STOPS.flatMap((name) => {
+  const live=[...NUMBER_TEXTBOOK_STOPS,"Kedudukan Nombor"].flatMap((name) => {
     const matches = (lessons || []).filter((lesson) =>
       lesson?.topic_id === NUMBER_PRODUCTION_TOPIC &&
       (lesson.topic_name === titleFor(name)||(name==="Banyak dan Sedikit"&&lesson.id===BANDING_LESSON&&lesson.published_version_id===BANDING_VERSION&&lesson.topic_name===BANDING_NAME)) &&
