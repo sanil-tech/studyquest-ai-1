@@ -44,7 +44,7 @@ Status: panduan kerja untuk nota baharu dan pembaikan nota sedia ada. Asas ujian
 ## 4. Semakan sebelum dan selepas terbit
 
 1. Semak fakta, SP, bahasa Malaysia, semua pilihan jawapan, rajah dan kesinambungan cerita. Pastikan draf bukan bank soalan perintis tetap.
-2. Uji pintu masuk dari peta, kelima-lima hentian, jawapan salah dan betul, selak kad, klip, penutup, bonus dan kembali ke peta. Pastikan murid mesti ikut aliran, sementara penyemak boleh melompat dalam pratonton.
+2. Uji pintu masuk dari peta, semua hentian, jawapan salah dan betul, selak kad, klip, penutup, bonus dan kembali ke peta. Pastikan murid mesti ikut aliran, sementara penyemak boleh melompat dalam pratonton.
 3. Sahkan rekod kemajuan kekal selepas keluar dan masuk semula. Ganjaran standard: **15 XP + 5 syiling** untuk tamat pertama, **5 syiling bonus** sekali sahaja, tiada ganjaran baharu untuk ulang kaji. Paparkan hanya ganjaran yang disahkan. Rujuk [Templat sambutan misi](templat-sambutan-misi.md).
 4. Gunakan profil QA, bukan ubah rekod murid sebenar. Bezakan jelas status **draf Studio**, **Test Data**, **diterbitkan** dan **disahkan dalam sesi murid**. Terbit hanya versi yang diluluskan; buka semula daripada peta murid selepas diterbitkan.
 

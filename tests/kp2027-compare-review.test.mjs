@@ -113,3 +113,17 @@ test("every concept is required and assessment progress derives from the banks",
   assert.notEqual(recovery(q,1).text,recovery(q,2).text);assert.equal(recovery(q,3).text,recovery(q,2).text);
  }
 });
+test("recorded assets cover the actual welcome, mission, ending, recall and assessment queues",async()=>{
+ const {compareVoicePlan}=await import("../src/lib/kp2027CompareVoicePlan.mjs");
+ const {compareRecorded}=await import("../src/lib/kp2027CompareRecorded.mjs");
+ const {opening}=await import("../src/lib/kp2027CompareDraft.mjs");
+ const {sapaan,misi,penutup,konkrit,ingat,soalan}=compareVoicePlan;
+ const texts=[sapaan,misi,penutup,konkrit,opening.coreDone,
+  ...ingat.flatMap(x=>[x.ask,x.reveal]),
+  ...soalan.flatMap(x=>[...x.read.map(q=>q.text),x.afterCorrect,x.afterWrong,x.afterRepeatedWrong])];
+ for(const text of new Set(texts)){
+  const asset=compareRecorded[text];
+  assert.ok(asset?.url?.startsWith("https://media.base44.com/files/public/"),text);
+  assert.equal(asset.voice,"Leda");assert.ok(asset.seconds>0);assert.match(asset.sha256,/^[0-9a-f]{64}$/);
+ }
+});
