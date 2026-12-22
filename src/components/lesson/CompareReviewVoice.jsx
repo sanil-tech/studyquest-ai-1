@@ -10,7 +10,7 @@ export function useComparePrompt(items){
  const {play,stop}=voice;
  const key=JSON.stringify(items.filter(x=>x&&spoken(x).text).map(spoken));
  useEffect(()=>{play(JSON.parse(key));return stop;},[key,play,stop]);
- return {unlocked:!voice.enabled||(voice.queueKey===key&&voice.ready),current:voice.queueKey===key};
+ return {unlocked:key==="[]"||!voice.enabled||(voice.queueKey===key&&voice.ready),current:voice.queueKey===key};
 }
 export function CompareVoiceProvider({children}){
  const [state,set]=useState({enabled:true,busy:false,cue:null,ready:false,failed:false,queueKey:""});
@@ -19,7 +19,7 @@ export function CompareVoiceProvider({children}){
   const p=player.current;player.current=null;
   if(!p)return;
   clearTimeout(p.timer);
-  if(p.a){p.a.onplaying=null;p.a.onended=null;p.a.onerror=null;p.a.pause();}
+  if(p.a){for(const event of ["playing","pause","waiting","seeking","seeked","ended","error"])p.a["on"+event]=null;p.a.pause();}
  },[]);
  const stop=useCallback(()=>{
   ++serial.current; clean();
@@ -42,7 +42,14 @@ export function CompareVoiceProvider({children}){
    const a=new Audio(clip.url);
    a.playbackRate=clip.playbackRate??.88;
    player.current={a,timer:setTimeout(()=>finish(false),40000)};
-   a.onplaying=()=>{if(token===serial.current&&player.current?.a===a)set(s=>({...s,cue:focus}));};
+   const isCurrent=()=>token===serial.current&&player.current?.a===a;
+   const hide=()=>{if(isCurrent())set(s=>({...s,cue:null}));};
+   const show=()=>{if(!isCurrent())return;clearTimeout(player.current.timer);set(s=>({...s,cue:focus}));};
+   a.onplaying=show;
+   a.onpause=()=>{if(isCurrent())clearTimeout(player.current.timer);hide();};
+   a.onwaiting=()=>{if(isCurrent()){clearTimeout(player.current.timer);player.current.timer=setTimeout(()=>finish(false),40000);}hide();};
+   a.onseeking=hide;
+   a.onseeked=()=>{if(!a.paused&&a.readyState>=3)show();};
    a.onended=()=>{
     if(token!==serial.current||player.current?.a!==a)return;
     set(s=>({...s,cue:null}));

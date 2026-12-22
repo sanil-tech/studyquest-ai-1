@@ -59,3 +59,10 @@ Sediakan cerita pembuka dan penutup yang berhubung, spesifikasi ilustrasi yang t
 Gunakan kad peta bergambar dan satu tindakan utama; bab panjang memperlihatkan maksimum tiga misi pada satu masa tanpa menyembunyikan laluan ke misi lain.
 Senaraikan perkara yang perlu disemak. Jangan jana Leda sebelum skrip diluluskan, jangan ubah rekod murid dan jangan terbit.
 ```
+
+## Standard tetap: sorotan ikut frasa audio (S309)
+
+- Apabila Suku menyebut satu objek, bakul, angka, pilihan, atau bahagian puluh/sa, sorot tepat pada sasaran itu. Jika disebut berturutan, pindahkan sorotan satu demi satu. Sorotan serentak hanya jika frasa merujuk beberapa sasaran bersama atau menyatakan kesamaan/perbandingan mereka. Untuk membilang, ikut unit yang disebut: satu objek atau satu kumpulan sepuluh, bukan unit yang belum dibaca.
+- Selaraskan setiap cue dengan rakaman melalui klip frasa berasingan atau sempadan yang benar-benar diukur pada masa media. Jangan bahagikan durasi secara seragam atau menggunakan timer anggaran. Hormati kadar main, jeda, sambung, ulangan, sekatan auto-main, pertukaran skrin dan pembatalan. Bersihkan sorotan apabila audio berhenti atau tidak relevan.
+- Baca pilihan dalam turutan paparan, sorot secara neutral tanpa mendedahkan jawapan. Selepas cubaan, sorotan maklum balas mengajar sebab yang berkaitan. Butang kemajuan hanya aktif dan disorot selepas audio wajib; sediakan mod senyap dan petunjuk yang jelas tanpa animasi atau warna semata-mata.
+- QA melalui pemutaran sebenar pada telefon dan desktop: periksa cue tunggal/berturutan/serentak, pengiraan, ulang selepas pilihan salah, bunyi disekat, mod senyap/kurang gerakan dan tiada cue bocor antara skrin. Simpan bukti frasa→sasaran dan sahkan rakaman baharu sebelum penerbitan.

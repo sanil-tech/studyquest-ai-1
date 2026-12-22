@@ -9,6 +9,7 @@ import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import misiStory from "@/assets/images/banding-misi-kebun.webp";
 import closingStory from "@/assets/images/banding-berjaya-kebun.webp";
 import {opening,demos,practice,core,recall,expected,groups,explain,recovery,assessmentStep,supplyName,questionOptions,chooseDemo,twentyNineSteps,partTwoCopy} from "@/lib/kp2027CompareDraft.mjs";
+import {guidedRecall,guidedQuestion,guidedDemo,missionCue,finishCue,pairCue,spacingCue} from "@/lib/kp2027CompareGuided.mjs";
 import "./kp2027CompareReview.css";
 import "./suku-next-cue.css";
 import {CompareVoiceProvider,useCompareVoice,useComparePrompt} from "./CompareReviewVoice";
@@ -23,8 +24,13 @@ function VoiceControls(){const voice=useCompareVoice();return <div className="fl
  {voice.enabled&&<button type="button" className={plain} onClick={voice.replay}>Dengar bacaan Suku</button>}
  {voice.failed&&<p className="w-full text-center text-sm" role="status">Audio tidak dapat dimainkan. Tekan Dengar bacaan Suku untuk cuba lagi.</p>}
  </div>;}
+function decodeCue(cue){
+ const [kind,ids=""]=String(cue??"").split(":");
+ return {kind,ids:ids?ids.split(",").map(Number):[]};
+}
+function pointsTo(cue,kind,i){const x=decodeCue(cue);return x.kind===kind&&x.ids.includes(i);}
 function Models({values,target="",showFigures=true,shortlist=[],selectedSupply=null,onChoose=null,disabled=false,spokenSupply=null}){
- return <div className="kc-models" data-n={values.length}>{values.map((n,i)=><section key={i} className="kc-model" aria-label={supplyName(i)} data-answered-supply={selectedSupply===i||undefined} data-focus-band={target&&(!shortlist.length||shortlist.includes(i))?target:undefined}>
+ return <div className="kc-models" data-n={values.length}>{values.map((n,i)=><section key={i} className="kc-model" aria-label={supplyName(i)} data-answered-supply={selectedSupply===i||undefined} data-focus-band={target&&shortlist.includes(i)?target:undefined} data-kc-reading={target==="supply"&&shortlist.includes(i)||undefined}>
  <h4 className="font-bold">{onChoose?<button type="button" className="kc-card-pick" data-kc-reading={spokenSupply===i||undefined} onClick={()=>onChoose(i)} disabled={disabled}>{supplyName(i)}</button>:supplyName(i)}{showFigures?<small className="block font-semibold">{n} benih</small>:null}</h4><Board {...groups(n)}/>
  </section>)}</div>;
 }
@@ -35,15 +41,16 @@ function PairDemo({item,next,step}){
  const unequal=a!==b;
  const voice=useCompareVoice(), script=voicePlan.teroka[step];
  const options=unequal?[supplyName(0),supplyName(1)]:["Sama banyak","Tidak sama banyak"];
- const items=revealed?[script.conclusion]:miss?[{text:"Cuba lagi. Lihat benih yang tidak ada garisan.",attempt:miss},script.observe,...options.map((text,i)=>({text,focus:"option:"+i}))]:done?[script.observe,...options.map((text,i)=>({text,focus:"option:"+i}))]:pairs===0&&side===0?[script.intro,script.steps[0]]:pairs===0?[script.steps[1]]:[];
+ const items=revealed?pairCue[step]:miss?[{text:"Cuba lagi. Lihat benih yang tidak ada garisan.",focus:unequal?"pair-left:0":"pair-group:0,1",attempt:miss},script.observe,...options.map((text,i)=>({text,focus:"option:"+i}))]:done?[script.observe,...options.map((text,i)=>({text,focus:"option:"+i}))]:pairs===0&&side===0?[script.intro,script.steps[0]]:pairs===0?[script.steps[1]]:[];
  // Keep the first instruction only; the visible outline guides subsequent taps.
  const gate=useComparePrompt(items);
  function seed(s,i){
   if(i>=item.values[s])return <span className="kc-pair-hole" aria-hidden="true"/>;
   const paired=i<pairs,active=!done&&i===pairs&&s===side,leftover=revealed&&!paired,pending=i===pairs&&s===0&&side===1;
-  return <button type="button" className={plain}
+  const reading=(active&&pointsTo(voice.cue,"pair",s))||pointsTo(voice.cue,"pair-group",s)||(pointsTo(voice.cue,"pair-left",s)&&!paired);
+  return <button type="button" className={plain} data-kc-reading={reading||undefined}
     aria-label={supplyName(s)+", benih "+(i+1)+(leftover?", tanpa pasangan":paired?", berpasangan":"")}
-    data-pair-focus={active||undefined} data-paired={paired||undefined} data-unmatched={leftover||undefined} data-pair-pending={pending||undefined}
+    data-pair-focus={active&&(!voice.enabled||!voice.busy||pointsTo(voice.cue,"pair",s))||undefined} data-paired={paired||undefined} data-unmatched={leftover||undefined} data-pair-pending={pending||undefined}
     disabled={!active} onClick={()=>M(prev=>markBandingSeed(prev,a,b,s,i))}>
     <i aria-hidden="true"/>{leftover&&<span aria-hidden="true">·</span>}
   </button>;
@@ -62,21 +69,21 @@ function PairDemo({item,next,step}){
   {options.map((label,i)=><button key={label} type="button" className={plain} data-kc-reading={voice.cue==="option:"+i||undefined} disabled={!gate.unlocked} onClick={()=>i===0?(R(true),Mis(0)):Mis(x=>x+1)}>{label}</button>)}
  </div>}
  {miss>0&&<p className="kc-feedback" role="alert">Cuba lagi. Lihat benih yang tidak ada garisan.</p>}
- {revealed&&unequal&&<div className="kc-feedback" aria-label="Bandingkan dalam angka"><p>{supplyName(0)}: <strong>{a}</strong> benih · {supplyName(1)}: <strong>{b}</strong> benih</p><p><strong>{a} lebih daripada {b}</strong> · <strong>{b} kurang daripada {a}</strong></p></div>}
- {revealed&&<Action onClick={next}>{unequal?"Bandingkan jarak benih":"Lihat contoh berbaki"}</Action>}</>;
+ {revealed&&unequal&&<div className="kc-feedback" aria-label="Bandingkan dalam angka"><p>{supplyName(0)}: <strong>{a}</strong> benih · {supplyName(1)}: <strong>{b}</strong> benih</p><p data-kc-reading={decodeCue(voice.cue).kind==="pair-number"||undefined}><strong>{a} lebih daripada {b}</strong> · <strong>{b} kurang daripada {a}</strong></p></div>}
+ {revealed&&<Action locked={!gate.unlocked} onClick={next}>{unequal?"Bandingkan jarak benih":"Lihat contoh berbaki"}</Action>}</>;
 }
 function SpacingDemo({item,next}){
  const [passed,P]=useState(false),[miss,M]=useState(0);
  const voice=useCompareVoice(),opts=["Sama banyak","Tidak sama banyak"];
- const gate=useComparePrompt(passed?[item.answer]:[miss?{text:"Cuba kira satu demi satu. Panjang barisan sahaja tidak memberi jawapan.",attempt:miss}:{text:item.ask,focus:"spacing"},item.observe,...opts.map((text,i)=>({text,focus:"option:"+i}))]);
+ const gate=useComparePrompt(passed?spacingCue:[miss?{text:"Cuba kira satu demi satu. Panjang barisan sahaja tidak memberi jawapan.",attempt:miss,focus:"seed-row:0,1"}:{text:item.ask,focus:"seed-row:0,1"},item.observe,...opts.map((text,i)=>({text,focus:"option:"+i}))]);
  return <><p>{item.ask}</p>
- <div className="kc-space-example" data-kc-reading={voice.cue==="spacing"||undefined}>
-  {item.values.map((n,i)=><div key={i}><h4>{supplyName(i)}</h4><div className="kc-space-row" data-spread={i===1||undefined} role="img" aria-label={supplyName(i)+": "+n+" benih"}>{Array.from({length:n},(_,j)=><span className="kc-space-unit" key={j} aria-hidden="true"><i/>{passed&&<b data-kc-count-marker>{j+1}</b>}</span>)}</div></div>)}
+ <div className="kc-space-example">
+  {item.values.map((n,i)=><div key={i}><h4>{supplyName(i)}</h4><div className="kc-space-row" data-kc-reading={pointsTo(voice.cue,"seed-row",i)||undefined} data-spread={i===1||undefined} role="img" aria-label={supplyName(i)+": "+n+" benih"}>{Array.from({length:n},(_,j)=><span className="kc-space-unit" data-kc-unit={i+":"+j} data-kc-reading={voice.cue==="unit:"+i+","+j||undefined} key={j} aria-hidden="true"><i/>{passed&&(!voice.enabled||gate.unlocked||voice.cue==="unit:"+i+","+j)&&<b data-kc-count-marker>{j+1}</b>}</span>)}</div></div>)}
  </div>
  <p className="font-bold">{item.observe}</p>
  {!passed&&<div className="flex flex-wrap justify-center gap-3"><button type="button" className={plain} data-kc-reading={voice.cue==="option:0"||undefined} disabled={!gate.unlocked} onClick={()=>{P(true);M(0);}}>Sama banyak</button><button type="button" className={plain} data-kc-reading={voice.cue==="option:1"||undefined} disabled={!gate.unlocked} onClick={()=>M(x=>x+1)}>Tidak sama banyak</button></div>}
  {miss>0&&<p role="status">Cuba kira satu demi satu. Panjang barisan sahaja tidak memberi jawapan.</p>}
- {passed&&<><p role="status" className="kc-feedback">{item.answer}</p><Action onClick={next}>Bandingkan dulang</Action></>}
+ {passed&&<><p role="status" className="kc-feedback">{item.answer}</p><Action locked={!gate.unlocked} onClick={next}>Bandingkan dulang</Action></>}
  </>;
 }
 function MiniTrays({count}){
@@ -89,7 +96,7 @@ function CompactCompare({values,focus,options=[0,1,2],picked=null,onPick,labels=
  return <div className="kc-compact" role="group" aria-label="Ringkasan puluh dan sa">
   {values.map((n,i)=>{
    const {trays,loose}=groups(n),Label=onPick?"button":"div";
-   return <Label key={i} {...(onPick?{type:"button",disabled:!options.includes(i),onClick:()=>onPick(i)}:{})} className="kc-compact-cell" data-kc-reading={spokenSupply===i||undefined} data-compact-mark={picked===i||undefined}
+   return <Label key={i} {...(onPick?{type:"button",disabled:!options.includes(i),onClick:()=>onPick(i)}:{})} className="kc-compact-cell" data-kc-reading={spokenSupply===i||focus==="supply"&&focusTargets.includes(i)||undefined} data-compact-mark={picked===i||undefined}
     aria-label={supplyName(i)+": "+trays+" puluh, "+loose+" sa"+(mini?", nombor "+n:"")+(labels[i]?", "+labels[i]:"")}>
     <strong>{supplyName(i)}</strong>
     {mini&&<span className="kc-mini-total" data-compact-focus={focus==="angka"&&focusTargets.includes(i)||undefined}>{n}</span>}
@@ -108,20 +115,20 @@ function Demo({step,next}){
  const worked=Boolean(item.challenge);
  const voice=useCompareVoice(), script=voicePlan.teroka[step], c=partTwoCopy;
  const line=(text,focus=null)=>({text,focus});
- const options=part.options.map(i=>line(supplyName(i),"supply:"+i));
+ const options=part.options.map(i=>line(supplyName(i),"choice:"+i));
  const branchSteps=three?script.steps.slice(smallDone?2:0,smallDone?4:2):script.steps;
- const openingSteps=worked?script.challenge:tie?[line(c.tieOpen,"puluh"),line(c.tieMethod,"sa")]:smallDone?[line(c.threeTie,"puluh"),branchSteps[0]]:[branchSteps[0]];
+ const openingSteps=worked?script.challenge:tie?guidedDemo.tieIntro:smallDone?guidedDemo.threeTie:[branchSteps[0]];
  const lead=miss?[{...line("Belum tepat. "+part.ask,part.cue),attempt:miss}]:openingSteps;
  const prep=[...lead,branchSteps[1],...options];
  const result=worked?
-  [[script.worked[0]],[line(c.count29,"puluh:0"),line(c.count34,"puluh:1")],[script.worked[2]]][reason]:
-  tie?[line(c.tieDone,"sa"),line(c.tieNumbers,"angka")]:
-  !smallDone?[line(c.small,"angka:2")]:[line(c.large,"sa:1"),line(c.recap,"angka:1,2"),line(voicePlan.beritahuSebab)];
+  [[script.worked[0]],[...guidedDemo.pairWhole,...guidedDemo.rightWhole],[script.worked[2]]][reason]:
+  tie?guidedDemo.tieResult:
+  !smallDone?guidedDemo.small:[...guidedDemo.large,...guidedDemo.recap,line(voicePlan.beritahuSebab)];
  const gate=useComparePrompt(solved?result:prep);
- const cue=voice.enabled&&voice.busy?(voice.cue??""):(solved?
+ const cue=voice.enabled&&!voice.failed?(voice.cue??""):(solved?
   worked?twentyNineSteps[reason].focus:tie?"angka":smallDone?"angka:1,2":"angka:2":part.cue);
  const [focus,target]=cue.split(":");
- const spokenSupply=focus==="supply"?Number(target):null;
+ const spokenSupply=focus==="choice"?Number(target):null;
  const focusTargets=target&&focus!=="supply"?target.split(",").map(Number):solved?item.values.map((_,i)=>i):part.options;
  const tags=three?{...(smallDone||solved?{2:"Paling sedikit"}:{}),...(smallDone&&solved?{1:"Paling banyak"}:{})}:{};
  const pick=i=>{if(solved||!gate.unlocked||!part.options.includes(i))return;if(i===part.answerIndex){S(true);M(0);}else M(m=>m+1);};
@@ -132,31 +139,32 @@ function Demo({step,next}){
   <span className="kc-challenge-kicker">Misi naik tahap</span><p className="font-bold">{item.challenge}</p><p>{item.method}</p>
  </div>:!solved&&tie?<><p className="font-bold">{c.tieOpen}</p><p>{c.tieMethod}</p></>:!solved&&smallDone?<p>{c.threeTie}</p>:!solved&&<p>{part.ask}</p>}
  {!solved&&<p className="font-bold">{part.prompt}</p>}
- {three?<><CompactCompare mini values={item.values} focus={focus} focusTargets={focusTargets} options={solved||!gate.unlocked?[]:part.options} picked={solved?part.answerIndex:null} onPick={pick} labels={tags} spokenSupply={spokenSupply}/>
+ {three?<><CompactCompare mini values={item.values} focus={focus} focusTargets={focusTargets} options={solved||!gate.unlocked?[]:part.options} picked={solved&&(!voice.enabled||voice.failed)?part.answerIndex:null} onPick={pick} labels={tags} spokenSupply={spokenSupply}/>
  <details className="kc-details"><summary>Lihat rajah benih</summary><Models values={item.values} target={focus} shortlist={focusTargets}/></details></>:
- <Models values={item.values} target={focus} showFigures={solved&&(!worked||reason===2)} shortlist={focusTargets} selectedSupply={solved?part.answerIndex:null} onChoose={pick} disabled={solved||!gate.unlocked} spokenSupply={spokenSupply}/>}
+ <Models values={item.values} target={focus} showFigures={solved&&(!worked||reason===2)} shortlist={focusTargets} selectedSupply={solved&&(!voice.enabled||voice.failed)?part.answerIndex:null} onChoose={pick} disabled={solved||!gate.unlocked} spokenSupply={spokenSupply}/>}
  {miss>0&&<p className="kc-feedback" role="status">Cuba lagi. {part.ask}</p>}
  {solved&&<><p className="kc-feedback" data-reason-beat={worked?reason+1:undefined} role="status">{feedback}</p>
  {three&&smallDone&&<p>{opening.reasoning}</p>}
  <Action locked={!gate.unlocked} onClick={()=>{if(worked&&reason<2){V(reason+1);return;}if(three&&!smallDone){P(1);S(false);M(0);}else next();}}>{worked&&reason<2?"Langkah seterusnya":three?(smallDone?"Ke Cuba":"Bandingkan dua bekalan lagi"):"Contoh seterusnya"}</Action></>}
  </>;
 }
-function SeedComparison({values,spread=false}){
+function SeedComparison({values,spread=false,cue=null}){
  return <div className="kc-space-example" data-kc-seed-assessment>{values.map((n,i)=>
-  <section key={i}><h4>{supplyName(i)}</h4><div className="kc-space-row kc-small-seeds" data-spread={spread&&i===1||undefined} role="img" aria-label={supplyName(i)+": "+n+" benih"}>
+  <section key={i}><h4>{supplyName(i)}</h4><div className="kc-space-row kc-small-seeds" data-kc-reading={pointsTo(cue,"seed-row",i)||pointsTo(cue,"supply",i)||pointsTo(cue,"sa",i)||undefined} data-spread={spread&&i===1||undefined} role="img" aria-label={supplyName(i)+": "+n+" benih"}>
    {Array.from({length:n},(_,j)=><i data-kc-practice-seed key={j} aria-hidden="true"/>)}</div></section>
  )}</div>;
 }
 function Question({q,next,last=false}){
  const [picked,P]=useState(null),[attempt,A]=useState(0);
  const ok=picked===expected(q),help=!ok&&recovery(q,attempt),voice=useCompareVoice();
- const script=voicePlan.soalan.find(s=>s.id===q.id);
- const gate=useComparePrompt(ok?[script.afterCorrect]:help?[{text:attempt===1?script.afterWrong:script.afterRepeatedWrong,attempt},...script.repeatAfterWrong]:script.read);
- const models= q.values.length===3?<CompactCompare mini values={q.values} picked={ok?q.values.indexOf(picked):null}/>:
-  <Models values={q.values} showFigures={ok} selectedSupply={ok&&q.kind!=="sama"?q.values.indexOf(picked):null}/>;
+ const gate=useComparePrompt(guidedQuestion(q,attempt,ok));
+ const {kind,ids}=decodeCue(voice.cue);
+ const chosen=ok&&(!voice.enabled||voice.failed)&&q.kind!=="sama"?q.values.indexOf(picked):null;
+ const models=q.values.length===3?<CompactCompare mini values={q.values} picked={chosen} focus={kind} focusTargets={ids}/>:
+  <Models values={q.values} target={kind} shortlist={ids} showFigures={ok} selectedSupply={chosen}/>;
  return <div data-kc-question={q.id} className="space-y-3"><p className="text-lg font-bold">{q.ask}</p>
- {q.numeric?<div className="kc-numeral-tile" aria-label="Nombor untuk dibandingkan">{q.values.map(n=><span key={n}>{n}</span>)}</div>:
-  q.visual?<SeedComparison values={q.values} spread={q.visual==="spacing"}/>:models}
+ {q.numeric?<div className="kc-numeral-tile" aria-label="Nombor untuk dibandingkan">{q.values.map((n,i)=><span data-kc-reading={pointsTo(voice.cue,"angka",i)||undefined} key={n}>{n}</span>)}</div>:
+  q.visual?<SeedComparison values={q.values} spread={q.visual==="spacing"} cue={voice.cue}/>:models}
  {help?.diagram&&q.numeric&&<div className="kc-feedback" data-kc-recovery><h4 className="font-bold">Cuba dengan rajah</h4>{models}</div>}
  {help?.diagram&&!q.numeric&&<p className="kc-feedback" data-kc-recovery>Gunakan rajah di atas dan cuba lagi.</p>}
  <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Pilihan jawapan">
@@ -168,10 +176,12 @@ function Question({q,next,last=false}){
 function Recall({i,next}){
  const [shown,S]=useState(false);
  const card=recall[i];
- const gate=useComparePrompt([shown?voicePlan.ingat[i].reveal:voicePlan.ingat[i].ask]);
+ const voice=useCompareVoice(), cues=guidedRecall[i];
+ const gate=useComparePrompt(shown?cues.answer:cues.ask);
+ const {kind,ids}=decodeCue(voice.cue);
  return <><p className="kc-feedback font-bold">{card.prompt}</p>
- {card.focus?<Models values={card.values} target={shown?card.focus:""} showFigures={false}/>:
- <div className="kc-models" data-n="2">{card.values.map((n,j)=><div key={j} className="kc-model"><h4>{supplyName(j)}</h4><div className="kh-seeds mt-2" role="img" aria-label={n+" benih"}>{Array.from({length:n},(_,k)=><span key={k} aria-hidden="true" className="kh-seed"><span/></span>)}</div></div>)}</div>}
+ {card.focus?<Models values={card.values} target={kind} shortlist={ids} showFigures={i===3&&shown}/>:
+ <SeedComparison values={card.values} cue={voice.cue}/>}
  {shown?<><p role="status">{card.answer}</p><Action locked={!gate.unlocked} onClick={next}>{i===recall.length-1?"Ke Pengukuhan":"Kad seterusnya"}</Action></>:<Action locked={!gate.unlocked} onClick={()=>S(true)}>Selak kad</Action>}</>;
 }
 export default function Kp2027CompareReview(){return <CompareVoiceProvider><CompareLesson/></CompareVoiceProvider>;}
@@ -179,6 +189,7 @@ function TransferReplay(){const voice=useCompareVoice();return voice.enabled?<bu
 const heldLabels=[{text:"Paling banyak",x:336,y:385,angle:-4},{text:"Paling sedikit",x:343,y:483,angle:-4},{text:"Sama banyak",x:349,y:580,angle:-4}];
 const closedLabels=[{text:"Sama banyak",x:329,y:460,angle:-3},{text:"Paling banyak",x:990,y:559,angle:0,basket:47},{text:"Paling sedikit",x:1318,y:559,angle:0,basket:38}];
 function SceneArt({done=false}){
+ const {cue}=useCompareVoice();
  const labels=done?closedLabels:heldLabels;
  const values=demos.at(-1).values;
  const description=done?"Suku di kebun dengan tiga bakul: 42, 47 dan 38 benih. Label Paling banyak pada 47, Paling sedikit pada 38, dan Suku menyimpan label Sama banyak.":"Suku memegang tiga label: Paling banyak, Paling sedikit dan Sama banyak. Tiga bakul bertutup bernombor 42, 47 dan 38 berada di atas meja. Tiada label dipasang.";
@@ -186,10 +197,10 @@ function SceneArt({done=false}){
   <img src={done?closingStory:misiStory} width="1080" height="720" alt={description}/>
   <svg aria-hidden="true" viewBox="0 0 1536 1024" className="kc-physical-lettering">
    {values.map((n,k)=><g key={n} data-kc-story-basket={n} transform={"translate("+[664,988,1314][k]+" 472)"}>
-    <rect x="-35" y="-25" width="70" height="49" rx="9" fill="#f9e0a8" stroke="#81531d" strokeWidth="2"/>
+    <rect x="-35" y="-25" width="70" height="49" rx="9" fill="#f9e0a8" stroke={pointsTo(cue,"basket",k)?"#174763":"#81531d"} strokeWidth={pointsTo(cue,"basket",k)?9:2}/>
     <text textAnchor="middle" dominantBaseline="central" fontSize="33" fill="#35200d">{n}</text>
    </g>)}
-   {labels.map(({text,x,y,angle,basket})=><text key={text} data-kc-story-label={basket??"held"} x={x} y={y} transform={"rotate("+angle+" "+x+" "+y+")"} textAnchor="middle" dominantBaseline="central" fontSize={basket?"29":"35"} fill="#392511">{text}</text>)}
+   {labels.map(({text,x,y,angle,basket},index)=><g key={text} transform={"rotate("+angle+" "+x+" "+y+")"}>{pointsTo(cue,"label",index)&&<rect data-kc-scene-cue={index} x={x-121} y={y-35} width="242" height="70" rx="9" fill="none" stroke="#174763" strokeWidth="8"/>}<text data-kc-story-label={basket??"held"} x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={basket?"29":"35"} fill="#392511">{text}</text></g>)}
   </svg>
  </div>;
 }
@@ -206,7 +217,7 @@ function MissionScene({done=false}){
 }
 function Closing({restart}){
  const voice=useCompareVoice();
- const gate=useComparePrompt([voicePlan.penutup]);
+ const gate=useComparePrompt(finishCue);
  const {reward}=usePracticeCelebration("banding-finale",false);
  useEffect(()=>{if(voice.enabled&&gate.unlocked)reward();},[voice.enabled,gate.unlocked,reward]);
  return <><MissionScene done/><p>{opening.finish}</p>
@@ -234,7 +245,7 @@ function CompareLesson(){
  <VoiceControls/>
  {stage>0&&<SukuTrail stage={Math.min(stage-1,4)} furthest={Math.min(stage-1,4)} complete={stage===6}/>}
  {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><img className="kc-sapaan-avatar" alt="Suku Penyu menyapa kamu" src={sukuPortrait} width="144" height="144"/><Narration items={[voicePlan.sapaan]}/><p>{opening.welcome}</p><Action onClick={()=>go(1)}>Ke Misi</Action></Card>}
- {stage===1&&<Card kind="misi" title="Bantu Suku bandingkan bekalan"><Narration items={[voicePlan.misi]}/><MissionScene/><p>{opening.mission}</p><Action onClick={()=>go(2)}>Ke Teroka</Action></Card>}
+ {stage===1&&<Card kind="misi" title="Bantu Suku bandingkan bekalan"><Narration items={missionCue}/><MissionScene/><p>{opening.mission}</p><Action onClick={()=>go(2)}>Ke Teroka</Action></Card>}
  {stage===2&&<Card key={step} kind="teroka" title={demos[step].title} step={(step+1)+" / "+demos.length} lead={["pair","spacing"].includes(demos[step].cue)?"Bahagian 1 · Banyak dan Sedikit":"Bahagian 2 · Banding nombor hingga 100"}>{demos[step].cue==="pair"?<PairDemo step={step} item={demos[step]} next={()=>I(step+1)}/>:demos[step].cue==="spacing"?<SpacingDemo item={demos[step]} next={()=>I(step+1)}/>:<Demo step={step} next={()=>step===demos.length-1?go(3):I(step+1)}/>}</Card>}
  {stage===3&&<Card kind="cuba" title="Bandingkan sendiri"><Question q={practice} next={()=>go(4)}/></Card>}
  {stage===4&&<Card key={step} kind="ingat" title="Kad Ingat" step={(step+1)+" / "+recall.length}><Recall i={step} next={()=>step===recall.length-1?go(5):I(step+1)}/></Card>}
