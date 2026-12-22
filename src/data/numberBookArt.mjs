@@ -14,3 +14,6 @@ export const NUMBER_BOOK_ART=Object.freeze({
   "combine": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b7a446dfdbd426e1eaf33834d87563be_penutup-combine.webp",
   "solve": "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/8fa016a1f32a7c78cd9368e5626f892e_penutup-solve.webp"
 });
+
+// Opening mission image: never reveal the answer on the map.
+export const SUSUNAN_OPENING_ART = "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b413876d5be2fdff233a278f1d168695_pembukaan-susunan-nombor-29-31.webp";

@@ -10,7 +10,7 @@ import { ADD_SUB_STORY_MEDIA } from "@/data/kssr/tambahTolakCeritaMedia.mjs";
 import { ADD_SUB_STORIES } from "@/data/kssr/tambahTolakCeritaTahun1.mjs";
 import { hasPublishedBanding,KP2027_NUMBER_CORE_COUNT } from "@/lib/numberLiveCatalog.mjs";
 import bandingArt from "@/assets/images/banding-misi-kebun.webp";
-import { NUMBER_BOOK_ART } from "@/data/numberBookArt.mjs";
+import { NUMBER_BOOK_ART, SUSUNAN_OPENING_ART } from "@/data/numberBookArt.mjs";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
 import rambutan from "@/assets/images/story_t1_kebun_rambutan_1796045542756.jpg";
 import guli from "@/assets/images/story_guli_bakul_bilik_1796077480061.jpg";
@@ -176,7 +176,7 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
             {segment.map(({lesson,stop,name,mission,status,kp2027,banding,susunan,artIndex})=>{
               const [art,hint,mark] = bentuk?[BENTUK_APPROVED_COVER,"Padankan objek dengan nama bentuknya.",<Box size={18} aria-hidden="true"/>]:sukatan?[null,SUKATAN_STORY[mission]?.opening,<Ruler size={18} aria-hidden="true"/>]:time?[...TIME_ART[mission],CLOCK_MARK]:addSub
                 ? [ADD_SUB_STORY_MEDIA[mission].opening,ADD_SUB_STORIES[mission].title,index===0?"+":index===1?"−":"+ −"]
-                : susunan?NUMBER_ART[artIndex??stop-1]:banding?[bandingArt,"Bantu Suku bandingkan tiga bekalan benih.","0–100"]:kp2027&&lesson.id===KSSR_KENALI_SIFAR_ID?[guli,"Bantu Aina dan Adam periksa dua bekas guli.","0 · 10"]:kp2027?[guli,"Bilang guli satu demi satu.","1–9"]:NUMBER_ART[artIndex??stop-1];
+                : susunan?[SUSUNAN_OPENING_ART,"Bantu Suku isi papan tanda yang kosong.","Susun"]:banding?[bandingArt,"Bantu Suku bandingkan tiga bekalan benih.","0–100"]:kp2027&&lesson.id===KSSR_KENALI_SIFAR_ID?[guli,"Bantu Aina dan Adam periksa dua bekas guli.","0 · 10"]:kp2027?[guli,"Bilang guli satu demi satu.","1–9"]:NUMBER_ART[artIndex??stop-1];
               const action=islandMissionAction(subjectId,topicId,lesson.id,status,chapter);
               return <li key={lesson.id} value={stop} className="pm-mission-card" data-tone={TONES[(stop-1)%TONES.length]}>
                 <div className="pm-mission-art">
