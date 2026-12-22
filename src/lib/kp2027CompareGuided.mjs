@@ -11,11 +11,13 @@ export const guidedRecall=[
  {ask:[read[2]],answer:gap(recall[2].answer,["sa:0,1","sa:1","sa:0","supply:1"])},
  {ask:[read[3]],answer:gap(recall[3].answer,["puluh:1","angka:1","angka:0,1"])}
 ];
-export const missionCue=seq(
- ["Alamak! Ada tiga bakul benih.","basket:0,1,2"],
- ["Suku pegang tiga label.",null],
- ["Paling banyak.","label:0"],["Paling sedikit.","label:1"],["Sama banyak.","label:2"],
- ["Boleh kamu bantu Suku pilih label yang sesuai?",null]);
+// Keep this utterance as one Leda take. Offsets are media seconds, not wall time.
+export const missionCue=[{text:voice.misi,timeline:[
+ {from:1.12,to:2.76,focus:"basket:0,1,2"},
+ {from:5.34,to:6.12,focus:"label:0"},
+ {from:6.66,to:7.50,focus:"label:1"},
+ {from:8.02,to:8.82,focus:"label:2"}
+]}];
 export const finishCue=gap(opening.finish,[null,"basket:1","basket:2","label:0",null]);
 export const pairCue=[
  [f(demos[0].answer,"pair-group:0,1")],
@@ -26,7 +28,12 @@ export const spacingCue=[...seq(["Jom kira bekalan pertama.","seed-row:0"]),...c
 export const guidedDemo={
  workIntro:seq(["Wah, banyaknya benih!",null],["Kedua-dua bekalan ada lebih daripada dua puluh benih.","supply:0,1"],["Kalau kira satu-satu, lama juga. Ada cara lebih cepat tak?",null],["Jom lihat Rumah Puluh!","puluh:0,1"],["Satu dulang penuh ada sepuluh benih.","first-tray:0"],["Bandingkan bilangan dulang penuh dahulu.","puluh:0,1"]),
  pairWhole:gap(c.count29,[null,"puluh:0","puluh:0"]),
- rightWhole:seq(["Bekalan kedua ada tiga dulang penuh. Itu tiga puluh benih.","puluh:1"],["Tiga puluh lebih daripada dua puluh.","puluh:0,1"],["Bekalan pertama ada lebih banyak benih di luar dulang.","sa:0"]),
+ // Use the complete take so “walaupun” connects the two clauses.
+ rightWhole:[{text:c.count34,timeline:[
+  {from:0,to:4.12,focus:"puluh:1"},
+  {from:4.64,to:6.57,focus:"puluh:0,1"},
+  {from:6.97,to:10.24,focus:"sa:0"}
+ ]}],
  tieIntro:seq([c.tieOpen,"puluh:0,1"],["Apabila puluh sama, lihat kedua-dua dulang.","puluh:0,1"],["Kemudian bandingkan benih di luar dulang.","sa:0,1"]),
  tieResult:gap(c.tieDone,[null,"sa:1","sa:0","angka:0,1"]).concat(f(c.tieNumbers,"angka:0,1")),
  small:gap(c.small,[null,"puluh:2","angka:2"]),

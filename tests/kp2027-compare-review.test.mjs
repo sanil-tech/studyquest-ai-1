@@ -127,7 +127,15 @@ test("strict guided phrase targets cover the sa recall, unit counting and assess
  assert.deepEqual(guidedRecall[2].answer.map(x=>x.focus),["sa:0,1","sa:1","sa:0","supply:1"]);
  assert.deepEqual(spacingCue.filter(x=>x.focus?.startsWith("unit:")).map(x=>x.focus),["unit:0,0","unit:0,1","unit:0,2","unit:0,3","unit:1,0","unit:1,1","unit:1,2","unit:1,3"]);
  assert.equal(guidedDemo.workIntro.find(x=>x.text.startsWith("Satu dulang")).focus,"first-tray:0");
- assert.deepEqual(missionCue.filter(x=>x.focus?.startsWith("label:")).map(x=>x.focus),["label:0","label:1","label:2"]);
+ assert.equal(missionCue.length,1);
+ const {opening}=await import("../src/lib/kp2027CompareDraft.mjs");
+ assert.equal(missionCue[0].text,opening.mission);
+ assert.match(compareRecorded[missionCue[0].text].url,/672345be/);
+ assert.deepEqual(missionCue[0].timeline.map(x=>x.focus),["basket:0,1,2","label:0","label:1","label:2"]);
+ for(const [i,c] of missionCue[0].timeline.entries()){
+  assert.ok(c.from>=0&&c.to>c.from&&c.to<compareRecorded[missionCue[0].text].seconds);
+  if(i)assert.ok(c.from>=missionCue[0].timeline[i-1].to);
+ }
  assert.deepEqual(finishCue.filter(x=>x.focus?.startsWith("basket:")).map(x=>x.focus),["basket:1","basket:2"]);
  for(const q of [practice,...core,...bonus]){
   assert.deepEqual(guidedQuestion(q,1,false).slice(-q.options.length).map(x=>x.focus),q.options.map((_,i)=>"option:"+i));
@@ -146,4 +154,17 @@ test("uses the Malaysian takes for 38 and 83 at their actual cue targets",async(
  assert.ok(guidedQuestion(bonus.at(-1),0,true).some(f=>f.text==="Bekalan yang paling sedikit ada lapan puluh tiga benih."&&f.focus==="angka:2"));
  assert.ok(!Object.hasOwn(c,"Tiga puluh lapan paling kecil."));
  assert.ok(!Object.hasOwn(c,"Jadi, lapan puluh tiga paling kecil."));
+});
+
+test("Teroka keeps the spoken contrast intact and moves focus from puluh to sa",async()=>{
+ const {partTwoCopy:c}=await import("../src/lib/kp2027CompareDraft.mjs");
+ const {guidedDemo}=await import("../src/lib/kp2027CompareGuided.mjs");
+ const {compareRecorded}=await import("../src/lib/kp2027CompareRecorded.mjs");
+ const [take]=guidedDemo.rightWhole;
+ assert.equal(guidedDemo.rightWhole.length,1);
+ assert.equal(take.text,c.count34);
+ assert.match(take.text,/dua puluh, walaupun bekalan pertama/);
+ assert.match(compareRecorded[take.text].url,/59007cea/);
+ assert.deepEqual(take.timeline.map(c=>c.focus),["puluh:1","puluh:0,1","sa:0"]);
+ assert.ok(take.timeline[2].from>take.timeline[1].to&&take.timeline[2].to<=compareRecorded[take.text].seconds);
 });

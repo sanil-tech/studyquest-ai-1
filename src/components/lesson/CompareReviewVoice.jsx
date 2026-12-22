@@ -20,7 +20,7 @@ export function CompareVoiceProvider({children}){
   const p=player.current;player.current=null;
   if(!p)return;
   clearTimeout(p.timer);
-  if(p.a){for(const event of ["playing","pause","waiting","seeking","seeked","ended","error"])p.a["on"+event]=null;p.a.pause();}
+  if(p.a){for(const event of ["playing","pause","waiting","seeking","seeked","timeupdate","ended","error"])p.a["on"+event]=null;p.a.pause();}
  },[]);
  const stop=useCallback(()=>{
   ++serial.current; activeKey.current=null; clean();
@@ -38,16 +38,22 @@ export function CompareVoiceProvider({children}){
    if(token!==serial.current)return;
    clean();
    if(i===items.length){finish(true);return;}
-   const {text,focus=null}=items[i], clip=compareRecorded[text];
+   const {text,focus=null,timeline}=items[i], clip=compareRecorded[text];
    if(!clip?.url?.startsWith(allowedHost)){finish(false);return;}
    const a=media.current??(media.current=new Audio());
    a.src=clip.url;
    a.playbackRate=clip.playbackRate??.88;
    player.current={a,timer:setTimeout(()=>finish(false),40000)};
    const isCurrent=()=>token===serial.current&&player.current?.a===a;
-   const hide=()=>{if(isCurrent())set(s=>({...s,cue:null}));};
-   const show=()=>{if(!isCurrent())return;clearTimeout(player.current.timer);set(s=>({...s,cue:focus}));};
+   let cueActive=false;
+   const publishCue=cue=>{if(isCurrent())set(s=>s.cue===cue?s:{...s,cue});};
+   const hide=()=>{cueActive=false;publishCue(null);};
+   const sync=()=>{if(isCurrent()&&cueActive&&!a.paused&&!a.seeking){
+    publishCue(timeline ? (timeline.find(c=>a.currentTime>=c.from&&a.currentTime<c.to)?.focus??null) : focus);
+   }};
+   const show=()=>{if(!isCurrent())return;clearTimeout(player.current.timer);cueActive=true;sync();};
    a.onplaying=show;
+   a.ontimeupdate=timeline?sync:null;
    a.onpause=()=>{if(isCurrent())clearTimeout(player.current.timer);hide();};
    a.onwaiting=()=>{if(isCurrent()){clearTimeout(player.current.timer);player.current.timer=setTimeout(()=>finish(false),40000);}hide();};
    a.onseeking=hide;

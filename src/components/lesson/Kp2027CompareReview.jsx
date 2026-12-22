@@ -13,7 +13,7 @@ import {opening,demos,practice,core,recall,expected,groups,explain,recovery,asse
 import {guidedRecall,guidedQuestion,guidedDemo,missionCue,finishCue,pairCue,spacingCue} from "@/lib/kp2027CompareGuided.mjs";
 import "./kp2027CompareReview.css";
 import "./suku-next-cue.css";
-import {CompareVoiceProvider,useCompareVoice,useComparePrompt,hasCompareClips} from "./CompareReviewVoice";
+import {CompareVoiceProvider,useCompareVoice,useComparePrompt} from "./CompareReviewVoice";
 import {compareVoicePlan as voicePlan} from "@/lib/kp2027CompareVoicePlan.mjs";
 
 const btn="min-h-12 rounded-xl px-4 py-2 bg-emerald-800 text-white font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
@@ -238,7 +238,7 @@ function QuizTransition({toBonus,toFinish}){
 }
 function CompareLesson({onMap,onNext,onCoreComplete,onBonusComplete}){
  const voice=useCompareVoice();
- const missionAudio=hasCompareClips(missionCue)?missionCue:[voicePlan.misi];
+ const missionAudio=missionCue;
  const [stage,S]=useState(0),[step,I]=useState(0);
  const [award,setAward]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const coreAnswers=useRef([]),bonusAnswers=useRef([]),saving=useRef(false);
