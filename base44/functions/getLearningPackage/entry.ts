@@ -3,6 +3,7 @@ import {reviewedAddSubMission,verifiedAddSubMarker} from "../../shared/reviewedA
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { isAdminOrTeacher } from '../../shared/authGuard.ts';
 import { NUMBER_PRODUCTION_TOPIC, readReviewedNumberRelease, reviewedNumberMissionForLesson } from '../../shared/reviewedNumberRelease.mjs';
+import {BANDING_VERSION,BANDING_LESSON,BANDING_TOPIC,BANDING_SP,BANDING_NAME,BANDING_MARKER,BANDING_SUBJECT} from "../../shared/kp2027CompareRelease.mjs";
 import { readRequiredReviewedBlocks } from '../../shared/readRequiredReviewedBlocks.mjs';
 
 // Immutable Story Hook IDs for the original, verified release versions. New versions still query by version.
@@ -175,6 +176,29 @@ Deno.serve(async (req) => {
         lesson:{id:lesson.id,title:mission.displayName,topic_name:mission.displayName,sp_code:mission.sp,year_level:"Tahun 1",status:"published"},
         version:{id:versionId,version_number:version.version_number,published_at:version.published_at},
         content_blocks:blocks,
+      },{headers:resHeaders});
+    }
+
+    if(!isPreviewParam&&!assessmentIdParam&&lesson.id===BANDING_LESSON&&lesson.topic_id===BANDING_TOPIC&&
+      lesson.content_status==="published"&&lesson.published_version_id===BANDING_VERSION&&
+      lesson.sp_code===BANDING_SP&&lesson.topic_name===BANDING_NAME&&(!lessonVersionIdParam||lessonVersionIdParam===BANDING_VERSION)){
+      const version=targetVersionObj||await db.entities.LessonVersion.get(BANDING_VERSION).catch(()=>null);
+      const accepts=(x:any)=>x?.lesson_version_id===BANDING_VERSION&&x.block_type==="STORY_HOOK"&&x.status==="published"&&x.payload?.banding_revision===BANDING_MARKER;
+      if(version?.status!=="published"||version.lesson_id!==lesson.id||version.year_level!=="Tahun 1"||version.sp_code!==BANDING_SP)
+        return Response.json({success:false,error:"Versi Banding belum tersedia."},{status:503,headers:resHeaders});
+      const rows=await readRequiredReviewedBlocks(async ()=>{
+        const direct=await db.entities.LessonBlock.get("6b29e14a20fe1eb2add9d469").catch(()=>null);
+        if(accepts(direct))return [direct];
+        return db.entities.LessonBlock.filter({lesson_version_id:BANDING_VERSION,status:"published",block_type:"STORY_HOOK"});
+      },accepts);
+      const block=rows?.find(accepts);
+      if(!block)return Response.json({success:false,error:"Kandungan Banding belum tersedia."},{status:503,headers:resHeaders});
+      return Response.json({success:true,package_type:"KP2027_BANDING",
+        curriculum_context:{topic_id:BANDING_TOPIC,topic_name:"Nombor hingga 100",subject_id:BANDING_SUBJECT,subject_name:"Matematik",form_level:"Tahun 1"},
+        lesson:{id:lesson.id,title:BANDING_NAME,topic_name:BANDING_NAME,year_level:"Tahun 1",sp_code:BANDING_SP,status:"published"},
+        version:{id:BANDING_VERSION,version_number:version.version_number,published_at:version.published_at},
+        content_blocks:[{id:block.id,block_type:"STORY_HOOK",order_number:block.order_number,payload:block.payload}],
+        sibling_lessons:topicLessons.map((l:any)=>({id:l.id,title:l.topic_name,sp_code:l.sp_code,student_ready:l.content_status==="published"&&Boolean(l.published_version_id)}))
       },{headers:resHeaders});
     }
 
