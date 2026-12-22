@@ -117,10 +117,11 @@ test("recorded assets cover the actual welcome, mission, ending, recall and asse
  const {compareVoicePlan}=await import("../src/lib/kp2027CompareVoicePlan.mjs");
  const {compareRecorded}=await import("../src/lib/kp2027CompareRecorded.mjs");
  const {opening}=await import("../src/lib/kp2027CompareDraft.mjs");
+ const {guidedQuestion}=await import("../src/lib/kp2027CompareGuided.mjs");
  const {sapaan,misi,penutup,konkrit,ingat,soalan}=compareVoicePlan;
  const texts=[sapaan,misi,penutup,konkrit,opening.coreDone,
   ...ingat.flatMap(x=>[x.ask,x.reveal]),
-  ...soalan.flatMap(x=>[...x.read.map(q=>q.text),x.afterCorrect,x.afterWrong,x.afterRepeatedWrong])];
+  ...[practice,...core,...bonus].flatMap(q=>[...guidedQuestion(q,0,true),...guidedQuestion(q,1,false),...guidedQuestion(q,2,false)].map(x=>x.text))];
  for(const text of new Set(texts)){
   const asset=compareRecorded[text];
   assert.ok(asset?.url?.startsWith("https://media.base44.com/files/public/"),text);
@@ -140,4 +141,16 @@ test("strict guided phrase targets cover the sa recall, unit counting and assess
   assert.equal(guidedQuestion(q,3,false)[0].attempt,3);
  }
  for(const t of guidedClips()){assert.ok(compareRecorded[t]?.url,t);assert.match(compareRecorded[t].sha256,/^[0-9a-f]{64}$/);}
+});
+
+test("uses the Malaysian takes for 38 and 83 at their actual cue targets",async()=>{
+ const {guidedDemo,finishCue,guidedQuestion}=await import("../src/lib/kp2027CompareGuided.mjs");
+ const {compareRecorded:c}=await import("../src/lib/kp2027CompareRecorded.mjs");
+ for(const q of [guidedDemo.small,guidedDemo.recap])assert.ok(q.some(f=>f.text==="Yang paling kecil ialah nombor tiga puluh lapan."&&f.focus==="angka:2"));
+ assert.ok(finishCue.some(f=>f.text==="Tiga puluh lapan benih paling sedikit."&&f.focus==="basket:2"));
+ assert.match(c["Yang paling kecil ialah nombor tiga puluh lapan."].url,/85a88086/);
+ assert.match(c["Tiga puluh lapan benih paling sedikit."].url,/3851bf2f/);
+ assert.ok(guidedQuestion(bonus.at(-1),0,true).some(f=>f.text==="Bekalan yang paling sedikit ada lapan puluh tiga benih."&&f.focus==="angka:2"));
+ assert.ok(!Object.hasOwn(c,"Tiga puluh lapan paling kecil."));
+ assert.ok(!Object.hasOwn(c,"Jadi, lapan puluh tiga paling kecil."));
 });
