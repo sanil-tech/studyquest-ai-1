@@ -28,7 +28,12 @@ export const spacingCue=[...seq(["Jom kira bekalan pertama.","seed-row:0"]),...c
 export const guidedDemo={
  workIntro:seq(["Wah, banyaknya benih!",null],["Kedua-dua bekalan ada lebih daripada dua puluh benih.","supply:0,1"],["Kalau kira satu-satu, lama juga. Ada cara lebih cepat tak?",null],["Jom lihat Rumah Puluh!","puluh:0,1"],["Satu dulang penuh ada sepuluh benih.","first-tray:0"],["Bandingkan bilangan dulang penuh dahulu.","puluh:0,1"]),
  pairWhole:gap(c.count29,[null,"puluh:0","puluh:0"]),
- rightWhole:seq(["Bekalan kedua ada tiga dulang penuh. Itu tiga puluh benih.","puluh:1"],["Tiga puluh lebih daripada dua puluh.","puluh:0,1"],["Bekalan pertama ada lebih banyak benih di luar dulang.","sa:0"]),
+ // Use the complete take so “walaupun” connects the two clauses.
+ rightWhole:[{text:c.count34,timeline:[
+  {from:0,to:4.12,focus:"puluh:1"},
+  {from:4.64,to:6.57,focus:"puluh:0,1"},
+  {from:6.97,to:10.24,focus:"sa:0"}
+ ]}],
  tieIntro:seq([c.tieOpen,"puluh:0,1"],["Apabila puluh sama, lihat kedua-dua dulang.","puluh:0,1"],["Kemudian bandingkan benih di luar dulang.","sa:0,1"]),
  tieResult:gap(c.tieDone,[null,"sa:1","sa:0","angka:0,1"]).concat(f(c.tieNumbers,"angka:0,1")),
  small:gap(c.small,[null,"puluh:2","angka:2"]),

@@ -162,3 +162,16 @@ test("uses the Malaysian takes for 38 and 83 at their actual cue targets",async(
  assert.ok(!Object.hasOwn(c,"Tiga puluh lapan paling kecil."));
  assert.ok(!Object.hasOwn(c,"Jadi, lapan puluh tiga paling kecil."));
 });
+
+test("Teroka keeps the spoken contrast intact and moves focus from puluh to sa",async()=>{
+ const {partTwoCopy:c}=await import("../src/lib/kp2027CompareDraft.mjs");
+ const {guidedDemo}=await import("../src/lib/kp2027CompareGuided.mjs");
+ const {compareRecorded}=await import("../src/lib/kp2027CompareRecorded.mjs");
+ const [take]=guidedDemo.rightWhole;
+ assert.equal(guidedDemo.rightWhole.length,1);
+ assert.equal(take.text,c.count34);
+ assert.match(take.text,/dua puluh, walaupun bekalan pertama/);
+ assert.match(compareRecorded[take.text].url,/59007cea/);
+ assert.deepEqual(take.timeline.map(c=>c.focus),["puluh:1","puluh:0,1","sa:0"]);
+ assert.ok(take.timeline[2].from>take.timeline[1].to&&take.timeline[2].to<=compareRecorded[take.text].seconds);
+});
