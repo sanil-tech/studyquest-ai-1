@@ -4,7 +4,7 @@ import {Star,Moon,Sun,Leaf,Flower2,Heart,Fish,Apple,Cloud,Flag,ArrowRight,ArrowL
 import Card from "@/components/Kp2027ActivityCard";
 import SukuTrail from "./SukuTrail";
 import MissionStoryFrame from "./MissionStoryFrame";
-import {CompareVoiceProvider,useCompareVoice} from "./CompareReviewVoice";
+import {CompareVoiceProvider,useCompareVoice,useComparePrompt} from "./CompareReviewVoice";
 import {usePracticeCelebration} from "./PracticeCelebration";
 import KEDUDUKAN_SCENE from "@/assets/images/kedudukan-kebun-pintu.webp";
 import KEDUDUKAN_GREETING from "@/assets/images/kedudukan-sapaan-suku.webp";
@@ -18,32 +18,29 @@ const pictos={bintang:Star,bulan:Moon,matahari:Sun,daun:Leaf,bunga:Flower2,hati:
 const primary="min-h-12 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white disabled:opacity-45";
 const soft="min-h-12 rounded-xl border border-teal-800 bg-white px-3 py-2 font-semibold text-teal-950 disabled:opacity-45";
 const sentence=(text,focus)=>[{text,focus}];
-const exactClip=text=>Boolean(kedudukanRecorded[text]?.url);
 function useCues(segments){
+ const voice=useCompareVoice();
  const key=JSON.stringify(segments),stable=useMemo(()=>JSON.parse(key),[key]);
- const [state,set]=useState({key,index:0,run:0,auto:true});
- const index=state.key===key?state.index:0,done=index>=stable.length,cue=done?null:stable[index];
- useEffect(()=>{set(old=>old.key===key?old:{key,index:0,run:old.run+1,auto:true});},[key]);
- useEffect(()=>{
-  if(done||!state.auto||state.key!==key)return;
-  // Review-only estimated visual timing. No generated/pretend Suku audio.
-  const duration=Math.max(850,Math.min(4500,stable[index].text.split(/\s+/).length*230+500));
-  const timer=setTimeout(()=>set(old=>old.key===key&&old.index===index?{...old,index:index+1}:old),duration);
-  return ()=>clearTimeout(timer);
- },[key,index,done,state.auto,state.run,state.key]);
- return {index,done,cue,segments:stable,advance:()=>set(s=>({...s,key,index:Math.min(index+1,stable.length),auto:false})),skip:()=>set(s=>({...s,key,index:stable.length,auto:false})),replay:()=>set(s=>({...s,key,index:0,run:s.run+1,auto:true}))};
+ // Each recorded phrase has its own native playback cue. No guessed timers.
+ const queue=useMemo(()=>stable.map((s,i)=>({text:s.text,focus:"kd:"+i})),[stable]);
+ const gate=useComparePrompt(queue),run=voice.playbackId;
+ const current=gate.current&&typeof voice.cue==="string"&&voice.cue.startsWith("kd:")?Number(voice.cue.slice(3)):-1;
+ const [prior,setPrior]=useState({key,run,index:0});
+ const old=prior.key===key&&prior.run===run?prior.index:0;
+ const seen=Math.max(old,Number.isInteger(current)&&current>=0?current:0);
+ useEffect(()=>{setPrior(p=>p.key===key&&p.run===run&&p.index===seen?p:{key,run,index:seen});},[key,run,seen]);
+ const done=gate.unlocked;
+ return {index:done?stable.length:seen,done,cue:!done&&current>=0?stable[current]:null,segments:stable,enabled:voice.enabled,busy:voice.busy,failed:voice.failed,replay:voice.replay};
 }
 function CuePanel({review,showControls=true,doneText="Sorotan selesai. Teruskan apabila sedia."}){
- const voice=useCompareVoice(),text=review.cue?.text;
- const relevant=text||review.segments.at(-1)?.text;
- return <aside className="kd-script" aria-label="Skrip dan simulasi sorotan">
-  <div className="flex flex-wrap items-center justify-between gap-2"><span className="kd-script-label">Skrip Suku · simulasi visual</span><span className="text-xs font-semibold">{review.done?"Selesai":(review.index+1)+" / "+review.segments.length}</span></div>
-  <p aria-live="polite">{review.done?doneText:relevant}</p>
+ const voice=useCompareVoice(),text=review.cue?.text||review.segments[Math.min(review.index,review.segments.length-1)]?.text;
+ return <aside className="kd-script" aria-label="Suara Suku">
+  <div className="flex flex-wrap items-center justify-between gap-2"><span className="kd-script-label">Suara Suku</span><span className="text-xs font-semibold">{!voice.enabled?"Mod senyap":review.done?"Selesai":voice.failed?"Audio belum dimainkan":(review.index+1)+" / "+review.segments.length}</span></div>
+  <p aria-live="polite">{review.done?doneText:text}</p>
+  {voice.failed&&voice.enabled&&<p role="status" className="text-sm font-semibold text-amber-900">Audio tidak dapat dimainkan. Ketik Dengar semula atau pilih mod senyap.</p>}
   {showControls&&<div className="flex flex-wrap justify-center gap-2">
-   {!review.done&&<><button className={soft} onClick={review.advance}>Sorot seterusnya</button><button className={soft} onClick={review.skip}>Langkau simulasi</button></>}
-   <button className={soft} onClick={()=>{voice.stop();review.replay();}}>Ulang sorotan</button>
-   {exactClip(relevant)&&<button className={soft} onClick={()=>voice.play([{text:relevant}])}>Dengar klip lulus</button>}
-   {voice.busy&&<button className={soft} onClick={voice.stop}>Henti audio</button>}
+   <button className={soft} onClick={voice.toggle}>{voice.enabled?"Senyapkan Suku":"Hidupkan suara Suku"}</button>
+   {voice.enabled&&<><button className={soft} onClick={voice.replay}>Dengar semula</button>{voice.busy&&<><button className={soft} onClick={voice.pause}>Jeda</button><button className={soft} onClick={voice.resume}>Sambung</button></>}</>}
   </div>}
  </aside>;
 }
@@ -58,7 +55,7 @@ function Bag({name,context="bag"}){
  const Icon=pictos[name];
  return <span className={"kd-bag kd-object-"+context} aria-hidden="true"><span className="kd-bag-label"><Icon strokeWidth={2.5}/></span>{context==="bag"?<i style={{backgroundImage:"url("+realSeed+")"}}/>:<><span className="kd-vehicle-window"/><span className="kd-wheel kd-wheel-front"/><span className="kd-wheel kd-wheel-back"/></>}</span>;
 }
-function Lane({items,start,context="bag",focus=null,labels=[],onPick,disabled=false,chosen=null,subject=null,options=[],reading=null,delivered=false,shift=false,showOld=false,scrollCue=false,keepSlots=false}){
+function Lane({items,start,context="bag",focus=null,labels=[],onPick,disabled=false,chosen=null,subject=null,options=[],reading=null,delivered=false,shift=false,animating=true,showOld=false,scrollCue=false,keepSlots=false}){
  const fromFar=start==="far",wrap=useRef(null),scroller=useRef(null);
  const noun=CONTEXTS[context].noun;
  const active=focus?.startsWith("item:")?focus.slice(5):focus?.startsWith("subject:")?focus.slice(8):null;
@@ -71,7 +68,7 @@ function Lane({items,start,context="bag",focus=null,labels=[],onPick,disabled=fa
   if(rect.top<box.top||rect.bottom>box.bottom)list.scrollTo({top:list.scrollTop+rect.top-box.top-(box.height-rect.height)/2,behavior:"smooth"});
  },[active,reading,focus,scrollCue,fromFar]);
  const marker=<div className="kd-start" data-highlight={focus==="start"||focus==="shift-start"||undefined} data-marker-active="true"><Flag aria-hidden="true" size={19}/><strong>MULA</strong><span className="kd-arrow horizontal">{fromFar?<ArrowLeft/>:<ArrowRight/>}</span><span className="kd-arrow vertical">{fromFar?<ArrowUp/>:<ArrowDown/>}</span></div>;
- return <figure className={"kd-lane kd-context-"+context} data-start={start} data-delivered={delivered||undefined} data-shift={shift||undefined} data-reviewing={scrollCue||undefined} data-keep-slots={keepSlots||undefined}>
+ return <figure className={"kd-lane kd-context-"+context} data-start={start} data-delivered={delivered||undefined} data-shift={shift||undefined} data-shift-playing={animating||undefined} data-reviewing={scrollCue||undefined} data-keep-slots={keepSlots||undefined}>
   <figcaption><span className="kd-dir-horizontal">{fromFar?"Mula di kanan. Ikut anak panah ke kiri.":"Mula di kiri. Ikut anak panah ke kanan."}</span><span className="kd-dir-vertical">{fromFar?"Mula di bawah. Ikut anak panah ke atas.":"Mula di atas. Ikut anak panah ke bawah."}</span></figcaption>
   <div ref={scroller} className="kd-line-viewport"><div ref={wrap} className="kd-line" aria-label={"Barisan "+noun}>
    <div className="kd-marker-zone kd-marker-near">{!fromFar&&marker}</div>
@@ -114,9 +111,9 @@ function Demo({demo,next}){
  const start=reverseDemo&&review.index===0&&!review.done?"near":demo.start;
  const introduced=review.done?demo.positions:segments.slice(0,review.index+1);
  const labels=reverseDemo&&start==="near"?demo.items:introduced.filter(c=>c.focus?.startsWith("item:")).map(c=>c.focus.slice(5));
- const shifting=reverseDemo&&focus==="shift-start";
+ const shifting=reverseDemo&&review.index===1&&!review.done;
  return <><p className="text-lg font-bold">{demo.lead}</p>
- <Lane items={demo.items} start={start} focus={focus} labels={labels} shift={shifting} keepSlots={reverseDemo} scrollCue={!review.done}/>
+ <Lane items={demo.items} start={start} focus={focus} labels={labels} shift={shifting} animating={focus==="shift-start"} keepSlots={reverseDemo} scrollCue={!review.done}/>
  {demo.id==="d-bilangan"&&(review.done||review.cue?.focus==="all")&&<div className="kd-contrast"><strong>Bilangan: tiga beg</strong><strong>Kedudukan: tempat kedua</strong></div>}
  {reverseDemo&&<div className="kd-direction-compare"><div><span>Tadi</span><Bag name="bunga"/><strong>kelima</strong></div><ArrowRight aria-hidden="true"/><div><span>Sekarang</span><Bag name="bunga"/><strong>{review.done||review.index>=2?"pertama":"?"}</strong></div></div>}
  <CuePanel review={review} doneText={demo.summary}/><Action locked={!review.done} next={next}>Langkah seterusnya</Action></>;
@@ -128,7 +125,7 @@ function Question({q,next}){
  const idx=cue?.startsWith("option:")?Number(cue.split(":")[1]):-1;
  const reading=q.kind==="object"?q.options[idx]:null;
  const applause=usePracticeCelebration(q.id,false),context=q.context??"bag",noun=CONTEXTS[context].noun;
- const pick=value=>{if(right||!review.done||voice.busy)return;P(value);if(value===q.answer){B(false);R(true);applause.reward();}else{W(n=>n+1);B(true);review.replay();}};
+ const pick=value=>{if(right||!review.done||voice.busy)return;P(value);if(value===q.answer){B(false);R(true);applause.reward();}else{W(n=>n+1);if(bad)review.replay();B(true);}};
  return <><p className="kd-context-label">{CONTEXTS[context].title}</p><p className="text-lg font-bold">{q.ask}</p>
  <div className={"kd-q-layout "+(q.kind==="object"?"kd-object-question":"kd-word-question")}>
  <Lane items={q.items} start={q.start} context={context} focus={cue?.startsWith("subject:")?cue:cue==="start"?"start":null}
@@ -176,7 +173,7 @@ function Lesson({onMap,onCoreComplete,onBonusComplete}){
   catch{E("Simpanan belum disahkan. Cuba sekali lagi.");}finally{B(false);saving.current=false;}
  }
  return <main className="kd-lesson mx-auto max-w-5xl space-y-3 p-3 sm:p-5">
-  <p className="kd-draft">Draf QA · KP2027 SP {SCOPE.sp} · Skrip dan simulasi sorotan; audio baharu belum dijana. Tiada perubahan rekod murid.</p>
+  <p className="kd-draft">Draf QA · KP2027 SP {SCOPE.sp} · Suara Suku Leda · Semakan audio pemilik · Tiada perubahan rekod murid.</p>
   <header className="rounded-2xl bg-emerald-950 p-4 text-white"><p>Kebun Suku Penyu</p><h1 className="text-2xl font-black">{SCOPE.title}</h1></header>
   {stage>0&&<SukuTrail stage={Math.min(stage-1,4)} furthest={Math.min(stage-1,4)} complete={stage===7}/>}
   {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><Intro text={greeting} visual={<div className="kd-greeting"><img src={KEDUDUKAN_GREETING} alt="Suku Penyu tersenyum dan melambai ke arah murid di pintu kebun" className="kd-greeting-img" width="560" height="672"/></div>} label="Ke Misi" next={()=>go(1)}/></Card>}

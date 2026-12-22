@@ -152,3 +152,4 @@ button.kd-slot:disabled{cursor:default;opacity:1}
  .kd-lane[data-keep-slots] .kd-marker-zone{width:auto;height:36px;min-height:36px}
  .kd-lane[data-keep-slots] .kd-slot{min-height:46px;height:46px}
 }
+.kd-lane[data-shift]:not([data-shift-playing]) .kd-moving-marker{animation-play-state:paused}
