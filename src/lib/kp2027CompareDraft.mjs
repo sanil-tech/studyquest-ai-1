@@ -53,7 +53,7 @@ export const partTwoCopy=Object.freeze({
   "tieMethod": "Apabila puluh sama, barulah kita bandingkan benih di luar dulang.",
   "tieDone": "Wah, betul! Bekalan kedua ada lapan benih di luar dulang. Bekalan pertama ada tiga. Jadi, lima puluh lapan lebih daripada lima puluh tiga.",
   "tieNumbers": "Lima puluh tiga kurang daripada lima puluh lapan.",
-  "small": "Betul! Bekalan ketiga ada tiga dulang penuh. Tiga puluh lapan paling kecil.",
+  "small": "Betul! Bekalan ketiga ada tiga dulang penuh. Yang paling kecil ialah nombor tiga puluh lapan.",
   "threeTie": "Bekalan pertama dan kedua sama-sama ada empat puluh. Sekarang, bandingkan benih di luar dulang.",
   "large": "Wah, betul! Bekalan kedua ada tujuh benih di luar dulang. Empat puluh tujuh paling besar.",
   "recap": "Empat puluh tujuh paling besar dan tiga puluh lapan paling kecil. Kita lihat puluh dahulu. Apabila puluh sama, kita lihat sa."
@@ -93,7 +93,7 @@ export function explain(q){
  case "terkecil": return "45 ada 4 puluh. 54 dan 59 ada 5 puluh. Jadi, 45 paling kecil.";
  case "aplikasi": return "Bawa bekalan pertama. 63 ada 6 puluh. 59 ada 5 puluh.";
  case "penaakulan": return "Puluh sama, tetapi benih di luar berbeza. Bekalan pertama tiada benih di luar, bekalan kedua ada 1. Tidak sama banyak.";
- case "pindahan": return "Bekalan ketiga ada 8 puluh. Dua bekalan lain ada 9 puluh. Jadi, 83 paling kecil.";
+ case "pindahan": return "Ada lapan puluh dalam bekalan ketiga. Dua bekalan lain ada 9 puluh. Bekalan yang paling sedikit ada lapan puluh tiga benih.";
  default: return "Kedua-dua bekalan ada "+q.values[0]+" benih. Setiap benih ada pasangan. Sama banyak.";
  }
 }

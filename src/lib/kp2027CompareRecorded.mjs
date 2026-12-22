@@ -1,4 +1,4 @@
-// Static recordings for the admin preview only. Exact script keys prevent mismatched reuse.
+// Static Suku recordings. Exact script keys prevent mismatched reuse.
 export const compareRecorded=Object.freeze({
   "Kalau mahu, susun pensel atau penutup botol kepada dua kumpulan. Padankan satu dengan satu. Ceritakan kepada orang di rumah bagaimana kamu tahu kumpulan mana lebih banyak.": {
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c755df58d729169b2ca9f56a471702b0_speech_e3ee135d.audio",
@@ -1551,14 +1551,14 @@ export const compareRecorded=Object.freeze({
     "sha256": "143c378d26d5b062cb32e2b0d0a149056dfabf0401b7846cb543e2d05892af04"
   },
   "Tiga puluh lapan benih paling sedikit.": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c0d2efac2d255eaad2a2bc400b71774d_speech_b4a5ce04.audio",
-    "credits": 0.1289,
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3851bf2fd2b814e0e1ec1e584ef6caec_speech_25f15bb1.audio",
+    "credits": 0.11989999999999999,
     "playbackRate": 0.88,
     "voice": "Leda",
     "model": "gemini_3_8_flash_tts",
-    "seconds": 2.84,
-    "bytes": 144080,
-    "sha256": "1dda255460f06f80ef2e2928353dbf241ba15f0771b508de5cd81a87de88d6e9"
+    "seconds": 2.64,
+    "bytes": 134480,
+    "sha256": "0dbdded05eb95501e2fbed9b4bf0f1b5efd966a71c144eec08784e9d744402da"
   },
   "Wah, kita berjaya!": {
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9ea4093a7ea28acac0789e829148c630_speech_801360ff.audio",
@@ -1799,16 +1799,6 @@ export const compareRecorded=Object.freeze({
     "seconds": 4.92,
     "bytes": 243920,
     "sha256": "b5ff6395f48955bf55be5ea58ca5f8a3b538368384412e7db613396fbd6bcd45"
-  },
-  "Tiga puluh lapan paling kecil.": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3264ff6c10bf2775e7959e9e69c05ae4_speech_f7cd20b3.audio",
-    "credits": 0.1016,
-    "playbackRate": 0.88,
-    "voice": "Leda",
-    "model": "gemini_3_8_flash_tts",
-    "seconds": 2.24,
-    "bytes": 115280,
-    "sha256": "231f3b47aa9290e1d398447dedaadde3e24082139bee5a5c07b577efce84b3f1"
   },
   "Betul!": {
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a420e1b3769fed1d7da01836c9cf010_speech_360fb53e.audio",
@@ -2290,26 +2280,6 @@ export const compareRecorded=Object.freeze({
     "bytes": 82640,
     "sha256": "a0e65d06ccdb19ccecad97eca524a7c32685ac72afdcabb60e80fab1e4463bfc"
   },
-  "Jadi, lapan puluh tiga paling kecil.": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20db3a57136a1832cc83096d5fffa498_speech_dcc7052a.audio",
-    "credits": 0.11080000000000001,
-    "playbackRate": 0.88,
-    "voice": "Leda",
-    "model": "gemini_3_8_flash_tts",
-    "seconds": 2.44,
-    "bytes": 124880,
-    "sha256": "c49ef7ff867c3974e50d8c57cfd3192fe98ead045e95ca8ed4cabb1841b4617f"
-  },
-  "Bekalan ketiga ada lapan puluh.": {
-    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce6761c8368273d9f7fe702f8c3a65be_speech_e72d5263.audio",
-    "credits": 0.1376,
-    "playbackRate": 0.88,
-    "voice": "Leda",
-    "model": "gemini_3_8_flash_tts",
-    "seconds": 3.04,
-    "bytes": 153680,
-    "sha256": "e97d6919e3220bf35b95b4a5c318002b00680d94db1bfda6e14a680feaed15a1"
-  },
   "Jom lihat Rumah Puluh!": {
     "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/79f77acaec226c71b6aaf2cedddd6ff5_speech_1037c9b8.audio",
     "credits": 0.0834,
@@ -2369,5 +2339,35 @@ export const compareRecorded=Object.freeze({
     "seconds": 3.12,
     "bytes": 157520,
     "sha256": "a83215f055812dffad87072fc428389dcb0cb7d68c599f7c609931a8ce2ffbf7"
+  },
+  "Yang paling kecil ialah nombor tiga puluh lapan.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/85a88086b9fddce3368dc4a8a4fce25a_speech_b27f81dc.audio",
+    "credits": 0.1471,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.24,
+    "bytes": 163280,
+    "sha256": "9bedf56e0d1ae196f28669696bf3e4a2866e4fdb0654f89d9b65d4984bf8f67c"
+  },
+  "Ada lapan puluh dalam bekalan ketiga.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c3d78c252385419cf2ac3b134117cb34_speech_296b6e7f.audio",
+    "credits": 0.11080000000000001,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.44,
+    "bytes": 124880,
+    "sha256": "fa063c615cd068bb9366eb4970f0623a3b6f1d5cddfcc7d4ca76da45b48cf431"
+  },
+  "Bekalan yang paling sedikit ada lapan puluh tiga benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/787ae36607e1265d84d22daadb131bfe_speech_d97d2aa2.audio",
+    "credits": 0.1671,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.68,
+    "bytes": 184400,
+    "sha256": "04a6119471ca0b9a89f78696c532d075a45f5d2157daf3bf329e98f1a055fb77"
   }
 });
