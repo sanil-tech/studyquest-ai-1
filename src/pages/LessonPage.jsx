@@ -35,6 +35,8 @@ import BlockRenderer, { bersihkanTeksUntukSuara } from "@/components/lesson/Bloc
 import LessonShellRenderer from "@/components/lesson/LessonShellRenderer";
 import TulisTwentyJourney from "@/components/lesson/TulisTwentyJourney";
 import { TULIS_LIVE_NAME, TULIS_LIVE_TOPIC, readTulisRows } from "../../base44/shared/tulisTwentyRelease.mjs";
+import Kp2027CompareReview from "@/components/lesson/Kp2027CompareReview";
+import {isPublishedBanding} from "../../base44/shared/kp2027CompareRelease.mjs";
 import Kp2027HundredReview from "@/components/lesson/Kp2027HundredReview";
 import {isKp2027HundredSlot} from "@/lib/kp2027HundredDraft.mjs";
 import KenaliTwentyJourney from "@/components/lesson/KenaliTwentyJourney";
@@ -344,6 +346,7 @@ function LessonPageContent() {
   const showTulisKp2027=isTulisPackage&&isTulisKp2027Slot({lesson:packageData?.lesson,context:packageData?.curriculum_context,version:v2LessonData?.lesson_version_id,topic:topicId,isPreview:isPreviewMode});
   const tulisView = useMemo(()=>isTulisPackage ? readTulisRows(sortedBlocks) : null,[isTulisPackage,sortedBlocks]);
   const reviewedNumberPayload = sortedBlocks.find(b=>b.block_type==="STORY_HOOK")?.payload;
+  const showKp2027Banding=isPublishedBanding({lesson:packageData?.lesson,context:packageData?.curriculum_context,version:v2LessonData?.lesson_version_id,topic:topicId,isPreview:isPreviewMode,hook:reviewedNumberPayload});
   const numberRelease = useMemo(()=>{
     const context=packageData?.curriculum_context, lesson=packageData?.lesson;
     const topicAllowed=context?.topic_id===NUMBER_PRODUCTION_TOPIC&&context.subject_name==="Matematik";
@@ -648,7 +651,7 @@ function LessonPageContent() {
         )}
         <div className="max-w-3xl mx-auto px-4 pt-5 pb-2">
           {topicId===NUMBER_PRODUCTION_TOPIC&&packageData?.lesson?.topic_name&&<h1 className="mb-2 text-xl font-extrabold" data-active-mission>{showKp2027Kenali?KP2027_KENALI_TITLE:showKp2027Sifar?SIFAR_SEPULUH_TITLE:packageData.lesson.topic_name.split(" — ").at(-1)}</h1>}
-          {(showKp2027Kenali||showKp2027Sifar||showKp2027Twenty||showKp2027Hundred)&&<p className="mb-2 text-xs font-semibold text-emerald-900">{KP2027_LABEL}</p>}
+          {(showKp2027Kenali||showKp2027Sifar||showKp2027Twenty||showKp2027Hundred||showKp2027Banding)&&<p className="mb-2 text-xs font-semibold text-emerald-900">{KP2027_LABEL}</p>}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <button
               type="button"
@@ -698,7 +701,7 @@ function LessonPageContent() {
           {canPublishNumber&&<ReviewedNumberPublishPanel key={releaseVersionId} versionId={releaseVersionId} title={numberRelease.name} reviewComplete={completedNumberReview===releaseVersionId}/>}
           <MissionNicknameContext.Provider value={missionNicknameForUser(currentUser,isPreviewMode)}>
           <NumberClosingRewardContext.Provider value={{onNext:onNextNumber}}>
-          {showKp2027Hundred ? <Kp2027HundredReview key={v2LessonData.lesson_version_id} onMap={backToMissionMap} onNextLesson={onNextNumber}/> : releaseVersionId ? <ReviewedNumberStudent key={releaseVersionId} release={numberRelease} onMap={backToMissionMap} onNext={onNextNumber}
+          {showKp2027Banding ? <Kp2027CompareReview key={v2LessonData.lesson_version_id} onMap={backToMissionMap} onNext={onNextNumber} {...rewardActions("completeBanyakSedikitPractice",v2LessonData.lesson_version_id)}/> : showKp2027Hundred ? <Kp2027HundredReview key={v2LessonData.lesson_version_id} onMap={backToMissionMap} onNextLesson={onNextNumber}/> : releaseVersionId ? <ReviewedNumberStudent key={releaseVersionId} release={numberRelease} onMap={backToMissionMap} onNext={onNextNumber}
             onReviewComplete={canPublishNumber?()=>setCompletedNumberReview(releaseVersionId):undefined}
             {...rewardActions("completeReviewedNumberPractice",releaseVersionId)}/> : numberRelease?.mission==="compare" ? (
             <BanyakSedikitStudent key={v2LessonData.lesson_version_id} release={numberRelease} onMap={backToMissionMap} onNext={onNextNumber}

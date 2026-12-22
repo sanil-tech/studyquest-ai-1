@@ -3,6 +3,8 @@ import { verifyChildSessionToken } from "../../shared/authGuard.ts";
 import { finishValidatedSubtopic, finishValidatedSubtopicBonus } from "../../shared/subtopicCompletionReward.mjs";
 import { readReviewedNumberRelease, matchesReviewedComparisonBank, correctReviewedComparisonCore } from "../../shared/reviewedNumberRelease.mjs";
 
+import {BANDING_VERSION,BANDING_NAME,BANDING_SP,BANDING_MARKER,correctBandingAnswers,matchesBandingBank} from "../../shared/kp2027CompareRelease.mjs";
+
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const normalize = (s: unknown) => String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
@@ -15,7 +17,7 @@ Deno.serve(async (req: Request) => {
       !validId(input.lesson_version_id) || !["read","complete","bonus"].includes(input.mode) ||
       typeof input.child_session_token !== "string" || input.child_session_token.length > 1024 ||
       (input.mode === "read" && input.answers !== undefined) ||
-      (input.mode !== "read" && (!Array.isArray(input.answers) || input.answers.length !== 5 ||
+      (input.mode !== "read" && (!Array.isArray(input.answers) || input.answers.length !== (input.lesson_version_id===BANDING_VERSION ? (input.mode==="bonus"?3:10) : 5) ||
         input.answers.some((a: unknown) => typeof a !== "number" || !Number.isInteger(a) || a < 0 || a > 3)))) {
     return json({ success: false, error: "Permintaan kemajuan tidak sah." }, 400);
   }
@@ -38,12 +40,13 @@ Deno.serve(async (req: Request) => {
         student.account_locked || ["inactive","suspended","disabled"].includes(normalize(student.status))) {
       return json({ success: false, error: "Akses tidak tersedia untuk profil ini." }, 403);
     }
+    const kp2027=input.lesson_version_id===BANDING_VERSION;
     const lesson = version?.status === "published" ? await db.Lesson.get(version.lesson_id).catch(() => null) : null;
     if (!lesson || lesson.content_status !== "published" || lesson.published_version_id !== version.id ||
-        normalize(lesson.subject_name) !== "matematik" || normalize(version.sp_code) !== "1.1.1" ||
+        normalize(lesson.subject_name) !== "matematik" || normalize(version.sp_code) !== (kp2027?BANDING_SP:"1.1.1") ||
         !["1", "tahun 1"].includes(normalize(version.year_level)) ||
         lesson.id !== "6b1a093fb3ec8e29c8a217a2" || lesson.topic_id !== "6a67751abb108f8219842e83" ||
-        normalize(lesson.topic_name) !== "nombor hingga 100 — banyak dan sedikit") {
+        normalize(lesson.topic_name) !== (kp2027?normalize(BANDING_NAME):"nombor hingga 100 — banyak dan sedikit")) {
       return json({ success: false, error: "Versi Banyak dan Sedikit yang diterbitkan tidak dijumpai." }, 404);
     }
 
@@ -58,12 +61,12 @@ Deno.serve(async (req: Request) => {
       db.QuestionBank.filter({lesson_version_id:version.id,status:"published"})
     ]);
     const hooks=blocks.filter((b:any)=>b.block_type==="STORY_HOOK");
-    if(hooks.length!==1||!readReviewedNumberRelease(hooks[0].payload,{title:lesson.topic_name,sp:lesson.sp_code})||
-       !matchesReviewedComparisonBank(lesson.id,version.id,bank,"published")){
+    if(hooks.length!==1||(kp2027?hooks[0].payload?.banding_revision!==BANDING_MARKER||!matchesBandingBank(bank):
+       !readReviewedNumberRelease(hooks[0].payload,{title:lesson.topic_name,sp:lesson.sp_code})||!matchesReviewedComparisonBank(lesson.id,version.id,bank,"published"))){
       return json({success:false,error:"Versi pembelajaran belum lengkap."},503);
     }
-    if(!correctReviewedComparisonCore(input.answers,input.mode==="bonus"?5:0)){
-      return json({success:false,error:input.mode==="bonus"?"Lengkapkan kelima-lima soalan bonus dahulu.":"Lengkapkan kelima-lima soalan teras dahulu."},422);
+    if(!(kp2027?correctBandingAnswers(input.answers,input.mode):correctReviewedComparisonCore(input.answers,input.mode==="bonus"?5:0))){
+      return json({success:false,error:input.mode==="bonus"?"Lengkapkan semua soalan bonus dahulu.":"Lengkapkan semua soalan teras dahulu."},422);
     }
 
     if(input.mode==="bonus"){

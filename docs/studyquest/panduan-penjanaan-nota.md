@@ -48,3 +48,11 @@ Sediakan cerita pembuka dan penutup yang berhubung, spesifikasi ilustrasi yang t
 Gunakan kad peta bergambar dan satu tindakan utama; bab panjang memperlihatkan maksimum tiga misi pada satu masa tanpa menyembunyikan laluan ke misi lain.
 Senaraikan perkara yang perlu disemak. Jangan jana Leda sebelum skrip diluluskan, jangan ubah rekod murid dan jangan terbit.
 ```
+
+## Standard sorotan audio KP2027 (S309)
+
+Jejaki setiap frasa kepada objek atau bahagian rajah yang disebut. Sorot satu demi satu ketika disebut berturutan; sorot serentak hanya jika frasa benar-benar membandingkan beberapa sasaran atau menyatakan kesamaan. Semasa membilang, ikut unit yang disebut (sebiji atau satu kumpulan sepuluh), bukan unit yang belum disebut. Pilihan jawapan disorot neutral dan hanya aktif selepas bacaan wajib. Selepas cubaan, maklum balas menyokong sebab; Seterusnya hanya aktif/disorot selepas audio selesai.
+
+Gunakan klip yang berasingan mengikut frasa atau sempadan yang telah diukur pada garis masa rakaman. Jangan anggar dengan tempoh seragam. Bersihkan cue apabila jeda, sekatan auto-main, pertukaran skrin, pembatalan atau akhir rakaman. Uji ulang selepas salah, senyap dan kurang gerakan. Kekalkan petunjuk dengan bentuk/garis atau teks, bukan warna semata-mata.
+
+Standard S301–302 turut terpakai: liputi keseluruhan konsep teras sebelum menentukan bilangan soalan, bonus ialah pengayaan pilihan. Sapaan menyebut tajuk; Misi menggunakan gambar yang benar-benar sepadan dengan skrip dan tidak mendedahkan jawapan; Misi Berjaya memaparkan hasil pada lokasi, watak dan objek yang sama. Semak visual sebenar bersama skrip, audio dan rajah pada telefon dan desktop.

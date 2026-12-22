@@ -124,6 +124,8 @@ export function AdventureIslandPicker({links}) {
   </section>;
 }
 
+import {isBandingSlot,BANDING_TITLE} from "../../../base44/shared/kp2027CompareRelease.mjs";
+
 function MissionPicture({src}) {
   const [failed,setFailed]=React.useState(false);
   return <img className="ai-mission-img" src={failed?sukuPortrait:src} alt="" loading="eager"
@@ -137,7 +139,8 @@ export default function NumberAdventureTrail({lessons,subjectId,topicId,statusFo
   const stops=islandMissionStops(lessons,chapter,topicId).map(s=>{
     const kp2027=showPilot&&s.lesson.id===KSSR_KENALI_TEN_ID;
     const sifar=showPilot&&s.lesson.id===KSSR_KENALI_SIFAR_ID;
-    return {...s,kp2027:kp2027||sifar,name:kp2027?KP2027_KENALI_TITLE:sifar?SIFAR_SEPULUH_TITLE:s.name,status:kp2027||sifar?"new":statusForLesson(s.lesson)};
+    const banding=chapter==="number"&&isBandingSlot(s.lesson.id,topicId,s.lesson.published_version_id);
+    return {...s,kp2027:kp2027||sifar||banding,name:kp2027?KP2027_KENALI_TITLE:sifar?SIFAR_SEPULUH_TITLE:banding?BANDING_TITLE:s.name,status:kp2027||sifar?"new":statusForLesson(s.lesson)};
   });
   const complete=stops.filter(s=>s.status==="completed").length;
   const loading=stops.length>0&&stops.every(s=>s.status==null||s.status==="loading"||s.status==="unknown");
