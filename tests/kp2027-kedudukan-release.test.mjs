@@ -52,3 +52,16 @@ test("prior completion not rewarded again; unsettled response retry does not dou
  assert.equal((await old.invoke("complete",core)).body.reward.status,"already_completed");assert.equal(old.rows.CoinTransaction.length,0);
  const f=fixture();f.fail();assert.equal((await f.invoke("complete",core)).body.reward.status,"pending_review");assert.equal((await f.invoke("complete",core)).body.reward.status,"pending_review");assert.equal(f.rows.Wallet[0].balance,5);
 });
+
+test("published Kedudukan is the eighth mission and Susunan links to exact new slot",async()=>{
+ const {numberLiveCatalog,numberAdventureStop,nextPublishedNumberSibling}=await import("../src/lib/numberLiveCatalog.mjs");
+ const {BANDING_LESSON,BANDING_VERSION,BANDING_NAME}=await import("../base44/shared/kp2027CompareRelease.mjs");
+ const {SUSUNAN_LESSON,SUSUNAN_VERSION,SUSUNAN_NAME}=await import("../base44/shared/kp2027SusunanRelease.mjs");
+ const banding={id:BANDING_LESSON,topic_id:R.KEDUDUKAN_TOPIC,topic_name:BANDING_NAME,published_version_id:BANDING_VERSION,content_status:"published"};
+ const susunan={id:SUSUNAN_LESSON,topic_id:R.KEDUDUKAN_TOPIC,topic_name:SUSUNAN_NAME,published_version_id:SUSUNAN_VERSION,content_status:"published"};
+ const live=numberLiveCatalog([lesson,susunan,banding,{...lesson,id:"duplicate"},{...lesson,id:"draft",content_status:"draft"}]);
+ assert.deepEqual(live.map(x=>x.id),[BANDING_LESSON,SUSUNAN_LESSON,R.KEDUDUKAN_LESSON]);
+ assert.equal(numberAdventureStop(lesson,true).stop,8);
+ assert.equal(nextPublishedNumberSibling(live.map(l=>({id:l.id,title:l.topic_name,student_ready:true})),SUSUNAN_LESSON).id,R.KEDUDUKAN_LESSON);
+ assert.equal(nextPublishedNumberSibling(live.map(l=>({id:l.id,title:l.topic_name,student_ready:true})),R.KEDUDUKAN_LESSON),null);
+});
