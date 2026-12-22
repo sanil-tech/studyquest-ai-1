@@ -7,8 +7,8 @@ test("all questions are within 100, have unique options and exactly one correct 
   assert.equal(new Set(q.options).size,q.options.length);
   assert.equal(q.options.filter(x=>x===expected(q)).length,1);
  }
- assert.deepEqual(core.map(expected),["Sama banyak",0,60,100,87]);
- assert.deepEqual(bonus.map(expected),[63,12,"Tidak sama banyak",67,83]);
+ assert.deepEqual(core.map(expected),["Sama banyak","Sama banyak",8,0,53,72,60,100,87,45]);
+ assert.deepEqual(bonus.map(expected),[63,"Tidak sama banyak",83]);
 });
 test("representation conserves quantity, including 100 and equal sets",()=>{
  for(const {values} of [...demos,...core,...bonus,practice])for(const x of values){
@@ -20,7 +20,7 @@ test("representation conserves quantity, including 100 and equal sets",()=>{
 test("speech plan preserves option order and visual cue without revealing the key",async()=>{
  const {numberSpoken,compareVoicePlan,listenPlan}=await import("../src/lib/kp2027CompareVoicePlan.mjs");
  assert.deepEqual([0,10,11,12,29,100].map(numberSpoken),["sifar","sepuluh","sebelas","dua belas","dua puluh sembilan","seratus"]);
- assert.equal(compareVoicePlan.soalan.length,11);
+ assert.equal(compareVoicePlan.soalan.length,1+core.length+bonus.length);
  for(const q of [practice,...core,...bonus]){
   const clips=listenPlan(q);
   assert.equal(clips[0].focus,null);
@@ -68,11 +68,12 @@ test("comparison asks for the named supply instead of its number",async()=>{
 });
 test("recall cards supply their own quantities and reasoning cues",async()=>{
  const {recall}=await import("../src/lib/kp2027CompareDraft.mjs");
- assert.equal(recall.length,3);
- assert.notEqual(groups(recall[0].values[0]).trays,groups(recall[0].values[1]).trays);
- assert.equal(groups(recall[1].values[0]).trays,groups(recall[1].values[1]).trays);
- assert.notEqual(groups(recall[1].values[0]).loose,groups(recall[1].values[1]).loose);
- assert.equal(recall[2].values[0],recall[2].values[1]);
+ assert.equal(recall.length,4);
+ assert.notEqual(groups(recall[1].values[0]).trays,groups(recall[1].values[1]).trays);
+ assert.equal(groups(recall[2].values[0]).trays,groups(recall[2].values[1]).trays);
+ assert.notEqual(groups(recall[2].values[0]).loose,groups(recall[2].values[1]).loose);
+ assert.equal(recall[0].values[0],recall[0].values[1]);
+ assert.equal(recall[3].values[1],100);
  assert.ok(recall.every(c=>/[?]$/.test(c.prompt)));
 });
 test("guided demo first chooses the smallest, then resolves two equal tens by sa",async()=>{
@@ -88,10 +89,27 @@ test("guided demo first chooses the smallest, then resolves two equal tens by sa
 test("varied correct positions, full interval, numeric transfer and sound-linked reason beats",async()=>{
  const {twentyNineSteps}=await import("../src/lib/kp2027CompareDraft.mjs");
  const {compareVoicePlan}=await import("../src/lib/kp2027CompareVoicePlan.mjs");
- assert.deepEqual(core.map(q=>q.options.indexOf(expected(q))),[1,0,1,0,2]);
- assert.equal(core.filter(q=>q.numeric).length,3);
+ assert.deepEqual(core.map(q=>q.options.indexOf(expected(q))),[1,0,1,0,1,0,1,0,2,2]);
+ assert.equal(core.filter(q=>q.numeric).length,4);
  assert.deepEqual([Math.min(...core.flatMap(q=>q.values)),Math.max(...core.flatMap(q=>q.values))],[0,100]);
  assert.deepEqual(demos.find(x=>x.cue==="spacing").values,[4,4]);
  assert.deepEqual(twentyNineSteps.map(x=>x.focus),["puluh","puluh","angka"]);
  assert.match(compareVoicePlan.teroka.find(t=>t.worked).worked[2].text,/tiga puluh empat lebih daripada dua puluh sembilan/);
+});
+
+test("every concept is required and assessment progress derives from the banks",async()=>{
+ const {assessmentStep,opening,recovery,explain}=await import("../src/lib/kp2027CompareDraft.mjs");
+ assert.deepEqual(core.map(q=>q.concept),["sama","jarak","banyak","sifar","puluh","sa","digit","ratus","terbesar","terkecil"]);
+ assert.equal(new Set(core.map(q=>q.id)).size,core.length);
+ for(let i=0;i<core.length;i++){const step=assessmentStep(i);assert.equal(step.item,core[i]);assert.equal(step.total,core.length);assert.equal(step.index,i+1);assert.equal(step.terminal,i===core.length-1);}
+ assert.equal(assessmentStep(core.length).set,"interlude");
+ assert.equal(assessmentStep(core.length+1).item,bonus[0]);
+ assert.equal(assessmentStep(core.length+bonus.length).terminal,true);
+ assert.match(explain(core[7]),/1 ratus/);
+ assert.match(explain(core[9]),/45 paling kecil/);
+ assert.doesNotMatch(opening.coreDone,/lima|sepuluh/i);
+ for(const q of [practice,...core,...bonus]){
+  assert.equal(recovery(q,0),null);assert.equal(recovery(q,1).diagram,false);assert.equal(recovery(q,2).diagram,true);
+  assert.notEqual(recovery(q,1).text,recovery(q,2).text);assert.equal(recovery(q,3).text,recovery(q,2).text);
+ }
 });
