@@ -51,7 +51,7 @@ function PairDemo({item,next,step}){
   return <button type="button" className={plain} data-kc-reading={reading||undefined}
     aria-label={supplyName(s)+", benih "+(i+1)+(leftover?", tanpa pasangan":paired?", berpasangan":"")}
     data-pair-focus={active&&(!voice.enabled||!voice.busy||pointsTo(voice.cue,"pair",s))||undefined} data-paired={paired||undefined} data-unmatched={leftover||undefined} data-pair-pending={pending||undefined}
-    disabled={!active} onClick={()=>M(prev=>markBandingSeed(prev,a,b,s,i))}>
+    disabled={!active||(voice.enabled&&voice.busy&&!pointsTo(voice.cue,"pair",s))} onClick={()=>M(prev=>markBandingSeed(prev,a,b,s,i))}>
     <i aria-hidden="true"/>{leftover&&<span aria-hidden="true">·</span>}
   </button>;
  }
@@ -117,7 +117,7 @@ function Demo({step,next}){
  const line=(text,focus=null)=>({text,focus});
  const options=part.options.map(i=>line(supplyName(i),"choice:"+i));
  const branchSteps=three?script.steps.slice(smallDone?2:0,smallDone?4:2):script.steps;
- const openingSteps=worked?script.challenge:tie?guidedDemo.tieIntro:smallDone?guidedDemo.threeTie:[branchSteps[0]];
+ const openingSteps=worked?guidedDemo.workIntro:tie?guidedDemo.tieIntro:smallDone?guidedDemo.threeTie:[branchSteps[0]];
  const lead=miss?[{...line("Belum tepat. "+part.ask,part.cue),attempt:miss}]:openingSteps;
  const prep=[...lead,branchSteps[1],...options];
  const result=worked?

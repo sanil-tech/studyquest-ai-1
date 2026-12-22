@@ -127,3 +127,17 @@ test("recorded assets cover the actual welcome, mission, ending, recall and asse
   assert.equal(asset.voice,"Leda");assert.ok(asset.seconds>0);assert.match(asset.sha256,/^[0-9a-f]{64}$/);
  }
 });
+test("strict guided phrase targets cover the sa recall, unit counting and assessment queues",async()=>{
+ const {guidedClips,guidedRecall,guidedDemo,guidedQuestion,spacingCue,missionCue,finishCue}=await import("../src/lib/kp2027CompareGuided.mjs");
+ const {compareRecorded}=await import("../src/lib/kp2027CompareRecorded.mjs");
+ assert.deepEqual(guidedRecall[2].answer.map(x=>x.focus),["sa:0,1","sa:1","sa:0","supply:1"]);
+ assert.deepEqual(spacingCue.filter(x=>x.focus?.startsWith("unit:")).map(x=>x.focus),["unit:0,0","unit:0,1","unit:0,2","unit:0,3","unit:1,0","unit:1,1","unit:1,2","unit:1,3"]);
+ assert.equal(guidedDemo.workIntro.find(x=>x.text.startsWith("Satu dulang")).focus,"first-tray:0");
+ assert.deepEqual(missionCue.filter(x=>x.focus?.startsWith("label:")).map(x=>x.focus),["label:0","label:1","label:2"]);
+ assert.deepEqual(finishCue.filter(x=>x.focus?.startsWith("basket:")).map(x=>x.focus),["basket:1","basket:2"]);
+ for(const q of [practice,...core,...bonus]){
+  assert.deepEqual(guidedQuestion(q,1,false).slice(-q.options.length).map(x=>x.focus),q.options.map((_,i)=>"option:"+i));
+  assert.equal(guidedQuestion(q,3,false)[0].attempt,3);
+ }
+ for(const t of guidedClips()){assert.ok(compareRecorded[t]?.url,t);assert.match(compareRecorded[t].sha256,/^[0-9a-f]{64}$/);}
+});

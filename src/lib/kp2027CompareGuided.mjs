@@ -24,6 +24,7 @@ export const pairCue=[
 const count=(side)=>["Satu.","Dua.","Tiga.","Empat."].map((text,i)=>f(text,"unit:"+side+","+i));
 export const spacingCue=[...seq(["Jom kira bekalan pertama.","seed-row:0"]),...count(0),...seq(["Sekarang, bekalan kedua.","seed-row:1"]),...count(1),f(demos[2].answer,"seed-row:0,1")];
 export const guidedDemo={
+ workIntro:seq(["Wah, banyaknya benih!",null],["Kedua-dua bekalan ada lebih daripada dua puluh benih.","supply:0,1"],["Kalau kira satu-satu, lama juga. Ada cara lebih cepat tak?",null],["Jom lihat Rumah Puluh!","puluh:0,1"],["Satu dulang penuh ada sepuluh benih.","first-tray:0"],["Bandingkan bilangan dulang penuh dahulu.","puluh:0,1"]),
  pairWhole:gap(c.count29,[null,"puluh:0","puluh:0"]),
  rightWhole:seq(["Bekalan kedua ada tiga dulang penuh. Itu tiga puluh benih.","puluh:1"],["Tiga puluh lebih daripada dua puluh.","puluh:0,1"],["Bekalan pertama ada lebih banyak benih di luar dulang.","sa:0"]),
  tieIntro:seq([c.tieOpen,"puluh:0,1"],["Apabila puluh sama, lihat kedua-dua dulang.","puluh:0,1"],["Kemudian bandingkan benih di luar dulang.","sa:0,1"]),
