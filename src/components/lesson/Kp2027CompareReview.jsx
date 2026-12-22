@@ -65,8 +65,11 @@ function Question({q,next,last=false}){
 }
 function Recall({i,next}){
  const [shown,S]=useState(false);
- return <><p className="kc-feedback font-bold">{recall[i].prompt}</p>
- {shown?<><p role="status">{recall[i].answer}</p><Action onClick={next}>{i===2?"Ke Pengukuhan":"Kad seterusnya"}</Action></>:<Action onClick={()=>S(true)}>Selak kad</Action>}</>;
+ const card=recall[i];
+ return <><p className="kc-feedback font-bold">{card.prompt}</p>
+ {card.focus?<Models values={card.values} target={shown?card.focus:""} showFigures={false}/>:
+ <div className="kc-models" data-n="2">{card.values.map((n,j)=><div key={j} className="kc-model"><h4>{supplyName(j)}</h4><Board trays={0} loose={n} looseOnly/></div>)}</div>}
+ {shown?<><p role="status">{card.answer}</p><Action onClick={next}>{i===recall.length-1?"Ke Pengukuhan":"Kad seterusnya"}</Action></>:<Action onClick={()=>S(true)}>Selak kad</Action>}</>;
 }
 export default function Kp2027CompareReview(){
  const [stage,S]=useState(0),[step,I]=useState(0);

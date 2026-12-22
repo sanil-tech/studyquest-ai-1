@@ -20,7 +20,11 @@ export const practice={values:[64,46],kind:"besar",answer:64,options:[46,64],ask
 const item=(values,kind,options)=>({values,kind,options,ask:{sama:"Adakah kedua-dua bekalan sama banyak?",besar:values.length===3?"Bekalan manakah paling banyak?":"Bekalan manakah lebih banyak?",kecil:values.length===3?"Bekalan manakah paling sedikit?":"Bekalan manakah lebih sedikit?"}[kind]});
 export const core=[item([9,9],"sama",["Sama banyak","Tidak sama banyak"]),item([25,28],"kecil",[28,25]),item([63,59],"besar",[59,63]),item([24,39,32],"kecil",[32,24,39]),item([81,76,87],"besar",[81,87,76])];
 export const bonus=[item([100,94],"besar",[100,94]),item([12,55],"kecil",[55,12]),item([40,41],"sama",["Tidak sama banyak","Sama banyak"]),item([67,33,63],"besar",[33,67,63]),item([92,98,83],"kecil",[92,98,83])];
-export const recall=[{prompt:"Apa yang kita banding dahulu?",answer:"Bilangan dulang penuh."},{prompt:"Bagaimana jika dulang penuh sama banyak?",answer:"Bandingkan benih di luar dulang."},{prompt:"Bagaimana kita tahu dua bekalan sama banyak?",answer:"Bilangannya sama. Tiada benih yang tinggal tanpa pasangan."}];
+export const recall=[
+ {values:[24,31],focus:"puluh",prompt:"Lihat dua bekalan benih ini. Untuk tahu bekalan mana lebih banyak, kita bandingkan apa dahulu: dulang penuh atau benih di luar dulang?",answer:"Bandingkan dulang penuh dahulu. Bekalan kedua ada tiga dulang. Bekalan pertama ada dua dulang. Jadi, bekalan kedua ada lebih banyak benih."},
+ {values:[32,35],focus:"sa",prompt:"Kedua-dua bekalan ada tiga dulang penuh. Apa pula yang perlu kita bandingkan untuk tahu bekalan mana lebih banyak?",answer:"Bandingkan benih di luar dulang. Bekalan kedua ada lima benih di luar. Bekalan pertama ada dua. Jadi, bekalan kedua ada lebih banyak benih."},
+ {values:[5,5],focus:"",prompt:"Bayangkan setiap benih dalam bekalan pertama mempunyai satu pasangan dalam bekalan kedua. Tiada benih berbaki. Adakah kedua-dua bekalan sama banyak?",answer:"Ya, sama banyak. Setiap benih ada satu pasangan. Tiada benih berbaki."}
+];
 export function expected(q){
  return q.kind==="sama"?(q.values[0]===q.values[1]?"Sama banyak":"Tidak sama banyak"):q.kind==="besar"?Math.max(...q.values):Math.min(...q.values);
 }
