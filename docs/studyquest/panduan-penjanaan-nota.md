@@ -41,6 +41,8 @@ Status: panduan kerja untuk nota baharu dan pembaikan nota sedia ada. Asas ujian
 - Untuk Pengukuhan, penyemak sertakan matriks konsep→soalan, contoh baharu, satu jawapan unik dan variasi kedudukan betul. Utamakan petunjuk khusus selepas salah, ulang pilihan, dan beri bantuan berperingkat selepas kesalahan berulang, tanpa membocorkan jawapan. Latihan pemindahan angka kekal tanpa rajah sebelum percubaan; rajah hanya untuk pemulihan selepas kesalahan berulang. Uji pilihan bonus dan laluan langkau.
 - Penutup menyediakan satu aktiviti pemindahan dengan objek di rumah/sekolah, pilihan dan tidak menyekat penyiapan atau ganjaran. Kekalkan kemajuan dan ganjaran sebenar melalui sistem sedia ada sahaja, sekali bagi penyiapan yang layak. Draf tidak menulis rekod atau ganjaran.
 
+- Setiap perubahan skrip, objek, cerita atau nombor mesti disemak bersama gambar yang benar-benar dirender, rajah dan audio. Bandingkan Misi dan Misi Berjaya bersebelahan pada telefon dan desktop. Sahkan bilangan, kedudukan, watak, lokasi, label sebelum/selepas dan tiada kebocoran jawapan, termasuk selepas potongan responsif; jangan menandakan lulus berdasarkan nama fail, prompt atau binaan. Simpan tangkap layar QA jika fakta visual baru diperkenalkan.
+
 ## 4. Semakan sebelum dan selepas terbit
 
 1. Semak fakta, SP, bahasa Malaysia, semua pilihan jawapan, rajah dan kesinambungan cerita. Pastikan draf bukan bank soalan perintis tetap.

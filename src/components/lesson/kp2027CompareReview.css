@@ -124,3 +124,13 @@
 .kc .kc-small-seeds[data-spread]{grid-template-columns:repeat(6,minmax(0,1.55rem));justify-content:space-between;}
 .kc-small-seeds i{width:100%;max-width:1.55rem;}
 .kc-mission-scene > img {width:100%;aspect-ratio:1080/315;object-fit:cover;object-position:50% 0;}
+
+/* A single reused basket sprite from Suku's original garden art. */
+.kc-story-table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:.3rem;margin:0;padding:.35rem .2rem .42rem;border-radius:0 0 .65rem .65rem;background:repeating-linear-gradient(4deg,#80563344 0 2px,#b68656aa 2px 8px),linear-gradient(#c89561,#875736);}
+.kc-mission-scene > img{border-radius:.64rem .64rem 0 0;}
+.kc-story-basket{min-width:0;position:relative;text-align:center;margin:0;}
+.kc-basket-sprite{aspect-ratio:305/230;background:url("../../assets/images/dua-bakul-suku.webp") 47.1% 66.73%/354.1% 313.04% no-repeat;clip-path:polygon(0 40%,4% 31%,15% 24%,31% 21%,34% 12%,39% 5%,47% 2%,53% 4%,60% 9%,65% 19%,78% 23%,92% 31%,97% 38%,98% 53%,94% 82%,88% 91%,75% 96%,58% 98%,42% 98%,25% 96%,14% 91%,8% 85%,4% 67%,1% 53%);}
+.kc-story-basket figcaption{display:grid;align-content:end;justify-items:center;gap:.12rem;position:relative;margin:-.44rem .1rem 0;padding:.28rem .1rem .35rem;border-radius:.38rem;background:#fff1ce;box-shadow:0 1px 3px #4c2b22aa;color:#302519;}
+.kc-story-basket-name{font-size:clamp(.55rem,2.3vw,.82rem);font-weight:700;line-height:1.12;}
+.kc-story-basket .kc-mini-total{line-height:1.1;font-size:1rem;}
+.kc-attached-label{margin-top:.12rem;background:#e1f7db;border:1px solid #487454;border-radius:.36rem;color:#17412b;padding:.1rem .17rem;font-size:clamp(.6rem,2vw,.8rem);font-style:normal;font-weight:800;line-height:1.16;overflow-wrap:anywhere;}

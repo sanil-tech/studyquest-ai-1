@@ -178,7 +178,13 @@ export default function Kp2027CompareReview(){return <CompareVoiceProvider><Comp
 function TransferReplay(){const voice=useCompareVoice();return voice.enabled?<button type="button" className={plain} onClick={()=>voice.play([voicePlan.konkrit])}>Dengar aktiviti di rumah</button>:null;}
 function MissionScene({done=false}){
  return <div className="kc-mission-scene" data-kc-story={done?"complete":"pending"}><Art/>
-  <div className="kc-mission-supplies"><CompactCompare mini values={demos.at(-1).values} labels={done?{1:"Paling banyak",2:"Paling sedikit"}:{}}/></div>
+  <div className="kc-mission-supplies kc-story-table" role="group" aria-label="Tiga bakul bekalan di atas meja">
+   {demos.at(-1).values.map((n,i)=><figure className="kc-story-basket" data-kc-story-basket key={n} aria-label={supplyName(i)+": "+n+" benih"+(done&&i>0?(i===1?", paling banyak":", paling sedikit"):"")}>
+    <div className="kc-basket-sprite" aria-hidden="true"/>
+    <figcaption><span className="kc-story-basket-name">{supplyName(i)}</span><strong className="kc-mini-total">{n}</strong>
+     {done&&i>0&&<em className="kc-attached-label">{i===1?"Paling banyak":"Paling sedikit"}</em>}</figcaption>
+   </figure>)}
+  </div>
   {!done&&<div className="kc-pending-labels" aria-label="Dua label belum dipasang"><span>Paling banyak</span><span>Paling sedikit</span></div>}
  </div>;
 }
