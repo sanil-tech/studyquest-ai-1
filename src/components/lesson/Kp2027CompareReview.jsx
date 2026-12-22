@@ -12,7 +12,7 @@ import {opening,demos,practice,core,recall,expected,groups,explain,recovery,asse
 import {guidedRecall,guidedQuestion,guidedDemo,missionCue,finishCue,pairCue,spacingCue} from "@/lib/kp2027CompareGuided.mjs";
 import "./kp2027CompareReview.css";
 import "./suku-next-cue.css";
-import {CompareVoiceProvider,useCompareVoice,useComparePrompt} from "./CompareReviewVoice";
+import {CompareVoiceProvider,useCompareVoice,useComparePrompt,hasCompareClips} from "./CompareReviewVoice";
 import {compareVoicePlan as voicePlan} from "@/lib/kp2027CompareVoicePlan.mjs";
 
 const btn="min-h-12 rounded-xl px-4 py-2 bg-emerald-800 text-white font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
@@ -233,10 +233,12 @@ function QuizTransition({toBonus,toFinish}){
  <button type="button" className={plain} disabled={!gate.unlocked} onClick={toFinish}>Ke Misi Berjaya</button></div></>;
 }
 function CompareLesson(){
+ const voice=useCompareVoice();
+ const missionAudio=hasCompareClips(missionCue)?missionCue:[voicePlan.misi];
  const [stage,S]=useState(0),[step,I]=useState(0);
  const page=useRef(null),first=useRef(true);
  useEffect(()=>{if(first.current){first.current=false;return;}const heading=page.current?.querySelector("[data-kp-activity-card] h3");if(heading){heading.tabIndex=-1;heading.focus();}},[stage,step]);
- const go=(s,i=0)=>{S(s);I(i);};
+ const go=(s,i=0)=>{if(s===1&&stage===0)voice.play(missionAudio);S(s);I(i);};
  const quiz=stage===5?assessmentStep(step):null;
  return <main ref={page} data-kc-scene="real-life-3d" className="kc mx-auto max-w-4xl space-y-3 p-3 sm:p-5">
  <Link to="/admin/content-studio" className="font-bold text-emerald-900">Kembali ke Studio</Link>
@@ -245,7 +247,7 @@ function CompareLesson(){
  <VoiceControls/>
  {stage>0&&<SukuTrail stage={Math.min(stage-1,4)} furthest={Math.min(stage-1,4)} complete={stage===6}/>}
  {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><img className="kc-sapaan-avatar" alt="Suku Penyu menyapa kamu" src={sukuPortrait} width="144" height="144"/><Narration items={[voicePlan.sapaan]}/><p>{opening.welcome}</p><Action onClick={()=>go(1)}>Ke Misi</Action></Card>}
- {stage===1&&<Card kind="misi" title="Bantu Suku bandingkan bekalan"><Narration items={missionCue}/><MissionScene/><p>{opening.mission}</p><Action onClick={()=>go(2)}>Ke Teroka</Action></Card>}
+ {stage===1&&<Card kind="misi" title="Bantu Suku bandingkan bekalan"><Narration items={missionAudio}/><MissionScene/><p>{opening.mission}</p><Action onClick={()=>go(2)}>Ke Teroka</Action></Card>}
  {stage===2&&<Card key={step} kind="teroka" title={demos[step].title} step={(step+1)+" / "+demos.length} lead={["pair","spacing"].includes(demos[step].cue)?"Bahagian 1 · Banyak dan Sedikit":"Bahagian 2 · Banding nombor hingga 100"}>{demos[step].cue==="pair"?<PairDemo step={step} item={demos[step]} next={()=>I(step+1)}/>:demos[step].cue==="spacing"?<SpacingDemo item={demos[step]} next={()=>I(step+1)}/>:<Demo step={step} next={()=>step===demos.length-1?go(3):I(step+1)}/>}</Card>}
  {stage===3&&<Card kind="cuba" title="Bandingkan sendiri"><Question q={practice} next={()=>go(4)}/></Card>}
  {stage===4&&<Card key={step} kind="ingat" title="Kad Ingat" step={(step+1)+" / "+recall.length}><Recall i={step} next={()=>step===recall.length-1?go(5):I(step+1)}/></Card>}
