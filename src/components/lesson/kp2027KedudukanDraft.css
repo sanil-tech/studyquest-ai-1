@@ -14,7 +14,7 @@
 .kd-start[data-highlight]{outline:3px solid #306fbd;outline-offset:2px}
 .kd-arrow svg{width:1.55rem;height:1.55rem;stroke-width:3.3}
 .kd-arrow.vertical,.kd-dir-vertical{display:none}
-.kd-slot{min-width:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:.3rem .15rem;border-radius:9px;border:2px solid transparent;position:relative;color:#173e31}
+.kd-slot{min-width:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:.3rem .15rem;border-radius:9px;border:2px solid transparent;position:relative;color:#173e31}
 button.kd-slot{cursor:pointer;background:#fffef6;border-color:#64866b}
 button.kd-slot:disabled{cursor:default;opacity:1}
 .kd-slot[data-active],.kd-choice[data-active]{outline:3px solid #215e93;outline-offset:1px;background:#e3f2ff;border-color:#215e93}
@@ -26,7 +26,7 @@ button.kd-slot:disabled{cursor:default;opacity:1}
 .kd-bag-label{display:grid;place-items:center;width:73%;aspect-ratio:1;background:#fffaf0;border:1px solid #9e7951;border-radius:5px;color:#163d2e;box-shadow:0 1px 1px #634a3150}
 .kd-bag-label svg{width:78%;height:78%}
 .kd-bag i{position:absolute;bottom:1px;right:1px;width:25%;height:24%;background-size:contain;background-position:center;background-repeat:no-repeat}
-.kd-name{font-size:clamp(.63rem,1.1vw,.81rem);font-weight:700;overflow-wrap:anywhere;text-align:center;line-height:1.15}
+.kd-name{font-size:clamp(.63rem,1.1vw,.81rem);font-weight:700;overflow-wrap:anywhere;text-align:center;line-height:1.15;min-height:2.3em;display:grid;place-items:center}
 .kd-ordinal{min-width:0;font-size:clamp(.64rem,.9vw,.77rem);font-weight:900;white-space:nowrap;padding:2px 3px;color:#175739;background:#fafff8;border-radius:5px;overflow-wrap:anywhere;text-align:center}
 .kd-contrast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
 .kd-contrast>div,.kd-contrast>strong{background:#f4faf0;border:1px solid #aacbb3;border-radius:12px;padding:.7rem;min-width:0}
@@ -54,7 +54,7 @@ button.kd-slot:disabled{cursor:default;opacity:1}
  .kd-arrow.horizontal{display:none}
  .kd-arrow.vertical,.kd-dir-vertical{display:block}.kd-dir-horizontal{display:none}
  .kd-slot{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1fr);gap:5px;min-height:54px;padding:.2rem .45rem;text-align:left}
- .kd-slot .kd-name,.kd-slot .kd-ordinal{font-size:.9rem;text-align:left}
+ .kd-slot .kd-name,.kd-slot .kd-ordinal{font-size:.9rem;text-align:left;min-height:0;display:block}
  .kd-slot .kd-bag{width:37px;height:43px}
  .kd-slot[data-chosen] .kd-check{right:4px;top:3px}
  .kd-lane{padding:.45rem}

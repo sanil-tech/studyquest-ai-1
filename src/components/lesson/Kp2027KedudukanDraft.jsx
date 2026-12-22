@@ -32,12 +32,12 @@ function useCues(segments){
  },[key,index,done,state.auto,state.run,state.key]);
  return {index,done,cue,segments:stable,advance:()=>set(s=>({...s,key,index:Math.min(index+1,stable.length),auto:false})),skip:()=>set(s=>({...s,key,index:stable.length,auto:false})),replay:()=>set(s=>({...s,key,index:0,run:s.run+1,auto:true}))};
 }
-function CuePanel({review,showControls=true}){
+function CuePanel({review,showControls=true,doneText="Sorotan selesai. Teruskan apabila sedia."}){
  const voice=useCompareVoice(),text=review.cue?.text;
  const relevant=text||review.segments.at(-1)?.text;
  return <aside className="kd-script" aria-label="Skrip dan simulasi sorotan">
   <div className="flex flex-wrap items-center justify-between gap-2"><span className="kd-script-label">Skrip Suku · simulasi visual</span><span className="text-xs font-semibold">{review.done?"Selesai":(review.index+1)+" / "+review.segments.length}</span></div>
-  <p aria-live="polite">{relevant}</p>
+  <p aria-live="polite">{review.done?doneText:relevant}</p>
   {showControls&&<div className="flex flex-wrap justify-center gap-2">
    {!review.done&&<><button className={soft} onClick={review.advance}>Sorot seterusnya</button><button className={soft} onClick={review.skip}>Langkau simulasi</button></>}
    <button className={soft} onClick={()=>{voice.stop();review.replay();}}>Ulang sorotan</button>
@@ -92,7 +92,7 @@ function Demo({demo,next}){
  return <><p className="text-lg font-bold">{demo.lead}</p><Lane items={demo.items} start={demo.start} focus={focus} labels={labels}/>
  {demo.id==="d-bilangan"&&(review.done||review.cue?.focus==="all")&&<div className="kd-contrast"><strong>Bilangan: tiga beg</strong><strong>Kedudukan: tempat kedua</strong></div>}
  {demo.id==="d-reverse"&&<div className="kd-contrast"><div><p className="font-bold">Tadi</p><Lane items={demo.items} start="near" labels={review.done?["bunga"]:[]} /></div><div><p className="font-bold">Sekarang</p><p>{review.done?demo.summary:"Beg tidak bergerak. Penanda mula berpindah."}</p></div></div>}
- <CuePanel review={review}/><Action locked={!review.done} next={next}>Langkah seterusnya</Action></>;
+ <CuePanel review={review} doneText={demo.summary}/><Action locked={!review.done} next={next}>Langkah seterusnya</Action></>;
 }
 function Question({q,next}){
  const [wrongCount,W]=useState(0),[right,R]=useState(false),[bad,B]=useState(false),[picked,P]=useState(null),voice=useCompareVoice();
@@ -110,7 +110,7 @@ function Question({q,next}){
   {q.kind!=="object"&&<div className="kd-options" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button className="kd-choice" key={o} type="button" disabled={!review.done||right||voice.busy} data-active={idx===i||undefined} data-correct={right&&o===q.answer||undefined} onClick={()=>pick(o)}>{o}</button>)}</div>}
   {bad&&<p className="kd-wrong" role="status">{wrong} {q.hint}</p>}
   {right&&<p className="kd-correct" role="status">{q.reason}</p>}
-  <CuePanel review={review}/>
+  <CuePanel review={review} doneText={right?"Sorotan selesai. Teruskan apabila sedia.":"Sekarang giliran kamu. Pilih jawapan."}/>
   {right&&<Action locked={!review.done} next={()=>next({id:q.id,answer:picked,independent:wrongCount===0})}>Seterusnya</Action>}
  </>;
 }
