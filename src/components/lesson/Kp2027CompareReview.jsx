@@ -151,6 +151,7 @@ function Recall({i,next}){
 export default function Kp2027CompareReview(){return <CompareVoiceProvider><CompareLesson/></CompareVoiceProvider>;}
 function TransferReplay(){const voice=useCompareVoice();return voice.enabled?<button type="button" className={plain} onClick={()=>voice.play([voicePlan.konkrit])}>Dengar aktiviti di rumah</button>:null;}
 function CompareLesson(){
+ const voice=useCompareVoice();
  const [stage,S]=useState(0),[step,I]=useState(0);
  const page=useRef(null),first=useRef(true);
  useEffect(()=>{if(first.current){first.current=false;return;}const heading=page.current?.querySelector("[data-kp-activity-card] h3");if(heading){heading.tabIndex=-1;heading.focus();}},[stage,step]);
@@ -167,7 +168,7 @@ function CompareLesson(){
  {stage===3&&<Card kind="cuba" title="Bandingkan sendiri"><Question q={practice} next={()=>go(4)}/></Card>}
  {stage===4&&<Card key={step} kind="ingat" title="Kad Ingat" step={(step+1)+" / 3"}><Recall i={step} next={()=>step===2?go(5):I(step+1)}/></Card>}
  {stage===5&&<Card key={step} kind="pengukuhan" title={step<5?"Pengukuhan":step===5?"Syabas!":"Soalan bonus"} step={step===5?null:((step<5?step:step-6)+1)+" / 5"}>
- {step===5?<><Narration items={["Lima latihan utama selesai. Mahu cuba cabaran bonus?"]}/><p>Lima latihan utama selesai. Mahu cuba cabaran bonus?</p><div className="flex flex-wrap justify-center gap-3"><button type="button" className={btn} onClick={()=>I(6)}>Cuba bonus</button><button type="button" className={plain} onClick={()=>go(6)}>Ke Misi Berjaya</button></div></>:<Question q={step<5?core[step]:bonus[step-6]} next={()=>step===10?go(6):I(step+1)} last={step===4||step===10}/>}</Card>}
+ {step===5?<><Narration items={["Lima latihan utama selesai. Mahu cuba cabaran bonus?"]}/><p>Lima latihan utama selesai. Mahu cuba cabaran bonus?</p><div className="flex flex-wrap justify-center gap-3"><button type="button" className={btn} disabled={voice.busy} data-suku-next={voice.ready?"ready":undefined} onClick={()=>I(6)}>Cuba bonus</button><button type="button" className={plain} disabled={voice.busy} onClick={()=>go(6)}>Ke Misi Berjaya</button></div></>:<Question q={step<5?core[step]:bonus[step-6]} next={()=>step===10?go(6):I(step+1)} last={step===4||step===10}/>}</Card>}
  {stage===6&&<Card kind="penutup" title="Misi Berjaya!"><Narration items={[voicePlan.penutup]}/><Art/><p>{opening.finish}</p><CompactCompare values={demos.at(-1).values} labels={{1:"Paling banyak",2:"Paling sedikit"}}/><details className="kc-details"><summary>Cuba di rumah (pilihan)</summary><TransferReplay/><p>{opening.transfer}</p></details><Action onClick={()=>go(0)}>Ulang pengembaraan</Action></Card>}
  </main>;
 }
