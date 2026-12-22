@@ -74,3 +74,12 @@ test("recall cards supply their own quantities and reasoning cues",async()=>{
  assert.equal(recall[2].values[0],recall[2].values[1]);
  assert.ok(recall.every(c=>/[?]$/.test(c.prompt)));
 });
+test("guided demo first chooses the smallest, then resolves two equal tens by sa",async()=>{
+ const {chooseDemo}=await import("../src/lib/kp2027CompareDraft.mjs");
+ const d=demos.at(-1),first=chooseDemo(d),later=chooseDemo(d,true);
+ assert.deepEqual(demos[0].values,[3,3]);
+ assert.deepEqual(demos[1].values,[7,3]);
+ assert.equal(first.cue,"puluh");assert.equal(d.values[first.answerIndex],38);
+ assert.equal(later.cue,"sa");assert.deepEqual(later.options,[0,1]);assert.equal(d.values[later.answerIndex],47);
+ for(const step of [first,later])assert.ok(step.options.includes(step.answerIndex));
+});

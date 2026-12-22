@@ -77,3 +77,14 @@
 @keyframes kc-draw-link {from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.kc-pair-link line {animation:none}}
 .kc-model[data-answered-supply] {outline:2px solid #14614a;outline-offset:2px}
+.kc-compact {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;align-items:stretch}
+.kc-compact-cell {min-width:0;min-height:48px;display:grid;align-content:start;gap:.2rem;padding:.35rem .2rem;text-align:center;border:1px solid #8fac9d;border-radius:.6rem;color:#193a2c;background:#f4faf6;overflow-wrap:anywhere}
+.kc-compact-cell strong {font-size:clamp(.8rem,2.4vw,1rem);line-height:1.15}
+.kc-compact-cell span {display:block;border-radius:.3rem;padding:.15rem;font-size:.8rem}
+.kc-compact-cell b {font-size:1rem}
+.kc-compact-cell em {font-size:.7rem;font-style:normal;font-weight:700}
+.kc-compact-cell[data-compact-mark] {outline:2px solid #14614a}
+.kc-compact-cell [data-compact-focus] {outline:1px solid #205e86;background:#e0f0ff}
+.kc-card-pick {min-height:48px;width:100%;border:1px solid #267056;border-radius:.55rem;background:#fff;color:#114633;padding:.18rem}
+.kc-details {border:1px solid #acd4bc;border-radius:.65rem;padding:.35rem}
+.kc-details summary {cursor:pointer;font-weight:700;padding:.3rem}

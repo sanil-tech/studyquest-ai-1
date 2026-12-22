@@ -5,20 +5,20 @@ import SukuTrail from "./SukuTrail";
 import {bandingPairingState,markBandingSeed} from "@/lib/bandingPairing.mjs";
 import {Board} from "./KenaliHundredJourney";
 import story from "@/assets/images/dua-bakul-suku.webp";
-import {opening,demos,practice,core,bonus,recall,expected,groups,explain,supplyName,questionOptions} from "@/lib/kp2027CompareDraft.mjs";
+import {opening,demos,practice,core,bonus,recall,expected,groups,explain,supplyName,questionOptions,chooseDemo} from "@/lib/kp2027CompareDraft.mjs";
 import "./kp2027CompareReview.css";
 
 const btn="min-h-12 rounded-xl px-4 py-2 bg-emerald-800 text-white font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
 const plain="min-h-12 rounded-xl px-4 py-2 border border-emerald-800 bg-white text-emerald-950 font-bold";
 function Action({onClick,children}){return <div className="flex flex-wrap justify-center gap-3"><button type="button" className={btn} onClick={onClick}>{children}</button></div>;}
 function Art(){return <img className="mx-auto h-auto w-full max-w-xl rounded-xl" src={story} alt="Suku di kebun dengan bakul bekalan benih."/>;}
-function Models({values,target="",showFigures=true,shortlist=[],selectedSupply=null}){
+function Models({values,target="",showFigures=true,shortlist=[],selectedSupply=null,onChoose=null,disabled=false}){
  return <div className="kc-models" data-n={values.length}>{values.map((n,i)=><section key={i} className="kc-model" aria-label={supplyName(i)} data-answered-supply={selectedSupply===i||undefined} data-focus-band={target&&(!shortlist.length||shortlist.includes(i))?target:undefined}>
- <h4 className="font-bold">{supplyName(i)}{showFigures?<small className="block font-semibold">{n} benih</small>:null}</h4><Board {...groups(n)}/>
+ <h4 className="font-bold">{onChoose?<button type="button" className="kc-card-pick" onClick={()=>onChoose(i)} disabled={disabled}>{supplyName(i)}</button>:supplyName(i)}{showFigures?<small className="block font-semibold">{n} benih</small>:null}</h4><Board {...groups(n)}/>
  </section>)}</div>;
 }
 function PairDemo({item,next}){
- const [marked,M]=useState([0,0]),[revealed,R]=useState(false);
+ const [marked,M]=useState([0,0]),[revealed,R]=useState(false),[miss,Mis]=useState(false);
  const [a,b]=item.values;
  const {done,pairs,next:side}=bandingPairingState(marked,a,b);
  const unequal=a!==b;
@@ -41,22 +41,55 @@ function PairDemo({item,next}){
     {seed(1,i)}
   </div>)}
  </div>
- <p role="status">{revealed?item.answer:done?(item.observe||"Lihat kedua-dua bekalan. Adakah semua benih berpasangan?"):"Pasangan siap: "+pairs+". Ketik benih dalam "+supplyName(side).toLowerCase()+(side===1?" untuk sambungkan garisan.":".")}</p>
+ <p role="status">{revealed?item.answer:done?item.observe:side===0?"Ketik benih yang disorot dalam bekalan pertama.":"Ketik benih yang disorot dalam bekalan kedua."}</p>
+ {done&&!revealed&&<div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Jawab soalan padanan">
+  {(unequal?[supplyName(0),supplyName(1)]:["Sama banyak","Tidak sama banyak"]).map((label,i)=><button key={label} type="button" className={plain} onClick={()=>i===0?(R(true),Mis(false)):Mis(true)}>{label}</button>)}
+ </div>}
+ {miss&&<p className="kc-feedback" role="alert">Cuba lagi. Lihat benih yang tidak ada garisan.</p>}
  {revealed&&unequal&&<div className="kc-feedback" aria-label="Bandingkan dalam angka"><p>{supplyName(0)}: <strong>{a}</strong> benih · {supplyName(1)}: <strong>{b}</strong> benih</p><p><strong>{a} lebih daripada {b}</strong> · <strong>{b} kurang daripada {a}</strong></p></div>}
- {done&&<Action onClick={revealed?next:()=>R(true)}>{!revealed?"Semak bersama Suku":unequal?"Bandingkan dulang":"Lihat contoh berbaki"}</Action>}</>;
+ {revealed&&<Action onClick={next}>{unequal?"Bandingkan dulang":"Lihat contoh berbaki"}</Action>}</>;
+}
+function CompactCompare({values,focus,options=[0,1,2],picked=null,onPick,labels={}}){
+ return <div className="kc-compact" role="group" aria-label="Ringkasan puluh dan sa">
+  {values.map((n,i)=>{
+   const {trays,loose}=groups(n),Label=onPick?"button":"div";
+   return <Label key={i} {...(onPick?{type:"button",disabled:!options.includes(i),onClick:()=>onPick(i)}:{})} className="kc-compact-cell" data-compact-mark={picked===i||undefined}
+    aria-label={supplyName(i)+": "+trays+" puluh, "+loose+" sa"+(labels[i]?", "+labels[i]:"")}>
+    <strong>{supplyName(i)}</strong>
+    <span data-compact-focus={focus==="puluh"&&options.includes(i)||undefined}><b>{trays}</b> puluh</span>
+    <span data-compact-focus={focus==="sa"&&options.includes(i)||undefined}><b>{loose}</b> sa</span>
+    {labels[i]&&<em>{labels[i]}</em>}
+   </Label>;
+  })}
+ </div>;
 }
 function Demo({step,next}){
- const [phase,P]=useState(0);const item=demos[step];
- const three=item.cue==="tiga";
- const focus=three?(phase===0?"puluh":"sa"):item.cue;
- return <><p>{three&&phase===1?"Sekarang lihat benih di luar dua bekalan yang ada empat dulang.":item.ask}</p>
- <Models values={item.values} target={focus} shortlist={three&&phase===1?[0,1]:[]}/>
- {phase===(three?2:1)?<><p className="kc-feedback" role="status">{item.answer}</p>{three&&<p>{opening.reasoning}</p>}<Action onClick={next}>{three?"Ke Cuba":"Contoh seterusnya"}</Action></>:<Action onClick={()=>P(phase+1)}>{three&&phase===0?"Lihat benih di luar":"Semak bersama Suku"}</Action>}</>;
+ const [phase,P]=useState(0),[solved,S]=useState(false),[miss,M]=useState(false);
+ const item=demos[step],three=item.cue==="tiga",tie=item.cue==="sa";
+ const smallDone=three&&phase===1;
+ const warmup=tie&&phase===0;
+ const part=chooseDemo(item,smallDone);
+ const focus=warmup?"puluh":part.cue;
+ const tags=three?{...(smallDone||solved?{2:"Paling sedikit"}:{}),...(smallDone&&solved?{1:"Paling banyak"}:{})}:{};
+ const pick=i=>{if(solved||warmup||!part.options.includes(i))return;if(i===part.answerIndex){S(true);M(false);}else M(true);};
+ return <><p>{warmup?item.ask:part.ask}</p>
+ {!warmup&&!solved&&<p className="font-bold">{part.prompt}</p>}
+ {three?<><CompactCompare values={item.values} focus={focus} options={solved?[]:part.options} picked={solved?part.answerIndex:null} onPick={pick} labels={tags}/>
+ <details className="kc-details"><summary>Lihat rajah benih</summary><Models values={item.values} target={focus} shortlist={part.options}/></details></>:
+ <Models values={item.values} target={focus} shortlist={part.options} selectedSupply={solved?part.answerIndex:null} onChoose={warmup?null:pick} disabled={solved}/>}
+ {miss&&<p className="kc-feedback" role="status">Cuba lagi. {part.ask}</p>}
+ {warmup&&<Action onClick={()=>P(1)}>Lihat benih di luar</Action>}
+ {solved&&<><p className="kc-feedback" role="status">{three&&!smallDone?"Betul. Bekalan ketiga paling sedikit: ada tiga dulang penuh.":item.answer}</p>
+ {three&&smallDone&&<p>{opening.reasoning}</p>}
+ <Action onClick={()=>{if(three&&!smallDone){P(1);S(false);M(false);}else next();}}>{three?(smallDone?"Ke Cuba":"Bandingkan dua bekalan lagi"):"Contoh seterusnya"}</Action></>}
+ </>;
 }
 function Question({q,next,last=false}){
  const [picked,P]=useState(null);const ok=picked===expected(q);
  return <><p className="text-lg font-bold">{q.ask}</p>
- <Models values={q.values} showFigures={true} selectedSupply={ok&&q.kind!=="sama"?q.values.indexOf(picked):null}/>
+ {q.values.length===3?<><CompactCompare values={q.values} picked={ok?q.values.indexOf(picked):null}/>
+ <details className="kc-details"><summary>Lihat rajah benih</summary><Models values={q.values} selectedSupply={ok?q.values.indexOf(picked):null}/></details></>:
+ <Models values={q.values} selectedSupply={ok&&q.kind!=="sama"?q.values.indexOf(picked):null}/>}
  <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Pilihan jawapan">
  {questionOptions(q).map(({value,label})=><button className={plain} data-correct={ok&&picked===value||undefined} key={value} type="button" disabled={ok} onClick={()=>P(value)}>{label}</button>)}
  </div>
@@ -88,6 +121,6 @@ export default function Kp2027CompareReview(){
  {stage===4&&<Card key={step} kind="ingat" title="Kad Ingat" step={(step+1)+" / 3"}><Recall i={step} next={()=>step===2?go(5):I(step+1)}/></Card>}
  {stage===5&&<Card key={step} kind="pengukuhan" title={step<5?"Pengukuhan":step===5?"Syabas!":"Soalan bonus"} step={step===5?null:((step<5?step:step-6)+1)+" / 5"}>
  {step===5?<><p>Lima latihan utama selesai. Mahu cuba cabaran bonus?</p><div className="flex flex-wrap justify-center gap-3"><button type="button" className={btn} onClick={()=>I(6)}>Cuba bonus</button><button type="button" className={plain} onClick={()=>go(6)}>Ke Misi Berjaya</button></div></>:<Question q={step<5?core[step]:bonus[step-6]} next={()=>step===10?go(6):I(step+1)} last={step===4||step===10}/>}</Card>}
- {stage===6&&<Card kind="penutup" title="Misi Berjaya!"><Art/><p>{opening.finish}</p><Action onClick={()=>go(0)}>Ulang pengembaraan</Action></Card>}
+ {stage===6&&<Card kind="penutup" title="Misi Berjaya!"><Art/><p>{opening.finish}</p><CompactCompare values={demos.at(-1).values} labels={{1:"Paling banyak",2:"Paling sedikit"}}/><Action onClick={()=>go(0)}>Ulang pengembaraan</Action></Card>}
  </main>;
 }
