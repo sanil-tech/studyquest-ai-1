@@ -125,5 +125,5 @@ export function chooseDemo(d,finishedSmall=false){
  if(d.cue==="tiga")return finishedSmall?
   {cue:"sa",ask:"Lihat benih di luar dulang.",prompt:"Ketik bekalan yang paling banyak.",answerIndex:d.values.indexOf(Math.max(...d.values)),options:[0,1]}:
   {cue:"puluh",ask:"Lihat dulang penuh.",prompt:"Ketik bekalan yang paling sedikit.",answerIndex:d.values.indexOf(Math.min(...d.values)),options:[0,1,2]};
- return {cue:d.cue,ask:d.cue==="sa"?"Lihat benih di luar dulang.":d.ask,prompt:"Ketik bekalan yang lebih banyak.",answerIndex:d.values.indexOf(Math.max(...d.values)),options:[0,1]};
+ return {cue:d.cue,ask:d.cue==="sa"?"Lihat benih di luar dulang.":d.ask,prompt:"Bekalan manakah yang lebih banyak? Ketik pilihan kamu.",answerIndex:d.values.indexOf(Math.max(...d.values)),options:[0,1]};
 }

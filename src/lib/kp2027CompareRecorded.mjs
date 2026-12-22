@@ -1359,5 +1359,15 @@ export const compareRecorded=Object.freeze({
     "seconds": 14.96,
     "bytes": 725840,
     "sha256": "95461491227e837156f6551ab581d5ee8acd0fd645f40ebe51bb231d0eb2f173"
+  },
+  "Bekalan manakah yang lebih banyak? Ketik pilihan kamu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/24ee6b87e04a0d8f17dd9d5fa4bec5c1_speech_9d1ae712.audio",
+    "credits": 0.2067,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.56,
+    "bytes": 226640,
+    "sha256": "b326c7ff792a68b7527406ab9ff044b2665d6fdb111afc70d1a8bd6a83ff1e71"
   }
 });
