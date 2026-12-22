@@ -2,9 +2,12 @@
 // Shadow Parity & Security test suite for Learning Engine v1 + Pilot A (Susunan Nombor S315).
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import {
   ENGINE_SCHEMA_VERSION,
   validateMissionSpec,
+  sanitizeClientMissionSpec,
   assertClientSpecClean,
   computeAudioManifestDigest,
 } from "../base44/shared/learningEngineSpec.mjs";
@@ -100,12 +103,40 @@ test("MissionSpec v1 validator passes Pilot A with 65 byte-identical Leda clips 
   assert.ok(cueRes.errors.some((e) => e.includes("overlapping")));
 });
 
-test("Client spec leak guard flags forbidden server-only answer keys", () => {
+test("Client spec leak guard and strict Pengukuhan sanitizer enforce answer separation", () => {
   assert.equal(assertClientSpecClean(pilotSpec).clean, true);
+  // Raw Susunan interactive spec intentionally keeps q.answer for instant tap feedback;
+  // strictPengukuhan flags those 15 answer fields unless sanitized.
+  const rawStrict = assertClientSpecClean(pilotSpec, { strictPengukuhan: true });
+  assert.equal(rawStrict.clean, false);
+  assert.equal(rawStrict.leaks.length, 15);
+
+  // sanitizeClientMissionSpec strips all 15 Pengukuhan answers & exclusive reasons while preserving answerLength
+  const sanitized = sanitizeClientMissionSpec(pilotSpec, { stripReasons: true });
+  assert.equal(assertClientSpecClean(sanitized, { strictPengukuhan: true }).clean, true);
+  assert.equal(sanitized.stops.pengukuhan.core[0].answer, undefined);
+  assert.equal(sanitized.stops.pengukuhan.core[0].reason, undefined);
+  assert.equal(sanitized.stops.pengukuhan.core[0].answerLength, review[0].answer.length);
+
   const leaked = { ...pilotSpec, stops: { ...pilotSpec.stops, pengukuhan: { core: [{ id: "q1", correct_index: 2 }] } } };
   const check = assertClientSpecClean(leaked);
   assert.equal(check.clean, false);
   assert.deepEqual(check.leaks, ["stops.pengukuhan.core[0].correct_index"]);
+});
+
+test("Admin Pilot A preview route is strictly gated inside ProtectedRoute + AdminRoute", () => {
+  const appSrc = fs.readFileSync(path.resolve("src/App.jsx"), "utf8");
+  const adminRouteSrc = fs.readFileSync(path.resolve("src/components/AdminRoute.jsx"), "utf8");
+  const adminBlockMatch = appSrc.match(/<Route element=\{<AdminRoute \/>\}>([\s\S]*?)<\/Route>/);
+  assert.ok(adminBlockMatch, "AdminRoute wrapper block must exist in App.jsx");
+  assert.ok(
+    adminBlockMatch[1].includes('path="/admin/content-studio/engine-pilot/susunan-kp2027"'),
+    "Pilot A preview route must live inside <AdminRoute>"
+  );
+  // Must appear only once in App.jsx (never duplicated in public/student routes)
+  assert.equal(appSrc.split("/admin/content-studio/engine-pilot/susunan-kp2027").length - 1, 1);
+  // AdminRoute must check authenticated admin privilege from AuthContext, never reading localStorage
+  assert.ok(adminRouteSrc.includes("isAuthenticated") && !/localStorage\s*\./.test(adminRouteSrc));
 });
 
 test("Pilot A preserves 100% of S315 pedagogical counts and partial-retry cue trimming", () => {

@@ -1,6 +1,6 @@
 // src/components/engine/EngineWidgetRegistry.jsx
 // Pluggable deterministic domain widget registry with explicit customWidgetId escape hatch.
-import React from "react";
+import React, { useId } from "react";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import NumberBoardTrack from "@/components/lesson/NumberBoardTrack";
 import { Board } from "@/components/lesson/KenaliHundredJourney";
@@ -14,6 +14,8 @@ export function DeterministicNumberLine({
   revealed = true,
   progress = 0,
 }) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const markerId = `engine-su-arrow-${uid}`;
   if (!values.length) return null;
   const min = Math.min(...values);
   const max = Math.max(...values);
@@ -29,7 +31,7 @@ export function DeterministicNumberLine({
       >
         <defs>
           <marker
-            id="engine-su-arrow"
+            id={markerId}
             markerHeight="8"
             markerWidth="8"
             refX="5"
@@ -65,7 +67,7 @@ export function DeterministicNumberLine({
               fill="none"
               stroke={focus === i + 1 ? "#12604c" : "#879e92"}
               strokeWidth="2.5"
-              markerEnd="url(#engine-su-arrow)"
+              markerEnd={`url(#${markerId})`}
             />
           ) : null
         )}

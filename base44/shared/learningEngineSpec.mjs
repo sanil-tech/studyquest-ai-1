@@ -151,9 +151,42 @@ export function validateMissionSpec(spec, { audioManifest = null, requireAllAudi
 }
 
 /**
- * Ensures a client-facing MissionSpec payload does not leak server-only grading keys.
+ * Strips server-authoritative answer keys (and optionally exclusive post-answer
+ * reasons) from `stops.pengukuhan.{core,bonus}` when preparing strict zero-key
+ * client packages.
  */
-export function assertClientSpecClean(payload) {
+export function sanitizeClientMissionSpec(spec, { stripReasons = false } = {}) {
+  const clone = structuredClone(spec);
+  const scrubQuestion = (q) => {
+    if (!q || typeof q !== "object") return q;
+    const out = { ...q };
+    if (Array.isArray(out.answer)) {
+      out.answerLength = out.answer.length;
+    }
+    delete out.answer;
+    delete out.answerKey;
+    delete out.answer_key;
+    delete out.correct_index;
+    delete out.correctIndex;
+    delete out.correct_answer;
+    if (stripReasons) delete out.reason;
+    return out;
+  };
+  if (Array.isArray(clone?.stops?.pengukuhan?.core)) {
+    clone.stops.pengukuhan.core = clone.stops.pengukuhan.core.map(scrubQuestion);
+  }
+  if (Array.isArray(clone?.stops?.pengukuhan?.bonus)) {
+    clone.stops.pengukuhan.bonus = clone.stops.pengukuhan.bonus.map(scrubQuestion);
+  }
+  return clone;
+}
+
+/**
+ * Ensures a client-facing MissionSpec payload does not leak server-only grading keys.
+ * When `strictPengukuhan` is true, also rejects `answer` fields inside
+ * `stops.pengukuhan.{core,bonus}`.
+ */
+export function assertClientSpecClean(payload, { strictPengukuhan = false } = {}) {
   const leaks = [];
   const walk = (node, path) => {
     if (!node || typeof node !== "object") return;
@@ -164,6 +197,13 @@ export function assertClientSpecClean(payload) {
     for (const [k, v] of Object.entries(node)) {
       const nextPath = path ? `${path}.${k}` : k;
       if (FORBIDDEN_CLIENT_KEYS.has(k)) {
+        leaks.push(nextPath);
+      } else if (
+        strictPengukuhan &&
+        k === "answer" &&
+        (nextPath.startsWith("stops.pengukuhan.core[") ||
+          nextPath.startsWith("stops.pengukuhan.bonus["))
+      ) {
         leaks.push(nextPath);
       }
       walk(v, nextPath);

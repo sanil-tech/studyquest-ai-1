@@ -1,6 +1,6 @@
 // src/components/engine/InteractionModes.jsx
 // Reusable data-driven interaction runners enforcing S309/S315 audio-cue & recovery invariants.
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import NumberBoardTrack from "@/components/lesson/NumberBoardTrack";
@@ -126,8 +126,12 @@ export function GuidedDemoRunner({ recorded, task, demo, copy, onNext }) {
   const showAll = started ? done : revealed;
 
   const { reward } = usePracticeCelebration(task.id, false);
+  const celebratedRef = useRef(false);
   useEffect(() => {
-    if (done) reward();
+    if (done && !celebratedRef.current) {
+      celebratedRef.current = true;
+      reward();
+    }
   }, [done, reward]);
 
   const handlePick = (n) => {
