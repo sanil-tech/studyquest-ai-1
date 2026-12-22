@@ -23,18 +23,26 @@ function PairDemo({item,next}){
  const [a,b]=item.values;
  const {done,pairs,next:side}=bandingPairingState(marked,a,b);
  const unequal=a!==b;
+ function seed(s,i){
+  if(i>=item.values[s])return <span className="kc-pair-hole" aria-hidden="true"/>;
+  const paired=i<pairs,active=!done&&i===pairs&&s===side,leftover=revealed&&!paired,pending=i===pairs&&s===0&&side===1;
+  return <button type="button" className={plain}
+    aria-label={"Bakul "+letters[s]+", benih "+(i+1)+(leftover?", tanpa pasangan":paired?", berpasangan":"")}
+    data-pair-focus={active||undefined} data-paired={paired||undefined} data-unmatched={leftover||undefined} data-pair-pending={pending||undefined}
+    disabled={!active} onClick={()=>M(prev=>markBandingSeed(prev,a,b,s,i))}>
+    <i aria-hidden="true"/>{leftover&&<span aria-hidden="true">·</span>}
+  </button>;
+ }
  return <><p>{item.ask}</p>
- <div className="kc-models" data-n="2">{item.values.map((count,s)=><section className="kc-model" key={s} aria-label={"Bakul "+letters[s]}>
- <h4>Bakul {letters[s]}</h4><div className="kc-pairs">{Array.from({length:count},(_,i)=>{
-   const paired=i<pairs,active=!done&&i===pairs&&s===side,leftover=revealed&&!paired;
-   return <button type="button" key={i} className={plain}
-      aria-label={"Bakul "+letters[s]+", benih "+(i+1)+(leftover?", tanpa pasangan":"")}
-      data-pair-focus={active||undefined} data-paired={paired||undefined} data-unmatched={leftover||undefined}
-      disabled={!active} onClick={()=>M(prev=>markBandingSeed(prev,a,b,s,i))}>
-      <i aria-hidden="true"/>{paired&&<span aria-hidden="true">{i+1}</span>}{leftover&&<span aria-hidden="true">·</span>}
-   </button>;
- })}</div></section>)}</div>
- <p role="status">{revealed?item.answer:done?(item.observe||"Lihat kedua-dua bakul. Adakah semua benih berpasangan?"):"Pasangan siap: "+pairs+". Ketik benih di Bakul "+letters[side]+"."}</p>
+ <div className="kc-pair-mat" role="group" aria-label="Padankan benih dari Bakul A dengan Bakul B">
+  <div className="kc-pair-row kc-pair-titles"><h4>Bakul A</h4><span aria-hidden="true"/><h4>Bakul B</h4></div>
+  {Array.from({length:Math.max(a,b)},(_,i)=><div className="kc-pair-row" key={i}>
+    {seed(0,i)}
+    <span className="kc-pair-link" aria-hidden="true">{i<pairs&&<svg width="100%" height="12" viewBox="0 0 100 12" preserveAspectRatio="none"><line data-kc-pair-line x1="0" y1="6" x2="100" y2="6" vectorEffect="non-scaling-stroke" /></svg>}</span>
+    {seed(1,i)}
+  </div>)}
+ </div>
+ <p role="status">{revealed?item.answer:done?(item.observe||"Lihat kedua-dua bakul. Adakah semua benih berpasangan?"):"Pasangan siap: "+pairs+". Ketik benih di Bakul "+letters[side]+(side===1?" untuk sambungkan garisan.":".")}</p>
  {revealed&&unequal&&<div className="kc-feedback" aria-label="Bandingkan dalam angka"><p>Bakul A: <strong>{a}</strong> benih · Bakul B: <strong>{b}</strong> benih</p><p><strong>{a} lebih daripada {b}</strong> · <strong>{b} kurang daripada {a}</strong></p></div>}
  {done&&<Action onClick={revealed?next:()=>R(true)}>{!revealed?"Semak bersama Suku":unequal?"Bandingkan dulang":"Lihat contoh berbaki"}</Action>}</>;
 }

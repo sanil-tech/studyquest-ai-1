@@ -62,3 +62,17 @@
 }
 .kc[data-kc-scene] .kh-seed {width:2.25rem;min-height:2rem}
 .kc[data-kc-scene] .kh-seed span {width:1.45rem;aspect-ratio:1.08;}
+
+.kc-pair-mat {max-width:34rem;margin-inline:auto;display:grid;gap:.3rem;padding:.6rem;border:1px solid #acd4bc;border-radius:1rem;background:#f7fbf7}
+.kc-pair-row {display:grid;grid-template-columns:minmax(0,1fr) clamp(2.1rem,11vw,5rem) minmax(0,1fr);align-items:center}
+.kc-pair-titles {text-align:center;font-weight:800;color:#114633}
+.kc[data-kc-scene] .kc-pair-row button {position:relative;display:grid;justify-items:center;align-items:center;min-width:0;min-height:48px;padding:.2rem}
+.kc[data-kc-scene] .kc-pair-row i {display:block;width:1.8rem;height:1.52rem;background:var(--kc-real-seed) center/contain no-repeat;filter:drop-shadow(0 1px .55px #372813ab)}
+.kc-pair-row button[data-pair-focus] {outline:2px solid #205e86;outline-offset:1px;background:#e0f0ff}
+.kc-pair-row button[data-pair-pending] {outline:2px dashed #205e86;outline-offset:-3px}
+.kc-pair-row button span {position:absolute;right:.35rem;bottom:.1rem}
+.kc-pair-link {min-width:0;display:flex;align-items:center}
+.kc-pair-link svg {display:block;overflow:visible}
+.kc-pair-link line {stroke:#14614a;stroke-width:3;stroke-linecap:round;transform-origin:left;animation:kc-draw-link .26s ease-out both}
+@keyframes kc-draw-link {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.kc-pair-link line {animation:none}}

@@ -7,7 +7,7 @@ export const opening={
  reasoning:"Ceritakan kepada rakan: apakah yang kamu lihat dahulu, dulang penuh atau benih di luar? Mengapa?"
 };
 export const demos=[
- {title:"Sama banyak",values:[6,6],cue:"pair",ask:"Ketik satu benih dari setiap bakul untuk membuat pasangan.",answer:"Semua benih berpasangan. Enam dan enam sama banyak."},
+ {title:"Sama banyak",values:[6,6],cue:"pair",ask:"Ketik satu benih di Bakul A, kemudian satu benih di Bakul B. Lihat garisan yang menyambungkan pasangan.",answer:"Semua benih berpasangan. Enam dan enam sama banyak."},
  {title:"Banyak dan sedikit: ada yang berbaki",values:[7,3],cue:"pair",ask:"Padankan satu benih dari Bakul A dengan satu benih dari Bakul B. Berhenti apabila tiada pasangan baharu.",observe:"Lihat kedua-dua bakul. Bakul mana ada benih yang belum berpasangan?",answer:"Bakul A masih ada benih tanpa pasangan. Jadi, Bakul A ada lebih banyak benih dan Bakul B ada lebih sedikit. Tujuh lebih daripada tiga. Tiga kurang daripada tujuh."},
  {title:"Dulang penuh tidak sama",values:[29,34],cue:"puluh",ask:"Lihat dulang penuh dahulu. Yang mana ada lebih banyak dulang?",answer:"Tiga dulang lebih daripada dua. Jadi, 34 lebih daripada 29 walaupun 29 ada lebih banyak benih di luar."},
  {title:"Dulang penuh sama banyak",values:[53,58],cue:"sa",ask:"Dulang penuh sama banyak. Sekarang, lihat benih di luar.",answer:"Lapan benih lebih daripada tiga. Jadi, 58 lebih daripada 53, dan 53 kurang daripada 58."},
