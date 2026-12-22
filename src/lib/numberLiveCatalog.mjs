@@ -1,3 +1,4 @@
+import {KEDUDUKAN_LESSON,KEDUDUKAN_VERSION,KEDUDUKAN_NAME} from "../../base44/shared/kp2027KedudukanRelease.mjs";
 import { NUMBER_CHAPTER, NUMBER_REVIEW } from "./numberChapterReview.mjs";
 import { NUMBER_PRODUCTION_TOPIC } from "../../base44/shared/reviewedNumberRelease.mjs";
 
@@ -8,7 +9,7 @@ const titleFor = (name) => `${NUMBER_CHAPTER} — ${name}`;
 export const NUMBER_TEXTBOOK_STOPS = Object.freeze([
   "Banyak dan Sedikit", "Kenali 1 hingga 10", "Kenali Sifar", "Tulis 0 hingga 10", "Kombinasi Nombor",
   "Kenali 11 hingga 20", "Tulis 11 hingga 20", "Kenali 21 hingga 100", "Kenali Nilai Tempat dan Nilai Digit",
-  "Lebih atau Kurang", "Susunan Nombor", "Pola Nombor", "Kenali Anggaran", "Kenali Bundar",
+  "Lebih atau Kurang", "Susunan Nombor", "Pola Nombor", "Kenali Anggaran", "Kenali Bundar", "Kedudukan Nombor",
 ]);
 export const NUMBER_LESSON_TOTAL = NUMBER_TEXTBOOK_STOPS.length;
 
@@ -26,7 +27,7 @@ export function numberTextbookStop(lesson) {
 // Keep the older material available, without inserting it into this learner path.
 const KP2027_NUMBER_CORE = Object.freeze([
  "Kenali 1 hingga 10","Kenali Sifar","Kenali 11 hingga 20","Tulis 11 hingga 20",
- "Kenali 21 hingga 100",BANDING_TITLE,"Susunan Nombor"
+ "Kenali 21 hingga 100",BANDING_TITLE,"Susunan Nombor","Kedudukan Nombor"
 ]);
 const KP2027_NUMBER_ORDER = [...KP2027_NUMBER_CORE,
  ...NUMBER_TEXTBOOK_STOPS.filter(name=>!KP2027_NUMBER_CORE.includes(name)&&name!=="Banyak dan Sedikit")];
@@ -54,7 +55,8 @@ export function numberLiveCatalog(lessons) {
       typeof lesson.id === "string" &&
       lesson.id.trim()
     );
-    const knownId = NUMBER_REVIEW[name].mode === "published" ? NUMBER_REVIEW[name].id : null;
+    if(name==="Kedudukan Nombor")return matches.filter(l=>l.id===KEDUDUKAN_LESSON&&l.published_version_id===KEDUDUKAN_VERSION).slice(0,1);
+    const knownId = NUMBER_REVIEW[name]?.mode === "published" ? NUMBER_REVIEW[name].id : null;
     if (knownId) return matches.filter((lesson) => lesson.id === knownId).slice(0, 1);
     return matches.length === 1 ? matches : [];
   });
@@ -73,7 +75,7 @@ export function nextPublishedNumberSibling(siblings,currentId){
       if(index===KP2027_NUMBER_CORE.length-1)return null;
       const want=KP2027_NUMBER_CORE[index+1];
       const matches=rows.filter(x=>x.student_ready===true&&x.title===titleFor(want)&&
-        (want===BANDING_TITLE?x.id===BANDING_LESSON:
+        (want==="Kedudukan Nombor"?x.id===KEDUDUKAN_LESSON:want===BANDING_TITLE?x.id===BANDING_LESSON:
           NUMBER_REVIEW[want]?.mode!=="published"||x.id===NUMBER_REVIEW[want].id));
       return matches.length===1?matches[0]:null;
     }
@@ -81,7 +83,7 @@ export function nextPublishedNumberSibling(siblings,currentId){
   const index=numberTextbookStop({id:current?.id,topic_name:current?.title})?.stop;
   if(!index||index>=NUMBER_TEXTBOOK_STOPS.length)return null;
   const name=NUMBER_TEXTBOOK_STOPS[index];
-  const knownId=NUMBER_REVIEW[name].mode==="published"?NUMBER_REVIEW[name].id:null;
+  const knownId=NUMBER_REVIEW[name]?.mode==="published"?NUMBER_REVIEW[name].id:null;
   const matches=rows.filter(row=>row.student_ready===true&&row.title===titleFor(name)
     &&typeof row.id==="string"&&row.id.trim()&&(!knownId||row.id===knownId));
   return matches.length===1?matches[0]:null;

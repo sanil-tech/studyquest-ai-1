@@ -1,3 +1,4 @@
+import {KEDUDUKAN_VERSION,KEDUDUKAN_LESSON,KEDUDUKAN_TOPIC,KEDUDUKAN_SUBJECT,KEDUDUKAN_NAME,KEDUDUKAN_SP,matchesKedudukanHook,matchesKedudukanVersion,matchesKedudukanBank} from "../../shared/kp2027KedudukanRelease.mjs";
 import {SUSUNAN_VERSION,SUSUNAN_LESSON,SUSUNAN_TOPIC,SUSUNAN_SUBJECT,SUSUNAN_NAME,SUSUNAN_SP,matchesSusunanHook,matchesSusunanVersion,matchesSusunanBank} from "../../shared/kp2027SusunanRelease.mjs";
 import { STUDIO_SUKATAN_TOPIC, publishedSukatanMission, verifiedSukatanBlocks } from "../../shared/studioVerifiedContracts.mjs";
 import {reviewedAddSubMission,verifiedAddSubMarker} from "../../shared/reviewedAddSubRelease.mjs";
@@ -215,6 +216,23 @@ Deno.serve(async (req) => {
         curriculum_context:{topic_id:SUSUNAN_TOPIC,topic_name:"Nombor hingga 100",subject_id:SUSUNAN_SUBJECT,subject_name:"Matematik",form_level:"Tahun 1"},
         lesson:{id:lesson.id,title:SUSUNAN_NAME,topic_name:SUSUNAN_NAME,year_level:"Tahun 1",sp_code:SUSUNAN_SP,status:"published"},
         version:{id:SUSUNAN_VERSION,version_number:version.version_number,published_at:version.published_at},
+        content_blocks:[{id:block.id,block_type:"STORY_HOOK",order_number:block.order_number,payload:block.payload}],
+        sibling_lessons:topicLessons.map((l:any)=>({id:l.id,title:l.topic_name,sp_code:l.sp_code,student_ready:l.content_status==="published"&&Boolean(l.published_version_id)}))
+      },{headers:resHeaders});
+    }
+
+    if(!isPreviewParam&&!assessmentIdParam&&lesson.id===KEDUDUKAN_LESSON&&lesson.published_version_id===KEDUDUKAN_VERSION){
+      if((lessonVersionIdParam&&lessonVersionIdParam!==KEDUDUKAN_VERSION)||(topicIdParam&&topicIdParam!==KEDUDUKAN_TOPIC)||(body.subject_id&&body.subject_id!==KEDUDUKAN_SUBJECT))
+        return Response.json({success:false,error:"Pautan misi tidak sepadan."},{status:409,headers:resHeaders});
+      const version=targetVersionObj||await db.entities.LessonVersion.get(KEDUDUKAN_VERSION).catch(()=>null);
+      if(!matchesKedudukanVersion(lesson,version))return Response.json({success:false,error:"Versi Kedudukan belum tersedia."},{status:503,headers:resHeaders});
+      const [rows,bank]=await Promise.all([db.entities.LessonBlock.filter({lesson_version_id:KEDUDUKAN_VERSION,status:"published",block_type:"STORY_HOOK"}),db.entities.QuestionBank.filter({lesson_version_id:KEDUDUKAN_VERSION,status:"published"})]);
+      if(rows.length!==1||!matchesKedudukanHook(rows[0].payload)||!matchesKedudukanBank(bank))return Response.json({success:false,error:"Kandungan Kedudukan belum tersedia."},{status:503,headers:resHeaders});
+      const block=rows[0];
+      return Response.json({success:true,package_type:"KP2027_KEDUDUKAN",
+        curriculum_context:{topic_id:KEDUDUKAN_TOPIC,topic_name:"Nombor hingga 100",subject_id:KEDUDUKAN_SUBJECT,subject_name:"Matematik",form_level:"Tahun 1"},
+        lesson:{id:lesson.id,title:KEDUDUKAN_NAME,topic_name:KEDUDUKAN_NAME,year_level:"Tahun 1",sp_code:KEDUDUKAN_SP,status:"published"},
+        version:{id:KEDUDUKAN_VERSION,version_number:version.version_number,published_at:version.published_at},
         content_blocks:[{id:block.id,block_type:"STORY_HOOK",order_number:block.order_number,payload:block.payload}],
         sibling_lessons:topicLessons.map((l:any)=>({id:l.id,title:l.topic_name,sp_code:l.sp_code,student_ready:l.content_status==="published"&&Boolean(l.published_version_id)}))
       },{headers:resHeaders});

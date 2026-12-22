@@ -1,3 +1,5 @@
+import MissionEndReward from "./MissionEndReward";
+import SubtopicRewardNotice from "./SubtopicRewardNotice";
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {Link} from "react-router-dom";
 import {Star,Moon,Sun,Leaf,Flower2,Heart,Fish,Apple,Cloud,Flag,ArrowRight,ArrowLeft,ArrowDown,ArrowUp} from "lucide-react";
@@ -151,16 +153,18 @@ function Bonus({choose,skip}){
  const review=useCues(sentence(bonusIntro));
  return <><p>{bonusIntro}</p><CuePanel review={review}/><div className="flex flex-wrap justify-center gap-2"><button className={primary} disabled={!review.done} onClick={choose}>Cuba bonus</button><button className={soft} disabled={!review.done} onClick={skip}>Langkau bonus</button></div></>;
 }
-function End({restart,onMap}){
+function End({restart,onMap,onNext,award,bonusAward}){
  const [extra,E]=useState(false),review=useCues(sentence(extra?transfer:closing));
+ const voice=useCompareVoice();
  const celebrate=usePracticeCelebration("kedudukan-finish",false);
  useEffect(()=>{celebrate.reward();},[]);
- return <><SukuScene finished/><p className="text-lg">{closing}</p><CuePanel review={review}/><div className="flex flex-wrap justify-center gap-2"><button className={soft} disabled={!review.done} onClick={()=>E(v=>!v)}>Cuba di rumah (pilihan)</button>{extra&&<p className="w-full">{transfer}</p>}<button className={soft} disabled={!review.done} onClick={restart}>Ulang pengembaraan</button>{review.done&&(onMap?<button className={primary} onClick={onMap}>Kembali ke peta</button>:<Link className={primary} to="/admin/content-studio/peta-pulau">Kembali ke Peta</Link>)}</div></>;
+ return <><SukuScene finished/><p className="text-lg">{closing}</p><CuePanel review={review}/>{award&&onMap&&<MissionEndReward reward={award} onMap={onMap} onNext={onNext} hasClip voiceEnabled={voice.enabled} voiceStatus={voice.failed?"blocked":review.done?"ended":"waiting"} sound={voice.enabled}/>} {bonusAward&&review.done&&<SubtopicRewardNotice reward={bonusAward} audioEnabled={false}/>}<div className="flex flex-wrap justify-center gap-2"><button className={soft} disabled={!review.done} onClick={()=>E(v=>!v)}>Cuba di rumah (pilihan)</button>{extra&&<p className="w-full">{transfer}</p>}<button className={soft} disabled={!review.done} onClick={restart}>Ulang pengembaraan</button>{review.done&&(onMap?<button className={primary} onClick={onMap}>Kembali ke peta</button>:<Link className={primary} to="/admin/content-studio/peta-pulau">Kembali ke Peta</Link>)}</div></>;
 }
-function Lesson({onMap,onCoreComplete,onBonusComplete}){
+function Lesson({live=false,onMap,onNext,onCoreComplete,onBonusComplete}){
  const [stage,S]=useState(0),[step,I]=useState(0),[set,K]=useState("core"),[busy,B]=useState(false),[err,E]=useState("");
+ const [award,A]=useState(null),[bonusAward,BA]=useState(null);
  const answers=useRef([]),bonusAnswers=useRef([]),saving=useRef(false);
- const go=(s,i=0)=>{I(i);S(s);if(s===0){K("core");answers.current=[];bonusAnswers.current=[];}};
+ const go=(s,i=0)=>{I(i);S(s);if(s===0){K("core");A(null);BA(null);answers.current=[];bonusAnswers.current=[];}};
  const list=set==="bonus"?bonus:core;
  async function submit(a){
   if(saving.current)return;
@@ -169,11 +173,11 @@ function Lesson({onMap,onCoreComplete,onBonusComplete}){
   if(!checkResponses(set,target.current)){E("Respons belum lengkap.");return;}
   // Admin preview passes no callbacks, never writes student data.
   saving.current=true;B(true);
-  try{if(set==="core"){if(onCoreComplete)await onCoreComplete([...target.current]);K("choice");}else{if(onBonusComplete)await onBonusComplete([...target.current]);go(6);}}
+  try{if(set==="core"){if(onCoreComplete)A(await onCoreComplete([...target.current]));K("choice");}else{if(onBonusComplete)BA(await onBonusComplete([...target.current]));go(6);}}
   catch{E("Simpanan belum disahkan. Cuba sekali lagi.");}finally{B(false);saving.current=false;}
  }
  return <main className="kd-lesson mx-auto max-w-5xl space-y-3 p-3 sm:p-5">
-  <p className="kd-draft">Draf QA · KP2027 SP {SCOPE.sp} · Suara Suku Leda · Semakan audio pemilik · Tiada perubahan rekod murid.</p>
+  {!live&&<p className="kd-draft">Draf QA · KP2027 SP {SCOPE.sp} · Suara Suku Leda · Semakan audio pemilik · Tiada perubahan rekod murid.</p>}
   <header className="rounded-2xl bg-emerald-950 p-4 text-white"><p>Kebun Suku Penyu</p><h1 className="text-2xl font-black">{SCOPE.title}</h1></header>
   {stage>0&&<SukuTrail stage={Math.min(stage-1,4)} furthest={Math.min(stage-1,4)} complete={stage===7}/>}
   {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><Intro text={greeting} visual={<div className="kd-greeting"><img src={KEDUDUKAN_GREETING} alt="Suku Penyu tersenyum dan melambai ke arah murid di pintu kebun" className="kd-greeting-img" width="560" height="672"/></div>} label="Ke Misi" next={()=>go(1)}/></Card>}
@@ -183,7 +187,7 @@ function Lesson({onMap,onCoreComplete,onBonusComplete}){
   {stage===4&&<Card key={recalls[step].id} kind="ingat" title="Kad Ingat" step={(step+1)+" / "+recalls.length}><Recall r={recalls[step]} next={()=>step===recalls.length-1?go(5):I(step+1)}/></Card>}
   {stage===5&&<Card key={set+step} kind="pengukuhan" title={set==="choice"?"Syabas!":set==="bonus"?"Bonus":"Pengukuhan"} step={set==="choice"?null:(step+1)+" / "+list.length}>{set==="choice"?<Bonus choose={()=>{K("bonus");I(0);}} skip={()=>go(6)}/>:<><Question q={list[step]} next={submit}/>{busy&&<p role="status">Menyimpan...</p>}{err&&<p role="alert">{err}</p>}</>}</Card>}
   {stage===6&&<Card kind="misi-akhir" title="Selesaikan penghantaran"><Question q={finishQ} next={()=>go(7)}/></Card>}
-  {stage===7&&<Card kind="penutup" title="Misi Berjaya!"><End restart={()=>go(0)} onMap={onMap}/></Card>}
+  {stage===7&&<Card kind="penutup" title="Misi Berjaya!"><End restart={()=>go(0)} onMap={onMap} onNext={onNext} award={award} bonusAward={bonusAward}/></Card>}
  </main>;
 }
 export default function Kp2027KedudukanDraft(props){return <CompareVoiceProvider recorded={kedudukanRecorded}><Lesson {...props}/></CompareVoiceProvider>;}
