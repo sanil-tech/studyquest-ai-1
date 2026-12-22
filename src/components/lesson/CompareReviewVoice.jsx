@@ -76,7 +76,7 @@ export function CompareVoiceProvider({children,recorded=compareRecorded}){
     current.segmentTimer=setInterval(sync,25);
    }
    a.onerror=()=>finish(false);
-   a.play().catch(()=>{if(player.current?.a===a)finish(false);});
+   a.play().catch(()=>{if(isCurrent())finish(false);});
   };
   run(0);
  },[clean,recorded]);
