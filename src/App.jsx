@@ -1,3 +1,4 @@
+import Kp2027KedudukanDraft from "@/components/lesson/Kp2027KedudukanDraft";
 import {SUSUNAN_PATH} from "../base44/shared/kp2027SusunanRelease.mjs";
 import Kp2027SusunanDraft from "@/components/lesson/Kp2027SusunanDraft";
 import { KP2027_KENALI_SLOT } from "@/lib/kp2027KenaliRoute.mjs";
@@ -137,6 +138,7 @@ const AuthenticatedApp = () => {
             <Route path="/admin/edit-lesson" element={<Navigate to="/admin/content-studio" replace />} />
             <Route path="/admin/premium-access" element={<AdminPremiumAccess />} />
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
+            <Route path="/admin/content-studio/kedudukan-kp2027" element={<Kp2027KedudukanDraft />} />
             <Route path="/admin/content-studio/susunan-kp2027" element={<Kp2027SusunanDraft />} />
             <Route path="/admin/content-studio/banyak-sedikit-pilot" element={<SukuActionGuide><AdminPadananPreview /></SukuActionGuide>} />
             <Route path="/admin/content-studio/peta-pulau" element={<AdminIslandPreview />} />

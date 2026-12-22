@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {Link} from "react-router-dom";
-import {Star,Moon,Sun,Leaf,Flower2,Heart,Fish,Butterfly,Apple,Cloud,Flag,ArrowRight,ArrowLeft,ArrowDown,ArrowUp} from "lucide-react";
+import {Star,Moon,Sun,Leaf,Flower2,Heart,Fish,Apple,Cloud,Flag,ArrowRight,ArrowLeft,ArrowDown,ArrowUp} from "lucide-react";
 import Card from "@/components/Kp2027ActivityCard";
 import SukuTrail from "./SukuTrail";
 import MissionStoryFrame from "./MissionStoryFrame";
@@ -12,6 +12,7 @@ import {kedudukanRecorded} from "@/data/kp2027KedudukanRecorded.mjs";
 import {SCOPE,ORDINAL,positionOf,greeting,missionSafe,demos,practice,core,bonus,recalls,finishQ,missionItems,closing,transfer,wrong,bonusIntro,questionCues,checkResponses} from "../../../base44/shared/kp2027KedudukanModel.mjs";
 import "./suku-next-cue.css";
 import "./kp2027KedudukanDraft.css";
+function Butterfly(props){return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" {...props}><path d="M12 11C8 1 1 3 3 10c1 3 4 4 7 5-6 0-6 7-2 6 2 0 4-3 4-6 0 3 2 6 4 6 4 1 4-6-2-6 3-1 6-2 7-5 2-7-5-9-9 1ZM12 10V17M10 5 8 2M14 5l2-3"/></svg>;}
 const pictos={bintang:Star,bulan:Moon,matahari:Sun,daun:Leaf,bunga:Flower2,hati:Heart,ikan:Fish,"rama-rama":Butterfly,epal:Apple,awan:Cloud};
 const primary="min-h-12 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white disabled:opacity-45";
 const soft="min-h-12 rounded-xl border border-teal-800 bg-white px-3 py-2 font-semibold text-teal-950 disabled:opacity-45";
