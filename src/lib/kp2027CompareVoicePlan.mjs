@@ -17,7 +17,7 @@ export function listenPlan(q){
 }
 export const compareVoicePlan=Object.freeze({
  sapaan:opening.welcome,misi:opening.mission,konkrit:opening.transfer,penutup:opening.finish,beritahuSebab:opening.reasoning,
- teroka:demos.map(d=>({intro:speak(d.ask),focus:d.cue,conclusion:speak(d.answer)})),
+ teroka:demos.map(d=>({intro:speak(d.ask),focus:d.cue,observe:d.observe||null,conclusion:speak(d.answer)})),
  ingat:recall.map(x=>({ask:x.prompt,reveal:x.answer})),
  soalan:[practice,...core,...bonus].map((q,i)=>({id:i===0?"cuba":i<6?"teras-"+i:"bonus-"+(i-5),label:q.values.map((v,j)=>"Bekalan "+words[j]+" ada "+numberSpoken(v)+" benih.").join(" "),read:listenPlan(q),afterCorrect:speak("Wah, betul! "+explain(q)),afterWrong:"Belum tepat. "+(q.hint||"Lihat dulang penuh dahulu. Jika sama, bandingkan benih di luar."),answer:expected(q)}))
 });

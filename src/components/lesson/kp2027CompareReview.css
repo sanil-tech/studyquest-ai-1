@@ -16,3 +16,5 @@
 .kc button[data-paired] span {font-weight:800}
 .kc [data-focus-band] .kh-board > div {transition:background-color 160ms ease,outline-color 160ms ease}
 @media(prefers-reduced-motion:reduce){.kc [data-focus-band] .kh-board > div {transition:none}}
+.kc button[data-unmatched] {outline:2px dashed #92561d;outline-offset:1px;background:#fff0d4;opacity:1}
+.kc button[data-unmatched] span {color:#704015;font-weight:900}

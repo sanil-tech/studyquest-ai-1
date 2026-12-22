@@ -2,6 +2,7 @@ import React,{useEffect,useRef,useState} from "react";
 import {Link} from "react-router-dom";
 import Card from "@/components/Kp2027ActivityCard";
 import SukuTrail from "./SukuTrail";
+import {bandingPairingState,markBandingSeed} from "@/lib/bandingPairing.mjs";
 import {Board} from "./KenaliHundredJourney";
 import story from "@/assets/images/dua-bakul-suku.webp";
 import {opening,demos,practice,core,bonus,recall,expected,groups,explain} from "@/lib/kp2027CompareDraft.mjs";
@@ -17,22 +18,33 @@ function Models({values,target="",showFigures=true,shortlist=[]}){
  <h4 className="font-bold">Bekalan {letters[i]}{showFigures?" · "+n:""}</h4><Board {...groups(n)}/>
  </section>)}</div>;
 }
-function PairDemo({next}){
- const [paired,P]=useState(0),[side,S]=useState(0);
- const complete=paired===6;
- const pick=(s,i)=>{if(s!==side||i!==paired||complete)return;if(s===1){P(paired+1);S(0);}else S(1);};
- return <><p>{demos[0].ask}</p>
- <div className="kc-models" data-n="2">{[0,1].map(s=><section className="kc-model" key={s} aria-label={"Bakul "+letters[s]}>
- <h4>Bakul {letters[s]}</h4><div className="kc-pairs">{Array.from({length:6},(_,i)=><button type="button" key={i} className={plain} aria-label={"Bakul "+letters[s]+", benih "+(i+1)} data-pair-focus={i===paired&&side===s||undefined} data-paired={i<paired||undefined} disabled={i!==paired||side!==s||complete} onClick={()=>pick(s,i)}><i aria-hidden="true"/>{i<paired&&<span aria-hidden="true">{i+1}</span>}</button>)}</div>
- </section>)}</div><p role="status">{complete?demos[0].answer:"Pasangan siap: "+paired+". Ketik benih di Bakul "+letters[side]+"."}</p>
- {complete&&<Action onClick={next}>Bandingkan dulang</Action>}</>;
+function PairDemo({item,next}){
+ const [marked,M]=useState([0,0]),[revealed,R]=useState(false);
+ const [a,b]=item.values;
+ const {done,pairs,next:side}=bandingPairingState(marked,a,b);
+ const unequal=a!==b;
+ return <><p>{item.ask}</p>
+ <div className="kc-models" data-n="2">{item.values.map((count,s)=><section className="kc-model" key={s} aria-label={"Bakul "+letters[s]}>
+ <h4>Bakul {letters[s]}</h4><div className="kc-pairs">{Array.from({length:count},(_,i)=>{
+   const paired=i<pairs,active=!done&&i===pairs&&s===side,leftover=revealed&&!paired;
+   return <button type="button" key={i} className={plain}
+      aria-label={"Bakul "+letters[s]+", benih "+(i+1)+(leftover?", tanpa pasangan":"")}
+      data-pair-focus={active||undefined} data-paired={paired||undefined} data-unmatched={leftover||undefined}
+      disabled={!active} onClick={()=>M(prev=>markBandingSeed(prev,a,b,s,i))}>
+      <i aria-hidden="true"/>{paired&&<span aria-hidden="true">{i+1}</span>}{leftover&&<span aria-hidden="true">·</span>}
+   </button>;
+ })}</div></section>)}</div>
+ <p role="status">{revealed?item.answer:done?(item.observe||"Lihat kedua-dua bakul. Adakah semua benih berpasangan?"):"Pasangan siap: "+pairs+". Ketik benih di Bakul "+letters[side]+"."}</p>
+ {revealed&&unequal&&<div className="kc-feedback" aria-label="Bandingkan dalam angka"><p>Bakul A: <strong>{a}</strong> benih · Bakul B: <strong>{b}</strong> benih</p><p><strong>{a} lebih daripada {b}</strong> · <strong>{b} kurang daripada {a}</strong></p></div>}
+ {done&&<Action onClick={revealed?next:()=>R(true)}>{!revealed?"Semak bersama Suku":unequal?"Bandingkan dulang":"Lihat contoh berbaki"}</Action>}</>;
 }
 function Demo({step,next}){
  const [phase,P]=useState(0);const item=demos[step];
- const focus=step===3?(phase===0?"puluh":"sa"):item.cue;
- return <><p>{step===3&&phase===1?"Sekarang lihat benih di luar dua bekalan yang ada empat dulang.":item.ask}</p>
- <Models values={item.values} target={focus} shortlist={step===3&&phase===1?[0,1]:[]}/>
- {phase===(step===3?2:1)?<><p className="kc-feedback" role="status">{item.answer}</p>{step===3&&<p>{opening.reasoning}</p>}<Action onClick={next}>{step===3?"Ke Cuba":"Contoh seterusnya"}</Action></>:<Action onClick={()=>P(phase+1)}>{step===3&&phase===0?"Lihat benih di luar":"Semak bersama Suku"}</Action>}</>;
+ const three=item.cue==="tiga";
+ const focus=three?(phase===0?"puluh":"sa"):item.cue;
+ return <><p>{three&&phase===1?"Sekarang lihat benih di luar dua bekalan yang ada empat dulang.":item.ask}</p>
+ <Models values={item.values} target={focus} shortlist={three&&phase===1?[0,1]:[]}/>
+ {phase===(three?2:1)?<><p className="kc-feedback" role="status">{item.answer}</p>{three&&<p>{opening.reasoning}</p>}<Action onClick={next}>{three?"Ke Cuba":"Contoh seterusnya"}</Action></>:<Action onClick={()=>P(phase+1)}>{three&&phase===0?"Lihat benih di luar":"Semak bersama Suku"}</Action>}</>;
 }
 function Question({q,next,last=false}){
  const [picked,P]=useState(null);const ok=picked===expected(q);
@@ -61,7 +73,7 @@ export default function Kp2027CompareReview(){
  {stage>0&&<SukuTrail stage={Math.min(stage-1,4)} furthest={Math.min(stage-1,4)} complete={stage===6}/>}
  {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><Art/><p>{opening.welcome}</p><Action onClick={()=>go(1)}>Ke Misi</Action></Card>}
  {stage===1&&<Card kind="misi" title="Bantu Suku bandingkan bekalan"><Art/><p>{opening.mission}</p><p className="kc-feedback">{opening.transfer}</p><Action onClick={()=>go(2)}>Ke Teroka</Action></Card>}
- {stage===2&&<Card key={step} kind="teroka" title={demos[step].title} step={(step+1)+" / 4"}>{step===0?<PairDemo next={()=>I(1)}/>:<Demo step={step} next={()=>step===3?go(3):I(step+1)}/>}</Card>}
+ {stage===2&&<Card key={step} kind="teroka" title={demos[step].title} step={(step+1)+" / "+demos.length} lead={demos[step].cue==="pair"?"Bahagian 1 · Banyak dan Sedikit":"Bahagian 2 · Banding nombor hingga 100"}>{demos[step].cue==="pair"?<PairDemo item={demos[step]} next={()=>I(step+1)}/>:<Demo step={step} next={()=>step===demos.length-1?go(3):I(step+1)}/>}</Card>}
  {stage===3&&<Card kind="cuba" title="Bandingkan sendiri"><Question q={practice} next={()=>go(4)}/></Card>}
  {stage===4&&<Card key={step} kind="ingat" title="Kad Ingat" step={(step+1)+" / 3"}><Recall i={step} next={()=>step===2?go(5):I(step+1)}/></Card>}
  {stage===5&&<Card key={step} kind="pengukuhan" title={step<5?"Pengukuhan":step===5?"Syabas!":"Soalan bonus"} step={step===5?null:((step<5?step:step-6)+1)+" / 5"}>

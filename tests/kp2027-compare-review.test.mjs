@@ -36,3 +36,20 @@ test("counting back uses one fewer object on each step from 10 to 0",async()=>{
  assert.deepEqual(counts,[10,9,8,7,6,5,4,3,2,1,0]);
  assert.equal(removeOne(0),0);
 });
+test("concrete pairing precedes numeric comparison and stops at the smaller basket",async()=>{
+ const {bandingPairingState,markBandingSeed}=await import("../src/lib/bandingPairing.mjs");
+ assert.deepEqual(demos.map(d=>d.cue),["pair","pair","puluh","sa","tiga"]);
+ for(const d of demos.slice(0,2)){
+  const [a,b]=d.values;
+  let mark=[0,0];
+  for(let i=0;i<Math.min(a,b);i++){
+   assert.deepEqual(markBandingSeed(mark,a,b,1,i),mark);
+   mark=markBandingSeed(mark,a,b,0,i);
+   mark=markBandingSeed(mark,a,b,1,i);
+  }
+  assert.equal(bandingPairingState(mark,a,b).done,true);
+  assert.deepEqual(markBandingSeed(mark,a,b,0,mark[0]),mark);
+  assert.equal(mark[0],Math.min(a,b));
+  if(a!==b){assert.equal(a-mark[0],4);assert.equal(b-mark[1],0);}
+ }
+});
