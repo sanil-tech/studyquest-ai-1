@@ -1,3 +1,4 @@
+import {isKedudukanSlot,KEDUDUKAN_VERSION} from "../../base44/shared/kp2027KedudukanRelease.mjs";
 import {isSusunanSlot,SUSUNAN_VERSION} from "../../base44/shared/kp2027SusunanRelease.mjs";
 import {PRODUCTION_BENTUK_PIN} from "../../base44/shared/bentukProductionPin.mjs";
 import {PECAHAN_TOPIC} from "../../base44/shared/pecahanProgress.mjs";
@@ -241,7 +242,7 @@ export default function StudyPage() {
   },[comparisonKey,childToken,comparisonVersion]);
 
   const reviewedCatalogVersions=useMemo(()=> (publishedLessonsByTopic[NUMBER_PRODUCTION_TOPIC]||[])
-    .filter(l=>{const mission=reviewedNumberMissionForLesson(l);return isSusunanSlot(l.id,l.topic_id,l.published_version_id)||Boolean(mission&&mission!=="compare");})
+    .filter(l=>{const mission=reviewedNumberMissionForLesson(l);return isKedudukanSlot(l.id,l.topic_id,l.published_version_id)||isSusunanSlot(l.id,l.topic_id,l.published_version_id)||Boolean(mission&&mission!=="compare");})
     .map(l=>l.published_version_id).filter(Boolean),[publishedLessonsByTopic]);
   const [reviewedCatalogStatus,setReviewedCatalogStatus]=useState({});
   useEffect(()=>{
@@ -251,7 +252,7 @@ export default function StudyPage() {
      const next={};
      for(let i=0;i<reviewedCatalogVersions.length&&active;i+=3){
        const group=reviewedCatalogVersions.slice(i,i+3);
-       await Promise.all(group.map(version=>base44.functions.invoke(version===SUSUNAN_VERSION?"completeSusunanPractice":"completeReviewedNumberPractice",{
+       await Promise.all(group.map(version=>base44.functions.invoke(version===KEDUDUKAN_VERSION?"completeKedudukanPractice":version===SUSUNAN_VERSION?"completeSusunanPractice":"completeReviewedNumberPractice",{
         child_session_token:childToken,lesson_version_id:version,mode:"read"
        }).then(({data})=>{if(data?.success)next[version]=data.completed?"completed":"new"}).catch(()=>{})));
      }

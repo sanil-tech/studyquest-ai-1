@@ -1,3 +1,5 @@
+import {KEDUDUKAN_PATH} from "../base44/shared/kp2027KedudukanRelease.mjs";
+import Kp2027KedudukanDraft from "@/components/lesson/Kp2027KedudukanDraft";
 import {SUSUNAN_PATH} from "../base44/shared/kp2027SusunanRelease.mjs";
 import Kp2027SusunanDraft from "@/components/lesson/Kp2027SusunanDraft";
 import { KP2027_KENALI_SLOT } from "@/lib/kp2027KenaliRoute.mjs";
@@ -137,6 +139,7 @@ const AuthenticatedApp = () => {
             <Route path="/admin/edit-lesson" element={<Navigate to="/admin/content-studio" replace />} />
             <Route path="/admin/premium-access" element={<AdminPremiumAccess />} />
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
+            <Route path="/admin/content-studio/kedudukan-kp2027" element={<Kp2027KedudukanDraft />} />
             <Route path="/admin/content-studio/susunan-kp2027" element={<Kp2027SusunanDraft />} />
             <Route path="/admin/content-studio/banyak-sedikit-pilot" element={<SukuActionGuide><AdminPadananPreview /></SukuActionGuide>} />
             <Route path="/admin/content-studio/peta-pulau" element={<AdminIslandPreview />} />
@@ -160,6 +163,7 @@ const AuthenticatedApp = () => {
                 {/* Canonical Study Routes */}
                 <Route path="/study" element={<StudyPage />} />
                 <Route path="/study/kp2027/susunan-nombor" element={<Navigate to={SUSUNAN_PATH} replace />} />
+                <Route path="/study/kp2027/kedudukan-nombor" element={<Navigate to={KEDUDUKAN_PATH} replace />} />
                 <Route path="/study/kp2027/banding-hingga-100" element={<Navigate to={BANDING_PATH} replace />} />
                 <Route path="/study/kp2027/kenali-1-9" element={<Navigate to={KP2027_KENALI_SLOT} replace />} />
                 <Route path="/study/pecahan" element={<SukuActionGuide><PecahanStudent /></SukuActionGuide>} />

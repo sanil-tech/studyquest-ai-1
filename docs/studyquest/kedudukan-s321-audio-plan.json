@@ -1,0 +1,2793 @@
+{
+  "module": "kp2027-t1-mat-1.1.4-kedudukan",
+  "revision": "s321-review-2",
+  "voice": "Leda, BM Malaysia; model to be confirmed against approved Susunan clips",
+  "mode": "review-only; no new TTS",
+  "uniqueClips": 140,
+  "newClips": 138,
+  "reused": 2,
+  "newWords": 985,
+  "estimatedCredits": 34.43,
+  "planningMaximumWithRetakes": 44.76,
+  "estimateBasis": "Regression against 65 approved Susunan clips, per-clip word count and accepted credits; actual billing may differ; no top-up.",
+  "clips": [
+    {
+      "id": "kd-f24ebc753ea81604",
+      "text": "Hai, kawan! Papan tanda kebun sudah siap. Hari ini kita belajar kedudukan nombor. Jom ikut Suku!",
+      "status": "awaiting-owner-approval",
+      "words": 16
+    },
+    {
+      "id": "kd-7ec25c3234e6246f",
+      "text": "Wah! Sepuluh beg benih sudah sampai. Penjaga kebun mahu beg di tempat ketiga dari penanda mula. Boleh bantu Suku? Jom belajar dahulu!",
+      "status": "awaiting-owner-approval",
+      "words": 22
+    },
+    {
+      "id": "kd-58d4ac472a56a3f6",
+      "text": "Lihat tiga beg. Bilangan memberitahu berapa beg semuanya. Kedudukan memberitahu tempat sesuatu beg dalam barisan.",
+      "status": "awaiting-owner-approval",
+      "words": 15
+    },
+    {
+      "id": "kd-6712a0116c00d121",
+      "text": "Ada tiga beg semuanya.",
+      "status": "awaiting-owner-approval",
+      "words": 4
+    },
+    {
+      "id": "kd-efaa175e302888d2",
+      "text": "Beg bintang di tempat pertama.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-462973fa891e3755",
+      "text": "Beg bulan di tempat kedua.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-a594f714668092d9",
+      "text": "Beg matahari di tempat ketiga.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-3290068b07e060c0",
+      "text": "Ada tiga beg, tetapi beg bulan berada di tempat kedua. Bilangan dan kedudukan tidak sama.",
+      "status": "awaiting-owner-approval",
+      "words": 15
+    },
+    {
+      "id": "kd-ca4dc06b0bd40275",
+      "text": "Cari penanda mula. Ikut arah anak panah. Jom sebut tempat setiap beg.",
+      "status": "awaiting-owner-approval",
+      "words": 12
+    },
+    {
+      "id": "kd-7c6afec7f6c5c01f",
+      "text": "Beg daun di tempat keempat.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-51072f61b33b13c8",
+      "text": "Beg bunga di tempat kelima.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-0cb70c1bb200627e",
+      "text": "Kita bermula dari penanda mula dan bergerak sepanjang satu barisan.",
+      "status": "awaiting-owner-approval",
+      "words": 10
+    },
+    {
+      "id": "kd-8e97b338e0ec743a",
+      "text": "Wah, ada sepuluh beg! Ingat tempat pertama hingga kelima? Mari lihat semua kedudukan dan teruskan hingga kesepuluh.",
+      "status": "awaiting-owner-approval",
+      "words": 17
+    },
+    {
+      "id": "kd-d7f641298894b17b",
+      "text": "Beg hati di tempat keenam.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-e9c2502086f405e6",
+      "text": "Beg ikan di tempat ketujuh.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-da1125b26fb5b556",
+      "text": "Beg rama-rama di tempat kelapan.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-41d1012e7cb2e8cd",
+      "text": "Beg epal di tempat kesembilan.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-13c22068f246d8c5",
+      "text": "Beg awan di tempat kesepuluh.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-1ef97ccd77bea794",
+      "text": "Beg awan berada di tempat kesepuluh. Semua kedudukan mempunyai nama.",
+      "status": "awaiting-owner-approval",
+      "words": 10
+    },
+    {
+      "id": "kd-d2ebe98ee8e3a7a2",
+      "text": "Lihat barisan ini. Beg tidak bergerak. Dari penanda asal, beg bunga di tempat kelima.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-e79d861c81eb4112",
+      "text": "Sekarang penanda mula bergerak ke hujung yang satu lagi. Anak panah pun berubah arah.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-bc6dc67785cae2e7",
+      "text": "Beg bunga di tempat pertama.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-4d05f3082668421b",
+      "text": "Beg daun di tempat kedua.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-6da529e089c60d2c",
+      "text": "Beg bulan di tempat keempat.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-8c5161ba6c561346",
+      "text": "Beg bintang di tempat kelima.",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-c492c11fb401749c",
+      "text": "Tadi beg bunga berada di tempat kelima. Sekarang beg bunga berada di tempat pertama. Kedudukan bergantung pada penanda mula.",
+      "status": "awaiting-owner-approval",
+      "words": 19
+    },
+    {
+      "id": "kd-fa028bbd04c728f9",
+      "text": "Suku mahu beg di tempat keempat. Mari cari dari penanda mula, bukan dari hujung yang salah.",
+      "status": "awaiting-owner-approval",
+      "words": 16
+    },
+    {
+      "id": "kd-473acb330ace6856",
+      "text": "Beg daun berada di tempat keempat. Kita boleh memilih beg berdasarkan kedudukannya.",
+      "status": "awaiting-owner-approval",
+      "words": 12
+    },
+    {
+      "id": "kd-a8f93b99d43ac704",
+      "text": "Ketik beg di tempat pertama dari penanda mula.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-5c85ff0dd3d93fff",
+      "text": "beg bertanda bulan",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-2cc570246b83cbfd",
+      "text": "beg bertanda matahari",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-104fa29780a535a0",
+      "text": "beg bertanda daun",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-0b51281c403e330c",
+      "text": "beg bertanda bunga",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-3c0b914cd21ede83",
+      "text": "Betul! Beg bertanda bulan berada di tempat pertama.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-690c1c0f9c7aca46",
+      "text": "Belum tepat. Mari fikir dan cuba sekali lagi.",
+      "status": "reuse-approved",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/089a14f9ff3512681e0b61a15db74767_speech_7edc90cf.audio",
+      "sha256": "d59a2c9e498314ca32c1df909a7f071cdf443271c711e3939767f6d18d622d2b",
+      "words": 8
+    },
+    {
+      "id": "kd-7edb7c7549bd40e2",
+      "text": "Cari penanda mula. Ikut arah anak panah dan kira tempat satu demi satu.",
+      "status": "awaiting-owner-approval",
+      "words": 13
+    },
+    {
+      "id": "kd-700edde4ca76a876",
+      "text": "Di tempat manakah beg bertanda hati dari penanda mula?",
+      "status": "awaiting-owner-approval",
+      "words": 9
+    },
+    {
+      "id": "kd-0dcb364e31ef4e51",
+      "text": "kedua",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-5a5f6eb68aaf5feb",
+      "text": "ketiga",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-764af5d2e9692aea",
+      "text": "keempat",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-98729c2e53ab2d16",
+      "text": "Bagus! beg bertanda hati berada di tempat ketiga.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-87fea5df4209bb90",
+      "text": "Cari beg bertanda hati. Mula di penanda mula dan kira tempat hingga objek itu.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-644657eff77bc95f",
+      "text": "Ketik gerabak di tempat keenam dari penanda mula.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-37df30c3a54f5fa7",
+      "text": "gerabak bertanda bunga",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-ddbaeb2cb1854656",
+      "text": "gerabak bertanda hati",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-34ec61452a763720",
+      "text": "gerabak bertanda ikan",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-cb22dff6f48ea76e",
+      "text": "gerabak bertanda rama-rama",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-7755d6a597275fde",
+      "text": "gerabak bertanda epal",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-8c4ed85e13f5ae20",
+      "text": "gerabak bertanda awan",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-865811f98ac0038c",
+      "text": "gerabak bertanda bintang",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-c2c3221abed039bf",
+      "text": "Betul! Gerabak bertanda awan berada di tempat keenam.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-24f4f323c3accfb2",
+      "text": "Di tempat manakah beg bertanda bintang dari penanda mula?",
+      "status": "awaiting-owner-approval",
+      "words": 9
+    },
+    {
+      "id": "kd-62bae804fb928f8c",
+      "text": "kelapan",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-14289c0d76124ce1",
+      "text": "kesembilan",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-80c06e8893e721dd",
+      "text": "kesepuluh",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-c417127b6f243a18",
+      "text": "Bagus! beg bertanda bintang berada di tempat kesepuluh.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-4ea5ae614703c062",
+      "text": "Cari beg bertanda bintang. Mula di penanda mula dan kira tempat hingga objek itu.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-a5f7f7d56e747afc",
+      "text": "Ketik beg di tempat kedua dari penanda mula.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-0aef88f696eecb62",
+      "text": "beg bertanda hati",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-afb55fe1f911728d",
+      "text": "beg bertanda ikan",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-5eaaf0b4404e8ac6",
+      "text": "Betul! Beg bertanda hati berada di tempat kedua.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-4ca4012e92078bbd",
+      "text": "Berapa kereta semuanya? Kita mahu bilangan, bukan kedudukan.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-af35bd90273f2d25",
+      "text": "dua",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-362f872e5bd9d979",
+      "text": "tiga",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-ca4ec502c0aa94a7",
+      "text": "empat",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-70d69e1ca7f76b80",
+      "text": "Betul! Ada empat kereta semuanya. Kereta bertanda ikan berada di tempat kedua; itu kedudukannya.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-e2889a5b900638cf",
+      "text": "Kira setiap kereta sekali sahaja, dari satu hujung ke hujung yang lain.",
+      "status": "awaiting-owner-approval",
+      "words": 12
+    },
+    {
+      "id": "kd-b7748bd623bc1820",
+      "text": "Di tempat manakah gerabak bertanda awan dari penanda mula?",
+      "status": "awaiting-owner-approval",
+      "words": 9
+    },
+    {
+      "id": "kd-a1daaac57ee18e7e",
+      "text": "kelima",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-5ae1f313b16e8a6f",
+      "text": "Bagus! gerabak bertanda awan berada di tempat keempat.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-701cc966b322e755",
+      "text": "Cari gerabak bertanda awan. Mula di penanda mula dan kira tempat hingga objek itu.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-317acfc3d847c806",
+      "text": "Betul! Beg bertanda matahari berada di tempat pertama.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-079ece544d022b5c",
+      "text": "Di tempat manakah kereta bertanda ikan dari penanda mula?",
+      "status": "awaiting-owner-approval",
+      "words": 9
+    },
+    {
+      "id": "kd-51856f63ffed2af4",
+      "text": "ketujuh",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-a4fb84c462d507af",
+      "text": "Bagus! kereta bertanda ikan berada di tempat kelapan.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-9733dfeb17a21733",
+      "text": "Cari kereta bertanda ikan. Mula di penanda mula dan kira tempat hingga objek itu.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-41eac627920354e8",
+      "text": "Ketik beg di tempat ketiga dari penanda mula.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-25953f26bdd23f37",
+      "text": "beg bertanda rama-rama",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-5e3d42b0b7f23e0c",
+      "text": "beg bertanda epal",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-4f64bcb4e8146210",
+      "text": "beg bertanda awan",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-303100153b208476",
+      "text": "beg bertanda bintang",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-089cf316c84e0b4f",
+      "text": "Betul! Beg bertanda rama-rama berada di tempat ketiga.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-14da4f82bcdd8b35",
+      "text": "Di tempat manakah beg bertanda awan dari penanda mula?",
+      "status": "awaiting-owner-approval",
+      "words": 9
+    },
+    {
+      "id": "kd-7559e6f8afc93eb2",
+      "text": "Bagus! beg bertanda awan berada di tempat kesepuluh.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-29a3b4b2feb539d1",
+      "text": "Cari beg bertanda awan. Mula di penanda mula dan kira tempat hingga objek itu.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-4041f4291afefa66",
+      "text": "tujuh",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-00211591ce366b87",
+      "text": "lima",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-f0bd9f089e86fea7",
+      "text": "enam",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-d278e1c6be243ec2",
+      "text": "Betul! Ada tujuh kereta semuanya. Kereta bertanda hati berada di tempat keempat; itu kedudukannya.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-f61a11cbfed1b065",
+      "text": "Ketik gerabak di tempat kelima dari penanda mula.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-b2ce1bb057d27e79",
+      "text": "gerabak bertanda bulan",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-72c69c3532e74504",
+      "text": "gerabak bertanda matahari",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-662887eca09f2627",
+      "text": "gerabak bertanda daun",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-2ac1dcf309e9580d",
+      "text": "Betul! Gerabak bertanda daun berada di tempat kelima.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-394bf4e6bd5b2374",
+      "text": "Di tempat manakah beg bertanda rama-rama dari penanda mula?",
+      "status": "awaiting-owner-approval",
+      "words": 9
+    },
+    {
+      "id": "kd-8e26f17e1a63c5e7",
+      "text": "pertama",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-45e0ac7b8fc1c2bb",
+      "text": "Bagus! beg bertanda rama-rama berada di tempat kedua.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-20edba4b64c8bcc8",
+      "text": "Cari beg bertanda rama-rama. Mula di penanda mula dan kira tempat hingga objek itu.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-c7b00edf07d1c408",
+      "text": "Ketik kereta di tempat kesembilan dari penanda mula.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-0e35dfc4a0b9483c",
+      "text": "kereta bertanda ikan",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-97634c0e5b45846d",
+      "text": "kereta bertanda rama-rama",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-e11177464837b62d",
+      "text": "kereta bertanda epal",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-759c860ac239da5d",
+      "text": "kereta bertanda awan",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-17e2f3c8010b491e",
+      "text": "kereta bertanda bintang",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-5bfe644b82003b79",
+      "text": "kereta bertanda bulan",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-f1a6a1174db11dd3",
+      "text": "kereta bertanda matahari",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-b48a0718bbcef885",
+      "text": "kereta bertanda daun",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-3e8635956df4a9a3",
+      "text": "kereta bertanda bunga",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-052ee89efa4e59bb",
+      "text": "kereta bertanda hati",
+      "status": "awaiting-owner-approval",
+      "words": 3
+    },
+    {
+      "id": "kd-c8d1da4a57a9877e",
+      "text": "Betul! Kereta bertanda bunga berada di tempat kesembilan.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-1eb6079dcc444027",
+      "text": "Di tempat manakah beg bertanda matahari dari penanda mula?",
+      "status": "awaiting-owner-approval",
+      "words": 9
+    },
+    {
+      "id": "kd-8acd2e0b631c7397",
+      "text": "keenam",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-b376390859922a6e",
+      "text": "Bagus! beg bertanda matahari berada di tempat keenam.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-d479b9d54194f905",
+      "text": "Cari beg bertanda matahari. Mula di penanda mula dan kira tempat hingga objek itu.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-0a9de2401ff4efb6",
+      "text": "Ketik gerabak di tempat ketujuh dari penanda mula.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-a7600d50bde37534",
+      "text": "Betul! Gerabak bertanda awan berada di tempat ketujuh.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-ccfebaa7b6a98442",
+      "text": "Bagus! beg bertanda bintang berada di tempat pertama.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-76c2ef752c4f6efa",
+      "text": "Ketik gerabak di tempat kesembilan dari penanda mula.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-81f109b7ae301110",
+      "text": "Betul! Gerabak bertanda epal berada di tempat kesembilan.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-fd85486ba45b57ee",
+      "text": "Di tempat manakah kereta bertanda bunga dari penanda mula?",
+      "status": "awaiting-owner-approval",
+      "words": 9
+    },
+    {
+      "id": "kd-98cc8beee64ae549",
+      "text": "Bagus! kereta bertanda bunga berada di tempat ketujuh.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-a2eb8477f630aed8",
+      "text": "Cari kereta bertanda bunga. Mula di penanda mula dan kira tempat hingga objek itu.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-5276c1dd613100b5",
+      "text": "Berapa beg semuanya? Kita mahu bilangan, bukan kedudukan.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-7b65c8a3d8dfa1e8",
+      "text": "lapan",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-0d0ef5a425f8f3cc",
+      "text": "sepuluh",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-fac67132597813cd",
+      "text": "sembilan",
+      "status": "awaiting-owner-approval",
+      "words": 1
+    },
+    {
+      "id": "kd-ac2a45a3b31c74bc",
+      "text": "Betul! Ada sepuluh beg semuanya. Beg bertanda rama-rama berada di tempat kelima; itu kedudukannya.",
+      "status": "awaiting-owner-approval",
+      "words": 14
+    },
+    {
+      "id": "kd-7d79871576317731",
+      "text": "Kira setiap beg sekali sahaja, dari satu hujung ke hujung yang lain.",
+      "status": "awaiting-owner-approval",
+      "words": 12
+    },
+    {
+      "id": "kd-e53df02f21f2174c",
+      "text": "Betul! Beg bertanda bunga berada di tempat ketiga.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-4cff8b38ecabfb9d",
+      "text": "Di manakah kita mula menentukan kedudukan?",
+      "status": "awaiting-owner-approval",
+      "words": 6
+    },
+    {
+      "id": "kd-7626b4dad53ae23f",
+      "text": "Mula dari penanda mula dan ikut arah anak panah.",
+      "status": "awaiting-owner-approval",
+      "words": 9
+    },
+    {
+      "id": "kd-6a76f2246f2d4d0e",
+      "text": "Di tempat manakah beg daun?",
+      "status": "awaiting-owner-approval",
+      "words": 5
+    },
+    {
+      "id": "kd-cf6e9fdf53cec824",
+      "text": "Beg daun berada di tempat keempat.",
+      "status": "awaiting-owner-approval",
+      "words": 6
+    },
+    {
+      "id": "kd-3c28e6be52fdfdf0",
+      "text": "Apakah nama tempat terakhir dalam barisan sepuluh beg ini?",
+      "status": "awaiting-owner-approval",
+      "words": 9
+    },
+    {
+      "id": "kd-e3f78c5f85c441e8",
+      "text": "Tempat kesepuluh.",
+      "status": "awaiting-owner-approval",
+      "words": 2
+    },
+    {
+      "id": "kd-bf43d4990ceee3e9",
+      "text": "Jika penanda mula berpindah ke hujung ini, adakah kedudukan masih sama?",
+      "status": "awaiting-owner-approval",
+      "words": 11
+    },
+    {
+      "id": "kd-7f143463a7ec2c13",
+      "text": "Tidak. Beg bunga kini berada di tempat pertama.",
+      "status": "awaiting-owner-approval",
+      "words": 8
+    },
+    {
+      "id": "kd-b6c322c16cda5e21",
+      "text": "Wah, kamu hebat! Semua soalan utama selesai. Mahu cuba tiga soalan bonus atau kembali selesaikan misi?",
+      "status": "reuse-approved",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ccbc78b1761d2d5a4003ed29ed0c0e50_speech_e9001db7.audio",
+      "sha256": "8360180700abb74a8b0d4b4e5811bb039d454b0a84791c293b04a5c590ee93d6",
+      "words": 16
+    },
+    {
+      "id": "kd-4153689e944a876a",
+      "text": "Syabas, kawan! Kamu sudah jumpa beg bunga di tempat ketiga. Penjaga kebun pun menerima bekalannya. Ingat, kedudukan bermula dari penanda mula. Terima kasih kerana membantu Suku!",
+      "status": "awaiting-owner-approval",
+      "words": 26
+    },
+    {
+      "id": "kd-eb24c3123a5f300d",
+      "text": "Jom cuba di rumah! Susun sepuluh pensel atau mainan dalam satu barisan. Tentukan penanda mula. Tunjuk yang pertama, kelima dan kesepuluh. Pindahkan penanda mula ke hujung yang lain. Apakah kedudukan mainan tadi sekarang?",
+      "status": "awaiting-owner-approval",
+      "words": 33
+    }
+  ],
+  "groups": [
+    {
+      "id": "greet",
+      "segments": [
+        {
+          "clipId": "kd-f24ebc753ea81604",
+          "focus": "suku"
+        }
+      ]
+    },
+    {
+      "id": "mission",
+      "segments": [
+        {
+          "clipId": "kd-7ec25c3234e6246f",
+          "focus": "start"
+        }
+      ]
+    },
+    {
+      "id": "d-bilangan",
+      "segments": [
+        {
+          "clipId": "kd-58d4ac472a56a3f6",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-6712a0116c00d121",
+          "focus": "all"
+        },
+        {
+          "clipId": "kd-efaa175e302888d2",
+          "focus": "item:bintang"
+        },
+        {
+          "clipId": "kd-462973fa891e3755",
+          "focus": "item:bulan"
+        },
+        {
+          "clipId": "kd-a594f714668092d9",
+          "focus": "item:matahari"
+        },
+        {
+          "clipId": "kd-3290068b07e060c0",
+          "focus": "summary"
+        }
+      ]
+    },
+    {
+      "id": "d-five",
+      "segments": [
+        {
+          "clipId": "kd-ca4dc06b0bd40275",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-efaa175e302888d2",
+          "focus": "item:bintang"
+        },
+        {
+          "clipId": "kd-462973fa891e3755",
+          "focus": "item:bulan"
+        },
+        {
+          "clipId": "kd-a594f714668092d9",
+          "focus": "item:matahari"
+        },
+        {
+          "clipId": "kd-7c6afec7f6c5c01f",
+          "focus": "item:daun"
+        },
+        {
+          "clipId": "kd-51072f61b33b13c8",
+          "focus": "item:bunga"
+        },
+        {
+          "clipId": "kd-0cb70c1bb200627e",
+          "focus": "summary"
+        }
+      ]
+    },
+    {
+      "id": "d-ten",
+      "segments": [
+        {
+          "clipId": "kd-8e97b338e0ec743a",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-efaa175e302888d2",
+          "focus": "item:bintang"
+        },
+        {
+          "clipId": "kd-462973fa891e3755",
+          "focus": "item:bulan"
+        },
+        {
+          "clipId": "kd-a594f714668092d9",
+          "focus": "item:matahari"
+        },
+        {
+          "clipId": "kd-7c6afec7f6c5c01f",
+          "focus": "item:daun"
+        },
+        {
+          "clipId": "kd-51072f61b33b13c8",
+          "focus": "item:bunga"
+        },
+        {
+          "clipId": "kd-d7f641298894b17b",
+          "focus": "item:hati"
+        },
+        {
+          "clipId": "kd-e9c2502086f405e6",
+          "focus": "item:ikan"
+        },
+        {
+          "clipId": "kd-da1125b26fb5b556",
+          "focus": "item:rama-rama"
+        },
+        {
+          "clipId": "kd-41d1012e7cb2e8cd",
+          "focus": "item:epal"
+        },
+        {
+          "clipId": "kd-13c22068f246d8c5",
+          "focus": "item:awan"
+        },
+        {
+          "clipId": "kd-1ef97ccd77bea794",
+          "focus": "summary"
+        }
+      ]
+    },
+    {
+      "id": "d-reverse",
+      "segments": [
+        {
+          "clipId": "kd-d2ebe98ee8e3a7a2",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-e79d861c81eb4112",
+          "focus": "shift-start"
+        },
+        {
+          "clipId": "kd-bc6dc67785cae2e7",
+          "focus": "item:bunga"
+        },
+        {
+          "clipId": "kd-4d05f3082668421b",
+          "focus": "item:daun"
+        },
+        {
+          "clipId": "kd-a594f714668092d9",
+          "focus": "item:matahari"
+        },
+        {
+          "clipId": "kd-6da529e089c60d2c",
+          "focus": "item:bulan"
+        },
+        {
+          "clipId": "kd-8c5161ba6c561346",
+          "focus": "item:bintang"
+        },
+        {
+          "clipId": "kd-c492c11fb401749c",
+          "focus": "summary"
+        }
+      ]
+    },
+    {
+      "id": "d-select",
+      "segments": [
+        {
+          "clipId": "kd-fa028bbd04c728f9",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-efaa175e302888d2",
+          "focus": "item:bintang"
+        },
+        {
+          "clipId": "kd-462973fa891e3755",
+          "focus": "item:bulan"
+        },
+        {
+          "clipId": "kd-a594f714668092d9",
+          "focus": "item:matahari"
+        },
+        {
+          "clipId": "kd-7c6afec7f6c5c01f",
+          "focus": "item:daun"
+        },
+        {
+          "clipId": "kd-473acb330ace6856",
+          "focus": "summary"
+        }
+      ]
+    },
+    {
+      "id": "c1-ask",
+      "segments": [
+        {
+          "clipId": "kd-a8f93b99d43ac704",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-5c85ff0dd3d93fff",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-2cc570246b83cbfd",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-104fa29780a535a0",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-0b51281c403e330c",
+          "focus": "option:3"
+        }
+      ]
+    },
+    {
+      "id": "c1-correct",
+      "segments": [
+        {
+          "clipId": "kd-3c0b914cd21ede83",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "c1-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-7edb7c7549bd40e2",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-a8f93b99d43ac704",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-5c85ff0dd3d93fff",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-2cc570246b83cbfd",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-104fa29780a535a0",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-0b51281c403e330c",
+          "focus": "option:3"
+        }
+      ]
+    },
+    {
+      "id": "c2-ask",
+      "segments": [
+        {
+          "clipId": "kd-700edde4ca76a876",
+          "focus": "subject:hati"
+        },
+        {
+          "clipId": "kd-0dcb364e31ef4e51",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-5a5f6eb68aaf5feb",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-764af5d2e9692aea",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "c2-correct",
+      "segments": [
+        {
+          "clipId": "kd-98729c2e53ab2d16",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "c2-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-87fea5df4209bb90",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-700edde4ca76a876",
+          "focus": "subject:hati"
+        },
+        {
+          "clipId": "kd-0dcb364e31ef4e51",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-5a5f6eb68aaf5feb",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-764af5d2e9692aea",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "c3-ask",
+      "segments": [
+        {
+          "clipId": "kd-644657eff77bc95f",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-37df30c3a54f5fa7",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-ddbaeb2cb1854656",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-34ec61452a763720",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-cb22dff6f48ea76e",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-7755d6a597275fde",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-8c4ed85e13f5ae20",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-865811f98ac0038c",
+          "focus": "option:6"
+        }
+      ]
+    },
+    {
+      "id": "c3-correct",
+      "segments": [
+        {
+          "clipId": "kd-c2c3221abed039bf",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "c3-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-7edb7c7549bd40e2",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-644657eff77bc95f",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-37df30c3a54f5fa7",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-ddbaeb2cb1854656",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-34ec61452a763720",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-cb22dff6f48ea76e",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-7755d6a597275fde",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-8c4ed85e13f5ae20",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-865811f98ac0038c",
+          "focus": "option:6"
+        }
+      ]
+    },
+    {
+      "id": "c4-ask",
+      "segments": [
+        {
+          "clipId": "kd-24f4f323c3accfb2",
+          "focus": "subject:bintang"
+        },
+        {
+          "clipId": "kd-62bae804fb928f8c",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-14289c0d76124ce1",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-80c06e8893e721dd",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "c4-correct",
+      "segments": [
+        {
+          "clipId": "kd-c417127b6f243a18",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "c4-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-4ea5ae614703c062",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-24f4f323c3accfb2",
+          "focus": "subject:bintang"
+        },
+        {
+          "clipId": "kd-62bae804fb928f8c",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-14289c0d76124ce1",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-80c06e8893e721dd",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "c5-ask",
+      "segments": [
+        {
+          "clipId": "kd-a5f7f7d56e747afc",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-2cc570246b83cbfd",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-104fa29780a535a0",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-0b51281c403e330c",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-0aef88f696eecb62",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-afb55fe1f911728d",
+          "focus": "option:4"
+        }
+      ]
+    },
+    {
+      "id": "c5-correct",
+      "segments": [
+        {
+          "clipId": "kd-5eaaf0b4404e8ac6",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "c5-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-7edb7c7549bd40e2",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-a5f7f7d56e747afc",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-2cc570246b83cbfd",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-104fa29780a535a0",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-0b51281c403e330c",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-0aef88f696eecb62",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-afb55fe1f911728d",
+          "focus": "option:4"
+        }
+      ]
+    },
+    {
+      "id": "c6-ask",
+      "segments": [
+        {
+          "clipId": "kd-4ca4012e92078bbd",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-af35bd90273f2d25",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-362f872e5bd9d979",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-ca4ec502c0aa94a7",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "c6-correct",
+      "segments": [
+        {
+          "clipId": "kd-70d69e1ca7f76b80",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "c6-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-e2889a5b900638cf",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-4ca4012e92078bbd",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-af35bd90273f2d25",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-362f872e5bd9d979",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-ca4ec502c0aa94a7",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p04-ask",
+      "segments": [
+        {
+          "clipId": "kd-b7748bd623bc1820",
+          "focus": "subject:awan"
+        },
+        {
+          "clipId": "kd-764af5d2e9692aea",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-a1daaac57ee18e7e",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-5a5f6eb68aaf5feb",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p04-correct",
+      "segments": [
+        {
+          "clipId": "kd-5ae1f313b16e8a6f",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p04-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-701cc966b322e755",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-b7748bd623bc1820",
+          "focus": "subject:awan"
+        },
+        {
+          "clipId": "kd-764af5d2e9692aea",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-a1daaac57ee18e7e",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-5a5f6eb68aaf5feb",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p01-ask",
+      "segments": [
+        {
+          "clipId": "kd-a8f93b99d43ac704",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-2cc570246b83cbfd",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-104fa29780a535a0",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-0b51281c403e330c",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-0aef88f696eecb62",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-afb55fe1f911728d",
+          "focus": "option:4"
+        }
+      ]
+    },
+    {
+      "id": "p01-correct",
+      "segments": [
+        {
+          "clipId": "kd-317acfc3d847c806",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p01-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-7edb7c7549bd40e2",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-a8f93b99d43ac704",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-2cc570246b83cbfd",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-104fa29780a535a0",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-0b51281c403e330c",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-0aef88f696eecb62",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-afb55fe1f911728d",
+          "focus": "option:4"
+        }
+      ]
+    },
+    {
+      "id": "p08-ask",
+      "segments": [
+        {
+          "clipId": "kd-079ece544d022b5c",
+          "focus": "subject:ikan"
+        },
+        {
+          "clipId": "kd-14289c0d76124ce1",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-62bae804fb928f8c",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-51856f63ffed2af4",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p08-correct",
+      "segments": [
+        {
+          "clipId": "kd-a4fb84c462d507af",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p08-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-9733dfeb17a21733",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-079ece544d022b5c",
+          "focus": "subject:ikan"
+        },
+        {
+          "clipId": "kd-14289c0d76124ce1",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-62bae804fb928f8c",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-51856f63ffed2af4",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p03-ask",
+      "segments": [
+        {
+          "clipId": "kd-41eac627920354e8",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-0aef88f696eecb62",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-afb55fe1f911728d",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-25953f26bdd23f37",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-5e3d42b0b7f23e0c",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-4f64bcb4e8146210",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-303100153b208476",
+          "focus": "option:5"
+        }
+      ]
+    },
+    {
+      "id": "p03-correct",
+      "segments": [
+        {
+          "clipId": "kd-089cf316c84e0b4f",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p03-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-7edb7c7549bd40e2",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-41eac627920354e8",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-0aef88f696eecb62",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-afb55fe1f911728d",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-25953f26bdd23f37",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-5e3d42b0b7f23e0c",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-4f64bcb4e8146210",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-303100153b208476",
+          "focus": "option:5"
+        }
+      ]
+    },
+    {
+      "id": "p10-ask",
+      "segments": [
+        {
+          "clipId": "kd-14da4f82bcdd8b35",
+          "focus": "subject:awan"
+        },
+        {
+          "clipId": "kd-80c06e8893e721dd",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-62bae804fb928f8c",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-14289c0d76124ce1",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p10-correct",
+      "segments": [
+        {
+          "clipId": "kd-7559e6f8afc93eb2",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p10-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-29a3b4b2feb539d1",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-14da4f82bcdd8b35",
+          "focus": "subject:awan"
+        },
+        {
+          "clipId": "kd-80c06e8893e721dd",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-62bae804fb928f8c",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-14289c0d76124ce1",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p11-ask",
+      "segments": [
+        {
+          "clipId": "kd-4ca4012e92078bbd",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-4041f4291afefa66",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-00211591ce366b87",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-f0bd9f089e86fea7",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p11-correct",
+      "segments": [
+        {
+          "clipId": "kd-d278e1c6be243ec2",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p11-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-e2889a5b900638cf",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-4ca4012e92078bbd",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-4041f4291afefa66",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-00211591ce366b87",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-f0bd9f089e86fea7",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p05-ask",
+      "segments": [
+        {
+          "clipId": "kd-f61a11cbfed1b065",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-b2ce1bb057d27e79",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-72c69c3532e74504",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-662887eca09f2627",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-37df30c3a54f5fa7",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-ddbaeb2cb1854656",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-34ec61452a763720",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-cb22dff6f48ea76e",
+          "focus": "option:6"
+        }
+      ]
+    },
+    {
+      "id": "p05-correct",
+      "segments": [
+        {
+          "clipId": "kd-2ac1dcf309e9580d",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p05-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-7edb7c7549bd40e2",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-f61a11cbfed1b065",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-b2ce1bb057d27e79",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-72c69c3532e74504",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-662887eca09f2627",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-37df30c3a54f5fa7",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-ddbaeb2cb1854656",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-34ec61452a763720",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-cb22dff6f48ea76e",
+          "focus": "option:6"
+        }
+      ]
+    },
+    {
+      "id": "p02-ask",
+      "segments": [
+        {
+          "clipId": "kd-394bf4e6bd5b2374",
+          "focus": "subject:rama-rama"
+        },
+        {
+          "clipId": "kd-5a5f6eb68aaf5feb",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-0dcb364e31ef4e51",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-8e26f17e1a63c5e7",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p02-correct",
+      "segments": [
+        {
+          "clipId": "kd-45e0ac7b8fc1c2bb",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p02-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-20edba4b64c8bcc8",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-394bf4e6bd5b2374",
+          "focus": "subject:rama-rama"
+        },
+        {
+          "clipId": "kd-5a5f6eb68aaf5feb",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-0dcb364e31ef4e51",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-8e26f17e1a63c5e7",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p09-ask",
+      "segments": [
+        {
+          "clipId": "kd-c7b00edf07d1c408",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-0e35dfc4a0b9483c",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-97634c0e5b45846d",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-e11177464837b62d",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-759c860ac239da5d",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-17e2f3c8010b491e",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-5bfe644b82003b79",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-f1a6a1174db11dd3",
+          "focus": "option:6"
+        },
+        {
+          "clipId": "kd-b48a0718bbcef885",
+          "focus": "option:7"
+        },
+        {
+          "clipId": "kd-3e8635956df4a9a3",
+          "focus": "option:8"
+        },
+        {
+          "clipId": "kd-052ee89efa4e59bb",
+          "focus": "option:9"
+        }
+      ]
+    },
+    {
+      "id": "p09-correct",
+      "segments": [
+        {
+          "clipId": "kd-c8d1da4a57a9877e",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p09-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-7edb7c7549bd40e2",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-c7b00edf07d1c408",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-0e35dfc4a0b9483c",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-97634c0e5b45846d",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-e11177464837b62d",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-759c860ac239da5d",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-17e2f3c8010b491e",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-5bfe644b82003b79",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-f1a6a1174db11dd3",
+          "focus": "option:6"
+        },
+        {
+          "clipId": "kd-b48a0718bbcef885",
+          "focus": "option:7"
+        },
+        {
+          "clipId": "kd-3e8635956df4a9a3",
+          "focus": "option:8"
+        },
+        {
+          "clipId": "kd-052ee89efa4e59bb",
+          "focus": "option:9"
+        }
+      ]
+    },
+    {
+      "id": "p06-ask",
+      "segments": [
+        {
+          "clipId": "kd-1eb6079dcc444027",
+          "focus": "subject:matahari"
+        },
+        {
+          "clipId": "kd-a1daaac57ee18e7e",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-51856f63ffed2af4",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-8acd2e0b631c7397",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p06-correct",
+      "segments": [
+        {
+          "clipId": "kd-b376390859922a6e",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p06-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-d479b9d54194f905",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-1eb6079dcc444027",
+          "focus": "subject:matahari"
+        },
+        {
+          "clipId": "kd-a1daaac57ee18e7e",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-51856f63ffed2af4",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-8acd2e0b631c7397",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p07-ask",
+      "segments": [
+        {
+          "clipId": "kd-0a9de2401ff4efb6",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-662887eca09f2627",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-37df30c3a54f5fa7",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-ddbaeb2cb1854656",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-34ec61452a763720",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-cb22dff6f48ea76e",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-7755d6a597275fde",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-8c4ed85e13f5ae20",
+          "focus": "option:6"
+        },
+        {
+          "clipId": "kd-865811f98ac0038c",
+          "focus": "option:7"
+        }
+      ]
+    },
+    {
+      "id": "p07-correct",
+      "segments": [
+        {
+          "clipId": "kd-a7600d50bde37534",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p07-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-7edb7c7549bd40e2",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-0a9de2401ff4efb6",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-662887eca09f2627",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-37df30c3a54f5fa7",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-ddbaeb2cb1854656",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-34ec61452a763720",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-cb22dff6f48ea76e",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-7755d6a597275fde",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-8c4ed85e13f5ae20",
+          "focus": "option:6"
+        },
+        {
+          "clipId": "kd-865811f98ac0038c",
+          "focus": "option:7"
+        }
+      ]
+    },
+    {
+      "id": "p12-ask",
+      "segments": [
+        {
+          "clipId": "kd-24f4f323c3accfb2",
+          "focus": "subject:bintang"
+        },
+        {
+          "clipId": "kd-a1daaac57ee18e7e",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-0dcb364e31ef4e51",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-8e26f17e1a63c5e7",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "p12-correct",
+      "segments": [
+        {
+          "clipId": "kd-ccfebaa7b6a98442",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "p12-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-4ea5ae614703c062",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-24f4f323c3accfb2",
+          "focus": "subject:bintang"
+        },
+        {
+          "clipId": "kd-a1daaac57ee18e7e",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-0dcb364e31ef4e51",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-8e26f17e1a63c5e7",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "b01-ask",
+      "segments": [
+        {
+          "clipId": "kd-76c2ef752c4f6efa",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-cb22dff6f48ea76e",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-7755d6a597275fde",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-8c4ed85e13f5ae20",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-865811f98ac0038c",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-b2ce1bb057d27e79",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-72c69c3532e74504",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-662887eca09f2627",
+          "focus": "option:6"
+        },
+        {
+          "clipId": "kd-37df30c3a54f5fa7",
+          "focus": "option:7"
+        },
+        {
+          "clipId": "kd-ddbaeb2cb1854656",
+          "focus": "option:8"
+        },
+        {
+          "clipId": "kd-34ec61452a763720",
+          "focus": "option:9"
+        }
+      ]
+    },
+    {
+      "id": "b01-correct",
+      "segments": [
+        {
+          "clipId": "kd-81f109b7ae301110",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "b01-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-7edb7c7549bd40e2",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-76c2ef752c4f6efa",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-cb22dff6f48ea76e",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-7755d6a597275fde",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-8c4ed85e13f5ae20",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-865811f98ac0038c",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-b2ce1bb057d27e79",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-72c69c3532e74504",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-662887eca09f2627",
+          "focus": "option:6"
+        },
+        {
+          "clipId": "kd-37df30c3a54f5fa7",
+          "focus": "option:7"
+        },
+        {
+          "clipId": "kd-ddbaeb2cb1854656",
+          "focus": "option:8"
+        },
+        {
+          "clipId": "kd-34ec61452a763720",
+          "focus": "option:9"
+        }
+      ]
+    },
+    {
+      "id": "b02-ask",
+      "segments": [
+        {
+          "clipId": "kd-fd85486ba45b57ee",
+          "focus": "subject:bunga"
+        },
+        {
+          "clipId": "kd-8acd2e0b631c7397",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-51856f63ffed2af4",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-62bae804fb928f8c",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "b02-correct",
+      "segments": [
+        {
+          "clipId": "kd-98cc8beee64ae549",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "b02-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-a2eb8477f630aed8",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-fd85486ba45b57ee",
+          "focus": "subject:bunga"
+        },
+        {
+          "clipId": "kd-8acd2e0b631c7397",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-51856f63ffed2af4",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-62bae804fb928f8c",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "b03-ask",
+      "segments": [
+        {
+          "clipId": "kd-5276c1dd613100b5",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-7b65c8a3d8dfa1e8",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-0d0ef5a425f8f3cc",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-fac67132597813cd",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "b03-correct",
+      "segments": [
+        {
+          "clipId": "kd-ac2a45a3b31c74bc",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "b03-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-7d79871576317731",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-5276c1dd613100b5",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-7b65c8a3d8dfa1e8",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-0d0ef5a425f8f3cc",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-fac67132597813cd",
+          "focus": "option:2"
+        }
+      ]
+    },
+    {
+      "id": "mission-finish-ask",
+      "segments": [
+        {
+          "clipId": "kd-41eac627920354e8",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-303100153b208476",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-afb55fe1f911728d",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-0b51281c403e330c",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-104fa29780a535a0",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-5c85ff0dd3d93fff",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-2cc570246b83cbfd",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-0aef88f696eecb62",
+          "focus": "option:6"
+        },
+        {
+          "clipId": "kd-25953f26bdd23f37",
+          "focus": "option:7"
+        },
+        {
+          "clipId": "kd-5e3d42b0b7f23e0c",
+          "focus": "option:8"
+        },
+        {
+          "clipId": "kd-4f64bcb4e8146210",
+          "focus": "option:9"
+        }
+      ]
+    },
+    {
+      "id": "mission-finish-correct",
+      "segments": [
+        {
+          "clipId": "kd-e53df02f21f2174c",
+          "focus": "correct"
+        }
+      ]
+    },
+    {
+      "id": "mission-finish-retry",
+      "segments": [
+        {
+          "clipId": "kd-690c1c0f9c7aca46",
+          "focus": null
+        },
+        {
+          "clipId": "kd-7edb7c7549bd40e2",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-41eac627920354e8",
+          "focus": "start"
+        },
+        {
+          "clipId": "kd-303100153b208476",
+          "focus": "option:0"
+        },
+        {
+          "clipId": "kd-afb55fe1f911728d",
+          "focus": "option:1"
+        },
+        {
+          "clipId": "kd-0b51281c403e330c",
+          "focus": "option:2"
+        },
+        {
+          "clipId": "kd-104fa29780a535a0",
+          "focus": "option:3"
+        },
+        {
+          "clipId": "kd-5c85ff0dd3d93fff",
+          "focus": "option:4"
+        },
+        {
+          "clipId": "kd-2cc570246b83cbfd",
+          "focus": "option:5"
+        },
+        {
+          "clipId": "kd-0aef88f696eecb62",
+          "focus": "option:6"
+        },
+        {
+          "clipId": "kd-25953f26bdd23f37",
+          "focus": "option:7"
+        },
+        {
+          "clipId": "kd-5e3d42b0b7f23e0c",
+          "focus": "option:8"
+        },
+        {
+          "clipId": "kd-4f64bcb4e8146210",
+          "focus": "option:9"
+        }
+      ]
+    },
+    {
+      "id": "r1-q",
+      "segments": [
+        {
+          "clipId": "kd-4cff8b38ecabfb9d",
+          "focus": "start"
+        }
+      ]
+    },
+    {
+      "id": "r1-a",
+      "segments": [
+        {
+          "clipId": "kd-7626b4dad53ae23f",
+          "focus": "start"
+        }
+      ]
+    },
+    {
+      "id": "r2-q",
+      "segments": [
+        {
+          "clipId": "kd-6a76f2246f2d4d0e",
+          "focus": "start"
+        }
+      ]
+    },
+    {
+      "id": "r2-a",
+      "segments": [
+        {
+          "clipId": "kd-cf6e9fdf53cec824",
+          "focus": "item:daun"
+        }
+      ]
+    },
+    {
+      "id": "r3-q",
+      "segments": [
+        {
+          "clipId": "kd-3c28e6be52fdfdf0",
+          "focus": "start"
+        }
+      ]
+    },
+    {
+      "id": "r3-a",
+      "segments": [
+        {
+          "clipId": "kd-e3f78c5f85c441e8",
+          "focus": "item:awan"
+        }
+      ]
+    },
+    {
+      "id": "r4-q",
+      "segments": [
+        {
+          "clipId": "kd-bf43d4990ceee3e9",
+          "focus": "start"
+        }
+      ]
+    },
+    {
+      "id": "r4-a",
+      "segments": [
+        {
+          "clipId": "kd-7f143463a7ec2c13",
+          "focus": "item:bunga"
+        }
+      ]
+    },
+    {
+      "id": "bonus",
+      "segments": [
+        {
+          "clipId": "kd-b6c322c16cda5e21",
+          "focus": null
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "segments": [
+        {
+          "clipId": "kd-4153689e944a876a",
+          "focus": "item:bunga"
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "segments": [
+        {
+          "clipId": "kd-eb24c3123a5f300d",
+          "focus": null
+        }
+      ]
+    }
+  ]
+}
