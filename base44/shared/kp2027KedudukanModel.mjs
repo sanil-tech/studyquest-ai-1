@@ -7,7 +7,6 @@ export function positionOf(items,start,item){if(!["near","far"].includes(start))
 export function objectAt(items,start,word){const i=ORDINAL.indexOf(word);return i<0||i>=items.length||!["near","far"].includes(start)?undefined:start==="near"?items[i]:items[items.length-1-i];}
 export const countWords=["sifar","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan","sepuluh"];
 export const greeting="Hai, kawan! Papan tanda kebun sudah siap. Hari ini Suku nak ajak kamu belajar kedudukan nombor. Jom kita lihat siapa dalam barisan!";
-export const mission="Wah, bekalan benih sudah sampai ke pintu kebun! Setiap beg ada tanda berbeza. Penjaga kebun mahu beg bunga yang berada di tempat ketiga dari penanda mula. Boleh bantu Suku memahami kedudukan dalam barisan dahulu?";
 export const missionSafe="Wah, bekalan benih sudah sampai ke pintu kebun! Setiap beg ada tanda berbeza. Penjaga kebun mahu beg di tempat ketiga dari penanda mula. Boleh bantu Suku mencari beg itu? Jom belajar dahulu!";
 export const wrong="Belum tepat. Mari fikir dan cuba sekali lagi.";
 export const bonusIntro="Wah, kamu hebat! Semua soalan utama selesai. Mahu cuba tiga soalan bonus atau kembali selesaikan misi?";
