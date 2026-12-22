@@ -1339,5 +1339,25 @@ export const compareRecorded=Object.freeze({
     "seconds": 6.48,
     "bytes": 318800,
     "sha256": "d5db34ce050f4bfd067ced67dc79dab148f866a0b17cbebfbba3f325982c181f"
+  },
+  "Alamak! Ada tiga bakul benih. Suku pegang tiga label: paling banyak, paling sedikit dan sama banyak. Boleh kamu bantu Suku pilih label yang sesuai?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/672345be8151c9057c1fdfc9020f5b98_speech_1d9a9aa9.audio",
+    "credits": 0.5658000000000001,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 12.48,
+    "bytes": 606800,
+    "sha256": "e9ee570843826f5cd455b1677698fede83845bdcb670573de0d60da722ca118a"
+  },
+  "Wah, kita berjaya! Empat puluh tujuh benih paling banyak. Tiga puluh lapan benih paling sedikit. Tiada dua bakul yang sama banyak, jadi label itu Suku simpan. Terima kasih kerana membantu Suku!": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/075aa6c6687303c0830200febd681eec_speech_a0a79353.audio",
+    "credits": 0.6787000000000001,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 14.96,
+    "bytes": 725840,
+    "sha256": "95461491227e837156f6551ab581d5ee8acd0fd645f40ebe51bb231d0eb2f173"
   }
 });

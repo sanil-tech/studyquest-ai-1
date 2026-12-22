@@ -116,22 +116,15 @@
 .kc-mini-seeds i {width:100%;max-width:.92rem;}
 
 .kc-sapaan-avatar {display:block;width:clamp(7.25rem,30vw,10rem);height:auto;aspect-ratio:1;object-fit:cover;margin:.25rem auto;border-radius:50%;border:4px solid #d3eab8;}
-.kc-mission-scene{max-width:36rem;margin-inline:auto;border:1px solid #acd4bc;border-radius:1rem;padding:.45rem;background:#f6fbf2;}
-.kc-mission-supplies{margin-top:.5rem;}
-.kc-pending-labels{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;margin:.55rem auto .2rem;}
-.kc-pending-labels span{border:1px dashed #8f601f;border-radius:.45rem;padding:.25rem .45rem;background:#ffecbf;font-weight:700;}
 .kc .kc-small-seeds{display:grid;grid-template-columns:repeat(9,minmax(0,1.55rem));justify-content:start;gap:clamp(2px,1vw,.35rem);}
 .kc .kc-small-seeds[data-spread]{grid-template-columns:repeat(6,minmax(0,1.55rem));justify-content:space-between;}
 .kc-small-seeds i{width:100%;max-width:1.55rem;}
-.kc-mission-scene > img {width:100%;aspect-ratio:1080/315;object-fit:cover;object-position:50% 0;}
-
-/* A single reused basket sprite from Suku's original garden art. */
-.kc-story-table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:.3rem;margin:0;padding:.35rem .2rem .42rem;border-radius:0 0 .65rem .65rem;background:repeating-linear-gradient(4deg,#80563344 0 2px,#b68656aa 2px 8px),linear-gradient(#c89561,#875736);}
-.kc-mission-scene > img{border-radius:.64rem .64rem 0 0;}
-.kc-story-basket{min-width:0;position:relative;text-align:center;margin:0;}
-.kc-basket-sprite{aspect-ratio:305/230;background:url("../../assets/images/dua-bakul-suku.webp") 47.1% 66.73%/354.1% 313.04% no-repeat;clip-path:polygon(0 40%,4% 31%,15% 24%,31% 21%,34% 12%,39% 5%,47% 2%,53% 4%,60% 9%,65% 19%,78% 23%,92% 31%,97% 38%,98% 53%,94% 82%,88% 91%,75% 96%,58% 98%,42% 98%,25% 96%,14% 91%,8% 85%,4% 67%,1% 53%);}
-.kc-story-basket figcaption{display:grid;align-content:end;justify-items:center;gap:.12rem;position:relative;margin:-.44rem .1rem 0;padding:.28rem .1rem .35rem;border-radius:.38rem;background:#fff1ce;box-shadow:0 1px 3px #4c2b22aa;color:#302519;}
-.kc-story-basket-name{font-size:clamp(.55rem,2.3vw,.82rem);font-weight:700;line-height:1.12;}
-.kc-story-basket .kc-mini-total{line-height:1.1;font-size:1rem;}
-.kc-attached-label{margin-top:.12rem;background:#e1f7db;border:1px solid #487454;border-radius:.36rem;color:#17412b;padding:.1rem .17rem;font-size:clamp(.6rem,2vw,.8rem);font-style:normal;font-weight:800;line-height:1.16;overflow-wrap:anywhere;}
-@media (max-width:400px){.kc-story-basket-name{min-height:2.24em;display:grid;place-items:center;}.kc-attached-label{min-height:2.32em;display:grid;place-items:center;}}
+.kc-mission-scene {max-width:44rem;margin:0 auto;}
+.kc-integrated-picture {position:relative;min-width:0;overflow:hidden;border-radius:1rem;isolation:isolate;}
+.kc-integrated-picture>img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;}
+.kc-physical-lettering {position:absolute;inset:0;display:block;width:100%;height:100%;font-family:system-ui,sans-serif;font-weight:850;pointer-events:none;}
+.kc-picture-dialog {width:min(96vw,72rem);max-width:none;max-height:94vh;overflow:auto;margin:auto;padding:.55rem;border:1px solid #acd4bc;border-radius:.8rem;background:#fff;}
+.kc-picture-dialog::backdrop {background:#0a1f16a6;}
+.kc-picture-dialog form {margin:0 0 .5rem;}
+.kc-picture-pan {overflow:auto;}
+.kc-picture-pan .kc-integrated-picture {min-width:640px;}

@@ -6,7 +6,8 @@ import {bandingPairingState,markBandingSeed} from "@/lib/bandingPairing.mjs";
 import {Board} from "./KenaliHundredJourney";
 import {usePracticeCelebration} from "./PracticeCelebration";
 import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
-import story from "@/assets/images/dua-bakul-suku.webp";
+import misiStory from "@/assets/images/banding-misi-kebun.webp";
+import closingStory from "@/assets/images/banding-berjaya-kebun.webp";
 import {opening,demos,practice,core,recall,expected,groups,explain,recovery,assessmentStep,supplyName,questionOptions,chooseDemo,twentyNineSteps,partTwoCopy} from "@/lib/kp2027CompareDraft.mjs";
 import "./kp2027CompareReview.css";
 import "./suku-next-cue.css";
@@ -22,7 +23,6 @@ function VoiceControls(){const voice=useCompareVoice();return <div className="fl
  {voice.enabled&&<button type="button" className={plain} onClick={voice.replay}>Dengar bacaan Suku</button>}
  {voice.failed&&<p className="w-full text-center text-sm" role="status">Audio tidak dapat dimainkan. Tekan Dengar bacaan Suku untuk cuba lagi.</p>}
  </div>;}
-function Art(){return <img className="mx-auto h-auto w-full max-w-xl rounded-xl" src={story} alt="Suku di kebun dengan bakul bekalan benih."/>;}
 function Models({values,target="",showFigures=true,shortlist=[],selectedSupply=null,onChoose=null,disabled=false,spokenSupply=null}){
  return <div className="kc-models" data-n={values.length}>{values.map((n,i)=><section key={i} className="kc-model" aria-label={supplyName(i)} data-answered-supply={selectedSupply===i||undefined} data-focus-band={target&&(!shortlist.length||shortlist.includes(i))?target:undefined}>
  <h4 className="font-bold">{onChoose?<button type="button" className="kc-card-pick" data-kc-reading={spokenSupply===i||undefined} onClick={()=>onChoose(i)} disabled={disabled}>{supplyName(i)}</button>:supplyName(i)}{showFigures?<small className="block font-semibold">{n} benih</small>:null}</h4><Board {...groups(n)}/>
@@ -176,17 +176,33 @@ function Recall({i,next}){
 }
 export default function Kp2027CompareReview(){return <CompareVoiceProvider><CompareLesson/></CompareVoiceProvider>;}
 function TransferReplay(){const voice=useCompareVoice();return voice.enabled?<button type="button" className={plain} onClick={()=>voice.play([voicePlan.konkrit])}>Dengar aktiviti di rumah</button>:null;}
-function MissionScene({done=false}){
- return <div className="kc-mission-scene" data-kc-story={done?"complete":"pending"}><Art/>
-  <div className="kc-mission-supplies kc-story-table" role="group" aria-label="Tiga bakul bekalan di atas meja">
-   {demos.at(-1).values.map((n,i)=><figure className="kc-story-basket" data-kc-story-basket key={n} aria-label={supplyName(i)+": "+n+" benih"+(done&&i>0?(i===1?", paling banyak":", paling sedikit"):"")}>
-    <div className="kc-basket-sprite" aria-hidden="true"/>
-    <figcaption><span className="kc-story-basket-name">{supplyName(i)}</span><strong className="kc-mini-total">{n}</strong>
-     {done&&i>0&&<em className="kc-attached-label">{i===1?"Paling banyak":"Paling sedikit"}</em>}</figcaption>
-   </figure>)}
-  </div>
-  {!done&&<div className="kc-pending-labels" aria-label="Dua label belum dipasang"><span>Paling banyak</span><span>Paling sedikit</span></div>}
+const heldLabels=[{text:"Paling banyak",x:336,y:385,angle:-4},{text:"Paling sedikit",x:343,y:483,angle:-4},{text:"Sama banyak",x:349,y:580,angle:-4}];
+const closedLabels=[{text:"Sama banyak",x:329,y:460,angle:-3},{text:"Paling banyak",x:990,y:559,angle:0,basket:47},{text:"Paling sedikit",x:1318,y:559,angle:0,basket:38}];
+function SceneArt({done=false}){
+ const labels=done?closedLabels:heldLabels;
+ const values=demos.at(-1).values;
+ const description=done?"Suku di kebun dengan tiga bakul: 42, 47 dan 38 benih. Label Paling banyak pada 47, Paling sedikit pada 38, dan Suku menyimpan label Sama banyak.":"Suku memegang tiga label: Paling banyak, Paling sedikit dan Sama banyak. Tiga bakul bertutup bernombor 42, 47 dan 38 berada di atas meja. Tiada label dipasang.";
+ return <div className="kc-integrated-picture" data-kc-story={done?"complete":"pending"}>
+  <img src={done?closingStory:misiStory} width="1080" height="720" alt={description}/>
+  <svg aria-hidden="true" viewBox="0 0 1536 1024" className="kc-physical-lettering">
+   {values.map((n,k)=><g key={n} data-kc-story-basket={n} transform={"translate("+[664,988,1314][k]+" 472)"}>
+    <rect x="-35" y="-25" width="70" height="49" rx="9" fill="#f9e0a8" stroke="#81531d" strokeWidth="2"/>
+    <text textAnchor="middle" dominantBaseline="central" fontSize="33" fill="#35200d">{n}</text>
+   </g>)}
+   {labels.map(({text,x,y,angle,basket})=><text key={text} data-kc-story-label={basket??"held"} x={x} y={y} transform={"rotate("+angle+" "+x+" "+y+")"} textAnchor="middle" dominantBaseline="central" fontSize={basket?"29":"35"} fill="#392511">{text}</text>)}
+  </svg>
  </div>;
+}
+function MissionScene({done=false}){
+ const modal=useRef(null);
+ return <figure className="kc-mission-scene">
+  <SceneArt done={done}/>
+  <button type="button" className={plain+" mx-auto block mt-2"} onClick={()=>modal.current?.showModal()}>Lihat gambar lebih dekat</button>
+  <dialog aria-label="Ilustrasi misi dibesarkan" ref={modal} className="kc-picture-dialog">
+   <form method="dialog"><button type="submit" autoFocus className={plain}>Tutup gambar</button></form>
+   <div className="kc-picture-pan" tabIndex={0} aria-label="Gambar besar yang boleh ditatal"><SceneArt done={done}/></div>
+  </dialog>
+ </figure>;
 }
 function Closing({restart}){
  const voice=useCompareVoice();

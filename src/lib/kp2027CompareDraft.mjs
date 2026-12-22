@@ -4,9 +4,9 @@ export const questionOptions=q=>q.options.map(value=>({value,label:q.kind==="sam
 export const titles=["Sapaan","Misi","Teroka","Cuba","Ingat","Pengukuhan","Misi Berjaya"];
 export const opening={
  welcome:"Hai, kawan! Ingat lagi benih yang kita kira tadi? Wah, hari ini Suku ada cabaran baharu untuk kamu! Jom belajar membandingkan nombor hingga seratus!",
- mission:"Alamak! Suku ada tiga bekalan benih. Suku belum tahu bekalan mana yang paling banyak dan mana yang paling sedikit. Boleh kamu bantu pasang label yang betul? Jom kita belajar cara membandingkannya!",
+ mission:"Alamak! Ada tiga bakul benih. Suku pegang tiga label: paling banyak, paling sedikit dan sama banyak. Boleh kamu bantu Suku pilih label yang sesuai?",
  transfer:"Kalau mahu, susun pensel atau penutup botol kepada dua kumpulan. Padankan satu dengan satu. Ceritakan kepada orang di rumah bagaimana kamu tahu kumpulan mana lebih banyak.",
- finish:"Hore! Kita berjaya! Bekalan yang ada empat puluh tujuh benih paling banyak. Bekalan yang ada tiga puluh lapan benih paling sedikit. Terima kasih kerana membantu Suku memasang label yang betul! Kamu sudah berlatih membandingkan nombor hingga seratus.",
+ finish:"Wah, kita berjaya! Empat puluh tujuh benih paling banyak. Tiga puluh lapan benih paling sedikit. Tiada dua bakul yang sama banyak, jadi label itu Suku simpan. Terima kasih kerana membantu Suku!",
  reasoning:"Ceritakan kepada rakan: apakah yang kamu lihat dahulu, dulang penuh atau benih di luar? Mengapa?",
  coreDone:"Wah, semua latihan utama sudah selesai! Mahu cuba cabaran bonus?"
 };
