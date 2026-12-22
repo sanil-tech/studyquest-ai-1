@@ -10,9 +10,9 @@ export const opening={
  reasoning:"Ceritakan kepada rakan: apakah yang kamu lihat dahulu, dulang penuh atau benih di luar? Mengapa?"
 };
 export const demos=[
- {title:"Sama banyak",values:[3,3],cue:"pair",ask:"Jom padankan benih. Ketik benih yang disorot.",observe:"Adakah kedua-dua bekalan sama banyak?",answer:"Semua benih berpasangan. Tiga dan tiga sama banyak."},
+ {title:"Padankan dua bekalan",values:[3,3],cue:"pair",ask:"Jom padankan benih. Ketik benih yang disorot.",observe:"Adakah kedua-dua bekalan sama banyak?",answer:"Semua benih berpasangan. Tiga dan tiga sama banyak."},
  {title:"Banyak dan sedikit: ada yang berbaki",values:[7,3],cue:"pair",ask:"Jom buat pasangan lagi. Ketik benih yang disorot.",observe:"Bekalan manakah masih ada benih tanpa pasangan?",answer:"Bekalan pertama masih ada benih tanpa pasangan. Jadi, bekalan pertama ada lebih banyak benih dan bekalan kedua ada lebih sedikit. Tujuh lebih daripada tiga. Tiga kurang daripada tujuh."},
- {title:"Jarak berbeza, bilangan sama",values:[4,4],cue:"spacing",ask:"Lihat dua barisan benih. Satu barisan lebih panjang.",observe:"Adakah kedua-dua barisan sama banyak?",answer:"Ya. Kedua-dua barisan ada empat benih. Jarak berubah, tetapi bilangannya sama."},
+ {title:"Barisan pendek dan panjang",values:[4,4],cue:"spacing",ask:"Lihat dua barisan benih. Satu barisan lebih panjang.",observe:"Adakah kedua-dua barisan sama banyak?",answer:"Ya. Kedua-dua barisan ada empat benih. Jarak berubah, tetapi bilangannya sama."},
  {title:"Dulang penuh tidak sama",values:[29,34],cue:"puluh",ask:"Lihat dulang penuh dahulu.",answer:"Tiga dulang lebih daripada dua. Jadi, 34 lebih daripada 29 walaupun 29 ada lebih banyak benih di luar."},
  {title:"Dulang penuh sama banyak",values:[53,58],cue:"sa",ask:"Lihat dulang penuh. Kedua-duanya sama banyak.",answer:"Lapan benih lebih daripada tiga. Jadi, 58 lebih daripada 53, dan 53 kurang daripada 58."},
  {title:"Banding tiga bekalan",values:[42,47,38],cue:"tiga",ask:"Lihat dulang penuh dahulu.",answer:"38 paling kecil kerana ada tiga dulang. 42 dan 47 sama-sama ada empat dulang. 47 paling besar kerana ada tujuh benih di luar."}

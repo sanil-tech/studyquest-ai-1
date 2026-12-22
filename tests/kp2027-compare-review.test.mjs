@@ -7,8 +7,8 @@ test("all questions are within 100, have unique options and exactly one correct 
   assert.equal(new Set(q.options).size,q.options.length);
   assert.equal(q.options.filter(x=>x===expected(q)).length,1);
  }
- assert.deepEqual(core.map(expected),["Sama banyak",25,63,24,87]);
- assert.deepEqual(bonus.map(expected),[100,12,"Tidak sama banyak",67,83]);
+ assert.deepEqual(core.map(expected),["Sama banyak",0,60,100,87]);
+ assert.deepEqual(bonus.map(expected),[63,12,"Tidak sama banyak",67,83]);
 });
 test("representation conserves quantity, including 100 and equal sets",()=>{
  for(const {values} of [...demos,...core,...bonus,practice])for(const x of values){
@@ -38,7 +38,7 @@ test("counting back uses one fewer object on each step from 10 to 0",async()=>{
 });
 test("concrete pairing precedes numeric comparison and stops at the smaller basket",async()=>{
  const {bandingPairingState,markBandingSeed}=await import("../src/lib/bandingPairing.mjs");
- assert.deepEqual(demos.map(d=>d.cue),["pair","pair","puluh","sa","tiga"]);
+ assert.deepEqual(demos.map(d=>d.cue),["pair","pair","spacing","puluh","sa","tiga"]);
  for(const d of demos.slice(0,2)){
   const [a,b]=d.values;
   let mark=[0,0];
@@ -55,13 +55,14 @@ test("concrete pairing precedes numeric comparison and stops at the smaller bask
 });
 test("comparison asks for the named supply instead of its number",async()=>{
  const {questionOptions,supplyName}=await import("../src/lib/kp2027CompareDraft.mjs");
- const {listenPlan}=await import("../src/lib/kp2027CompareVoicePlan.mjs");
+ const {listenPlan,numberSpoken}=await import("../src/lib/kp2027CompareVoicePlan.mjs");
  for(const q of [practice,...core,...bonus]){
   const options=questionOptions(q);
   assert.equal(options.filter(x=>x.value===expected(q)).length,1);
-  assert.deepEqual(listenPlan(q).slice(1).map(c=>c.text),options.map(o=>o.label));
+  assert.deepEqual(listenPlan(q).slice(1).map(c=>c.text),options.map(o=>q.numeric?numberSpoken(o.value):o.label));
   if(q.kind==="sama")assert.deepEqual(options.map(o=>o.label),q.options);
-  else assert.deepEqual(options.map(o=>o.label),q.values.map((_,i)=>supplyName(i)));
+  else if(q.numeric)assert.deepEqual(options.map(o=>o.label),q.options.map(String));
+  else assert.deepEqual(options.map(o=>o.label),q.options.map(v=>supplyName(q.values.indexOf(v))));
  }
  assert.equal(questionOptions(practice).find(o=>o.value===64).label,"Bekalan pertama");
 });
@@ -82,4 +83,15 @@ test("guided demo first chooses the smallest, then resolves two equal tens by sa
  assert.equal(first.cue,"puluh");assert.equal(d.values[first.answerIndex],38);
  assert.equal(later.cue,"sa");assert.deepEqual(later.options,[0,1]);assert.equal(d.values[later.answerIndex],47);
  for(const step of [first,later])assert.ok(step.options.includes(step.answerIndex));
+});
+
+test("varied correct positions, full interval, numeric transfer and sound-linked reason beats",async()=>{
+ const {twentyNineSteps}=await import("../src/lib/kp2027CompareDraft.mjs");
+ const {compareVoicePlan}=await import("../src/lib/kp2027CompareVoicePlan.mjs");
+ assert.deepEqual(core.map(q=>q.options.indexOf(expected(q))),[1,0,1,0,2]);
+ assert.equal(core.filter(q=>q.numeric).length,3);
+ assert.deepEqual([Math.min(...core.flatMap(q=>q.values)),Math.max(...core.flatMap(q=>q.values))],[0,100]);
+ assert.deepEqual(demos.find(x=>x.cue==="spacing").values,[4,4]);
+ assert.deepEqual(twentyNineSteps.map(x=>x.focus),["puluh","puluh","angka"]);
+ assert.match(compareVoicePlan.teroka.find(t=>t.worked).worked[2].text,/tiga puluh empat lebih daripada dua puluh sembilan/);
 });
