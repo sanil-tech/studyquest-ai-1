@@ -21,6 +21,7 @@ const go="min-h-12 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white focus-v
 const tile="min-h-12 min-w-12 rounded-xl border-2 border-emerald-700 bg-white px-3 text-xl font-bold text-teal-950 focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-500";
 const soft="min-h-12 rounded-xl border border-teal-800 bg-white px-3 py-2 font-bold text-teal-950";
 const cueItem=(text)=>({text,timeline:susunanRecorded[text]?.timeline});
+const summaryClip=(id,focus=null)=>{const d=explore.find(x=>x.id===id),a=susunanRecorded[d.spoken],last=a.timeline.at(-1);return {text:d.spoken,focus,segment:{from:last.to,to:a.seconds}};};
 const usePrompt=(texts)=>useComparePrompt(texts.map(x=>typeof x==="string"?cueItem(x):x));
 function Action({children,onClick,locked=false}){
  const voice=useCompareVoice(),ref=useRef(null);
@@ -81,15 +82,20 @@ function GuidedCuba({task,next}){
  const demo=explore.find(x=>x.id===task.demo),voice=useCompareVoice();
  const [step,S]=useState(0),[started,B]=useState(false),[miss,M]=useState(0);
  const done=step===task.values.length-1;
- const items=!started?[demo.spoken]:miss?[{...cueItem(wrong),attempt:miss},cueItem(task.step===1?"Lihat arah dan kira satu langkah.":"Perhatikan bilangan puluh. Bilangan sa tidak berubah.")]:[partial];
+ const items=!started?[demo.spoken]:done?[summaryClip(demo.id)]:miss?[{...cueItem(wrong),attempt:miss},cueItem(task.step===1?"Lihat arah dan kira satu langkah.":"Perhatikan bilangan puluh. Bilangan sa tidak berubah.")]:[partial];
  const gate=usePrompt(items);const values=task.values,opts=[...values].sort((a,b)=>a-b);
+ const spokenFocus=Number(String(voice.cue??"").split(":")[1]),active=Number.isInteger(spokenFocus)?spokenFocus:-1;
+ const [visual,U]=useState({run:0,count:0}),count=visualProgress(voice.playbackId,visual,active);
+ useEffect(()=>{U(old=>old.run===voice.playbackId&&old.count===count?old:{run:voice.playbackId,count});},[voice.playbackId,count]);
+ const revealed=!voice.enabled||gate.unlocked,progress=started?step+1:count;
+ const showAll=started?done:revealed;
  const goNext=n=>{if(!gate.unlocked||done)return;if(n!==values[step+1]){M(m=>m+1);return;}M(0);S(x=>x+1);};
  const {reward}=usePracticeCelebration(task.id,false);
  useEffect(()=>{if(done)reward();},[done]);
  return <><h4 className="font-bold text-lg">{demo.title}</h4><p>{!started?demo.lead:done?demo.reason:"Pilih nombor berikutnya."}</p>
- <NumberLine values={values} focus={started?step:-1} progress={started?step+1:0} revealed={!started||done} step={task.step}/>
- <NumberBoardTrack values={values.map((x,i)=>!started||i<=step?x:null)} active={started?step:-1} caption="Laluan nombor"/>
- {task.step===10&&<SeedTransfer values={values} progress={step+1} showAll={false}/>}
+ <NumberLine values={values} focus={started?step:active} progress={progress} revealed={showAll} step={task.step}/>
+ <NumberBoardTrack values={values.map((x,i)=>showAll||i<progress?x:null)} active={started?step:active} caption="Laluan nombor"/>
+ {task.step===10&&<SeedTransfer values={values} progress={progress} showAll={showAll}/>}
  {!started?<Action locked={!gate.unlocked} onClick={()=>B(true)}>Cuba ikut Suku</Action>:done?<Action locked={!gate.unlocked} onClick={next}>Seterusnya</Action>:<div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Pilih nombor berikutnya">{opts.filter(n=>!values.slice(0,step+1).includes(n)).map(n=><button key={n} className={tile} disabled={!gate.unlocked} onClick={()=>goNext(n)}>{n}</button>)}</div>}
  {miss>0&&<p role="status">{wrong}</p>}</>;
 }
@@ -111,10 +117,11 @@ function Choices({q,next,practiceMode=false}){
  {done&&<><p className="rounded-lg bg-emerald-50 p-3" role="status">{q.reason}</p><Action locked={!gate.unlocked} onClick={()=>next({answer:[...picked],independent:!hinted})}>Seterusnya</Action></>}</>;
 }
 function Recall({entry,next}){
- const [show,S]=useState(false);const gate=usePrompt([show?entry.answer:entry.ask+" "+promptRecall]);return <><p className="text-lg font-bold">{entry.ask}</p>
+ const [show,S]=useState(false);const voice=useCompareVoice();const reverse=entry===recall[2]?"one-down":entry===recall[3]?"ten-down":null;
+ const gate=usePrompt(show?[entry.answer,...(reverse?[summaryClip(reverse,"reverse")]:[])]:[entry.ask+" "+promptRecall]);return <><p className="text-lg font-bold">{entry.ask}</p>
  {show&&<><NumberBoardTrack values={entry.values} caption="Lihat contoh"/><p>{entry.answer}</p>
- {entry===recall[2]&&<><NumberLine values={entry.values} step={1}/><NumberLine values={[...entry.values].reverse()} step={1}/></>}
- {entry===recall[3]&&<><NumberLine values={entry.values} step={10}/><NumberLine values={[...entry.values].reverse()} step={10}/><SeedModel n={entry.values[1]}/></>}</>}
+ {entry===recall[2]&&<><NumberLine values={entry.values} step={1}/><div data-kc-reading={voice.cue==="reverse"||undefined}><NumberLine values={[...entry.values].reverse()} step={1}/></div></>}
+ {entry===recall[3]&&<><NumberLine values={entry.values} step={10}/><div data-kc-reading={voice.cue==="reverse"||undefined}><NumberLine values={[...entry.values].reverse()} step={10}/></div><SeedModel n={entry.values[1]}/></>}</>}
  <Action locked={!gate.unlocked} onClick={show?next:()=>S(true)}>{show?"Seterusnya":"Lihat jawapan"}</Action></>;
 }
 function EndCard({restart,onMap,award}){

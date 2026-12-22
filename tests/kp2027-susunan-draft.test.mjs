@@ -56,3 +56,26 @@ test("every active narration and spoken option has a verified recorded asset",as
  for(const q of [...practice,...review,...bonus,finishQuestion])assert.ok(susunanRecorded[q.hint]?.url);
  assert.equal(Object.keys(susunanRecorded).length,65);
 });
+test("315: number lines retain introduced jumps through gaps and reset on a new play",async()=>{
+ const {visualProgress,trayTransition,guidedCuba}=await import("../src/lib/kp2027SusunanVisual.mjs");
+ assert.equal(visualProgress(4,{run:4,count:2},-1),2);
+ assert.equal(visualProgress(4,{run:4,count:2},2),3);
+ assert.equal(visualProgress(5,{run:4,count:3},-1),0);
+ for(const [values,change,sa] of [[[23,33,43],1,3],[[76,66,56],-1,6]]){
+  for(const i of [2,3]){const m=trayTransition(values,i);assert.equal(m.change,change);assert.equal(m.sa,sa);}
+  assert.equal(trayTransition(values,2,true).count,Math.floor(values[2]/10));
+ }
+ assert.deepEqual(guidedCuba.map(x=>[x.dir,x.step]),[[1,1],[-1,10]]);
+ for(const q of review)assert.ok(!guidedCuba.some(x=>JSON.stringify(x.values)===JSON.stringify(q.values)));
+});
+test("315: partial retry reads only remaining original option segments in order",async()=>{
+ const {retrySegments}=await import("../src/lib/kp2027SusunanVisual.mjs");
+ const {susunanRecorded}=await import("../src/data/kp2027SusunanRecorded.mjs");
+ for(const q of [...practice,...review,...bonus].filter(q=>q.kind==="sort")){
+  const first=q.answer[0],parts=retrySegments(q,susunanRecorded,[first]),indices=q.choices.map((n,i)=>n===first?null:"option:"+i).filter(Boolean);
+  assert.deepEqual(parts.slice(1).map(x=>x.focus),indices);
+  assert.ok(parts.every(x=>x.text===q.read&&x.segment.to>x.segment.from&&x.segment.to<=susunanRecorded[q.read].seconds));
+  const old=susunanRecorded[q.read].timeline[q.choices.indexOf(first)];
+  assert.ok(parts.every(x=>x.segment.to<=old.from||x.segment.from>=old.to));
+ }
+});
