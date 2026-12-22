@@ -21,16 +21,25 @@ Status: panduan kerja untuk nota baharu dan pembaikan nota sedia ada. Asas ujian
 
 | Hentian | Wajib disemak |
 | --- | --- |
-| Misi | Suku menyapa ringkas, cerita pembuka ada tujuan mudah, dan ajakan menyatakan apa yang murid perlu buat. |
+| Sapaan | Suku jelas dan ceria, sebut tajuk serta cetuskan rasa ingin tahu. Pengenalan penuh watak hanya pada permulaan perjalanan. |
+| Misi | Satu masalah cerita yang jelas melalui gambar; murid tahu siapa atau apa yang dibantu, dan harapan tindakannya. Jangan bocorkan hasil. |
 | Teroka | Ajar satu idea setiap langkah. Tunjuk objek sebenar, rajah, kemudian simbol atau ayat matematik. Gerakkan atau serlahkan satu perubahan pada satu masa. |
 | Cuba | Arahan sepadan dengan tindakan: “sentuh” jika murid sentuh; “lorek” hanya jika murid benar-benar boleh melorek. Maklum balas selepas tindakan, bukan sekadar jawapan. Tunjuk cara tambahan selepas percubaan apabila sesuai. |
 | Ingat | Kad disentuh untuk selak, bukan butang “Lihat jawapan” di luar kad. Satu fakta penting setiap kad; jumlah kad ikut bilangan fakta, bukan had tetap. Simbol utama besar dan jelas. |
-| Pengukuhan | Rajah mudah jika membantu; satu fokus setiap soalan. Maklum balas serta-merta, tanpa butang “Semak jawapan” tambahan. Bagi misi standard, semak **5 soalan teras dan 5 soalan bonus pilihan** serta skema yang berasingan. Ini bukan PBD akhir. |
+| Pengukuhan | Rajah mudah jika membantu; satu fokus setiap soalan. Maklum balas serta-merta, tanpa butang “Semak jawapan” tambahan. Petakan semua konsep SP kepada soalan teras dahulu, barulah tentukan bilangan. Bonus pilihan ialah pengayaan; tiada konsep teras dinilai hanya dalam bonus. Kira kemajuan daripada kandungan sebenar. Ini bukan PBD akhir. |
 | Misi Berjaya | Sambungkan babak akhir dengan permulaan dan sebut kemahiran yang murid baru pelajari. Sambutan selepas audio penutup tamat; jika audio mati atau gagal, sediakan butang untuk melihat sambutan. |
 
 - Gambar pembuka dan penutup mesti sepadan: objek, jumlah, kedudukan dan label yang disebut mesti kelihatan. Ilustrasi cerita dan rajah pengajaran dibuat untuk tujuan berbeza. Jangan regangkan atau tampal objek tanpa perspektif yang sesuai. Rujuk [Standard gambar rajah StudyQuest](../standard-gambar-rajah-studyquest.md).
 - Tulis dan sebut dalam Bahasa Melayu Malaysia. Gunakan ayat pendek, satu arahan penting setiap kali, dan pilihan jawapan yang mudah dibaca. Selepas teks diluluskan, jana Leda daripada skrip yang sama. Semak sebutan, gambar selesai dimuatkan sebelum sapaan, dan masa audio sepadan dengan perubahan rajah. Jika klip sudah diluluskan, padankan teks dengan bacaan tepat sebelum memutuskan untuk menjana semula.
 - Suara Suku boleh dimatikan. Elakkan pemain audio kelihatan pada setiap kad murid. Jangan menghantar nama atau data murid kepada penjana suara tanpa aliran dan kebenaran yang disahkan.
+
+### Standard tetap KP2027: Sapaan → Misi → Misi Berjaya (S301–302)
+
+- Gambar dekat Suku yang ceria pada Sapaan; sebut tajuk terus dan sambung kemahiran terdahulu jika relevan, tanpa mengulang pengenalan diri/peranan pada setiap subtopik.
+- Misi membentangkan satu masalah bergambar yang belum selesai. Kenalkan watak, objek dan tujuan bantuan. Penutup menunjukkan hasil tindakan murid dengan watak, lokasi, objek dan sudut yang sama. Puji kemahiran khusus yang dilatih, bukan tahap penguasaan PBD. Gunakan sambutan sedia ada selepas ucapan Suku; sediakan alternatif senyap/kurang gerakan.
+- Bezakan ilustrasi cerita daripada rajah pengiraan berkuantiti tepat. Utamakan aset 3D tepat dan satu fokus setiap kali, dengan alternatif tanpa animasi. Arahan ringkas, audio boleh diulang atau disenyapkan, pilihan neutral disorot semasa disebut; dalam mod suara, pilihan menunggu bacaan wajib dan Seterusnya menunggu maklum balas. Tiada animasi avatar kompleks sebagai syarat.
+- Untuk Pengukuhan, penyemak sertakan matriks konsep→soalan, contoh baharu, satu jawapan unik dan variasi kedudukan betul. Utamakan petunjuk khusus selepas salah, ulang pilihan, dan beri bantuan berperingkat selepas kesalahan berulang, tanpa membocorkan jawapan. Latihan pemindahan angka kekal tanpa rajah sebelum percubaan; rajah hanya untuk pemulihan selepas kesalahan berulang. Uji pilihan bonus dan laluan langkau.
+- Penutup menyediakan satu aktiviti pemindahan dengan objek di rumah/sekolah, pilihan dan tidak menyekat penyiapan atau ganjaran. Kekalkan kemajuan dan ganjaran sebenar melalui sistem sedia ada sahaja, sekali bagi penyiapan yang layak. Draf tidak menulis rekod atau ganjaran.
 
 ## 4. Semakan sebelum dan selepas terbit
 
@@ -43,8 +52,8 @@ Status: panduan kerja untuk nota baharu dan pembaikan nota sedia ada. Asas ujian
 
 ```text
 Guna templat Studio Kandungan StudyQuest yang sedia ada. Jana draf untuk [TAHUN / BAB / SP / MUKA SURAT].
-Paparan murid: Misi, Teroka, Cuba, Ingat, Pengukuhan, Misi Berjaya. Gunakan Bahasa Melayu Malaysia, satu idea setiap langkah.
-Sediakan cerita pembuka dan penutup yang berhubung, spesifikasi ilustrasi yang tepat, rajah pengajaran, latihan sentuh dengan maklum balas, kad selak, serta 5 soalan teras dan 5 bonus dengan skema.
+Paparan murid: Sapaan, Misi, Teroka, Cuba, Ingat, Pengukuhan, Misi Berjaya. Gunakan Bahasa Melayu Malaysia, satu idea setiap langkah.
+Sediakan cerita pembuka dan penutup yang berhubung, spesifikasi ilustrasi yang tepat, rajah pengajaran, latihan sentuh dengan maklum balas, kad selak, serta jadual pemetaan konsep kepada soalan teras dengan skema. Tentukan bilangan mengikut liputan; bonus pilihan untuk pengayaan.
 Gunakan kad peta bergambar dan satu tindakan utama; bab panjang memperlihatkan maksimum tiga misi pada satu masa tanpa menyembunyikan laluan ke misi lain.
 Senaraikan perkara yang perlu disemak. Jangan jana Leda sebelum skrip diluluskan, jangan ubah rekod murid dan jangan terbit.
 ```

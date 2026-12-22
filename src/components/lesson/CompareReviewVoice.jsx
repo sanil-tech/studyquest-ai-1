@@ -6,12 +6,14 @@ const allowedHost="https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abd
 export const spoken=x=>typeof x==="string"?{text:x}:x;
 export function useCompareVoice(){return useContext(CompareVoice);}
 export function useComparePrompt(items){
- const {play,stop}=useCompareVoice();
+ const voice=useCompareVoice();
+ const {play,stop}=voice;
  const key=JSON.stringify(items.filter(x=>x&&spoken(x).text).map(spoken));
  useEffect(()=>{play(JSON.parse(key));return stop;},[key,play,stop]);
+ return {unlocked:!voice.enabled||(voice.queueKey===key&&voice.ready),current:voice.queueKey===key};
 }
 export function CompareVoiceProvider({children}){
- const [state,set]=useState({enabled:true,busy:false,cue:null,ready:false,failed:false});
+ const [state,set]=useState({enabled:true,busy:false,cue:null,ready:false,failed:false,queueKey:""});
  const enabled=useRef(true),serial=useRef(0),player=useRef(null),last=useRef([]);
  const clean=useCallback(()=>{
   const p=player.current;player.current=null;
@@ -28,7 +30,7 @@ export function CompareVoiceProvider({children}){
   ++serial.current; clean(); const token=serial.current;
   const items=payload.map(spoken).filter(x=>x?.text);
   last.current=items;
-  set(s=>({...s,busy:enabled.current&&items.length>0,cue:null,ready:false,failed:false}));
+  set(s=>({...s,busy:enabled.current&&items.length>0,cue:null,ready:false,failed:false,queueKey:JSON.stringify(items)}));
   if(!enabled.current||!items.length)return;
   const finish=ok=>{if(token!==serial.current)return;clean();set(s=>({...s,busy:false,cue:null,ready:ok,failed:!ok}));};
   const run=i=>{
