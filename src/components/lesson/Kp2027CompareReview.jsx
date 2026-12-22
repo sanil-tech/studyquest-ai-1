@@ -102,18 +102,21 @@ function Demo({step,next}){
  const smallFeedback="Betul. Bekalan ketiga paling sedikit: ada tiga dulang penuh.";
  const opts=part.options.map(i=>({text:supplyName(i),focus:"supply:"+i}));
  const branchSteps=three?script.steps.slice(smallDone?2:0,smallDone?4:2):script.steps;
- const items=solved?(worked?[script.worked[reason]]:three&&!smallDone?[{text:smallFeedback,focus:"puluh"}]:[{text:script.conclusion,focus:part.cue},three&&smallDone?voicePlan.beritahuSebab:null]):warmup?[{text:script.intro,focus:"puluh"}]:[...(miss?[{text:"Belum tepat. "+part.ask,focus:part.cue}]:branchSteps),...(miss?[branchSteps[1]]:[]),...opts];
+ const starting=script.challenge&&!miss?[...script.challenge,branchSteps[1]]:branchSteps;
+ const items=solved?(worked?[script.worked[reason]]:three&&!smallDone?[{text:smallFeedback,focus:"puluh"}]:[{text:script.conclusion,focus:part.cue},three&&smallDone?voicePlan.beritahuSebab:null]):warmup?[{text:script.intro,focus:"puluh"}]:[...(miss?[{text:"Belum tepat. "+part.ask,focus:part.cue}]:starting),...(miss?[branchSteps[1]]:[]),...opts];
  useComparePrompt(items);
  const spokenSupply=voice.cue?.startsWith("supply:")?Number(voice.cue.slice(7)):null;
  const teachingFocus=worked&&solved?twentyNineSteps[reason].focus:warmup?"puluh":part.cue;
  const focus=voice.enabled&&voice.busy?(["puluh","sa","angka"].includes(voice.cue)?voice.cue:""):teachingFocus;
  const tags=three?{...(smallDone||solved?{2:"Paling sedikit"}:{}),...(smallDone&&solved?{1:"Paling banyak"}:{})}:{};
  const pick=i=>{if(solved||warmup||!part.options.includes(i))return;if(i===part.answerIndex){S(true);M(false);}else M(true);};
- return <>{(!solved||!worked)&&<p>{warmup?item.ask:part.ask}</p>}
+ return <>{!solved&&item.challenge?<div className="kc-challenge" data-kc-puluh-cue={voice.cue==="puluh"||undefined}>
+  <span className="kc-challenge-kicker">Misi naik tahap</span><p className="font-bold">{item.challenge}</p><p>{item.method}</p>
+ </div>:(!solved||!worked)&&<p>{warmup?item.ask:part.ask}</p>}
  {!warmup&&!solved&&<p className="font-bold">{part.prompt}</p>}
  {three?<><CompactCompare values={item.values} focus={focus} options={solved?[]:part.options} picked={solved?part.answerIndex:null} onPick={pick} labels={tags} spokenSupply={spokenSupply}/>
  <details className="kc-details"><summary>Lihat rajah benih</summary><Models values={item.values} target={focus} shortlist={part.options}/></details></>:
- <Models values={item.values} target={focus} shortlist={part.options} selectedSupply={solved?part.answerIndex:null} onChoose={warmup?null:pick} disabled={solved} spokenSupply={spokenSupply}/>}
+ <Models values={item.values} target={focus} showFigures={!item.challenge||(solved&&reason===2)} shortlist={part.options} selectedSupply={solved?part.answerIndex:null} onChoose={warmup?null:pick} disabled={solved} spokenSupply={spokenSupply}/>}
  {miss&&<p className="kc-feedback" role="status">Cuba lagi. {part.ask}</p>}
  {warmup&&<Action onClick={()=>P(1)}>Lihat benih di luar</Action>}
  {solved&&<><p className="kc-feedback" data-reason-beat={worked?reason+1:undefined} role="status">{worked?twentyNineSteps[reason].text:three&&!smallDone?"Betul. Bekalan ketiga paling sedikit: ada tiga dulang penuh.":item.answer}</p>

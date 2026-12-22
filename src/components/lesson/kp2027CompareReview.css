@@ -101,3 +101,9 @@
 
 .kc [data-kc-reading] {outline:2px solid #205e86;outline-offset:2px;background:#e0f0ff}
 .kc button.bg-emerald-800:disabled {opacity:.62;cursor:wait}
+
+.kc-challenge { padding:.7rem .8rem; border:1px solid #d3b67d; border-inline-start:4px solid #a46a23; border-radius:.85rem; background:#fff8e7; color:#392717; }
+.kc-challenge p+p {margin-top:.32rem;}
+.kc-challenge-kicker {display:block; margin-bottom:.22rem; color:#694211; font-size:.78rem; font-weight:800;}
+@media(prefers-reduced-motion:no-preference){.kc-challenge[data-kc-puluh-cue] {animation:kc-challenge-cue .55s ease-out 1;} }
+@keyframes kc-challenge-cue { 50% {box-shadow:0 0 0 3px #f4dfb5;} }

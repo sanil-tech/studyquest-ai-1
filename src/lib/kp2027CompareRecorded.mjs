@@ -739,5 +739,25 @@ export const compareRecorded=Object.freeze({
     "seconds": 2.72,
     "bytes": 138320,
     "sha256": "a513e53159b356bc0d016fb1fd1d9f72c4b86121ec79e3b9acc30d26376e624c"
+  },
+  "Wah, banyaknya benih! Kedua-dua bekalan ada lebih daripada dua puluh benih. Kalau kira satu-satu, lama juga. Ada cara lebih cepat tak?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6300debb79ab06f407d6000baf237199_speech_eeb2e188.audio",
+    "credits": 0.4376,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 9.64,
+    "bytes": 470480,
+    "sha256": "a16374ed9045a509995c5d1f1d3177bddc10d558c1db16038cd19bc502eae8ac"
+  },
+  "Jom lihat Rumah Puluh! Satu dulang penuh ada sepuluh benih. Bandingkan bilangan dulang penuh dahulu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a1549d114e7615c0848d06fa14ad433b_speech_5be4ffe2.audio",
+    "credits": 0.30879999999999996,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.8,
+    "bytes": 334160,
+    "sha256": "eefc5137656ec57a9b4795710dabc7132884462d6ec5e097c20b670b9fc56b6c"
   }
 });
