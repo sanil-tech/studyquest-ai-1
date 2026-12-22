@@ -7,6 +7,7 @@ import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import "@/components/lesson/kp2027CompareReview.css";
 import "@/components/lesson/suku-next-cue.css";
 import "@/components/lesson/kp2027SusunanDraft.css";
+import "./learningEngine.css";
 import {
   SukuVoiceProvider,
   useSukuVoice,
@@ -17,7 +18,10 @@ import { StorySceneFocus } from "./EngineWidgetRegistry";
 import {
   IntroRunner,
   DemoRunner,
+  PartWholeDemoRunner,
   GuidedDemoRunner,
+  SplitCollectionRunner,
+  SingleChoiceRunner,
   SequenceOrGapRunner,
   RecallCardRunner,
   BonusChoiceRunner,
@@ -58,6 +62,7 @@ function EngineLessonBody({
   onNext,
   onCoreComplete,
   onBonusComplete,
+  onValidateChoice,
 }) {
   const voice = useSukuVoice();
   const [stage, setStage] = useState(0);
@@ -184,12 +189,20 @@ function EngineLessonBody({
             onNext={() => goStage(1)}
             label={spec.stops.sapaan.nextLabel || "Ke Misi"}
           >
-            <div
-              role="img"
-              aria-label={spec.theme.portraitAlt || "Suku Penyu di kebun"}
-              className="kc-sapaan-avatar su-garden-portrait"
-              style={{ backgroundImage: `url(${spec.storyArt.opening.src})` }}
-            />
+            {spec.theme.portraitSrc ? (
+              <img
+                src={spec.theme.portraitSrc}
+                alt={spec.theme.portraitAlt || "Suku Penyu di kebun"}
+                className="kc-sapaan-avatar"
+              />
+            ) : (
+              <div
+                role="img"
+                aria-label={spec.theme.portraitAlt || "Suku Penyu di kebun"}
+                className="kc-sapaan-avatar su-garden-portrait"
+                style={{ backgroundImage: `url(${spec.storyArt.opening.src})` }}
+              />
+            )}
           </IntroRunner>
         </Card>
       )}
@@ -214,11 +227,19 @@ function EngineLessonBody({
           title={terokaList[step].title}
           step={`${step + 1} / ${terokaList.length}`}
         >
-          <DemoRunner
-            recorded={recorded}
-            item={terokaList[step]}
-            onNext={() => (step === terokaList.length - 1 ? goStage(3) : setStep(step + 1))}
-          />
+          {terokaList[step].widgetType === "part_whole_diagram" ? (
+            <PartWholeDemoRunner
+              recorded={recorded}
+              item={terokaList[step]}
+              onNext={() => (step === terokaList.length - 1 ? goStage(3) : setStep(step + 1))}
+            />
+          ) : (
+            <DemoRunner
+              recorded={recorded}
+              item={terokaList[step]}
+              onNext={() => (step === terokaList.length - 1 ? goStage(3) : setStep(step + 1))}
+            />
+          )}
         </Card>
       )}
 
@@ -235,6 +256,21 @@ function EngineLessonBody({
               task={currentCuba}
               demo={exploreMap.get(currentCuba.demoId)}
               copy={spec.copy}
+              onNext={() => (step === cubaList.length - 1 ? goStage(4) : setStep(step + 1))}
+            />
+          ) : currentCuba.interactionMode === "split_collection" ? (
+            <SplitCollectionRunner
+              recorded={recorded}
+              task={currentCuba}
+              copy={spec.copy}
+              onNext={() => (step === cubaList.length - 1 ? goStage(4) : setStep(step + 1))}
+            />
+          ) : currentCuba.interactionMode === "single_choice" ? (
+            <SingleChoiceRunner
+              recorded={recorded}
+              q={currentCuba}
+              copy={spec.copy}
+              onValidateChoice={onValidateChoice}
               onNext={() => (step === cubaList.length - 1 ? goStage(4) : setStep(step + 1))}
             />
           ) : (
@@ -285,12 +321,22 @@ function EngineLessonBody({
             />
           ) : (
             <>
-              <SequenceOrGapRunner
-                recorded={recorded}
-                q={quizList[step]}
-                copy={spec.copy}
-                onNext={handleQuizStepComplete}
-              />
+              {quizList[step]?.interactionMode === "single_choice" ? (
+                <SingleChoiceRunner
+                  recorded={recorded}
+                  q={quizList[step]}
+                  copy={spec.copy}
+                  onValidateChoice={onValidateChoice}
+                  onNext={handleQuizStepComplete}
+                />
+              ) : (
+                <SequenceOrGapRunner
+                  recorded={recorded}
+                  q={quizList[step]}
+                  copy={spec.copy}
+                  onNext={handleQuizStepComplete}
+                />
+              )}
               {busy && <p role="status">Menyimpan kemajuan...</p>}
               {err && <p role="alert">{err}</p>}
             </>
@@ -304,12 +350,22 @@ function EngineLessonBody({
             src={spec.storyArt.opening.src}
             alt={spec.stops.misiAkhir.artAlt || spec.storyArt.opening.alt}
           />
-          <SequenceOrGapRunner
-            recorded={recorded}
-            q={spec.stops.misiAkhir.question}
-            copy={spec.copy}
-            onNext={() => goStage(7)}
-          />
+          {spec.stops.misiAkhir.question?.interactionMode === "single_choice" ? (
+            <SingleChoiceRunner
+              recorded={recorded}
+              q={spec.stops.misiAkhir.question}
+              copy={spec.copy}
+              onValidateChoice={onValidateChoice}
+              onNext={() => goStage(7)}
+            />
+          ) : (
+            <SequenceOrGapRunner
+              recorded={recorded}
+              q={spec.stops.misiAkhir.question}
+              copy={spec.copy}
+              onNext={() => goStage(7)}
+            />
+          )}
         </Card>
       )}
 
@@ -331,9 +387,9 @@ function EngineLessonBody({
   );
 }
 
-export default function LearningEngineShell({ spec, recorded, ...props }) {
+export default function LearningEngineShell({ spec, recorded, allowMissingClips = false, ...props }) {
   return (
-    <SukuVoiceProvider recorded={recorded}>
+    <SukuVoiceProvider recorded={recorded} allowMissingClips={allowMissingClips}>
       <EngineLessonBody spec={spec} recorded={recorded} {...props} />
     </SukuVoiceProvider>
   );

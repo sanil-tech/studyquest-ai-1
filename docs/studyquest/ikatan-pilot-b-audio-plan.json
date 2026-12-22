@@ -1,0 +1,857 @@
+{
+  "module": "kp2027-t1-mat-1.2.1-ikatan-nombor",
+  "revision": "pilot-b-s326-audio-pending",
+  "voice": "Leda (BM Malaysia, gemini_3_8_flash_tts, 0.88x playback)",
+  "mode": "review-only; ZERO new TTS generated without specific Pilot B approval",
+  "uniqueClips": 94,
+  "reusedClips": 2,
+  "newClipsNeeded": 92,
+  "newWords": 1193,
+  "estimatedCredits": 15.94,
+  "planningMaxWithRetakes": 19.93,
+  "estimateBasis": "Calibrated from S323 Kedudukan actual billing (23.9036 credits for 138 new Leda clips incl. 5 retakes); actual billing may differ; no top-up.",
+  "clips": [
+    {
+      "id": "ik-greeting",
+      "group": "sapaan",
+      "text": "Hai, kawan! Bagus sekali kamu jumpa beg benih tadi. Hari ini kita belajar membahagi benih dengan ikatan nombor!",
+      "words": 18,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-mission",
+      "group": "misi",
+      "text": "Suku ada lapan biji benih untuk dua bekas kecil di kebun. Bagaimana kita boleh membahagikan lapan benih ini tanpa mengubah jumlahnya? Jom teroka bersama!",
+      "words": 24,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-wrong",
+      "group": "shared-feedback",
+      "text": "Belum tepat. Mari fikir dan cuba sekali lagi.",
+      "words": 8,
+      "status": "reused-verified-leda",
+      "source": "susunanRecorded",
+      "sha256": "d59a2c9e498314ca32c1df909a7f071cdf443271c711e3939767f6d18d622d2b",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/089a14f9ff3512681e0b61a15db74767_speech_7edc90cf.audio",
+      "seconds": 3.4,
+      "targets": []
+    },
+    {
+      "id": "ik-partial",
+      "group": "shared-feedback",
+      "text": "Bagus! Teruskan langkah seterusnya.",
+      "words": 4,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-interlude",
+      "group": "pengukuhan-choice",
+      "text": "Wah, kamu hebat! Semua soalan utama selesai. Mahu cuba tiga soalan bonus atau kembali selesaikan misi?",
+      "words": 16,
+      "status": "reused-verified-leda",
+      "source": "susunanRecorded",
+      "sha256": "8360180700abb74a8b0d4b4e5811bb039d454b0a84791c293b04a5c590ee93d6",
+      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ccbc78b1761d2d5a4003ed29ed0c0e50_speech_e9001db7.audio",
+      "seconds": 7.92,
+      "targets": []
+    },
+    {
+      "id": "ik-finish",
+      "group": "penutup",
+      "text": "Syabas, kawan! Lima dan tiga membentuk lapan. Dua bahagian boleh berubah, tetapi jumlah benih tetap sama. Terima kasih kerana membantu!",
+      "words": 20,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-transfer",
+      "group": "penutup-transfer",
+      "text": "Ambil 6 penutup botol atau guli dan dua pinggan kecil. Cuba letakkan 4 dan 2, kemudian alih satu demi satu ke pinggan sebelah sambil membilang jumlah keseluruhannya. (Aktiviti pilihan di rumah — tidak direkod sebagai ujian.)",
+      "words": 36,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-teroka-1-f1",
+      "group": "teroka",
+      "text": "Lihat dua bekas benih. Bekas A ada tiga benih. Bekas B ada dua benih.",
+      "words": 14,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "bond:bothParts"
+      ]
+    },
+    {
+      "id": "ik-teroka-1-f2",
+      "group": "teroka",
+      "text": "Apabila digabungkan, tiga dan dua membentuk lima. Jumlah keseluruhannya ialah lima.",
+      "words": 11,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "bond:whole"
+      ]
+    },
+    {
+      "id": "ik-teroka-2-f1",
+      "group": "teroka",
+      "text": "Ada enam benih semuanya. Empat di Bekas A dan dua di Bekas B membentuk enam.",
+      "words": 15,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "bond:bothParts"
+      ]
+    },
+    {
+      "id": "ik-teroka-2-f2",
+      "group": "teroka",
+      "text": "Kita alih satu benih ke Bekas B. Sekarang tiga dan tiga. Jumlahnya kekal enam.",
+      "words": 14,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "bond:whole"
+      ]
+    },
+    {
+      "id": "ik-teroka-3-f1",
+      "group": "teroka",
+      "text": "Bekas A ada tujuh benih. Bekas B kosong, iaitu sifar. Tujuh dan sifar tetap membentuk tujuh.",
+      "words": 16,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "bond:partB"
+      ]
+    },
+    {
+      "id": "ik-teroka-4-f1",
+      "group": "teroka",
+      "text": "Jumlahnya sembilan. Bekas A ada empat benih. Mari cari baki untuk Bekas B.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "bond:partB"
+      ]
+    },
+    {
+      "id": "ik-teroka-4-f2",
+      "group": "teroka",
+      "text": "Bekas B ada lima benih. Empat dan lima membentuk sembilan.",
+      "words": 10,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "bond:whole"
+      ]
+    },
+    {
+      "id": "ik-teroka-5-f1",
+      "group": "teroka",
+      "text": "Lapan dan lima memenuhi satu rangka sepuluh dan tiga lebihan. Semuanya tiga belas.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "bond:whole"
+      ]
+    },
+    {
+      "id": "ik-teroka-5-f2",
+      "group": "teroka",
+      "text": "Sembilan dan sembilan membentuk lapan belas. Ini jumlah terbesar bagi dua nombor satu digit.",
+      "words": 14,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "bond:bothParts"
+      ]
+    },
+    {
+      "id": "ik-c1-q",
+      "group": "cuba",
+      "text": "Bahagikan enam benih kepada pasangan baharu selain empat dan dua.",
+      "words": 10,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-c1-h1",
+      "group": "cuba-hint",
+      "text": "Ketik butang alih untuk memindahkan sekurang-kurangnya satu benih ke bekas sebelah.",
+      "words": 11,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-c2-q",
+      "group": "cuba",
+      "text": "Tunjukkan pasangan dengan sifar bagi jumlah lima. Kosongkan satu bekas.",
+      "words": 10,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-c2-h1",
+      "group": "cuba-hint",
+      "text": "Alih semua benih ke satu bekas sahaja supaya bekas satu lagi menjadi sifar.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-c3-q",
+      "group": "cuba",
+      "text": "Bahagikan dua belas benih kepada dua bahagian satu digit selain enam dan enam.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-c3-h1",
+      "group": "cuba-hint",
+      "text": "Alih benih antara Bekas A dan Bekas B. Setiap bekas mesti ada paling banyak 9 benih.",
+      "words": 16,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-c4-q",
+      "group": "cuba",
+      "text": "Bekas A ada empat benih dan Bekas B ada lima benih. Berapakah jumlah keseluruhannya? Pilihan: lapan, sembilan, sepuluh.",
+      "words": 18,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-c4-h1",
+      "group": "cuba-hint",
+      "text": "Kira semua benih di Bekas A dan sambung membilang benih di Bekas B.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-c4-h2",
+      "group": "cuba-hint",
+      "text": "Mulakan dari 4, kemudian bilang 5 lagi: 5, 6, 7, 8, 9.",
+      "words": 12,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-c4-ok",
+      "group": "cuba-feedback",
+      "text": "Wah, betul! 4 dan 5 membentuk 9.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-c5-q",
+      "group": "cuba",
+      "text": "Jumlah benih ialah sebelas. Bekas A ada enam benih. Berapakah benih di Bekas B? Pilihan: empat, lima, enam.",
+      "words": 18,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-c5-h1",
+      "group": "cuba-hint",
+      "text": "Bilang terus dari 6 hingga sampai 11.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-c5-h2",
+      "group": "cuba-hint",
+      "text": "Dari 6: tujuh, lapan, sembilan, sepuluh, sebelas. Ada 5 biji lagi.",
+      "words": 11,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-c5-ok",
+      "group": "cuba-feedback",
+      "text": "Wah, betul! 6 dan 5 membentuk 11.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-i1-ask",
+      "group": "ingat",
+      "text": "Jika benih dialih dari satu bekas ke bekas sebelah tanpa menambah atau membuang, adakah jumlahnya berubah? Fikir dahulu. Sudah sedia? Ketik lihat jawapan.",
+      "words": 23,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-i1-ans",
+      "group": "ingat",
+      "text": "Tidak berubah. Bahagian boleh berubah, tetapi jumlah keseluruhan kekal sama.",
+      "words": 10,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-i2-ask",
+      "group": "ingat",
+      "text": "Jika semua 6 benih di Bekas A dan Bekas B kosong, apakah ikatan nombornya? Fikir dahulu. Sudah sedia? Ketik lihat jawapan.",
+      "words": 21,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-i2-ans",
+      "group": "ingat",
+      "text": "6 dan 0 membentuk 6. Bekas kosong mewakili sifar.",
+      "words": 9,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-i3-ask",
+      "group": "ingat",
+      "text": "Jumlah ialah 10 dan satu bahagian ialah 7. Bagaimana mencari bahagian satu lagi? Fikir dahulu. Sudah sedia? Ketik lihat jawapan.",
+      "words": 20,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-i3-ans",
+      "group": "ingat",
+      "text": "Bilang dari 7 hingga 10: lapan, sembilan, sepuluh. Bahagian satu lagi ialah 3.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-i4-ask",
+      "group": "ingat",
+      "text": "Berapakah jumlah terbesar bagi dua bahagian satu digit (0 hingga 9)? Fikir dahulu. Sudah sedia? Ketik lihat jawapan.",
+      "words": 18,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-i4-ans",
+      "group": "ingat",
+      "text": "18, iaitu apabila kedua-dua bahagian ialah 9 dan 9.",
+      "words": 9,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k1-q",
+      "group": "pengukuhan",
+      "text": "Bekas A ada tiga benih dan Bekas B ada empat benih. Berapakah jumlah keseluruhannya? Pilihan: tujuh, enam, lapan.",
+      "words": 18,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-k1-h1",
+      "group": "pengukuhan-hint",
+      "text": "Gabungkan bilangan di Bekas A dan Bekas B.",
+      "words": 8,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k1-h2",
+      "group": "pengukuhan-hint",
+      "text": "Lihat rajah: bilang dari 3, tambah 4 biji lagi menjadi 7.",
+      "words": 11,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k1-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 3 dan 4 membentuk 7.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k2-q",
+      "group": "pengukuhan",
+      "text": "Jumlah benih ialah lapan. Bekas A ada lapan benih. Berapakah benih di Bekas B? Pilihan: lapan, satu, sifar.",
+      "words": 18,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-k2-h1",
+      "group": "pengukuhan-hint",
+      "text": "Semua 8 benih sudah berada di Bekas A. Adakah baki untuk Bekas B?",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k2-h2",
+      "group": "pengukuhan-hint",
+      "text": "Tiada baki bermaksud sifar (0).",
+      "words": 5,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k2-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 8 dan 0 membentuk 8.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k3-q",
+      "group": "pengukuhan",
+      "text": "Dua bekas berisi sama banyak untuk membentuk jumlah sepuluh. Berapa benih di setiap bekas? Pilihan: empat, lima, enam.",
+      "words": 18,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-k3-h1",
+      "group": "pengukuhan-hint",
+      "text": "Cari satu nombor yang apabila digandingkan dengan dirinya sendiri menjadi 10.",
+      "words": 11,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k3-h2",
+      "group": "pengukuhan-hint",
+      "text": "Lihat rajah: 5 di Bekas A dan 5 di Bekas B membentuk 10.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k3-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 5 dan 5 ialah pasangan sama yang membentuk 10.",
+      "words": 11,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k4-q",
+      "group": "pengukuhan",
+      "text": "Asalnya ada empat dan tiga benih, jumlah tujuh. Suku alih satu benih supaya menjadi lima dan dua. Berapakah jumlah sekarang? Pilihan: tujuh, lapan, enam.",
+      "words": 24,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-k4-h1",
+      "group": "pengukuhan-hint",
+      "text": "Adakah Suku menambah atau membuang sebarang benih?",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k4-h2",
+      "group": "pengukuhan-hint",
+      "text": "Tiada benih ditambah atau dibuang, jadi 5 dan 2 tetap membentuk 7.",
+      "words": 12,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k4-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! Jumlahnya kekal 7 walaupun bahagian berubah daripada 4 dan 3 kepada 5 dan 2.",
+      "words": 16,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k5-q",
+      "group": "pengukuhan",
+      "text": "Jumlah keseluruhan ialah sembilan. Satu bahagian ialah enam. Apakah bahagian satu lagi? Pilihan: dua, empat, tiga.",
+      "words": 16,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-k5-h1",
+      "group": "pengukuhan-hint",
+      "text": "Bilang dari 6 sehingga mencapai 9.",
+      "words": 6,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k5-h2",
+      "group": "pengukuhan-hint",
+      "text": "Selepas 6 ialah 7, 8, 9 — ada 3 biji lagi.",
+      "words": 11,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k5-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 6 dan 3 membentuk 9.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k6-q",
+      "group": "pengukuhan",
+      "text": "Pasangan nombor manakah yang membentuk sepuluh? Pilihan: enam dan tiga, tujuh dan tiga, lapan dan tiga.",
+      "words": 16,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-k6-h1",
+      "group": "pengukuhan-hint",
+      "text": "Semak pasangan mana yang cukup tepat 10, bukan kurang atau lebih.",
+      "words": 11,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k6-h2",
+      "group": "pengukuhan-hint",
+      "text": "6 dan 3 ialah 9; 8 dan 3 ialah 11; 7 dan 3 ialah 10.",
+      "words": 15,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k6-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 7 dan 3 membentuk tepat 10.",
+      "words": 8,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k7-q",
+      "group": "pengukuhan",
+      "text": "Lapan benih di Bekas A dan lima benih di Bekas B. Berapakah jumlah keseluruhannya? Pilihan: tiga belas, dua belas, empat belas.",
+      "words": 21,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-k7-h1",
+      "group": "pengukuhan-hint",
+      "text": "Cukupkan 8 kepada 10 dengan mengambil 2 daripada 5, kemudian lihat bakinya.",
+      "words": 12,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k7-h2",
+      "group": "pengukuhan-hint",
+      "text": "8 dan 2 menjadi 10; baki 3 menjadikan jumlahnya 13.",
+      "words": 10,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k7-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 8 dan 5 membentuk 13.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k8-q",
+      "group": "pengukuhan",
+      "text": "Jumlah ialah empat belas. Bekas A ada enam benih. Berapa benih di Bekas B? Pilihan: tujuh, sembilan, lapan.",
+      "words": 18,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-k8-h1",
+      "group": "pengukuhan-hint",
+      "text": "Dari 6, perlukan 4 untuk menjadi 10, kemudian 4 lagi untuk mencapai 14.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k8-h2",
+      "group": "pengukuhan-hint",
+      "text": "4 dan 4 ialah 8. Jadi 6 dan 8 membentuk 14.",
+      "words": 11,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k8-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 6 dan 8 membentuk 14.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k9-q",
+      "group": "pengukuhan",
+      "text": "Bekas A ada sembilan benih dan Bekas B ada sembilan benih. Berapakah jumlah keseluruhannya? Pilihan: tujuh belas, lapan belas, sembilan belas.",
+      "words": 21,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-k9-h1",
+      "group": "pengukuhan-hint",
+      "text": "Cukupkan 9 kepada 10 dengan 1, baki 8 lagi.",
+      "words": 9,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k9-h2",
+      "group": "pengukuhan-hint",
+      "text": "10 dan 8 ialah 18. 9 dan 9 ialah pasangan satu digit terbesar.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k9-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 9 dan 9 membentuk 18.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k10-q",
+      "group": "pengukuhan",
+      "text": "Aina memetik dua belas biji benih dan meletakkan tujuh biji dalam bekas pertama. Berapa baki untuk bekas kedua? Pilihan: lima, enam, empat.",
+      "words": 22,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-k10-h1",
+      "group": "pengukuhan-hint",
+      "text": "Jumlah ialah 12 dan satu bahagian ialah 7. Bilang dari 7 hingga 12.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k10-h2",
+      "group": "pengukuhan-hint",
+      "text": "Selepas 7 ialah 8, 9, 10, 11, 12 — ada 5 biji benih.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-k10-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 7 dan 5 membentuk 12 biji benih.",
+      "words": 9,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-b1-q",
+      "group": "pengukuhan",
+      "text": "Jumlah ialah satu. Jika Bekas A ada sifar benih, berapakah benih di Bekas B? Pilihan: sifar, satu, dua.",
+      "words": 18,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-b1-h1",
+      "group": "pengukuhan-hint",
+      "text": "Bekas A kosong, jadi semua benih berada di Bekas B.",
+      "words": 10,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-b1-h2",
+      "group": "pengukuhan-hint",
+      "text": "0 dan 1 membentuk 1.",
+      "words": 5,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-b1-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 0 dan 1 membentuk 1.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-b2-q",
+      "group": "pengukuhan",
+      "text": "Pasangan satu digit manakah yang membentuk lima belas? Pilihan: tujuh dan tujuh, lapan dan enam, sembilan dan enam.",
+      "words": 18,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-b2-h1",
+      "group": "pengukuhan-hint",
+      "text": "Semak pasangan mana yang membentuk tepat 15 (10 dan 5).",
+      "words": 10,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-b2-h2",
+      "group": "pengukuhan-hint",
+      "text": "9 perlukan 1 untuk jadi 10, baki 5 lagi menjadi 15.",
+      "words": 11,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-b2-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 9 dan 6 membentuk 15.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-b3-q",
+      "group": "pengukuhan",
+      "text": "Jumlah keseluruhan ialah tujuh belas. Satu bahagian ialah lapan. Apakah bahagian satu lagi? Pilihan: sembilan, lapan, tujuh.",
+      "words": 17,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-b3-h1",
+      "group": "pengukuhan-hint",
+      "text": "Dari 8, perlukan 2 untuk jadi 10, kemudian 7 lagi untuk mencapai 17.",
+      "words": 13,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-b3-h2",
+      "group": "pengukuhan-hint",
+      "text": "2 dan 7 ialah 9. Jadi 8 dan 9 membentuk 17.",
+      "words": 11,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-b3-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 8 dan 9 membentuk 17.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-finish-q",
+      "group": "pengukuhan",
+      "text": "Suku ada lapan benih untuk dua bekas. Bekas A sudah diisi lima benih. Berapa benih untuk Bekas B? Pilihan: dua, tiga, empat.",
+      "words": 22,
+      "status": "awaiting-owner-approval",
+      "targets": [
+        "option:0",
+        "option:1",
+        "option:2"
+      ]
+    },
+    {
+      "id": "ik-finish-h1",
+      "group": "pengukuhan-hint",
+      "text": "Bilang dari 5 hingga mencapai jumlah 8.",
+      "words": 7,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-finish-h2",
+      "group": "pengukuhan-hint",
+      "text": "Selepas 5 ialah 6, 7, 8 — ada 3 biji benih lagi.",
+      "words": 12,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    },
+    {
+      "id": "ik-finish-ok",
+      "group": "pengukuhan-feedback",
+      "text": "Wah, betul! 5 dan 3 membentuk 8 benih untuk kedua-dua bekas Suku!",
+      "words": 12,
+      "status": "awaiting-owner-approval",
+      "targets": []
+    }
+  ]
+}

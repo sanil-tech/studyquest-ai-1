@@ -20,6 +20,7 @@ import {
   DeterministicNumberLine,
   SeedTraysTransfer,
   SeedModelStatic,
+  PartWholeBondDiagram,
 } from "./EngineWidgetRegistry";
 
 export function IntroRunner({ recorded, text, children, onNext, label }) {
@@ -321,6 +322,291 @@ export function SequenceOrGapRunner({ recorded, q, copy, onNext, practiceMode = 
   );
 }
 
+export function PartWholeDemoRunner({ recorded, item, onNext }) {
+  const voice = useSukuVoice();
+  const [frameIdx, setFrameIdx] = useState(0);
+  const frames = Array.isArray(item.frames) && item.frames.length ? item.frames : [item];
+  const frame = frames[frameIdx];
+  const isLastFrame = frameIdx >= frames.length - 1;
+  const spokenText = frame.spoken || item.spoken || frame.lead || item.lead;
+  const gate = useSukuPrompt(recorded, [spokenText]);
+
+  const cueRaw = String(voice.cue ?? "");
+  const cueFocus = cueRaw.startsWith("bond:") ? cueRaw.split(":")[1] : frame.focusTarget || null;
+
+  return (
+    <>
+      <p className="text-lg font-semibold">{frame.lead || item.lead}</p>
+      <PartWholeBondDiagram
+        whole={frame.whole}
+        partA={frame.partA}
+        partB={frame.partB}
+        unknown={frame.unknown || null}
+        showObjects={frame.showObjects !== false}
+        showTenFrame={Boolean(frame.showTenFrame)}
+        focusTarget={cueFocus}
+        labelA={frame.labelA || "Bekas A"}
+        labelB={frame.labelB || "Bekas B"}
+        caption={frame.caption || item.title}
+      />
+      <p className="su-cue-text">{frame.reason || item.reason}</p>
+      {frames.length > 1 && (
+        <p className="text-center text-xs font-bold text-teal-900">
+          Paparan {frameIdx + 1} daripada {frames.length}
+        </p>
+      )}
+      <SukuActionButton
+        locked={!gate.unlocked}
+        onClick={() => (isLastFrame ? onNext() : setFrameIdx((i) => i + 1))}
+      >
+        {isLastFrame ? "Langkah seterusnya" : frame.nextLabel || "Lihat perubahan"}
+      </SukuActionButton>
+    </>
+  );
+}
+
+export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
+  const maxPart = task.maxPart ?? 9;
+  const minPart = task.minPart ?? 0;
+  const minA = Math.max(minPart, task.total - maxPart);
+  const maxA = Math.min(maxPart, task.total - minPart);
+  const [partA, setPartA] = useState(task.initialA ?? minA);
+  const [status, setStatus] = useState("idle"); // idle | wrong | done
+  const [feedback, setFeedback] = useState("");
+  const [miss, setMiss] = useState(0);
+
+  const partB = task.total - partA;
+  const done = status === "done";
+  const items = done
+    ? [task.successText || `${partA} dan ${partB} membentuk ${task.total}. Jumlah kekal ${task.total}.`]
+    : status === "wrong"
+      ? [{ ...cueItemFor(recorded, copy.wrong), attempt: miss }, cueItemFor(recorded, task.hint)]
+      : [task.read || task.prompt];
+  const gate = useSukuPrompt(recorded, items);
+
+  const { reward } = usePracticeCelebration(task.id, false);
+  const celebratedRef = useRef(false);
+  useEffect(() => {
+    if (done && !celebratedRef.current) {
+      celebratedRef.current = true;
+      reward();
+    }
+  }, [done, reward]);
+
+  const move = (deltaA) => {
+    if (done) return;
+    const nextA = partA + deltaA;
+    if (nextA < minA || nextA > maxA) return;
+    setPartA(nextA);
+    if (status === "wrong") {
+      setStatus("idle");
+      setFeedback("");
+    }
+  };
+
+  const checkSplit = () => {
+    if (done || !gate.unlocked) return;
+    const validBounds =
+      partA >= minPart && partA <= maxPart && partB >= minPart && partB <= maxPart && partA + partB === task.total;
+    let passed = validBounds;
+    if (passed && task.validationMode === "different_from_initial") {
+      passed = partA !== task.initialA;
+    } else if (passed && task.validationMode === "target_part" && typeof task.targetA === "number") {
+      passed = partA === task.targetA;
+    } else if (passed && task.validationMode === "zero_pair") {
+      passed = partA === 0 || partB === 0;
+    }
+    if (!passed) {
+      setMiss((m) => m + 1);
+      setStatus("wrong");
+      setFeedback(task.hint || "Cuba alih benih supaya memenuhi arahan.");
+      return;
+    }
+    setStatus("done");
+    setFeedback(
+      task.successText ||
+        `Wah, betul! ${partA} dan ${partB} membentuk ${task.total}. Jumlah keseluruhan kekal ${task.total}.`
+    );
+  };
+
+  return (
+    <>
+      <p className="text-lg font-bold">{task.prompt}</p>
+      <PartWholeBondDiagram
+        whole={task.total}
+        partA={partA}
+        partB={partB}
+        showObjects
+        showTenFrame={task.total > 10}
+        labelA={task.labelA || "Bekas A"}
+        labelB={task.labelB || "Bekas B"}
+        caption={`Jumlah kekal: ${task.total} benih (${partA} dan ${partB})`}
+      />
+      {!done && (
+        <div className="le-split-controls" role="group" aria-label="Alih benih antara dua bekas">
+          <button
+            type="button"
+            className={ENGINE_BUTTON_SOFT}
+            disabled={partA <= minA}
+            onClick={() => move(-1)}
+          >
+            Alih 1 ke {task.labelB || "Bekas B"} →
+          </button>
+          <button
+            type="button"
+            className={ENGINE_BUTTON_SOFT}
+            disabled={partA >= maxA}
+            onClick={() => move(1)}
+          >
+            ← Alih 1 ke {task.labelA || "Bekas A"}
+          </button>
+        </div>
+      )}
+      {status === "wrong" && (
+        <p className="rounded-lg bg-amber-50 p-3" role="status">
+          {copy.wrong} {feedback}
+        </p>
+      )}
+      {done ? (
+        <>
+          <p className="rounded-lg bg-emerald-50 p-3" role="status">
+            {feedback}
+          </p>
+          <SukuActionButton
+            locked={!gate.unlocked}
+            onClick={() => onNext({ answer: [partA, partB], independent: miss === 0 })}
+          >
+            Seterusnya
+          </SukuActionButton>
+        </>
+      ) : (
+        <SukuActionButton locked={!gate.unlocked} onClick={checkSplit}>
+          {task.confirmLabel || "Semak pembahagian"}
+        </SukuActionButton>
+      )}
+    </>
+  );
+}
+
+export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice }) {
+  const voice = useSukuVoice();
+  const [selected, setSelected] = useState(null);
+  const [status, setStatus] = useState("idle"); // idle | wrong | right
+  const [miss, setMiss] = useState(0);
+  const [resolvedReason, setResolvedReason] = useState(q.reason || "");
+  const [checking, setChecking] = useState(false);
+
+  const done = status === "right";
+  const showDiagramHelper = Boolean(q.diagramAlways) || miss >= 2 || done;
+  const activeHint = miss >= 2 && q.hint2 ? q.hint2 : q.hint;
+
+  const items = done
+    ? [resolvedReason || q.reason || "Bagus!"]
+    : status === "wrong"
+      ? [{ ...cueItemFor(recorded, copy.wrong), attempt: miss }, cueItemFor(recorded, activeHint), cueItemFor(recorded, q.read)]
+      : [q.read];
+
+  const gate = useSukuPrompt(recorded, items);
+  const { reward } = usePracticeCelebration(q.id, false);
+  const celebratedRef = useRef(false);
+
+  const handleChoose = async (choice, idx) => {
+    if (done || checking || !gate.unlocked) return;
+    setSelected(idx);
+    setChecking(true);
+    try {
+      let isCorrect = false;
+      let serverReason = null;
+      if (typeof onValidateChoice === "function") {
+        const verdict = await onValidateChoice(q, choice, idx);
+        isCorrect = Boolean(verdict?.correct);
+        serverReason = verdict?.reason || null;
+      } else if (Array.isArray(q.answer)) {
+        isCorrect = q.answer[0] === choice.value;
+      } else if (q.answer !== undefined) {
+        isCorrect = q.answer === choice.value;
+      }
+
+      if (!isCorrect) {
+        setMiss((m) => m + 1);
+        setStatus("wrong");
+        return;
+      }
+      if (serverReason) setResolvedReason(serverReason);
+      setStatus("right");
+      if (!celebratedRef.current) {
+        celebratedRef.current = true;
+        reward();
+      }
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  return (
+    <>
+      <p className="text-lg font-bold">{q.title}</p>
+      {q.contextLine && <p className="text-base text-slate-800">{q.contextLine}</p>}
+      {q.diagram && showDiagramHelper && (
+        <PartWholeBondDiagram
+          whole={done && q.diagram.unknown === "whole" ? q.diagram.resolvedWhole : q.diagram.whole}
+          partA={done && q.diagram.unknown === "partA" ? q.diagram.resolvedPartA : q.diagram.partA}
+          partB={done && q.diagram.unknown === "partB" ? q.diagram.resolvedPartB : q.diagram.partB}
+          unknown={done ? null : q.diagram.unknown}
+          showObjects={q.diagram.showObjects !== false}
+          showTenFrame={Boolean(q.diagram.showTenFrame)}
+          labelA={q.diagram.labelA || "Bekas A"}
+          labelB={q.diagram.labelB || "Bekas B"}
+          caption={q.diagram.caption || ""}
+        />
+      )}
+      <div className="le-choice-grid" role="group" aria-label={q.choicesLabel || "Pilihan jawapan"}>
+        {q.choices.map((rawChoice, idx) => {
+          const choice = typeof rawChoice === "object" && rawChoice !== null ? rawChoice : { label: String(rawChoice), value: rawChoice };
+          const stateAttr =
+            selected === idx ? (done ? "correct" : status === "wrong" ? "wrong" : undefined) : undefined;
+          return (
+            <button
+              key={choice.label}
+              type="button"
+              className="le-choice-btn"
+              disabled={done || checking || !gate.unlocked}
+              data-selected={stateAttr}
+              data-kc-reading={voice.cue === `option:${idx}` ? "true" : undefined}
+              onClick={() => handleChoose(choice, idx)}
+            >
+              {choice.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {status === "wrong" && (
+        <p className="rounded-lg bg-amber-50 p-3" role="status">
+          {copy.wrong} {activeHint}
+        </p>
+      )}
+      {done && (
+        <>
+          <p className="rounded-lg bg-emerald-50 p-3" role="status">
+            {resolvedReason}
+          </p>
+          <SukuActionButton
+            locked={!gate.unlocked}
+            onClick={() => {
+              const chosen = q.choices[selected];
+              const val = typeof chosen === "object" && chosen !== null ? chosen.value : chosen;
+              onNext({ answer: Array.isArray(val) ? val : [val], independent: miss === 0 });
+            }}
+          >
+            Seterusnya
+          </SukuActionButton>
+        </>
+      )}
+    </>
+  );
+}
+
 export function RecallCardRunner({ recorded, entry, exploreMap, promptRecall, onNext }) {
   const [show, setShow] = useState(false);
   const voice = useSukuVoice();
@@ -345,7 +631,11 @@ export function RecallCardRunner({ recorded, entry, exploreMap, promptRecall, on
       <p className="text-lg font-bold">{entry.ask}</p>
       {show && (
         <>
-          <NumberBoardTrack values={entry.values} caption="Lihat contoh" />
+          {entry.widgetType === "part_whole_diagram" && entry.widgetProps ? (
+            <PartWholeBondDiagram {...entry.widgetProps} />
+          ) : (
+            Array.isArray(entry.values) && <NumberBoardTrack values={entry.values} caption="Lihat contoh" />
+          )}
           <p>{entry.answer}</p>
           {entry.lineStep && (
             <>
@@ -424,6 +714,9 @@ export function EndCardRunner({
   return (
     <>
       <MissionStoryFrame src={closingArt.src} alt={closingArt.alt} />
+      {penutup.widgetType === "part_whole_diagram" && penutup.widgetProps && (
+        <PartWholeBondDiagram {...penutup.widgetProps} />
+      )}
       {Array.isArray(penutup.trackValues) && (
         <NumberBoardTrack values={penutup.trackValues} caption={penutup.trackCaption || "Laluan siap"} />
       )}

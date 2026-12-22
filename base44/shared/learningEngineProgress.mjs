@@ -8,8 +8,15 @@ import {
   withSubtopicPupilLock,
 } from "./subtopicCompletionReward.mjs";
 
-const ALLOWED_INPUT_KEYS = new Set(["lesson_version_id", "child_session_token", "mode", "answers"]);
-const ALLOWED_MODES = new Set(["read", "complete", "bonus"]);
+const ALLOWED_INPUT_KEYS = new Set([
+  "lesson_version_id",
+  "child_session_token",
+  "mode",
+  "answers",
+  "question_id",
+  "choice_value",
+]);
+const ALLOWED_MODES = new Set(["read", "check", "complete", "bonus"]);
 
 const fail = (status, error) => ({ status, body: { success: false, error } });
 const ok = (body) => ({ status: 200, body: { success: true, ...body } });
@@ -78,6 +85,15 @@ export async function enginePracticeOperation(db, studentId, input, grader) {
   const hooks = blocks.filter((b) => b.block_type === "STORY_HOOK");
   if (hooks.length !== 1 || !grader.matchesHook(hooks[0].payload) || !grader.matchesBank(bank)) {
     return fail(503, "Versi misi belum lengkap.");
+  }
+
+  if (input.mode === "check") {
+    if (typeof grader.checkSingle !== "function" || typeof input.question_id !== "string") {
+      return fail(400, "Semakan soalan tidak disokong untuk misi ini.");
+    }
+    const verdict = grader.checkSingle(input.question_id, input.choice_value);
+    if (!verdict?.valid) return fail(404, "Soalan tidak ditemui.");
+    return ok({ correct: verdict.correct, reason: verdict.correct ? verdict.reason : null });
   }
 
   if (input.mode !== "read" && !grader.gradeAnswers(input.answers, input.mode)) {

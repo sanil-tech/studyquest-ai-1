@@ -1,12 +1,14 @@
 // src/components/engine/SukuVoiceEngine.jsx
 // Unified S309/S315 audio & measured cue-highlight provider for Learning Engine v1.
-import React, { useEffect, useRef } from "react";
+import React, { createContext, useContext, useEffect, useRef } from "react";
 import {
   CompareVoiceProvider,
   useCompareVoice,
   useComparePrompt,
   spoken,
 } from "@/components/lesson/CompareReviewVoice";
+
+const EngineVoicePolicyContext = createContext({ allowMissingClips: false });
 
 export const ENGINE_BUTTON_PRIMARY =
   "min-h-12 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-500 disabled:opacity-55";
@@ -20,9 +22,16 @@ export { spoken };
 /**
  * Provides S309-compliant audio playback (strict Base44 host allowlist, measured
  * timeline cues, segment trimming, pause/resume/replay, silent mode, autoplay fallback).
+ * `allowMissingClips` must remain `false` for approved audio releases; set `true`
+ * only for audio-pending drafts so reviewers/QA are not trapped on unrecorded scripts
+ * while verified reused Leda clips still play normally.
  */
-export function SukuVoiceProvider({ recorded, children }) {
-  return <CompareVoiceProvider recorded={recorded}>{children}</CompareVoiceProvider>;
+export function SukuVoiceProvider({ recorded, allowMissingClips = false, children }) {
+  return (
+    <EngineVoicePolicyContext.Provider value={{ allowMissingClips }}>
+      <CompareVoiceProvider recorded={recorded}>{children}</CompareVoiceProvider>
+    </EngineVoicePolicyContext.Provider>
+  );
 }
 
 export function useSukuVoice() {
@@ -34,10 +43,14 @@ export function cueItemFor(recorded, text) {
 }
 
 export function useSukuPrompt(recorded, items) {
-  const normalized = (items || []).map((item) =>
+  const { allowMissingClips } = useContext(EngineVoicePolicyContext);
+  const raw = (items || []).map((item) =>
     typeof item === "string" ? cueItemFor(recorded, item) : item
   );
-  return useComparePrompt(normalized);
+  const filtered = allowMissingClips
+    ? raw.filter((item) => Boolean(item?.text && recorded?.[item.text]?.url))
+    : raw;
+  return useComparePrompt(filtered);
 }
 
 /**
