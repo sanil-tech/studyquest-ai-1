@@ -1,10 +1,10 @@
 .kd-lesson{color:#153d32;min-width:0}
 .kd-draft{background:#fff4d9;border:1px solid #e1bd64;border-radius:12px;padding:10px 12px;font-size:.82rem}
 .kd-greeting{display:grid;place-items:center;background:linear-gradient(135deg,#d8efe2,#fff2cf);border-radius:16px;min-height:190px}
-.kd-greeting img{width:min(240px,85%);max-height:255px;object-fit:contain;mix-blend-mode:multiply}
+.kd-garden-suku{background-repeat:no-repeat;background-size:310% auto;background-position:39% 19%;border-radius:50%;flex:none;width:85px;height:85px}.kd-greeting .kd-garden-suku{width:min(240px,85%);height:auto;aspect-ratio:1;border:5px solid #fff5db;box-shadow:0 7px 18px #355b4345}
 .kd-story{padding:.75rem;background:linear-gradient(160deg,#e4f0d8,#fdf4db)}
 .kd-suku-box{display:flex;align-items:center;gap:.8rem;margin-bottom:.65rem;border-radius:12px;background:#fffef8;padding:.65rem}
-.kd-suku-box img{width:85px;height:85px;object-fit:cover;border-radius:50%}
+
 .kd-suku-box strong{font-size:1.1rem}
 .kd-lane{border:2px solid #83a88b;border-radius:15px;padding:.65rem;background:linear-gradient(160deg,#e4f5dc,#fff3d7);min-width:0}
 .kd-lane figcaption{font-size:.88rem;margin-bottom:.45rem;text-align:center}
@@ -13,7 +13,7 @@
 .kd-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:.35rem;color:#103b2c;background:#faffed;border:2px solid #2c7557;border-radius:9px;font-size:.75rem;min-width:3.25rem;flex:none}
 .kd-start[data-highlight]{outline:3px solid #306fbd;outline-offset:2px}
 .kd-arrow svg{width:1.55rem;height:1.55rem;stroke-width:3.3}
-.kd-arrow.vertical{display:none}
+.kd-arrow.vertical,.kd-dir-vertical{display:none}
 .kd-slot{min-width:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:.3rem .15rem;border-radius:9px;border:2px solid transparent;position:relative;color:#173e31}
 button.kd-slot{cursor:pointer;background:#fffef6;border-color:#64866b}
 button.kd-slot:disabled{cursor:default;opacity:1}
@@ -27,7 +27,7 @@ button.kd-slot:disabled{cursor:default;opacity:1}
 .kd-bag-label svg{width:78%;height:78%}
 .kd-bag i{position:absolute;bottom:1px;right:1px;width:25%;height:24%;background-size:contain;background-position:center;background-repeat:no-repeat}
 .kd-name{font-size:clamp(.63rem,1.1vw,.81rem);font-weight:700;overflow-wrap:anywhere;text-align:center;line-height:1.15}
-.kd-ordinal{min-width:0;font-size:clamp(.65rem,1.15vw,.88rem);font-weight:900;padding:2px 3px;color:#175739;background:#fafff8;border-radius:5px;overflow-wrap:anywhere;text-align:center}
+.kd-ordinal{min-width:0;font-size:clamp(.64rem,.9vw,.77rem);font-weight:900;white-space:nowrap;padding:2px 3px;color:#175739;background:#fafff8;border-radius:5px;overflow-wrap:anywhere;text-align:center}
 .kd-contrast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
 .kd-contrast>div,.kd-contrast>strong{background:#f4faf0;border:1px solid #aacbb3;border-radius:12px;padding:.7rem;min-width:0}
 .kd-options{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem}
@@ -48,17 +48,17 @@ button.kd-slot:disabled{cursor:default;opacity:1}
  .kd-bag{width:36px;height:46px}
 }
 @media(max-width:850px){
- .kd-line{display:flex;flex-direction:column;align-items:stretch;max-height:430px;overflow-y:auto;scrollbar-gutter:stable}
+ .kd-line{display:flex;flex-direction:column;align-items:stretch;max-height:none;overflow:visible}
  .kd-bags{grid-template-columns:1fr;gap:.2rem;flex:none}
  .kd-start{flex-direction:row;min-height:48px}
  .kd-arrow.horizontal{display:none}
- .kd-arrow.vertical{display:block}
+ .kd-arrow.vertical,.kd-dir-vertical{display:block}.kd-dir-horizontal{display:none}
  .kd-slot{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1fr);gap:5px;min-height:54px;padding:.2rem .45rem;text-align:left}
  .kd-slot .kd-name,.kd-slot .kd-ordinal{font-size:.9rem;text-align:left}
  .kd-slot .kd-bag{width:37px;height:43px}
  .kd-slot[data-chosen] .kd-check{right:4px;top:3px}
  .kd-lane{padding:.45rem}
  .kd-contrast{grid-template-columns:1fr}
- .kd-suku-box img{width:64px;height:64px}
+ .kd-suku-box .kd-garden-suku{width:64px;height:64px}
 }
 @media(prefers-reduced-motion:reduce){.kd-slot[data-active] .kd-bag{animation:none}}

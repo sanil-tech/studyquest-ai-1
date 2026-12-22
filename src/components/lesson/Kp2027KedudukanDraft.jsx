@@ -6,7 +6,7 @@ import SukuTrail from "./SukuTrail";
 import MissionStoryFrame from "./MissionStoryFrame";
 import {CompareVoiceProvider,useCompareVoice} from "./CompareReviewVoice";
 import {usePracticeCelebration} from "./PracticeCelebration";
-import sukuPortrait from "@/assets/images/suku_penyu_mascot_1785919182374.jpg";
+import {SUSUNAN_OPENING_ART} from "@/data/numberBookArt.mjs";
 import realSeed from "@/assets/images/kp2027-pumpkin-seed-real.webp";
 import {kedudukanRecorded} from "@/data/kp2027KedudukanRecorded.mjs";
 import {SCOPE,ORDINAL,positionOf,greeting,missionSafe,demos,practice,core,bonus,recalls,finishQ,missionItems,closing,transfer,wrong,bonusIntro,questionCues,checkResponses} from "../../../base44/shared/kp2027KedudukanModel.mjs";
@@ -55,20 +55,12 @@ function Bag({name}){
  return <span className="kd-bag" aria-hidden="true"><span className="kd-bag-label"><Icon strokeWidth={2.5}/></span><i style={{backgroundImage:"url("+realSeed+")"}}/></span>;
 }
 function Lane({items,start,focus=null,labels=[],onPick,disabled=false,chosen=null,subject=null,options=[],reading=null,delivered=false}){
- const wrap=useRef(null),fromFar=start==="far";
+ const fromFar=start==="far";
  const active=focus?.startsWith("item:")?focus.slice(5):focus?.startsWith("subject:")?focus.slice(8):null;
- useEffect(()=>{if(!wrap.current||!matchMedia("(max-width: 850px)").matches)return;
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(focus==="start"){wrap.current.scrollTo({top:fromFar?wrap.current.scrollHeight:0,behavior:reduced?"auto":"smooth"});return;}
-  if(!active||reduced)return;
-  const el=Array.from(wrap.current.querySelectorAll("[data-bag]")).find(e=>e.dataset.bag===active);if(!el)return;
-  const area=wrap.current.getBoundingClientRect(),r=el.getBoundingClientRect();
-  if(r.top<area.top||r.bottom>area.bottom)wrap.current.scrollTo({top:wrap.current.scrollTop+r.top-area.top-(area.height-r.height)/2,behavior:"smooth"});
- },[active,focus,fromFar]);
  function Marker(){return <div className="kd-start" data-highlight={focus==="start"||undefined}><Flag aria-hidden="true" size={22}/><strong>MULA</strong><span className="kd-arrow horizontal">{fromFar?<ArrowLeft/>:<ArrowRight/>}</span><span className="kd-arrow vertical">{fromFar?<ArrowUp/>:<ArrowDown/>}</span></div>}
  return <figure className="kd-lane" data-start={start} data-delivered={delivered||undefined}>
-  <figcaption>Ikut anak panah dari penanda <strong>MULA</strong>.</figcaption>
-  <div className="kd-line" ref={wrap} aria-label="Barisan beg benih">
+  <figcaption><span className="kd-dir-horizontal">{fromFar?"Mula dari kanan, ikut anak panah ke kiri.":"Mula dari kiri, ikut anak panah ke kanan."}</span><span className="kd-dir-vertical">{fromFar?"Mula dari bawah, ikut anak panah ke atas.":"Mula dari atas, ikut anak panah ke bawah."}</span></figcaption>
+  <div className="kd-line" aria-label="Barisan beg benih">
    {!fromFar&&<Marker/>}
    <div className="kd-bags" style={{"--bag-count":items.length}}>
     {items.map(name=>{
@@ -85,7 +77,7 @@ function Lane({items,start,focus=null,labels=[],onPick,disabled=false,chosen=nul
  </figure>
 }
 function SukuScene({finished=false}){
- return <MissionStoryFrame><div className="kd-story"><div className="kd-suku-box"><img src={sukuPortrait} alt="Suku Penyu" /><div><strong>{finished?"Bekalan sampai!":"Pintu Kebun Suku"}</strong><p>{finished?"Terima kasih, kawan!":"Bantu Suku hantar bekalan benih."}</p></div></div><Lane items={missionItems} start="near" chosen={finished?finishQ.answer:null} labels={finished?[finishQ.answer]:[]} delivered={finished}/></div></MissionStoryFrame>;
+ return <MissionStoryFrame><div className="kd-story"><div className="kd-suku-box"><div role="img" aria-label="Suku Penyu di kebun" className="kd-garden-suku" style={{backgroundImage:"url("+SUSUNAN_OPENING_ART+")"}}/><div><strong>{finished?"Bekalan sampai!":"Pintu Kebun Suku"}</strong><p>{finished?"Terima kasih, kawan!":"Bantu Suku hantar bekalan benih."}</p></div></div><Lane items={missionItems} start="near" chosen={finished?finishQ.answer:null} labels={finished?[finishQ.answer]:[]} delivered={finished}/></div></MissionStoryFrame>;
 }
 function Intro({text,visual,next,label}){
  const review=useCues(sentence(text,"start"));
@@ -157,7 +149,7 @@ function Lesson({onMap,onCoreComplete,onBonusComplete}){
   <p className="kd-draft">Draf QA · KP2027 SP {SCOPE.sp} · Skrip dan simulasi sorotan; audio baharu belum dijana. Tiada perubahan rekod murid.</p>
   <header className="rounded-2xl bg-emerald-950 p-4 text-white"><p>Kebun Suku Penyu</p><h1 className="text-2xl font-black">{SCOPE.title}</h1></header>
   {stage>0&&<SukuTrail stage={Math.min(stage-1,4)} furthest={Math.min(stage-1,4)} complete={stage===7}/>}
-  {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><Intro text={greeting} visual={<div className="kd-greeting"><img src={sukuPortrait} alt="Suku Penyu"/></div>} label="Ke Misi" next={()=>go(1)}/></Card>}
+  {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><Intro text={greeting} visual={<div className="kd-greeting"><div role="img" aria-label="Suku Penyu di kebun" className="kd-garden-suku" style={{backgroundImage:"url("+SUSUNAN_OPENING_ART+")"}}/></div>} label="Ke Misi" next={()=>go(1)}/></Card>}
   {stage===1&&<Card kind="misi" title="Bantu Suku cari beg"><Intro text={missionSafe} visual={<SukuScene/>} label="Ke Teroka" next={()=>go(2)}/></Card>}
   {stage===2&&<Card key={demos[step].id} kind="teroka" title={demos[step].title} step={(step+1)+" / "+demos.length}><Demo demo={demos[step]} next={()=>step===demos.length-1?go(3):I(step+1)}/></Card>}
   {stage===3&&<Card key={practice[step].id} kind="cuba" title="Cuba sendiri" step={(step+1)+" / "+practice.length}><Question q={practice[step]} next={()=>step===practice.length-1?go(4):I(step+1)}/></Card>}
