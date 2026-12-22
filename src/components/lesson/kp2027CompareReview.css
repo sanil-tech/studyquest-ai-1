@@ -88,3 +88,11 @@
 .kc-card-pick {min-height:48px;width:100%;border:1px solid #267056;border-radius:.55rem;background:#fff;color:#114633;padding:.18rem}
 .kc-details {border:1px solid #acd4bc;border-radius:.65rem;padding:.35rem}
 .kc-details summary {cursor:pointer;font-weight:700;padding:.3rem}
+.kc-space-example {display:grid;gap:.55rem}
+.kc-space-example h4 {font-weight:800}
+.kc-space-row {display:flex;align-items:center;gap:.35rem;min-height:3rem;padding:.25rem .5rem;border:1px solid #adc9b7;border-radius:.6rem;background:#f8fbf4}
+.kc-space-row[data-spread] {justify-content:space-between}
+.kc-space-row i {display:block;width:1.55rem;height:1.55rem;flex:none;background:var(--kc-real-seed) center/contain no-repeat}
+.kc-numeral-tile {display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem}
+.kc-numeral-tile span {min-width:3.25rem;background:#edf8f0;border:1px solid #8bb99c;padding:.4rem .6rem;border-radius:.7rem;text-align:center;font-size:1.6rem;font-weight:850}
+.kc-model[data-focus-band="angka"] h4 small {outline:2px solid #205e86;outline-offset:2px;border-radius:.28rem;background:#e0f0ff}
