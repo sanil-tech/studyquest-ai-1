@@ -66,7 +66,7 @@ export default function Kp2027CompareReview(){
  const page=useRef(null),first=useRef(true);
  useEffect(()=>{if(first.current){first.current=false;return;}const heading=page.current?.querySelector("[data-kp-activity-card] h3");if(heading){heading.tabIndex=-1;heading.focus();}},[stage,step]);
  const go=(s,i=0)=>{S(s);I(i);};
- return <main ref={page} className="kc mx-auto max-w-4xl space-y-3 p-3 sm:p-5">
+ return <main ref={page} data-kc-scene="real-life-3d" className="kc mx-auto max-w-4xl space-y-3 p-3 sm:p-5">
  <Link to="/admin/content-studio" className="font-bold text-emerald-900">Kembali ke Studio</Link>
  <p className="rounded-xl bg-amber-50 p-3 text-sm">Draf semakan · KP2027 SP 1.1.2 · Skrip menunggu semakan; audio Suku belum dijana. Tiada rekod murid disimpan.</p>
  <header className="rounded-2xl bg-emerald-950 p-4 text-white"><p>Kebun Suku Penyu</p><h1 className="text-2xl font-black">Banding Nombor hingga 100</h1></header>
