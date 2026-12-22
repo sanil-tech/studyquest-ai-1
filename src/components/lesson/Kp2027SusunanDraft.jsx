@@ -40,6 +40,10 @@ function NumberLine({values,focus=-1,step=1,revealed=true}){
  </svg><figcaption>{step===10?"Setiap lompatan 10 unit.":"Setiap lompatan 1 unit."} {values[0]<values.at(-1)?"Ke kanan: menaik.":"Ke kiri: menurun."}</figcaption></figure>
 }
 function SeedModel({n}){return <div className="su-seed-model" style={{"--su-seed":`url(${seed})`}}><Board trays={Math.floor(n/10)} loose={n%10}/><p className="font-bold text-center">{Math.floor(n/10)} puluh · {n%10} sa</p></div>;}
+function StoryScene(){
+ const voice=useCompareVoice();const raw=String(voice.cue??"");const active=raw.startsWith("story:")?Number(raw.split(":")[1]):-1;
+ return <><MissionStoryFrame className="relative" src={storyArt} width={1200} height={800} alt="Suku di laluan kebun dengan papan 29, papan kosong dan 31." overlay={active>=0?<span aria-hidden="true" className="su-story-outline" data-story-focus={active}/>:null}/><NumberBoardTrack values={[29,null,31]} active={active} caption="Papan tanda belum lengkap"/></>;
+}
 function LessonIntro({text,children,onNext,label}){const gate=usePrompt([text]);return <>{children}<p className="text-lg leading-relaxed">{text}</p><Action locked={!gate.unlocked} onClick={onNext}>{label}</Action></>;}
 function Demo({item,next}){
  const voice=useCompareVoice(),gate=usePrompt([item.spoken]);const focus=Number(String(voice.cue??"").split(":")[1]);
@@ -91,7 +95,7 @@ function Lesson({onMap,onCoreComplete,onBonusComplete}){
  <header className="rounded-2xl bg-emerald-950 p-4 text-white"><p>Kebun Suku Penyu</p><h1 className="text-2xl font-black">Susunan Nombor</h1></header><Controls/>
  {stage>0&&<SukuTrail stage={Math.min(stage-1,4)} furthest={Math.min(stage-1,4)} complete={stage===7}/>}
  {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><LessonIntro text={mission.greeting} onNext={()=>goStage(1)} label="Ke Misi"><img src={suku} alt="Suku Penyu" className="kc-sapaan-avatar"/></LessonIntro></Card>}
- {stage===1&&<Card kind="misi" title="Cari papan tanda yang hilang"><LessonIntro text={mission.story} onNext={()=>goStage(2)} label="Ke Teroka"><MissionStoryFrame src={storyArt} width={1200} height={800} alt="Suku di laluan kebun dengan papan 29, papan kosong dan 31."/><NumberBoardTrack values={[29,null,31]} caption="Papan tanda belum lengkap"/></LessonIntro></Card>}
+ {stage===1&&<Card kind="misi" title="Cari papan tanda yang hilang"><LessonIntro text={mission.story} onNext={()=>goStage(2)} label="Ke Teroka"><StoryScene/></LessonIntro></Card>}
  {stage===2&&<Card key={"demo"+step} kind="teroka" title={explore[step].title} step={(step+1)+" / 6"}><Demo item={explore[step]} next={()=>step===5?goStage(3):I(step+1)}/></Card>}
  {stage===3&&<Card key={"cuba"+step} kind="cuba" title="Cuba sendiri" step={(step+1)+" / 4"}><Choices q={practice[step]} practiceMode next={()=>step===3?goStage(4):I(step+1)}/></Card>}
  {stage===4&&<Card key={"ingat"+step} kind="ingat" title="Kad Ingat" step={(step+1)+" / 4"}><Recall entry={recall[step]} next={()=>step===3?goStage(5):I(step+1)}/></Card>}
