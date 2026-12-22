@@ -107,3 +107,10 @@
 .kc-challenge-kicker {display:block; margin-bottom:.22rem; color:#694211; font-size:.78rem; font-weight:800;}
 @media(prefers-reduced-motion:no-preference){.kc-challenge[data-kc-puluh-cue] {animation:kc-challenge-cue .55s ease-out 1;} }
 @keyframes kc-challenge-cue { 50% {box-shadow:0 0 0 3px #f4dfb5;} }
+
+.kc-compact-cell .kc-mini-total {font-size:1.22rem;font-weight:900;line-height:1.16;background:#eaf4e8;}
+.kc-compact-cell .kc-mini-trays,.kc-compact-cell .kc-mini-seeds {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;justify-items:center;max-width:5.25rem;margin-inline:auto;padding:2px 0 0;}
+.kc-compact-cell .kc-mini-seeds {grid-template-columns:repeat(4,minmax(0,1fr));min-height:1.2rem;}
+.kc-compact-cell .kc-mini-tray {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:2px;border:1px solid #80522f;border-radius:.27rem;width:100%;background:linear-gradient(#e6c093,#a9714c);box-shadow:inset 0 0 2px #674322;}
+.kc-mini-tray i,.kc-mini-seeds i {display:block;min-width:0;aspect-ratio:1.19;background:var(--kc-real-seed) center/contain no-repeat;}
+.kc-mini-seeds i {width:100%;max-width:.92rem;}

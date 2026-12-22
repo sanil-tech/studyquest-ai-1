@@ -5,7 +5,7 @@ import SukuTrail from "./SukuTrail";
 import {bandingPairingState,markBandingSeed} from "@/lib/bandingPairing.mjs";
 import {Board} from "./KenaliHundredJourney";
 import story from "@/assets/images/dua-bakul-suku.webp";
-import {opening,demos,practice,core,bonus,recall,expected,groups,explain,supplyName,questionOptions,chooseDemo,twentyNineSteps} from "@/lib/kp2027CompareDraft.mjs";
+import {opening,demos,practice,core,bonus,recall,expected,groups,explain,supplyName,questionOptions,chooseDemo,twentyNineSteps,partTwoCopy} from "@/lib/kp2027CompareDraft.mjs";
 import "./kp2027CompareReview.css";
 import "./suku-next-cue.css";
 import {CompareVoiceProvider,useCompareVoice,useComparePrompt} from "./CompareReviewVoice";
@@ -77,51 +77,66 @@ function SpacingDemo({item,next}){
  {passed&&<><p role="status" className="kc-feedback">{item.answer}</p><Action onClick={next}>Bandingkan dulang</Action></>}
  </>;
 }
-function CompactCompare({values,focus,options=[0,1,2],picked=null,onPick,labels={},spokenSupply=null}){
+function MiniTrays({count}){
+ return <span className="kc-mini-trays" aria-hidden="true">{Array.from({length:count},(_,i)=><span className="kc-mini-tray" key={i} data-kc-mini-tray>{Array.from({length:10},(_,j)=><i key={j}/>)}</span>)}</span>;
+}
+function MiniSeeds({count}){
+ return <span className="kc-mini-seeds" aria-hidden="true">{Array.from({length:count},(_,i)=><i data-kc-mini-seed key={i}/>)}</span>;
+}
+function CompactCompare({values,focus,options=[0,1,2],picked=null,onPick,labels={},spokenSupply=null,mini=false,focusTargets=options}){
  return <div className="kc-compact" role="group" aria-label="Ringkasan puluh dan sa">
   {values.map((n,i)=>{
    const {trays,loose}=groups(n),Label=onPick?"button":"div";
    return <Label key={i} {...(onPick?{type:"button",disabled:!options.includes(i),onClick:()=>onPick(i)}:{})} className="kc-compact-cell" data-kc-reading={spokenSupply===i||undefined} data-compact-mark={picked===i||undefined}
-    aria-label={supplyName(i)+": "+trays+" puluh, "+loose+" sa"+(labels[i]?", "+labels[i]:"")}>
+    aria-label={supplyName(i)+": "+trays+" puluh, "+loose+" sa"+(mini?", nombor "+n:"")+(labels[i]?", "+labels[i]:"")}>
     <strong>{supplyName(i)}</strong>
-    <span data-compact-focus={focus==="puluh"&&options.includes(i)||undefined}><b>{trays}</b> puluh</span>
-    <span data-compact-focus={focus==="sa"&&options.includes(i)||undefined}><b>{loose}</b> sa</span>
+    {mini&&<span className="kc-mini-total" data-compact-focus={focus==="angka"&&focusTargets.includes(i)||undefined}>{n}</span>}
+    <span data-compact-focus={focus==="puluh"&&focusTargets.includes(i)||undefined}><b>{trays}</b> puluh{mini&&<MiniTrays count={trays}/>}</span>
+    <span data-compact-focus={focus==="sa"&&focusTargets.includes(i)||undefined}><b>{loose}</b> sa{mini&&<MiniSeeds count={loose}/>}</span>
     {labels[i]&&<em>{labels[i]}</em>}
    </Label>;
   })}
  </div>;
 }
 function Demo({step,next}){
- const [phase,P]=useState(0),[solved,S]=useState(false),[miss,M]=useState(false),[reason,V]=useState(0);
+ const [phase,P]=useState(0),[solved,S]=useState(false),[miss,M]=useState(0),[reason,V]=useState(0);
  const item=demos[step],three=item.cue==="tiga",tie=item.cue==="sa";
  const smallDone=three&&phase===1;
- const warmup=tie&&phase===0;
  const part=chooseDemo(item,smallDone);
- const worked=item.values[0]===29&&item.values[1]===34;
- const voice=useCompareVoice(), script=voicePlan.teroka[step];
- const smallFeedback="Betul. Bekalan ketiga paling sedikit: ada tiga dulang penuh.";
- const opts=part.options.map(i=>({text:supplyName(i),focus:"supply:"+i}));
+ const worked=Boolean(item.challenge);
+ const voice=useCompareVoice(), script=voicePlan.teroka[step], c=partTwoCopy;
+ const line=(text,focus=null)=>({text,focus});
+ const options=part.options.map(i=>line(supplyName(i),"supply:"+i));
  const branchSteps=three?script.steps.slice(smallDone?2:0,smallDone?4:2):script.steps;
- const starting=script.challenge&&!miss?[...script.challenge,branchSteps[1]]:branchSteps;
- const items=solved?(worked?[script.worked[reason]]:three&&!smallDone?[{text:smallFeedback,focus:"puluh"}]:[{text:script.conclusion,focus:part.cue},three&&smallDone?voicePlan.beritahuSebab:null]):warmup?[{text:script.intro,focus:"puluh"}]:[...(miss?[{text:"Belum tepat. "+part.ask,focus:part.cue}]:starting),...(miss?[branchSteps[1]]:[]),...opts];
- useComparePrompt(items);
- const spokenSupply=voice.cue?.startsWith("supply:")?Number(voice.cue.slice(7)):null;
- const teachingFocus=worked&&solved?twentyNineSteps[reason].focus:warmup?"puluh":part.cue;
- const focus=voice.enabled&&voice.busy?(["puluh","sa","angka"].includes(voice.cue)?voice.cue:""):teachingFocus;
+ const openingSteps=worked?script.challenge:tie?[line(c.tieOpen,"puluh"),line(c.tieMethod,"sa")]:smallDone?[line(c.threeTie,"puluh"),branchSteps[0]]:[branchSteps[0]];
+ const lead=miss?[{...line("Belum tepat. "+part.ask,part.cue),attempt:miss}]:openingSteps;
+ const prep=[...lead,branchSteps[1],...options];
+ const result=worked?
+  [[script.worked[0]],[line(c.count29,"puluh:0"),line(c.count34,"puluh:1")],[script.worked[2]]][reason]:
+  tie?[line(c.tieDone,"sa"),line(c.tieNumbers,"angka")]:
+  !smallDone?[line(c.small,"angka:2")]:[line(c.large,"sa:1"),line(c.recap,"angka:1,2"),line(voicePlan.beritahuSebab)];
+ useComparePrompt(solved?result:prep);
+ const cue=voice.enabled&&voice.busy?(voice.cue??""):(solved?
+  worked?twentyNineSteps[reason].focus:tie?"angka":smallDone?"angka:1,2":"angka:2":part.cue);
+ const [focus,target]=cue.split(":");
+ const spokenSupply=focus==="supply"?Number(target):null;
+ const focusTargets=target&&focus!=="supply"?target.split(",").map(Number):solved?item.values.map((_,i)=>i):part.options;
  const tags=three?{...(smallDone||solved?{2:"Paling sedikit"}:{}),...(smallDone&&solved?{1:"Paling banyak"}:{})}:{};
- const pick=i=>{if(solved||warmup||!part.options.includes(i))return;if(i===part.answerIndex){S(true);M(false);}else M(true);};
- return <>{!solved&&item.challenge?<div className="kc-challenge" data-kc-puluh-cue={voice.cue==="puluh"||undefined}>
+ const pick=i=>{if(solved||!part.options.includes(i))return;if(i===part.answerIndex){S(true);M(0);}else M(m=>m+1);};
+ const feedback=worked?(reason===1?c.count29+" "+c.count34:twentyNineSteps[reason].text):
+  tie?"Wah, betul! Bekalan kedua ada 8 benih di luar dulang. Bekalan pertama ada 3. Jadi, 58 lebih daripada 53 dan 53 kurang daripada 58.":
+  smallDone?"Wah, betul! Bekalan kedua ada 7 benih di luar dulang. 47 paling besar dan 38 paling kecil. Banding puluh dahulu. Jika puluh sama, banding sa.":"Betul! Bekalan ketiga ada 3 dulang penuh. 38 paling kecil.";
+ return <>{!solved&&worked?<div className="kc-challenge" data-kc-puluh-cue={voice.cue==="puluh"||undefined}>
   <span className="kc-challenge-kicker">Misi naik tahap</span><p className="font-bold">{item.challenge}</p><p>{item.method}</p>
- </div>:(!solved||!worked)&&<p>{warmup?item.ask:part.ask}</p>}
- {!warmup&&!solved&&<p className="font-bold">{part.prompt}</p>}
- {three?<><CompactCompare values={item.values} focus={focus} options={solved?[]:part.options} picked={solved?part.answerIndex:null} onPick={pick} labels={tags} spokenSupply={spokenSupply}/>
- <details className="kc-details"><summary>Lihat rajah benih</summary><Models values={item.values} target={focus} shortlist={part.options}/></details></>:
- <Models values={item.values} target={focus} showFigures={!item.challenge||(solved&&reason===2)} shortlist={part.options} selectedSupply={solved?part.answerIndex:null} onChoose={warmup?null:pick} disabled={solved} spokenSupply={spokenSupply}/>}
- {miss&&<p className="kc-feedback" role="status">Cuba lagi. {part.ask}</p>}
- {warmup&&<Action onClick={()=>P(1)}>Lihat benih di luar</Action>}
- {solved&&<><p className="kc-feedback" data-reason-beat={worked?reason+1:undefined} role="status">{worked?twentyNineSteps[reason].text:three&&!smallDone?"Betul. Bekalan ketiga paling sedikit: ada tiga dulang penuh.":item.answer}</p>
+ </div>:!solved&&tie?<><p className="font-bold">{c.tieOpen}</p><p>{c.tieMethod}</p></>:!solved&&smallDone?<p>{c.threeTie}</p>:!solved&&<p>{part.ask}</p>}
+ {!solved&&<p className="font-bold">{part.prompt}</p>}
+ {three?<><CompactCompare mini values={item.values} focus={focus} focusTargets={focusTargets} options={solved?[]:part.options} picked={solved?part.answerIndex:null} onPick={pick} labels={tags} spokenSupply={spokenSupply}/>
+ <details className="kc-details"><summary>Lihat rajah benih</summary><Models values={item.values} target={focus} shortlist={focusTargets}/></details></>:
+ <Models values={item.values} target={focus} showFigures={solved&&(!worked||reason===2)} shortlist={focusTargets} selectedSupply={solved?part.answerIndex:null} onChoose={pick} disabled={solved} spokenSupply={spokenSupply}/>}
+ {miss>0&&<p className="kc-feedback" role="status">Cuba lagi. {part.ask}</p>}
+ {solved&&<><p className="kc-feedback" data-reason-beat={worked?reason+1:undefined} role="status">{feedback}</p>
  {three&&smallDone&&<p>{opening.reasoning}</p>}
- <Action onClick={()=>{if(worked&&reason<2){V(reason+1);return;}if(three&&!smallDone){P(1);S(false);M(false);}else next();}}>{worked&&reason<2?"Langkah seterusnya":three?(smallDone?"Ke Cuba":"Bandingkan dua bekalan lagi"):"Contoh seterusnya"}</Action></>}
+ <Action onClick={()=>{if(worked&&reason<2){V(reason+1);return;}if(three&&!smallDone){P(1);S(false);M(0);}else next();}}>{worked&&reason<2?"Langkah seterusnya":three?(smallDone?"Ke Cuba":"Bandingkan dua bekalan lagi"):"Contoh seterusnya"}</Action></>}
  </>;
 }
 function Question({q,next,last=false}){

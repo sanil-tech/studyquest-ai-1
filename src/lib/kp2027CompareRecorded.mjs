@@ -759,5 +759,105 @@ export const compareRecorded=Object.freeze({
     "seconds": 6.8,
     "bytes": 334160,
     "sha256": "eefc5137656ec57a9b4795710dabc7132884462d6ec5e097c20b670b9fc56b6c"
+  },
+  "Wah, betul! Bekalan pertama ada dua dulang penuh. Itu dua puluh benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a2daa6c73412248fae2f5121deb4e991_speech_c9ae122e.audio",
+    "credits": 0.26480000000000004,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.84,
+    "bytes": 288080,
+    "sha256": "f253f88d13b69bb560e0ad647653616243ef0056593e140e7bc2ecd38aecde0c"
+  },
+  "Bagaimana kalau dulang penuh sama banyak? Lihat, kedua-dua bekalan ada lima puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0cfebe9bfb301c61737b9ef023f88315_speech_7f13358a.audio",
+    "credits": 0.26689999999999997,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.88,
+    "bytes": 290000,
+    "sha256": "42d4abf8385b33446068738724d8cab0a9065304940b27d28a2bb2a1cfc25326"
+  },
+  "Bekalan kedua ada tiga dulang penuh. Itu tiga puluh benih. Tiga puluh lebih daripada dua puluh, walaupun bekalan pertama ada lebih banyak benih di luar dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/59007cea623951bfdc80ce69b0f15543_speech_e3931e29.audio",
+    "credits": 0.4798,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 10.56,
+    "bytes": 514640,
+    "sha256": "192f63aedc538e3061a2121e1d5dbdc6e43762424b40631b2e0221af4f4832ad"
+  },
+  "Apabila puluh sama, barulah kita bandingkan benih di luar dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a0d3f7c868f06e59c4ac375eb18b2342_speech_78451b61.audio",
+    "credits": 0.2016,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.44,
+    "bytes": 220880,
+    "sha256": "3fc4ec3c982c0c6284df0f89e6fb407c43ac7f73c3c6b60a63bee5a882c16f57"
+  },
+  "Wah, betul! Bekalan kedua ada lapan benih di luar dulang. Bekalan pertama ada tiga. Jadi, lima puluh lapan lebih daripada lima puluh tiga.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b69130585b86daf48b035ea1345c44ea_speech_b1458a9c.audio",
+    "credits": 0.4791,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 10.56,
+    "bytes": 514640,
+    "sha256": "a99507160835a78c5f578b561aac643412e7c2dbb6e73a57b9fec368f2231191"
+  },
+  "Lima puluh tiga kurang daripada lima puluh lapan.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c288acc2133c28258a307d9604de021c_speech_fb234049.audio",
+    "credits": 0.1724,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.8,
+    "bytes": 190160,
+    "sha256": "d71edb4436e677629805f14ccf7887c9a1dc335e7650d8d8ac24810d20ab1a3b"
+  },
+  "Bekalan pertama dan kedua sama-sama ada empat puluh. Sekarang, bandingkan benih di luar dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f7cdca872af79fe96381787cfea10218_speech_98ab2900.audio",
+    "credits": 0.3159,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.96,
+    "bytes": 341840,
+    "sha256": "a9cf5717c1cc5c143f891350ced61b3a043313c55bc26c3b086b94b4d58cdb59"
+  },
+  "Betul! Bekalan ketiga ada tiga dulang penuh. Tiga puluh lapan paling kecil.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/85e0e7093a42809c4c5ce9ae10e2bcda_speech_cd0f12fc.audio",
+    "credits": 0.25770000000000004,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.68,
+    "bytes": 280400,
+    "sha256": "ae3283172608202adf9656d72bcdf3ed27a8e6716094bfb544634c38f2b98bb5"
+  },
+  "Wah, betul! Bekalan kedua ada tujuh benih di luar dulang. Empat puluh tujuh paling besar.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5db65dc0c259339c20770d39027f7d8e_speech_71e480e9.audio",
+    "credits": 0.3463,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 7.64,
+    "bytes": 374480,
+    "sha256": "f771299577981ad223900a0cbe8c95d556dcb781869e1c5a73887d633055561e"
+  },
+  "Empat puluh tujuh paling besar dan tiga puluh lapan paling kecil. Kita lihat puluh dahulu. Apabila puluh sama, kita lihat sa.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/02ab9192d6e147a67a631627727e6bf8_speech_979ac9b7.audio",
+    "credits": 0.47519999999999996,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 10.48,
+    "bytes": 510800,
+    "sha256": "bcc850ff3c40489b2f1d81352ad2ed44641cf8e3f8eb6ce1b15336cf6af34001"
   }
 });

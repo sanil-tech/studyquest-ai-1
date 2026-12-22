@@ -27,6 +27,18 @@ export const core=[
  item([81,76,87],"besar",[76,81,87],true)
 ];
 export const bonus=[item([63,59],"besar",[59,63]),item([12,55],"kecil",[12,55]),item([40,41],"sama",["Sama banyak","Tidak sama banyak"]),item([67,33,63],"besar",[33,67,63]),item([92,98,83],"kecil",[92,98,83])];
+export const partTwoCopy=Object.freeze({
+  "count29": "Wah, betul! Bekalan pertama ada dua dulang penuh. Itu dua puluh benih.",
+  "count34": "Bekalan kedua ada tiga dulang penuh. Itu tiga puluh benih. Tiga puluh lebih daripada dua puluh, walaupun bekalan pertama ada lebih banyak benih di luar dulang.",
+  "tieOpen": "Bagaimana kalau dulang penuh sama banyak? Lihat, kedua-dua bekalan ada lima puluh.",
+  "tieMethod": "Apabila puluh sama, barulah kita bandingkan benih di luar dulang.",
+  "tieDone": "Wah, betul! Bekalan kedua ada lapan benih di luar dulang. Bekalan pertama ada tiga. Jadi, lima puluh lapan lebih daripada lima puluh tiga.",
+  "tieNumbers": "Lima puluh tiga kurang daripada lima puluh lapan.",
+  "small": "Betul! Bekalan ketiga ada tiga dulang penuh. Tiga puluh lapan paling kecil.",
+  "threeTie": "Bekalan pertama dan kedua sama-sama ada empat puluh. Sekarang, bandingkan benih di luar dulang.",
+  "large": "Wah, betul! Bekalan kedua ada tujuh benih di luar dulang. Empat puluh tujuh paling besar.",
+  "recap": "Empat puluh tujuh paling besar dan tiga puluh lapan paling kecil. Kita lihat puluh dahulu. Apabila puluh sama, kita lihat sa."
+});
 export const twentyNineSteps=[
  {focus:"puluh",text:"Lihat dulang penuh dahulu."},
  {focus:"puluh",text:"Bekalan pertama ada dua dulang. Bekalan kedua ada tiga dulang. Tiga dulang lebih banyak daripada dua dulang."},
