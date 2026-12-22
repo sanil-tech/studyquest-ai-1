@@ -6,7 +6,8 @@ import SukuTrail from "./SukuTrail";
 import MissionStoryFrame from "./MissionStoryFrame";
 import {CompareVoiceProvider,useCompareVoice} from "./CompareReviewVoice";
 import {usePracticeCelebration} from "./PracticeCelebration";
-const KEDUDUKAN_SCENE="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/e597a02ce72a45ac2a2e7db9cb1e717c_kedudukan-kebun-suku-pintu-penghantaran.png";
+import KEDUDUKAN_SCENE from "@/assets/images/kedudukan-kebun-pintu.webp";
+import KEDUDUKAN_GREETING from "@/assets/images/kedudukan-sapaan-suku.webp";
 import realSeed from "@/assets/images/kp2027-pumpkin-seed-real.webp";
 import {kedudukanRecorded} from "@/data/kp2027KedudukanRecorded.mjs";
 import {SCOPE,ORDINAL,CONTEXTS,objectLabel,positionOf,greeting,missionSafe,demos,practice,core,bonus,recalls,finishQ,missionItems,closing,transfer,wrong,bonusIntro,questionCues,checkResponses} from "../../../base44/shared/kp2027KedudukanModel.mjs";
@@ -70,7 +71,7 @@ function Lane({items,start,context="bag",focus=null,labels=[],onPick,disabled=fa
   if(rect.top<box.top||rect.bottom>box.bottom)list.scrollTo({top:list.scrollTop+rect.top-box.top-(box.height-rect.height)/2,behavior:"smooth"});
  },[active,reading,focus,scrollCue,fromFar]);
  const marker=<div className="kd-start" data-highlight={focus==="start"||focus==="shift-start"||undefined} data-marker-active="true"><Flag aria-hidden="true" size={19}/><strong>MULA</strong><span className="kd-arrow horizontal">{fromFar?<ArrowLeft/>:<ArrowRight/>}</span><span className="kd-arrow vertical">{fromFar?<ArrowUp/>:<ArrowDown/>}</span></div>;
- return <figure className={"kd-lane kd-context-"+context} data-start={start} data-delivered={delivered||undefined} data-shift={shift||undefined}>
+ return <figure className={"kd-lane kd-context-"+context} data-start={start} data-delivered={delivered||undefined} data-shift={shift||undefined} data-reviewing={scrollCue||undefined}>
   <figcaption><span className="kd-dir-horizontal">{fromFar?"Mula di kanan. Ikut anak panah ke kiri.":"Mula di kiri. Ikut anak panah ke kanan."}</span><span className="kd-dir-vertical">{fromFar?"Mula di bawah. Ikut anak panah ke atas.":"Mula di atas. Ikut anak panah ke bawah."}</span></figcaption>
   <div ref={scroller} className="kd-line-viewport"><div ref={wrap} className="kd-line" aria-label={"Barisan "+noun}>
    <div className="kd-marker-zone kd-marker-near">{!fromFar&&marker}</div>
@@ -178,7 +179,7 @@ function Lesson({onMap,onCoreComplete,onBonusComplete}){
   <p className="kd-draft">Draf QA · KP2027 SP {SCOPE.sp} · Skrip dan simulasi sorotan; audio baharu belum dijana. Tiada perubahan rekod murid.</p>
   <header className="rounded-2xl bg-emerald-950 p-4 text-white"><p>Kebun Suku Penyu</p><h1 className="text-2xl font-black">{SCOPE.title}</h1></header>
   {stage>0&&<SukuTrail stage={Math.min(stage-1,4)} furthest={Math.min(stage-1,4)} complete={stage===7}/>}
-  {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><Intro text={greeting} visual={<div className="kd-greeting"><div role="img" aria-label="Suku Penyu tersenyum dan melambai ke arah murid di pintu kebun" className="kd-garden-suku" style={{backgroundImage:"url("+KEDUDUKAN_SCENE+")"}}/></div>} label="Ke Misi" next={()=>go(1)}/></Card>}
+  {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><Intro text={greeting} visual={<div className="kd-greeting"><img src={KEDUDUKAN_GREETING} alt="Suku Penyu tersenyum dan melambai ke arah murid di pintu kebun" className="kd-greeting-img" width="560" height="672"/></div>} label="Ke Misi" next={()=>go(1)}/></Card>}
   {stage===1&&<Card kind="misi" title="Bantu Suku cari beg"><Intro text={missionSafe} visual={<SukuScene/>} label="Ke Teroka" next={()=>go(2)}/></Card>}
   {stage===2&&<Card key={demos[step].id} kind="teroka" title={demos[step].title} step={(step+1)+" / "+demos.length}><Demo demo={demos[step]} next={()=>step===demos.length-1?go(3):I(step+1)}/></Card>}
   {stage===3&&<Card key={practice[step].id} kind="cuba" title="Cuba sendiri" step={(step+1)+" / "+practice.length}><Question q={practice[step]} next={()=>step===practice.length-1?go(4):I(step+1)}/></Card>}
