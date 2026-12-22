@@ -1369,5 +1369,1005 @@ export const compareRecorded=Object.freeze({
     "seconds": 4.56,
     "bytes": 226640,
     "sha256": "b326c7ff792a68b7527406ab9ff044b2665d6fdb111afc70d1a8bd6a83ff1e71"
+  },
+  "Bandingkan dulang penuh dahulu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f7b29cc4725163c792450b68cf7d3ae2_speech_ba3ec978.audio",
+    "credits": 0.1016,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.24,
+    "bytes": 115280,
+    "sha256": "0855c00810c15f29c4404fffe05284f1590dd0c943a4b384d7bdf50742a391b8"
+  },
+  "Jadi, bekalan kedua ada lebih banyak benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9a62650cf5cecc9bc8b2868761e83222_speech_4ea87cd8.audio",
+    "credits": 0.14520000000000002,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.2,
+    "bytes": 161360,
+    "sha256": "138c611118a5782ae0e0d5651a4d781f11fe10d56d0ac1367551ebe6c54e863e"
+  },
+  "Bekalan kedua ada tiga dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a74ac622a348c9610de884d7757a9583_speech_e1e70e97.audio",
+    "credits": 0.1286,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.84,
+    "bytes": 144080,
+    "sha256": "294769b4281eea686504217488c52a96d8ffef2bcf7ee37dd7f9b6fb3a266b85"
+  },
+  "Bekalan pertama ada dua dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e0e02a5d0987fddbc699d511bd749d8f_speech_d62c5331.audio",
+    "credits": 0.1268,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.8,
+    "bytes": 142160,
+    "sha256": "bcafce4b62427a0487daa733d9881cd9c26944a020c797788d0c5314977d84da"
+  },
+  "Untuk nombor hingga sembilan puluh sembilan, lihat puluh dahulu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/70f0ec446c9b4c557ce262eb9895db99_speech_ec5cf08a.audio",
+    "credits": 0.1944,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.28,
+    "bytes": 213200,
+    "sha256": "2f1960604d4d4c6eb37ca1fea57181e9bc036a17edcb4ccb6f9544da4490148a"
+  },
+  "Bandingkan benih di luar dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6682bce202e08fed78c3eac7f5e90d0f_speech_a0d202d0.audio",
+    "credits": 0.1161,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.56,
+    "bytes": 130640,
+    "sha256": "220005fc0896369030418381e419ebaa2b5b4959f7f2fb9cefad496fa4832c90"
+  },
+  "Bekalan kedua ada lima benih di luar.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/68e2aa37adcf3e8e218186992e6129df_speech_a2db7653.audio",
+    "credits": 0.1558,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.44,
+    "bytes": 172880,
+    "sha256": "3cac5e4a56a22b6b9b92b0c2df4b4346cdfa448c2b71388b2496380f3049e077"
+  },
+  "Bekalan pertama ada dua.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f36901d384d7bc6ef3906ee5615a7195_speech_72d32fd7.audio",
+    "credits": 0.10679999999999999,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.36,
+    "bytes": 121040,
+    "sha256": "ceee7428dad2b033a71324cd0bb667fac0a49d79cd65d82d980f7adb58555509"
+  },
+  "Sepuluh kumpulan sepuluh ialah seratus.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/82fc8011632be74dc8ad0f599ce30e8b_speech_05cc612a.audio",
+    "credits": 0.1541,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.4,
+    "bytes": 170960,
+    "sha256": "76d723e99ad4f1e423820cd04b8ee19a77fdf3e5e74eb938574dec214127aa1a"
+  },
+  "Seratus ada satu ratus.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9679bd99fb4cf740493c1e318924f09f_speech_e8e4db0d.audio",
+    "credits": 0.1338,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.96,
+    "bytes": 149840,
+    "sha256": "b3cc2780f8d2f43f95bc0a066b78fb74964e2a0d41395dc4a50ef5c6884513ab"
+  },
+  "Suku pegang tiga label.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/44786b0405805b116f9da2e172dd1fde_speech_f0c45f1f.audio",
+    "credits": 0.10859999999999999,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.4,
+    "bytes": 122960,
+    "sha256": "6f42c80ad8d18432430c5ad95924db3391a257524302aefef0e1caa6b35ebcbc"
+  },
+  "Sebab itu seratus lebih besar daripada nombor yang belum sampai seratus.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d2be5a9f00bcd77b34930b4fe4adec3f_speech_8eec65fa.audio",
+    "credits": 0.23600000000000002,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.2,
+    "bytes": 257360,
+    "sha256": "bc68c806e5f19f3294d19cc94ce016b1f9f887b81a6a1f1804a0130e1a01a95a"
+  },
+  "Paling banyak.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/17423a8a43e83fa8cc557e2d2536baa4_speech_fedfd69b.audio",
+    "credits": 0.067,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.48,
+    "bytes": 78800,
+    "sha256": "d0376bebf38f5824b63ba91939e614674d893e22df580603fd332bb6345836df"
+  },
+  "Alamak! Ada tiga bakul benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0240573930d7b2c64bdbcefcc4c90376_speech_4fc871f8.audio",
+    "credits": 0.1376,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.04,
+    "bytes": 153680,
+    "sha256": "8a84cd739feda3a7fd16aa76211fd2f63e35dd05e3a2a1b961793c6338df8a0e"
+  },
+  "Paling sedikit.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c80eea34ce2c5f45615700d38ff1053_speech_10053359.audio",
+    "credits": 0.0544,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.2,
+    "bytes": 65360,
+    "sha256": "048fb0f2ce007e9bdf2c238e27aac7d87dfc2b910de3248c864fd37935317fbf"
+  },
+  "Sama banyak.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/43bd51ed28a025716f12de339e49b958_speech_dc721051.audio",
+    "credits": 0.0615,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.36,
+    "bytes": 73040,
+    "sha256": "1572854a12244b94fcac0e6fc571829678d9be795c048ce0d04561e00ea24a76"
+  },
+  "Empat puluh tujuh benih paling banyak.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6f0de1be181e9e72c13a9108da305c2c_speech_695d6ace.audio",
+    "credits": 0.1343,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.96,
+    "bytes": 149840,
+    "sha256": "4d52dd4c239d92367842591c2fb1b1fcb764084e5c14c2b672d1d8a9db285b06"
+  },
+  "Boleh kamu bantu Suku pilih label yang sesuai?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4051303297515ffd01fe1eb20392ba4_speech_760c4b9c.audio",
+    "credits": 0.1345,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.96,
+    "bytes": 149840,
+    "sha256": "143c378d26d5b062cb32e2b0d0a149056dfabf0401b7846cb543e2d05892af04"
+  },
+  "Tiga puluh lapan benih paling sedikit.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c0d2efac2d255eaad2a2bc400b71774d_speech_b4a5ce04.audio",
+    "credits": 0.1289,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.84,
+    "bytes": 144080,
+    "sha256": "1dda255460f06f80ef2e2928353dbf241ba15f0771b508de5cd81a87de88d6e9"
+  },
+  "Wah, kita berjaya!": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9ea4093a7ea28acac0789e829148c630_speech_801360ff.audio",
+    "credits": 0.0923,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.04,
+    "bytes": 105680,
+    "sha256": "411bbb5f596818790e753c5c027993ecc7c433d567c6bf48cbc736f755420b99"
+  },
+  "Terima kasih kerana membantu Suku!": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1697ddd02ef719f4190416a2b2aaeff4_speech_50275edc.audio",
+    "credits": 0.11969999999999999,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.64,
+    "bytes": 134480,
+    "sha256": "a68f0220851c1dbadd6511318bf34099455e75efdccbff7e49847f9d3d744b52"
+  },
+  "Tiada dua bakul yang sama banyak, jadi label itu Suku simpan.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/368845849a2c1fa6b31f3c308a97ea22_speech_8c423ac9.audio",
+    "credits": 0.23210000000000003,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.12,
+    "bytes": 253520,
+    "sha256": "dbb4e62737996df654943f861aedc3247550355aed0844941f88905657a21e36"
+  },
+  "Bekalan pertama masih ada benih tanpa pasangan.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eafa034294ed4de7cbba8f8d222575c6_speech_35ef9c70.audio",
+    "credits": 0.18309999999999998,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.04,
+    "bytes": 201680,
+    "sha256": "10c442d8bd869d9d86dac209748ea3deda04894b72ad94e81eaf6f88fe297f59"
+  },
+  "Jom kira bekalan pertama.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/767bcafe0ed763803bf893e4d96b34a3_speech_4a82124e.audio",
+    "credits": 0.08889999999999999,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.96,
+    "bytes": 101840,
+    "sha256": "742c90b9810410fb4357bf9bc552563501a359eaaf254bc3f70162f9720d4316"
+  },
+  "Jadi, bekalan pertama ada lebih banyak benih dan bekalan kedua ada lebih sedikit.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7198e287e3bddda81f71805456b8202e_speech_ec27e4e1.audio",
+    "credits": 0.2777,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.12,
+    "bytes": 301520,
+    "sha256": "de3497c4715ef02e1289af3d1407ab1085f18fcd5fb8fd91b6c81f57c026feba"
+  },
+  "Satu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/14522ead3ddf680308a232f49d59ef70_speech_edc9a354.audio",
+    "credits": 0.0505,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.12,
+    "bytes": 61520,
+    "sha256": "957100223f0243940d941c0b505f00c695f27d07de59a9c56178878970c903af"
+  },
+  "Tujuh lebih daripada tiga.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2aa2e4d5a51918c74547a653e5405b29_speech_3a439eb5.audio",
+    "credits": 0.11410000000000001,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.52,
+    "bytes": 128720,
+    "sha256": "e89c3955e4f44fc27d56bc2d0c6bd87b1045b5fd2085af9f7405fd5b795491a5"
+  },
+  "Tiga kurang daripada tujuh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c79607e5ad1c49be617b0a3b9f4b811_speech_959b7f51.audio",
+    "credits": 0.1033,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.28,
+    "bytes": 117200,
+    "sha256": "4eb7de94c76091d9902ff15d926c51a10df3d29e4dafa598c59fd9a8c9058917"
+  },
+  "Dua.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/aba55176301f00028f922e7c15ade53b_speech_2e65e8e8.audio",
+    "credits": 0.0433,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 0.96,
+    "bytes": 53840,
+    "sha256": "48f6dffa62e4310dd0121f37f0989c87b18cc7955a694951decdfb3bb77f620f"
+  },
+  "Empat.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8d343ab283b78514523b36657d4d8175_speech_b4f52c34.audio",
+    "credits": 0.0523,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.16,
+    "bytes": 63440,
+    "sha256": "5eb74e7825fa1f03fc8f47e7bf5342301cab002401cff2c4c4c86ab9758c66f8"
+  },
+  "Tiga.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f8591a21b3db21cc25f7fc716c523d05_speech_7a98505a.audio",
+    "credits": 0.0505,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.12,
+    "bytes": 61520,
+    "sha256": "a57ebd76b84d2c6b536aa82e7e635209ac60147f3c5adbacc0dc714c91b0fc9b"
+  },
+  "Wah, betul!": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/369f85596249dd0d39ce2f399b07bcf7_speech_d09c235f.audio",
+    "credits": 0.09029999999999999,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2,
+    "bytes": 103760,
+    "sha256": "dfc397566ff4b39ae7bd8a367478ec46ad26342c8bacac09f30938bfba13f507"
+  },
+  "Sekarang, bekalan kedua.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3fe32f8d87f95fa789fd2a4ba747eb06_speech_5043e3ea.audio",
+    "credits": 0.11399999999999999,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.52,
+    "bytes": 128720,
+    "sha256": "ed62dfc57408cf36f65e5a36c0f4f9c0ef8641203e300b4c23859fa2469a007f"
+  },
+  "Bekalan pertama ada dua dulang penuh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c47cac109fe2d25a608156f4398f750_speech_3b2d2e6c.audio",
+    "credits": 0.13060000000000002,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.88,
+    "bytes": 146000,
+    "sha256": "e1e6df3441b9d477a488b87941b697473380b36ad32d87485d90933f9bb6ad6b"
+  },
+  "Itu dua puluh benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6d904cfc5644bc5aca2a9063b1c830cf_speech_35c5693f.audio",
+    "credits": 0.0869,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.92,
+    "bytes": 99920,
+    "sha256": "309f41c9a7615ab60accc53cbcca793242f62ac2d79d97a2cbf10ef7f5397586"
+  },
+  "Bekalan kedua ada tiga dulang penuh. Itu tiga puluh benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7f3051b58e8f09cce70e7fc53eeaad60_speech_e7fb92b8.audio",
+    "credits": 0.24280000000000002,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.36,
+    "bytes": 265040,
+    "sha256": "ac48eebdb69213db8dbc46537e9fcd5521deda95c2e2afc980ae63c5cef69042"
+  },
+  "Bekalan pertama ada lebih banyak benih di luar dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/4703ec5af35243383306145e35878300_speech_3cac53c9.audio",
+    "credits": 0.1761,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.88,
+    "bytes": 194000,
+    "sha256": "ecae7f66cd7952e37479c299d131203213bb654d19f96babf7e0dcb74c4d1dd6"
+  },
+  "Tiga puluh lebih daripada dua puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0536f9466835b8da7e43b18f3f94dc16_speech_12433ae1.audio",
+    "credits": 0.1252,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.76,
+    "bytes": 140240,
+    "sha256": "0054244610bc4a2ce2110d673259a5b9c7e2aa5f0075736cf22c7776dd50d75d"
+  },
+  "Apabila puluh sama, lihat kedua-dua dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/41142f73150a49337d850697115f44e4_speech_6db88045.audio",
+    "credits": 0.1812,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4,
+    "bytes": 199760,
+    "sha256": "533b61612ad870349499e7d39deecacc3685f4de79f062263afb07c0ab1a7f08"
+  },
+  "Kemudian bandingkan benih di luar dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/93a66852bf756f4c0694cdfd6c0af824_speech_dc455bde.audio",
+    "credits": 0.15589999999999998,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.44,
+    "bytes": 172880,
+    "sha256": "bc3393cecf87100128bd285dc97fc004b2f37be2aad28001b5e384663591bd76"
+  },
+  "Bekalan kedua ada lapan benih di luar dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dac86cb923a2ed39f8e25d9631472f42_speech_9d8ab1b3.audio",
+    "credits": 0.1507,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.32,
+    "bytes": 167120,
+    "sha256": "166d1a5bce5d9cef928f9ad1da264022de778c0ed65e1687b1afd6f591035d31"
+  },
+  "Bekalan pertama ada tiga.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/10fbb98d66eb8ee63e38d073256ebbe3_speech_1b0a0071.audio",
+    "credits": 0.1033,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.28,
+    "bytes": 117200,
+    "sha256": "9e6e35c224e6368f86f8d11db1683453295263aede4a38a7c6dd12b163a7f25d"
+  },
+  "Jadi, lima puluh lapan lebih daripada lima puluh tiga.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fbe1a1058fcfe6ee3ab37df6bb7b668b_speech_e6a48bbc.audio",
+    "credits": 0.22289999999999996,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.92,
+    "bytes": 243920,
+    "sha256": "b5ff6395f48955bf55be5ea58ca5f8a3b538368384412e7db613396fbd6bcd45"
+  },
+  "Tiga puluh lapan paling kecil.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3264ff6c10bf2775e7959e9e69c05ae4_speech_f7cd20b3.audio",
+    "credits": 0.1016,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.24,
+    "bytes": 115280,
+    "sha256": "231f3b47aa9290e1d398447dedaadde3e24082139bee5a5c07b577efce84b3f1"
+  },
+  "Betul!": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a420e1b3769fed1d7da01836c9cf010_speech_360fb53e.audio",
+    "credits": 0.0649,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.44,
+    "bytes": 76880,
+    "sha256": "3e6d46dfa07e995d2e7e3825da9dfd0d53475632c7829df22f5e5783f57718a0"
+  },
+  "Bekalan pertama dan kedua sama-sama ada empat puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/efdc552b2681a762c3fe8647cb3272c1_speech_66eeaa7c.audio",
+    "credits": 0.16169999999999998,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.56,
+    "bytes": 178640,
+    "sha256": "dd3c95b9624813d4cf150985f632916cdd409e9ef30d94836ae6ceacbe8d2aee"
+  },
+  "Bekalan ketiga ada tiga dulang penuh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f46e59b863c927671268be2231afaa5f_speech_3c0b89b4.audio",
+    "credits": 0.1414,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.12,
+    "bytes": 157520,
+    "sha256": "6ef5b0759a79da09ee32f72707165ce612ad0d1da1b679ea23a6a082a2607a96"
+  },
+  "Sekarang, bandingkan benih di luar dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/deec60ffd27b9d43362d6e73625eb00a_speech_3021e671.audio",
+    "credits": 0.14340000000000003,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.16,
+    "bytes": 159440,
+    "sha256": "481a48ac0a843746258c3e2d75bbe777623f208561216009bc4ffa8d45e792d0"
+  },
+  "Kita lihat puluh dahulu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/119c00bca502032499aaf5ead49b4a75_speech_d43a97e0.audio",
+    "credits": 0.096,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.12,
+    "bytes": 109520,
+    "sha256": "3b866528f4d377562de3bfe209082c6bb11e15685d7aeb73e0870f07a78c2dcf"
+  },
+  "Apabila puluh sama, kita lihat sa.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a7eba2cd561cd44b115c2330c57b3523_speech_770b085e.audio",
+    "credits": 0.1485,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.28,
+    "bytes": 165200,
+    "sha256": "62bf08c781abc20a6744e2229c1c047ee0c7016057e07013077e0f6ca4c3d9d6"
+  },
+  "Empat puluh tujuh paling besar.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cb1a9630b3478fc76ee9528aab6f7d12_speech_86388b79.audio",
+    "credits": 0.1106,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.44,
+    "bytes": 124880,
+    "sha256": "1bc256755fbfdddd85bea4a96116d3bf34e4c8b9f1083473353826af2b8bc75c"
+  },
+  "Bekalan kedua ada tujuh benih di luar dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fd6e7e9a5e5209649bb4d1d1c637c364_speech_e301d704.audio",
+    "credits": 0.1561,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.44,
+    "bytes": 172880,
+    "sha256": "433715f28c472c56542e4c317c454b7a31ac1287b0e10784e3786e3deafce06e"
+  },
+  "Kedua-dua bekalan ada sembilan benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1060161ebf87faf1c4fcec84649f976e_speech_ed02f8ee.audio",
+    "credits": 0.1468,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.24,
+    "bytes": 163280,
+    "sha256": "c9724e66f3132a13361bc69588c5762c157c7c12a1f02c538b58189a89115c48"
+  },
+  "Setiap benih ada pasangan.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1383e2a80c2403264a8b960c81f694d0_speech_09adc6fd.audio",
+    "credits": 0.1213,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.68,
+    "bytes": 136400,
+    "sha256": "f1ab0f7b3cd66729a383b23779863e9101e82b15c5d2556b7ac7adf34741763b"
+  },
+  "Enam puluh empat lebih daripada empat puluh enam kerana enam puluh lebih daripada empat puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7dd1c16ae991e671dde1ed93bd90853c_speech_2f43a4e5.audio",
+    "credits": 0.29790000000000005,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.56,
+    "bytes": 322640,
+    "sha256": "852bad2def912653220e9773301b22febda2af95103851930bafb145e290fde6"
+  },
+  "Bekalan kedua ada lapan benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6ed21724d2116af6377370fe22de4f3a_speech_7b471d8b.audio",
+    "credits": 0.12140000000000001,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.68,
+    "bytes": 136400,
+    "sha256": "2f1ed7b95c165de784daab4b3edb3eae61b1968b384f19486e0dc8c6bfea3ff0"
+  },
+  "Lapan lebih daripada lima.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d254a5deff206cd540c5eee4286f44c0_speech_14b7edcb.audio",
+    "credits": 0.11950000000000001,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.64,
+    "bytes": 134480,
+    "sha256": "ec48b9d5ed49415642ca875f3801ee3196e42174260ca90c8868b59a378045ba"
+  },
+  "Sifar kurang daripada lima.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5729ec4da7920b4dba3d847516166ddc_speech_36e6bf44.audio",
+    "credits": 0.10690000000000001,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.36,
+    "bytes": 121040,
+    "sha256": "566d82c952d9b730bf44cb67401af87771a076c46565d4847106a7640f26e884"
+  },
+  "Bekalan pertama ada lima.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f78717ee4abd40c281b7dce9852bde91_speech_70e41887.audio",
+    "credits": 0.11410000000000001,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.52,
+    "bytes": 128720,
+    "sha256": "79608065b5835843bff479a4e226e8129d3ff0bb41401fc7f06ea0679df9469b"
+  },
+  "Lima puluh tiga lebih daripada empat puluh lapan kerana lima puluh lebih daripada empat puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0710e73dd7f6a5e01007418e94f7de77_speech_a466cad9.audio",
+    "credits": 0.2925,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.44,
+    "bytes": 316880,
+    "sha256": "ae36abf98eba1cdda4b11394695497f964e2ea821712845ebbe0d54ec81bf174"
+  },
+  "Bekalan kedua kosong, jadi bilangannya sifar.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3cb6ef196da2aa1af16a104124e66843_speech_c5f23c7f.audio",
+    "credits": 0.1633,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.6,
+    "bytes": 180560,
+    "sha256": "0234ca3d627430fd5e3575cea9b5ce0315ae65b098987feca7c02f350196fc34"
+  },
+  "Tujuh puluh dua kurang daripada tujuh puluh enam kerana dua sa kurang daripada enam sa.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9fd677c682ae05e844bdb547713a6549_speech_c9be732b.audio",
+    "credits": 0.3589,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 7.92,
+    "bytes": 387920,
+    "sha256": "6d464e03120581070983ff3db598f2f66b87ed637287450322831751d0e76862"
+  },
+  "Kedua-dua nombor ada tujuh puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1951f59b4eac4a025dc39e0914eb4961_speech_cbcde846.audio",
+    "credits": 0.11429999999999998,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.52,
+    "bytes": 128720,
+    "sha256": "db90cb3b54e5e5ea176b19482811671e37af286c68534587a5c52d376c66b644"
+  },
+  "Belum tepat.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b6b1986da0837c18f07a8efd7c3e5812_speech_58ecd42a.audio",
+    "credits": 0.059699999999999996,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.32,
+    "bytes": 71120,
+    "sha256": "243cc6cd761d61381a140be31ff1fc9d08b7fdf2cd0f05b22b152ba1f55705b3"
+  },
+  "Dulang penuh sama banyak.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/326e94885ee4dde7c1d27f3df5be7f63_speech_b66a22ed.audio",
+    "credits": 0.13570000000000002,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3,
+    "bytes": 151760,
+    "sha256": "ceb7e29a65561c57eb48dc0351dd5ea6e63434bf6a560df7ac28ef36447f3d49"
+  },
+  "Cuba bandingkan benih di luar.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a04f70b4814d6012c9fb8474a3de4f3e_speech_c41d78d1.audio",
+    "credits": 0.0962,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.12,
+    "bytes": 109520,
+    "sha256": "b15365462c61bb8cbbc3cca4119dc5ae8c45b8c4c94de6071a99503d57685dbd"
+  },
+  "Jadi, enam puluh lebih daripada enam.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b8297d0adefecfde0381828532dbff96_speech_1aeb90ea.audio",
+    "credits": 0.1774,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.92,
+    "bytes": 195920,
+    "sha256": "7c49eb70af8c1c802892bf3403ee1f70a08da8984982b66ed85d06a687c05e09"
+  },
+  "Enam puluh ada enam puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6995a21d02757d3ecf47ccc2b1fc707e_speech_1a363f14.audio",
+    "credits": 0.12490000000000001,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.76,
+    "bytes": 140240,
+    "sha256": "a347ae4918075cc398c660090aa58216b8b61c234fce5382573ec652f0e834de"
+  },
+  "Enam hanya ada enam sa.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bb2e9d7c774a8b6f5ffe1865b8dc70a1_speech_7ae6c4c8.audio",
+    "credits": 0.17159999999999997,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.8,
+    "bytes": 190160,
+    "sha256": "a7061614389cabc534d561d2d7131b30391d3a7b75d6bb77684a88ffcb77b1fe"
+  },
+  "Lihat rajah.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fc9ccc0cb53e571a7233d3ea24124df5_speech_1fcf220a.audio",
+    "credits": 0.07050000000000001,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.56,
+    "bytes": 82640,
+    "sha256": "a16f6ac19785903ccd8bc706944fc94163da573e481646d1bc3c4f07101b9b73"
+  },
+  "Bandingkan kumpulan sepuluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8efeabeac233c8fd205191b174cc6a39_speech_97f7abf0.audio",
+    "credits": 0.1106,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.44,
+    "bytes": 124880,
+    "sha256": "f4e555785e51fd0fb00a845a2e18fc08934261c1e41a3d88e9939a830c184a49"
+  },
+  "Kemudian lihat benih di luar dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a4d7dbe0116f372d19832c3f8268e83a_speech_d1fa6a8a.audio",
+    "credits": 0.1504,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.32,
+    "bytes": 167120,
+    "sha256": "c98e220136cb5857e2116d88d464f0e84e6e13e506acf81f3480664483e951c9"
+  },
+  "Jadi, sembilan puluh sembilan kurang daripada seratus.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f66b4353df9fb21af20fc041ea0215d0_speech_d1ccbc63.audio",
+    "credits": 0.23729999999999996,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.24,
+    "bytes": 259280,
+    "sha256": "47ff3d37ca24445a9ac70c61d19bb91be04c4b19f9a032c2c74572b18e9a065c"
+  },
+  "Sembilan puluh sembilan belum cukup satu ratus.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1f739a8e80003c2de85e073f9aa93d22_speech_00644147.audio",
+    "credits": 0.16149999999999998,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.56,
+    "bytes": 178640,
+    "sha256": "5a0adb7ab05cbbe5848b0efbe0d966745e3b34a6556930893669825a4c2cb506"
+  },
+  "Lapan puluh satu dan lapan puluh tujuh ada lapan puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9679026622a538f48f73916921dc846c_speech_f01aa831.audio",
+    "credits": 0.22469999999999998,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.96,
+    "bytes": 245840,
+    "sha256": "178e8f60455a7cabfc316efd367607e4c4ad01fa39c5316299041ff7f6499916"
+  },
+  "Tujuh puluh enam hanya ada tujuh puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1a5a3234093a462936f544ece43b2549_speech_7678c764.audio",
+    "credits": 0.1541,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.4,
+    "bytes": 170960,
+    "sha256": "10411d3b093e2c3bccd97d3e6284147bdbb18eb8ef55a79b7e9653ade896ffd2"
+  },
+  "Bandingkan dulang penuh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e7243e50b1b17e8f7f9fbdcc2d2f888d_speech_b09d6e10.audio",
+    "credits": 0.0978,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.16,
+    "bytes": 111440,
+    "sha256": "30146f1fc49302b1e1940110d81e12ccab2ada0c458225cef851a7b29afcd6b6"
+  },
+  "Lapan puluh tujuh ada lebih banyak sa daripada lapan puluh satu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0f77247394f999256d2aa032e2ab0474_speech_9fc24cef.audio",
+    "credits": 0.24119999999999997,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.32,
+    "bytes": 263120,
+    "sha256": "64d619898ef980730354c6234998287fee07a0d484f3a9ef0527f0113ec740a3"
+  },
+  "Jika sama, bandingkan benih di luar.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/df94f180815b1044489a24afebd92290_speech_257c7808.audio",
+    "credits": 0.1558,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.44,
+    "bytes": 172880,
+    "sha256": "acfce5497a609a33f765a367fadb62c9c4937ba3377d3a57b65115d45780f8db"
+  },
+  "Empat puluh lima ada empat puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7c4e0a4e1afc32e590df56a1ee9dd73f_speech_7e56f0ab.audio",
+    "credits": 0.18269999999999997,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.04,
+    "bytes": 201680,
+    "sha256": "554d007a72aedd921da6772f045c93cba3d5997114f878e0fe57628f4b528a8a"
+  },
+  "Lima puluh empat dan lima puluh sembilan ada lima puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bb437517c82cab25471502d0ae79c0d8_speech_f73e4c86.audio",
+    "credits": 0.1852,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.08,
+    "bytes": 203600,
+    "sha256": "3dcc095ce7b562eb9faf4c865adbb3ba90e0c788c567d2851133d4aca3047d8e"
+  },
+  "Jadi, lapan puluh tujuh paling besar.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0cb1d708f34a1cde7dd70f3e511cb6cc_speech_55f06605.audio",
+    "credits": 0.1468,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.24,
+    "bytes": 163280,
+    "sha256": "7c20d1bac50d8cdeb2e4c0f8982960e89728782f9e63af9e40529b983657c57b"
+  },
+  "Jadi, empat puluh lima paling kecil.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce59e51890ef4aa2e1f8f14579672159_speech_29d75235.audio",
+    "credits": 0.1252,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.76,
+    "bytes": 140240,
+    "sha256": "6abe003c81a5c8bb9703fada260857000a7e427a0c166ee597581c5e5917dd02"
+  },
+  "Bawa bekalan pertama.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2c8a6b07e854c4e94997e405da868315_speech_8151cd4b.audio",
+    "credits": 0.0888,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.96,
+    "bytes": 101840,
+    "sha256": "39df0076cc329ef73fdf655ffc65984644ee19d8b66d872dc1889a33ef82f00a"
+  },
+  "Enam puluh tiga ada enam puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9e1b6d7ada2bccabbab61dbaffe03ff5_speech_0ba94264.audio",
+    "credits": 0.1628,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.6,
+    "bytes": 180560,
+    "sha256": "df6eeea0b924728c0b66d5c30a1a4ac5a914a482cbfa3968ec3b6e6d66b0a8f1"
+  },
+  "Lima puluh sembilan ada lima puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/c46b16666ec48a4c3ddde76125e83458_speech_27f732a6.audio",
+    "credits": 0.1648,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.64,
+    "bytes": 182480,
+    "sha256": "8d9996c3defadf1bb96bfebf9dc89bd91d4c6b5e089c385661384047cd0d7b6c"
+  },
+  "Puluh sama.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6d8107841bea551cbec879317b003da6_speech_0843dda6.audio",
+    "credits": 0.07949999999999999,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.76,
+    "bytes": 92240,
+    "sha256": "0d3628904e6cb435bd70f36a267e9f42b2f399c440da2801e7bc2f68a9ae0b50"
+  },
+  "Bekalan pertama tiada benih di luar.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0a611f67caaaa36ce9b2edd5cc6a88cd_speech_95cfefdf.audio",
+    "credits": 0.14320000000000002,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.16,
+    "bytes": 159440,
+    "sha256": "f4d06ef2208fe81f4bf034329d190f80ef5a8e00f18a8b8870cbba26e0255d81"
+  },
+  "Tetapi benih di luar berbeza.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ae9bec28ad4cafb1149426775d1edb8c_speech_d4251ef7.audio",
+    "credits": 0.1232,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.72,
+    "bytes": 138320,
+    "sha256": "85d342c8e7c6b7afc54a549eb9b3a61e2047ec460fd0ebaf8ece893ae7364dc5"
+  },
+  "Bekalan kedua ada satu benih di luar.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2466d054eddd6a995ade5fedb459ac47_speech_c19712cc.audio",
+    "credits": 0.1414,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.12,
+    "bytes": 157520,
+    "sha256": "a19ee1469b07300c232fff0ecac8418486ec4ed2f10d8553bc9f1ace8778e8b5"
+  },
+  "Dua bekalan lain ada sembilan puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/3adee662416225316f3c3f9e2a2de9f3_speech_345337ab.audio",
+    "credits": 0.13240000000000002,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.92,
+    "bytes": 147920,
+    "sha256": "c0c83be4cc19eaad45944ef3de5a03d288ef51d8db24cfd4e11d4c4a84a8cdd4"
+  },
+  "Tidak sama banyak.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/94e310a40562023e077ac3f509753484_speech_fd3d34b7.audio",
+    "credits": 0.0707,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.56,
+    "bytes": 82640,
+    "sha256": "a0e65d06ccdb19ccecad97eca524a7c32685ac72afdcabb60e80fab1e4463bfc"
+  },
+  "Jadi, lapan puluh tiga paling kecil.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/20db3a57136a1832cc83096d5fffa498_speech_dcc7052a.audio",
+    "credits": 0.11080000000000001,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.44,
+    "bytes": 124880,
+    "sha256": "c49ef7ff867c3974e50d8c57cfd3192fe98ead045e95ca8ed4cabb1841b4617f"
+  },
+  "Bekalan ketiga ada lapan puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ce6761c8368273d9f7fe702f8c3a65be_speech_e72d5263.audio",
+    "credits": 0.1376,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.04,
+    "bytes": 153680,
+    "sha256": "e97d6919e3220bf35b95b4a5c318002b00680d94db1bfda6e14a680feaed15a1"
+  },
+  "Jom lihat Rumah Puluh!": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/79f77acaec226c71b6aaf2cedddd6ff5_speech_1037c9b8.audio",
+    "credits": 0.0834,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.84,
+    "bytes": 96080,
+    "sha256": "e04af8e27489c4ab8c4ed2361c171f206e28b84d0079de22d2da00b5f469acb4"
+  },
+  "Bandingkan bilangan dulang penuh dahulu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cc77f9621f2d846158f2b8dca4e19c72_speech_7c511fd5.audio",
+    "credits": 0.1289,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.84,
+    "bytes": 144080,
+    "sha256": "49bdf3f5cf1cea8281f588ea242c754e3d54a90689ccb13fc06977ca5ad0668c"
+  },
+  "Wah, banyaknya benih!": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fb6974c5c5699d051fc4bf9a7278f1f9_speech_285f4825.audio",
+    "credits": 0.123,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.72,
+    "bytes": 138320,
+    "sha256": "feddf269a31da028078361a433ceb3d97c0e1dd85a6f489dc7e3af9f2d47d241"
+  },
+  "Kedua-dua bekalan ada lebih daripada dua puluh benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/392695ee518183410c9fee8c3c704bec_speech_1d8bbb56.audio",
+    "credits": 0.1797,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.96,
+    "bytes": 197840,
+    "sha256": "cda8e2e945ed8929c4cf4ae5ccbd1958d30bcfe06f1f6149bf70374b8e11f0af"
+  },
+  "Kalau kira satu-satu, lama juga. Ada cara lebih cepat tak?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/231bdb4031e0e52b59ea2b56ca758ea2_speech_cc5623bd.audio",
+    "credits": 0.2176,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.8,
+    "bytes": 238160,
+    "sha256": "844f0efe5b99431ca30151b2505ec846d2f3c300c23403e5c9b2a55fea675831"
+  },
+  "Satu dulang penuh ada sepuluh benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/eea67de298a68a8d8c53604e7b848f27_speech_ef257688.audio",
+    "credits": 0.1414,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.12,
+    "bytes": 157520,
+    "sha256": "a83215f055812dffad87072fc428389dcb0cb7d68c599f7c609931a8ce2ffbf7"
   }
 });
