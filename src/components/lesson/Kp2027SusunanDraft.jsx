@@ -15,6 +15,7 @@ import MissionEndReward from "./MissionEndReward";
 import "./kp2027CompareReview.css";
 import "./suku-next-cue.css";
 import "./kp2027SusunanDraft.css";
+import seed from "@/assets/images/kp2027-pumpkin-seed-real.webp";
 const storyArt="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/b413876d5be2fdff233a278f1d168695_pembukaan-susunan-nombor-29-31.webp";
 const go="min-h-12 rounded-xl bg-teal-900 px-4 py-2 font-bold text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-500";
 const tile="min-h-12 min-w-12 rounded-xl border-2 border-emerald-700 bg-white px-3 text-xl font-bold text-teal-950 focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-500";
@@ -27,18 +28,18 @@ function Action({children,onClick,locked=false}){
 function Controls(){
  const v=useCompareVoice();return <div className="flex flex-wrap justify-center gap-2"><button className={soft} onClick={v.toggle}>{v.enabled?"Senyapkan Suku":"Hidupkan suara Suku"}</button>{v.enabled&&<><button className={soft} onClick={v.replay}>Dengar semula</button>{v.busy&&<><button className={soft} onClick={v.pause}>Jeda</button><button className={soft} onClick={v.resume}>Sambung</button></>}</>}{v.failed&&<p role="status" className="w-full text-center">Audio tidak dapat dimainkan. Dengar semula atau pilih mod senyap.</p>}</div>;
 }
-function NumberLine({values,focus=-1,step=1,interactive=false}){
+function NumberLine({values,focus=-1,step=1,revealed=true}){
  const min=Math.min(...values),max=Math.max(...values),span=max-min,at=n=>20+(n-min)*260/Math.max(1,span);
  // Every tick represents one unit, and all values rise left to right.
  return <figure className="su-line" data-line-min={min} data-line-max={max}><svg viewBox="0 0 300 102" role="img" aria-label={"Garis nombor "+min+" hingga "+max+". Nombor kecil di kiri, besar di kanan."}>
   <defs><marker id="su-arrow" markerHeight="8" markerWidth="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#12604c"/></marker></defs>
   <line x1="20" y1="54" x2="280" y2="54" stroke="#164c3d" strokeWidth="2"/>
   {Array.from({length:span+1},(_,i)=>min+i).map(n=><g key={n}><line x1={at(n)} x2={at(n)} y1={values.includes(n)?46:51} y2="62" stroke="#164c3d"/>{values.includes(n)&&<text x={at(n)} y="82" textAnchor="middle" fontSize="13" fontWeight="700">{n}</text>}</g>)}
-  {values.slice(1).map((n,i)=>(focus<0||i+1<=focus)&&<path data-su-jump={i+1} key={n} d={"M"+at(values[i])+" 45 Q"+((at(values[i])+at(n))/2)+" 4 "+at(n)+" 45"} fill="none" stroke={focus===i+1?"#12604c":"#879e92"} strokeWidth="2.5" markerEnd="url(#su-arrow)"/>)}
+  {values.slice(1).map((n,i)=>(revealed||i+1<=focus)&&<path data-su-jump={i+1} key={n} d={"M"+at(values[i])+" 45 Q"+((at(values[i])+at(n))/2)+" 4 "+at(n)+" 45"} fill="none" stroke={focus===i+1?"#12604c":"#879e92"} strokeWidth="2.5" markerEnd="url(#su-arrow)"/>)}
   {focus>=0&&<circle data-line-focus={values[focus]} cx={at(values[focus])} cy="54" r="7" fill="#f6b83b" stroke="#164c3d" strokeWidth="2"/>}
  </svg><figcaption>{step===10?"Setiap lompatan 10 unit.":"Setiap lompatan 1 unit."} {values[0]<values.at(-1)?"Ke kanan: menaik.":"Ke kiri: menurun."}</figcaption></figure>
 }
-function SeedModel({n}){return <div className="su-seed-model"><Board trays={Math.floor(n/10)} loose={n%10}/><p className="font-bold text-center">{Math.floor(n/10)} puluh · {n%10} sa</p></div>;}
+function SeedModel({n}){return <div className="su-seed-model" style={{"--su-seed":`url(${seed})`"}}><Board trays={Math.floor(n/10)} loose={n%10}/><p className="font-bold text-center">{Math.floor(n/10)} puluh · {n%10} sa</p></div>;}
 function LessonIntro({text,children,onNext,label}){const gate=usePrompt([text]);return <>{children}<p className="text-lg leading-relaxed">{text}</p><Action locked={!gate.unlocked} onClick={onNext}>{label}</Action></>;}
 function Demo({item,next}){
  const voice=useCompareVoice(),gate=usePrompt([item.spoken]);const focus=Number(String(voice.cue??"").split(":")[1]);
@@ -46,7 +47,7 @@ function Demo({item,next}){
  const active=Number.isInteger(focus)?focus:-1;
  return <><p className="text-lg font-semibold">{item.lead}</p>
  <NumberBoardTrack values={item.values.map((n,i)=>showAll||i<seen?n:null)} active={active} caption={item.title}/>
- {item.kind!=="sort"&&<NumberLine values={item.values} focus={active} step={item.kind==="ten"?10:1}/>}
+ {item.kind!=="sort"&&<NumberLine values={item.values} focus={active} revealed={showAll} step={item.kind==="ten"?10:1}/>}
  {item.kind==="ten"&&<SeedModel n={item.values[active>=0?active:showAll?item.values.length-1:Math.max(0,seen-1)]}/>}
  <p className="su-cue-text">{showAll?item.reason:active>=0?item.lines[active]:"Dengar penerangan Suku."}</p>
  <Action locked={!gate.unlocked} onClick={next}>Langkah seterusnya</Action></>;
