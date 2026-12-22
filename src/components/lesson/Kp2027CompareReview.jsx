@@ -5,17 +5,16 @@ import SukuTrail from "./SukuTrail";
 import {bandingPairingState,markBandingSeed} from "@/lib/bandingPairing.mjs";
 import {Board} from "./KenaliHundredJourney";
 import story from "@/assets/images/dua-bakul-suku.webp";
-import {opening,demos,practice,core,bonus,recall,expected,groups,explain} from "@/lib/kp2027CompareDraft.mjs";
+import {opening,demos,practice,core,bonus,recall,expected,groups,explain,supplyName,questionOptions} from "@/lib/kp2027CompareDraft.mjs";
 import "./kp2027CompareReview.css";
 
 const btn="min-h-12 rounded-xl px-4 py-2 bg-emerald-800 text-white font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800";
 const plain="min-h-12 rounded-xl px-4 py-2 border border-emerald-800 bg-white text-emerald-950 font-bold";
 function Action({onClick,children}){return <div className="flex flex-wrap justify-center gap-3"><button type="button" className={btn} onClick={onClick}>{children}</button></div>;}
-const letters=["A","B","C"];
 function Art(){return <img className="mx-auto h-auto w-full max-w-xl rounded-xl" src={story} alt="Suku di kebun dengan bakul bekalan benih."/>;}
-function Models({values,target="",showFigures=true,shortlist=[]}){
- return <div className="kc-models" data-n={values.length}>{values.map((n,i)=><section key={i} className="kc-model" aria-label={"Bekalan "+letters[i]} data-focus-band={target&&(!shortlist.length||shortlist.includes(i))?target:undefined}>
- <h4 className="font-bold">Bekalan {letters[i]}{showFigures?" · "+n:""}</h4><Board {...groups(n)}/>
+function Models({values,target="",showFigures=true,shortlist=[],selectedSupply=null}){
+ return <div className="kc-models" data-n={values.length}>{values.map((n,i)=><section key={i} className="kc-model" aria-label={supplyName(i)} data-answered-supply={selectedSupply===i||undefined} data-focus-band={target&&(!shortlist.length||shortlist.includes(i))?target:undefined}>
+ <h4 className="font-bold">{supplyName(i)}{showFigures?<small className="block font-semibold">{n} benih</small>:null}</h4><Board {...groups(n)}/>
  </section>)}</div>;
 }
 function PairDemo({item,next}){
@@ -27,23 +26,23 @@ function PairDemo({item,next}){
   if(i>=item.values[s])return <span className="kc-pair-hole" aria-hidden="true"/>;
   const paired=i<pairs,active=!done&&i===pairs&&s===side,leftover=revealed&&!paired,pending=i===pairs&&s===0&&side===1;
   return <button type="button" className={plain}
-    aria-label={"Bakul "+letters[s]+", benih "+(i+1)+(leftover?", tanpa pasangan":paired?", berpasangan":"")}
+    aria-label={supplyName(s)+", benih "+(i+1)+(leftover?", tanpa pasangan":paired?", berpasangan":"")}
     data-pair-focus={active||undefined} data-paired={paired||undefined} data-unmatched={leftover||undefined} data-pair-pending={pending||undefined}
     disabled={!active} onClick={()=>M(prev=>markBandingSeed(prev,a,b,s,i))}>
     <i aria-hidden="true"/>{leftover&&<span aria-hidden="true">·</span>}
   </button>;
  }
  return <><p>{item.ask}</p>
- <div className="kc-pair-mat" role="group" aria-label="Padankan benih dari Bakul A dengan Bakul B">
-  <div className="kc-pair-row kc-pair-titles"><h4>Bakul A</h4><span aria-hidden="true"/><h4>Bakul B</h4></div>
+ <div className="kc-pair-mat" role="group" aria-label="Padankan benih daripada bekalan pertama dan kedua">
+  <div className="kc-pair-row kc-pair-titles"><h4>{supplyName(0)}</h4><span aria-hidden="true"/><h4>{supplyName(1)}</h4></div>
   {Array.from({length:Math.max(a,b)},(_,i)=><div className="kc-pair-row" key={i}>
     {seed(0,i)}
     <span className="kc-pair-link" aria-hidden="true">{i<pairs&&<svg width="100%" height="12" viewBox="0 0 100 12" preserveAspectRatio="none"><line data-kc-pair-line x1="0" y1="6" x2="100" y2="6" vectorEffect="non-scaling-stroke" /></svg>}</span>
     {seed(1,i)}
   </div>)}
  </div>
- <p role="status">{revealed?item.answer:done?(item.observe||"Lihat kedua-dua bakul. Adakah semua benih berpasangan?"):"Pasangan siap: "+pairs+". Ketik benih di Bakul "+letters[side]+(side===1?" untuk sambungkan garisan.":".")}</p>
- {revealed&&unequal&&<div className="kc-feedback" aria-label="Bandingkan dalam angka"><p>Bakul A: <strong>{a}</strong> benih · Bakul B: <strong>{b}</strong> benih</p><p><strong>{a} lebih daripada {b}</strong> · <strong>{b} kurang daripada {a}</strong></p></div>}
+ <p role="status">{revealed?item.answer:done?(item.observe||"Lihat kedua-dua bekalan. Adakah semua benih berpasangan?"):"Pasangan siap: "+pairs+". Ketik benih dalam "+supplyName(side).toLowerCase()+(side===1?" untuk sambungkan garisan.":".")}</p>
+ {revealed&&unequal&&<div className="kc-feedback" aria-label="Bandingkan dalam angka"><p>{supplyName(0)}: <strong>{a}</strong> benih · {supplyName(1)}: <strong>{b}</strong> benih</p><p><strong>{a} lebih daripada {b}</strong> · <strong>{b} kurang daripada {a}</strong></p></div>}
  {done&&<Action onClick={revealed?next:()=>R(true)}>{!revealed?"Semak bersama Suku":unequal?"Bandingkan dulang":"Lihat contoh berbaki"}</Action>}</>;
 }
 function Demo({step,next}){
@@ -57,9 +56,9 @@ function Demo({step,next}){
 function Question({q,next,last=false}){
  const [picked,P]=useState(null);const ok=picked===expected(q);
  return <><p className="text-lg font-bold">{q.ask}</p>
- <Models values={q.values} showFigures={true}/>
+ <Models values={q.values} showFigures={true} selectedSupply={ok&&q.kind!=="sama"?q.values.indexOf(picked):null}/>
  <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Pilihan jawapan">
- {q.options.map(x=><button className={plain} data-correct={ok&&picked===x||undefined} key={x} type="button" disabled={ok} onClick={()=>P(x)}>{x}</button>)}
+ {questionOptions(q).map(({value,label})=><button className={plain} data-correct={ok&&picked===value||undefined} key={value} type="button" disabled={ok} onClick={()=>P(value)}>{label}</button>)}
  </div>
  {picked!==null&&<p role="status" className="kc-feedback">{ok?"Wah, betul! "+explain(q):"Belum tepat. "+(q.hint||"Lihat dulang penuh dahulu. Jika sama, bandingkan benih di luar.")}</p>}
  {ok&&<Action onClick={next}>{last?"Selesai":"Seterusnya"}</Action>}</>;

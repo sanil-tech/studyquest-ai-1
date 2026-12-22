@@ -53,3 +53,15 @@ test("concrete pairing precedes numeric comparison and stops at the smaller bask
   if(a!==b){assert.equal(a-mark[0],4);assert.equal(b-mark[1],0);}
  }
 });
+test("comparison asks for the named supply instead of its number",async()=>{
+ const {questionOptions,supplyName}=await import("../src/lib/kp2027CompareDraft.mjs");
+ const {listenPlan}=await import("../src/lib/kp2027CompareVoicePlan.mjs");
+ for(const q of [practice,...core,...bonus]){
+  const options=questionOptions(q);
+  assert.equal(options.filter(x=>x.value===expected(q)).length,1);
+  assert.deepEqual(listenPlan(q).slice(1).map(c=>c.text),options.map(o=>o.label));
+  if(q.kind==="sama")assert.deepEqual(options.map(o=>o.label),q.options);
+  else assert.deepEqual(options.map(o=>o.label),q.values.map((_,i)=>supplyName(i)));
+ }
+ assert.equal(questionOptions(practice).find(o=>o.value===64).label,"Bekalan pertama");
+});

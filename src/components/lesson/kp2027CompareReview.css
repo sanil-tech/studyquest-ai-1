@@ -76,3 +76,4 @@
 .kc-pair-link line {stroke:#14614a;stroke-width:3;stroke-linecap:round;transform-origin:left;animation:kc-draw-link .26s ease-out both}
 @keyframes kc-draw-link {from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.kc-pair-link line {animation:none}}
+.kc-model[data-answered-supply] {outline:2px solid #14614a;outline-offset:2px}

@@ -1,3 +1,6 @@
+const supplyNames=["Bekalan pertama","Bekalan kedua","Bekalan ketiga"];
+export const supplyName=i=>supplyNames[i];
+export const questionOptions=q=>(q.kind==="sama"?q.options:q.values).map(value=>({value,label:q.kind==="sama"?value:supplyName(q.values.indexOf(value)),source:q.kind==="sama"?null:q.values.indexOf(value)}));
 export const titles=["Sapaan","Misi","Teroka","Cuba","Ingat","Pengukuhan","Misi Berjaya"];
 export const opening={
  welcome:"Hai, saya Suku! Hari ini kita belajar membandingkan nombor hingga seratus.",
@@ -7,8 +10,8 @@ export const opening={
  reasoning:"Ceritakan kepada rakan: apakah yang kamu lihat dahulu, dulang penuh atau benih di luar? Mengapa?"
 };
 export const demos=[
- {title:"Sama banyak",values:[6,6],cue:"pair",ask:"Ketik satu benih di Bakul A, kemudian satu benih di Bakul B. Lihat garisan yang menyambungkan pasangan.",answer:"Semua benih berpasangan. Enam dan enam sama banyak."},
- {title:"Banyak dan sedikit: ada yang berbaki",values:[7,3],cue:"pair",ask:"Padankan satu benih dari Bakul A dengan satu benih dari Bakul B. Berhenti apabila tiada pasangan baharu.",observe:"Lihat kedua-dua bakul. Bakul mana ada benih yang belum berpasangan?",answer:"Bakul A masih ada benih tanpa pasangan. Jadi, Bakul A ada lebih banyak benih dan Bakul B ada lebih sedikit. Tujuh lebih daripada tiga. Tiga kurang daripada tujuh."},
+ {title:"Sama banyak",values:[6,6],cue:"pair",ask:"Ketik satu benih daripada bekalan pertama, kemudian satu benih daripada bekalan kedua. Lihat garisan yang menyambungkan pasangan.",answer:"Semua benih berpasangan. Enam dan enam sama banyak."},
+ {title:"Banyak dan sedikit: ada yang berbaki",values:[7,3],cue:"pair",ask:"Padankan satu benih daripada bekalan pertama dengan satu benih daripada bekalan kedua. Berhenti apabila tiada pasangan baharu.",observe:"Lihat kedua-dua bekalan. Bekalan manakah masih ada benih tanpa pasangan?",answer:"Bekalan pertama masih ada benih tanpa pasangan. Jadi, bekalan pertama ada lebih banyak benih dan bekalan kedua ada lebih sedikit. Tujuh lebih daripada tiga. Tiga kurang daripada tujuh."},
  {title:"Dulang penuh tidak sama",values:[29,34],cue:"puluh",ask:"Lihat dulang penuh dahulu. Yang mana ada lebih banyak dulang?",answer:"Tiga dulang lebih daripada dua. Jadi, 34 lebih daripada 29 walaupun 29 ada lebih banyak benih di luar."},
  {title:"Dulang penuh sama banyak",values:[53,58],cue:"sa",ask:"Dulang penuh sama banyak. Sekarang, lihat benih di luar.",answer:"Lapan benih lebih daripada tiga. Jadi, 58 lebih daripada 53, dan 53 kurang daripada 58."},
  {title:"Banding tiga bekalan",values:[42,47,38],cue:"tiga",ask:"Cari bekalan paling besar dan paling kecil. Lihat dulang penuh, kemudian lihat benih di luar.",answer:"38 paling kecil kerana ada tiga dulang. 42 dan 47 sama-sama ada empat dulang. 47 paling besar kerana ada tujuh benih di luar."}
@@ -27,5 +30,5 @@ export function groups(n){
 export function explain(q){
  const answer=expected(q);
  if(q.kind==="sama")return q.values[0]===q.values[1]?"Kedua-dua bekalan ada "+q.values[0]+" benih. Sama banyak.":"Bilangan benih tidak sama.";
- return answer+(q.kind==="besar"?(q.values.length===3?" paling banyak.":" lebih banyak."):(q.values.length===3?" paling sedikit.":" lebih sedikit."));
+ return supplyName(q.values.indexOf(answer))+" ada "+answer+" benih. Bekalan itu "+(q.kind==="besar"?(q.values.length===3?"paling banyak.":"lebih banyak."):(q.values.length===3?"paling sedikit.":"lebih sedikit."));
 }
