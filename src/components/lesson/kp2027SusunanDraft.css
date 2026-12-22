@@ -1,0 +1,7 @@
+.su-line {background:#f3faf5;border:1px solid #a7cfbb;padding:.5rem;border-radius:.8rem;text-align:center}
+.su-line svg {display:block;width:100%;max-width:32rem;height:auto;margin:auto;overflow:visible}
+.su-line figcaption {font-weight:700;color:#244f3f}
+.su-seed-model {max-width:26rem;margin:auto;background:#fff8e6;padding:.5rem;border-radius:1rem}
+.su-cue-text {min-height:3.1rem;border-left:4px solid #529d76;background:#f0f8f0;padding:.65rem;border-radius:.5rem}
+@media(prefers-reduced-motion:no-preference){[data-line-focus]{animation:su-focus .35s ease-out}@keyframes su-focus{from{opacity:.2}to{opacity:1}}}
+@media(max-width:390px){.su-lesson .sq-board-plank{font-size:1.1rem}.su-lesson .sq-board-row{gap:.2rem}.su-lesson [data-kp-activity-card]{padding:.65rem}}

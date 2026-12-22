@@ -13,7 +13,7 @@ export function useComparePrompt(items){
  useEffect(()=>{ensure(JSON.parse(key),key);return ()=>release(key);},[key,ensure,release]);
  return {unlocked:key==="[]"||!voice.enabled||(voice.queueKey===key&&voice.ready),current:voice.queueKey===key};
 }
-export function CompareVoiceProvider({children}){
+export function CompareVoiceProvider({children,recorded=compareRecorded}){
  const [state,set]=useState({enabled:true,busy:false,cue:null,ready:false,failed:false,queueKey:""});
  const enabled=useRef(true),serial=useRef(0),player=useRef(null),last=useRef([]),media=useRef(null),activeKey=useRef(null);
  const clean=useCallback(()=>{
@@ -38,7 +38,7 @@ export function CompareVoiceProvider({children}){
    if(token!==serial.current)return;
    clean();
    if(i===items.length){finish(true);return;}
-   const {text,focus=null,timeline}=items[i], clip=compareRecorded[text];
+   const {text,focus=null,timeline}=items[i], clip=recorded[text];
    if(!clip?.url?.startsWith(allowedHost)){finish(false);return;}
    const a=media.current??(media.current=new Audio());
    a.src=clip.url;
@@ -69,7 +69,7 @@ export function CompareVoiceProvider({children}){
    a.play().catch(()=>{if(player.current?.a===a)finish(false);});
   };
   run(0);
- },[clean]);
+ },[clean,recorded]);
  const ensure=useCallback((items,key)=>{if(activeKey.current!==key)play(items);},[play]);
  const release=useCallback(key=>{if(activeKey.current===key)stop();},[stop]);
  const toggle=()=>{
@@ -77,5 +77,5 @@ export function CompareVoiceProvider({children}){
   set(s=>({...s,enabled:enabled.current}));
   if(enabled.current)play(last.current);else stop();
  };
- return <CompareVoice.Provider value={{...state,play,stop,ensure,release,toggle,replay:()=>play(last.current)}}>{children}</CompareVoice.Provider>;
+ return <CompareVoice.Provider value={{...state,play,stop,ensure,release,toggle,pause:()=>player.current?.a?.pause(),resume:()=>player.current?.a?.play().catch(()=>{}),replay:()=>play(last.current)}}>{children}</CompareVoice.Provider>;
 }
