@@ -43,12 +43,13 @@ test("stable standalone bank, answer verification, bonus independent from core, 
  assert.ok(K.checkResponses("bonus",K.bonus.map(q=>({id:q.id,answer:q.answer,independent:true}))));
 });
 test("approved audio exact reuse only; all draft scripts and focus targets valid",()=>{
- assert.equal(Object.keys(kedudukanRecorded).length,2);
- for(const [text,clip] of Object.entries(kedudukanRecorded))assert.deepEqual(clip,susunanRecorded[text]);
+ assert.equal(Object.keys(kedudukanRecorded).length,140);
+ for(const text of [K.wrong,K.bonusIntro])assert.deepEqual(kedudukanRecorded[text],susunanRecorded[text]);
+ for(const clip of Object.values(kedudukanRecorded)){assert.equal(clip.voice,"Leda");assert.equal(clip.model,"gemini_3_8_flash_tts");assert.equal(clip.playbackRate,.88);assert.match(clip.sha256,/^[a-f0-9]{64}$/);assert.ok(clip.seconds>0);}
  const plan=K.scriptPlan();assert.equal(new Set(plan.map(x=>x.id)).size,plan.length);
  assert.ok(plan.every(x=>x.segments.length&&x.segments.every(a=>a.text.trim().length)));
  const texts=new Set(plan.flatMap(x=>x.segments.map(y=>y.text)));
- assert.ok(texts.has(K.greeting)&&texts.has(K.closing)&&texts.has(K.transfer));
+ assert.ok(texts.has(K.greeting)&&texts.has(K.closing)&&texts.has(K.transfer));assert.deepEqual(new Set(Object.keys(kedudukanRecorded)),texts);
  assert.equal(K.bank.some(x=>x.phase==="core"&&x.canonical.startsWith("c")),false);
 });
 
