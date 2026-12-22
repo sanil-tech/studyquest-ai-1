@@ -162,7 +162,7 @@ function Question({q,next,last=false}){
  <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Pilihan jawapan">
  {questionOptions(q).map(({value,label},i)=><button className={plain} data-kc-reading={voice.cue==="option:"+i||undefined} data-correct={ok&&picked===value||undefined} key={value} type="button" disabled={ok||!gate.unlocked} onClick={()=>{P(value);A(x=>x+1);}}>{label}</button>)}
  </div>
- {picked!==null&&<p role="status" className="kc-feedback">{ok?"Wah, betul! "+explain(q):help.text}</p>}
+ {picked!==null&&<p role="status" className="kc-feedback">{ok?(q.concept==="jarak"?explain(q):"Wah, betul! "+explain(q)):help.text}</p>}
  {ok&&<Action locked={!gate.unlocked} onClick={next}>{last?"Selesai":"Seterusnya"}</Action>}</div>;
 }
 function Recall({i,next}){

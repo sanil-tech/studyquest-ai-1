@@ -859,5 +859,485 @@ export const compareRecorded=Object.freeze({
     "seconds": 10.48,
     "bytes": 510800,
     "sha256": "bcc850ff3c40489b2f1d81352ad2ed44641cf8e3f8eb6ce1b15336cf6af34001"
+  },
+  "Wah, semua latihan utama sudah selesai! Mahu cuba cabaran bonus?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b79de4b44d8e27e488a9f35c1380f6c4_speech_a32b82c7.audio",
+    "credits": 0.2592,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.72,
+    "bytes": 282320,
+    "sha256": "31946c5157fefe2dea8e593f0279954e752cb1c89db1bf0e389c98e8990fc5ca"
+  },
+  "Alamak! Suku ada tiga bekalan benih. Suku belum tahu bekalan mana yang paling banyak dan mana yang paling sedikit. Boleh kamu bantu pasang label yang betul? Jom kita belajar cara membandingkannya!": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e18d084a54121a7cb99c3843aa565139_speech_0b673800.audio",
+    "credits": 0.6446,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 14.2,
+    "bytes": 689360,
+    "sha256": "577b5f9d12f3da8f40a26209ccc29809583e9953fda5de6cee966044fe29ef1b"
+  },
+  "Hore! Kita berjaya! Bekalan yang ada empat puluh tujuh benih paling banyak. Bekalan yang ada tiga puluh lapan benih paling sedikit. Terima kasih kerana membantu Suku memasang label yang betul! Kamu sudah berlatih membandingkan nombor hingga seratus.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cf0ff371cfef422b7aae4dea791eafe1_speech_728d6176.audio",
+    "credits": 0.7505999999999999,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 16.52,
+    "bytes": 800720,
+    "sha256": "60f85d36ddf0f882d99adbecb458894fac951c3094713b9cacef5adcf00c5cc5"
+  },
+  "Hai, kawan! Ingat lagi benih yang kita kira tadi? Wah, hari ini Suku ada cabaran baharu untuk kamu! Jom belajar membandingkan nombor hingga seratus!": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2b0bf8474a2b414679a392a74f9236aa_speech_d16c66c1.audio",
+    "credits": 0.4308,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 9.48,
+    "bytes": 462800,
+    "sha256": "95174b9ca6c2fa443b8b19cc6fbad6a82abd392ff07092abc0b868d10f2ef742"
+  },
+  "Bandingkan dulang penuh dahulu. Bekalan kedua ada tiga dulang. Bekalan pertama ada dua dulang. Jadi, bekalan kedua ada lebih banyak benih. Untuk nombor hingga sembilan puluh sembilan, lihat puluh dahulu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/d763c03aa3ecc8a1d391ada52dcd6960_speech_9ea5e53a.audio",
+    "credits": 0.733,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 16.16,
+    "bytes": 783440,
+    "sha256": "f12697a6e2f66475e15657e955b04fc321ebcc7e4e0253b5618c23762c3f717f"
+  },
+  "Lihat sepuluh dulang penuh. Sepuluh kumpulan sepuluh menjadi berapa ratus?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6a9a1776d692b774b4a1c6b5eaa25cff_speech_4596fab3.audio",
+    "credits": 0.2811,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.2,
+    "bytes": 305360,
+    "sha256": "b56deb6fb4d253e3ccc43b1eed1b6a2f98d41409e0c97fce5d73f70a9c2f55ef"
+  },
+  "Belum tepat. Satu dulang penuh ada sepuluh benih. Bandingkan dulang, bukan benih lepas.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/950d60d9adb9849f1f1aeb6b96bbce25_speech_da0b5b40.audio",
+    "credits": 0.2689,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.92,
+    "bytes": 291920,
+    "sha256": "9b222bb3465e335667bd60c2bf9199ecb0da31a1ea93af6b6650638e768b22f8"
+  },
+  "Sepuluh kumpulan sepuluh ialah seratus. Seratus ada satu ratus. Sebab itu seratus lebih besar daripada nombor yang belum sampai seratus.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/00ed90a6bcc6ffc33735170db38d94ae_speech_ff44cbaa.audio",
+    "credits": 0.4881,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 10.76,
+    "bytes": 524240,
+    "sha256": "953f07053b5bdf60f3a4a3bcfdac70ade31775573afbf0da5028c08a86f38267"
+  },
+  "Wah, betul! Kedua-dua bekalan ada sembilan benih. Setiap benih ada pasangan. Sama banyak.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/010d468b1aa28e2db95126a3c23a7c4a_speech_cab2310a.audio",
+    "credits": 0.3337,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 7.36,
+    "bytes": 361040,
+    "sha256": "25733fa6ac3e0f396337581fc9c61f59a580bf114fbc8338926f52cc9333aa86"
+  },
+  "Wah, betul! enam puluh empat lebih daripada empat puluh enam kerana enam puluh lebih daripada empat puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/0cb8d188f38622a7d6142c21ba1a072c_speech_beac91ab.audio",
+    "credits": 0.3864,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 8.52,
+    "bytes": 416720,
+    "sha256": "091018d3b61784f19ea5a6a1467d84600a935e60225749d8f5a215a60ff33412"
+  },
+  "Belum tepat. Padankan atau kira benih dalam kedua-dua bekalan.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54835a6e7ea81ba6589b94d942694059_speech_90a69cf4.audio",
+    "credits": 0.20509999999999998,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.52,
+    "bytes": 224720,
+    "sha256": "94b4c9eda6aa2bc910ea9da002fd40e20c8f6f28cd1e816d13b035cbf2213b14"
+  },
+  "Belum tepat. Kira satu demi satu. Semak sama ada ada benih berbaki.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9b075e07f57e7ddd459bdfc6e04e5fcf_speech_0e7d91b6.audio",
+    "credits": 0.2647,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.84,
+    "bytes": 288080,
+    "sha256": "87bfb167c1cc5570cb143bcfb46536dac0c5fb870c5bd85dfab654d4097d5f14"
+  },
+  "Jarak benih berbeza. Adakah kedua-dua bekalan sama banyak?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c06e9fc4e0a93db50e53cb9e71ba71a_speech_53874ecc.audio",
+    "credits": 0.20859999999999998,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.6,
+    "bytes": 228560,
+    "sha256": "28944508943ea53c587b3338cc97301c32e0ed286c12feae41164b8dfd4583ee"
+  },
+  "Belum tepat. Jangan banding panjang barisan. Kira benih satu demi satu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/fecfef25f4a301e253e7162a4873a3ba_speech_5c9b247e.audio",
+    "credits": 0.272,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6,
+    "bytes": 295760,
+    "sha256": "04672644970fcc1310c6f72372c917a4bb7a9f7b2d3dc9d9eecb0bb4527da738"
+  },
+  "Belum tepat. Kira benih bagi setiap bekalan. Cari bekalan yang bilangannya lebih banyak.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1bf366838dde073806b0e81032fdec8f_speech_84ec999c.audio",
+    "credits": 0.2959,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.52,
+    "bytes": 320720,
+    "sha256": "d293a0f9f27a941180f624ef109c5399b3a725740eb453196154e038109846d3"
+  },
+  "Belum tepat. Kira dari kiri ke kanan pada setiap barisan. Ruang kosong bukan benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/b4ca870876c62cbc1f197594cae6dc09_speech_04574b48.audio",
+    "credits": 0.258,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.68,
+    "bytes": 280400,
+    "sha256": "e3ca129ea64abfa4268d1bf12765c2667e2984195fc75a856c54377ffd5f4ce0"
+  },
+  "Wah, betul! Bekalan kedua ada lapan benih. Bekalan pertama ada lima. lapan lebih daripada lima.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9a6b06811aeeb3ee089667866c94183d_speech_b7f34771.audio",
+    "credits": 0.4293,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 9.48,
+    "bytes": 462800,
+    "sha256": "e4b17e9cf8655af1f59b9c471e6ad01a21d9af3f45b27e48dcfcbf05b28a81e0"
+  },
+  "Wah, betul! Bekalan kedua kosong, jadi bilangannya sifar. Sifar kurang daripada lima.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/79d5b217f516328cd535f3579b94dfc6_speech_0d49204c.audio",
+    "credits": 0.37320000000000003,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 8.24,
+    "bytes": 403280,
+    "sha256": "d1dfd75f415748db7f6bab6239b1d7b75403d0a6c9502ce5e7c5d8af39664adf"
+  },
+  "Belum tepat. Lihat sama ada setiap bekalan mempunyai benih.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2944943f4caac41939ca5178f51c83e6_speech_85adbefe.audio",
+    "credits": 0.2087,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 4.6,
+    "bytes": 228560,
+    "sha256": "3d3cb02fd0fbe17b556ebe47238b1c8ebcec684576a5495ce0f01610cee2c8c0"
+  },
+  "Wah, betul! Kedua-dua nombor ada tujuh puluh. tujuh puluh dua kurang daripada tujuh puluh enam kerana dua sa kurang daripada enam sa.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/dbf386b4fa4749be974de9cf657cabf3_speech_bfa9468c.audio",
+    "credits": 0.4574,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 10.08,
+    "bytes": 491600,
+    "sha256": "8833cbc2fafbe72dbec79be06f88bc8aff4c54136befd28382724ab876c191ce"
+  },
+  "Wah, betul! lima puluh tiga lebih daripada empat puluh lapan kerana lima puluh lebih daripada empat puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/23064f2942448615d36a45c3d3fcae3c_speech_2af3cf80.audio",
+    "credits": 0.3648,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 8.04,
+    "bytes": 393680,
+    "sha256": "887cd32474f7b39080ca5d70abf1a8660f48fd077fa364666223f2f01363ed81"
+  },
+  "Belum tepat. Jika bekas kosong, itu bermaksud sifar. Bandingkan dengan bekas yang berisi.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/10108354c89d2e6cfe7b076173b55836_speech_95895bd3.audio",
+    "credits": 0.28869999999999996,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.36,
+    "bytes": 313040,
+    "sha256": "d75f3a42d266638a95c5c7210bb8e0703b485f8127629024f1ce1864df14665e"
+  },
+  "Belum tepat. Dulang penuh sama banyak. Cuba bandingkan benih di luar.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e38cd28230520829c8226c60403aa46a_speech_f62911df.audio",
+    "credits": 0.2809,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.2,
+    "bytes": 305360,
+    "sha256": "eaf4657e05bfda2c1475643f512f28531b592078cc48874c29db204252197ad7"
+  },
+  "Wah, betul! enam puluh ada enam puluh. enam hanya ada enam sa. Jadi, enam puluh lebih daripada enam.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1ad35160e1f05fca614f72ae0e6a8f92_speech_74014da1.audio",
+    "credits": 0.49420000000000003,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 10.92,
+    "bytes": 531920,
+    "sha256": "a05563b8720ae78a8156c16490c8cebcf550c74f9a8d9322571adc07ef7c9570"
+  },
+  "Belum tepat. Fikir tentang puluh dan sa bagi setiap nombor.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a777465314d5d0a784e2078fd76a6c11_speech_3add1d48.audio",
+    "credits": 0.2519,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.56,
+    "bytes": 274640,
+    "sha256": "17a665f6d7d2a165878d5d86ca988acd00248dd01b14a5d1d0737494f082e31f"
+  },
+  "Belum tepat. Fikir tentang kumpulan ratus dahulu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/6c6f86b945d35e5463ba74431557e9b7_speech_611c0318.audio",
+    "credits": 0.1634,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 3.6,
+    "bytes": 180560,
+    "sha256": "bd8f6247d8d36dddcfd3ff68f51433f24a74fcf31b168bb40ae19f9c559ee2af"
+  },
+  "Belum tepat. Perhatikan benih lepas bagi setiap bekalan. Yang manakah ada lebih sedikit?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/808210264008f5ee973d747dac4e0b3d_speech_46908ac5.audio",
+    "credits": 0.2833,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.24,
+    "bytes": 307280,
+    "sha256": "74f201ee532048a13b1802df8b93927ee17b8d8eb53696c3bcd31a5bd6be4c79"
+  },
+  "Belum tepat. Lihat rajah. Bandingkan kumpulan sepuluh dengan benih yang tidak masuk dulang.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/491163ca58f4d252adef4eecc5e1c8be_speech_dda6fd6d.audio",
+    "credits": 0.2582,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.68,
+    "bytes": 280400,
+    "sha256": "5637e925235506daa0772097c1a01437d4fae88ffaf1dfe62b020b1a138dc737"
+  },
+  "Wah, betul! seratus ada satu ratus. sembilan puluh sembilan belum cukup satu ratus. Jadi, sembilan puluh sembilan kurang daripada seratus.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/8fde64fa46cfedd153bc64ed60b9a202_speech_b99d42c4.audio",
+    "credits": 0.5493,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 12.12,
+    "bytes": 589520,
+    "sha256": "32303e6eabff29cc20304731844820f73e3e47ed03fd0c5fe759b719ff043571"
+  },
+  "Belum tepat. Lihat rajah. Sepuluh dulang penuh membentuk satu ratus.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/79b560afb79bd52f89f10040f694578d_speech_f5c2119f.audio",
+    "credits": 0.24489999999999998,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.4,
+    "bytes": 266960,
+    "sha256": "9f9fb16656227632d698be32d0d68883004f1b135d50d464f1ed649ab4491638"
+  },
+  "Belum tepat. Lihat rajah. Bandingkan dulang penuh, kemudian benih lepas jika perlu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1fc853501c1dd4b395886cfe3240f389_speech_90959480.audio",
+    "credits": 0.2994,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.6,
+    "bytes": 324560,
+    "sha256": "5c55dca8843a26de7a1665ebb9687d8942e56fda4aa2190e4f0956736db41a26"
+  },
+  "Wah, betul! lapan puluh satu dan lapan puluh tujuh ada lapan puluh, lebih daripada tujuh puluh enam. Antara lapan puluh satu dan lapan puluh tujuh, lapan puluh tujuh ada lebih banyak sa. Jadi, lapan puluh tujuh paling besar.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/cba4b355f0776d2f8a67696d9bba513f_speech_c792d9e4.audio",
+    "credits": 0.6634,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 14.6,
+    "bytes": 708560,
+    "sha256": "620f2f01ca5fb8476addbdf12bef2a3ef9736e932d8b2f4cd39008de208be80a"
+  },
+  "lima puluh sembilan": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/a7b140063136eaaf7755c0eb4b186a1a_speech_58b64bdb.audio",
+    "credits": 0.0779,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.72,
+    "bytes": 90320,
+    "sha256": "951afb1b037cf7d4c9181b33b6e74b1c133338e86e4fbf2ab69051b9e98515f2"
+  },
+  "Belum tepat. Bandingkan puluh dahulu. Jika sama, lihat sa.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/57af201a51409b378851f0ceaf0ee1d9_speech_4c095a60.audio",
+    "credits": 0.24459999999999998,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.4,
+    "bytes": 266960,
+    "sha256": "e8c528391ceadc9cba8adad916a1fa8bbc45f6b6da5d68cc7826ff6e4ff5ba51"
+  },
+  "empat puluh lima": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/f0c11eafe2d05464616d1d08002667c9_speech_08ca085b.audio",
+    "credits": 0.0742,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 1.64,
+    "bytes": 86480,
+    "sha256": "c0f755cc3de7dfed8ae0c84218900db5eede19ba6c13bbfdf5dd2951d5f8cce3"
+  },
+  "Wah, betul! empat puluh lima ada empat puluh. lima puluh empat dan lima puluh sembilan ada lima puluh. Jadi, empat puluh lima paling kecil.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9f97824d846cfc6fdb6960cbb40c0017_speech_139788c2.audio",
+    "credits": 0.5008,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 11.04,
+    "bytes": 537680,
+    "sha256": "180c8a7800a279cdd8311221cb3921a70dfe11a45c3470ead32638906dbd88ba"
+  },
+  "Belum tepat. Lihat rajah. Cari bekalan dengan dulang penuh yang lebih sedikit dahulu.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/7a3eb87b0f495b92e52c92499df1f942_speech_6176f018.audio",
+    "credits": 0.2778,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.12,
+    "bytes": 301520,
+    "sha256": "7065c66fcdc8d74d80bbd2c52ddac156c8e57ee68bfe1f11dd7f7c9401464ec8"
+  },
+  "Suku perlukan lebih banyak benih untuk batas yang panjang. Bekalan manakah patut Suku bawa?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/1c62dbcf243e671ff0779e71b1511671_speech_818c43eb.audio",
+    "credits": 0.2654,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 5.84,
+    "bytes": 288080,
+    "sha256": "84e7aaca948016c58b9dee3ebf4e6f15d180917f21aaf3343732a4196223d714"
+  },
+  "Nombor manakah paling kecil?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/5e43f7bb0c7cad32c8e18dbdf0bced4a_speech_0874a437.audio",
+    "credits": 0.0944,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2.08,
+    "bytes": 107600,
+    "sha256": "538dd4e6670e2a66caf86da24ce66e403bb31aa968115755bb94a4f56709b748"
+  },
+  "Wah, betul! Bawa bekalan pertama. enam puluh tiga ada enam puluh. lima puluh sembilan ada lima puluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/54c9c76552c45c1f737f88fc16bbf412_speech_39dd3be9.audio",
+    "credits": 0.38630000000000003,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 8.52,
+    "bytes": 416720,
+    "sha256": "ac14a374e7a0f4a8b733a4a4c6d41ddcf27dd308a84bd40197a702489e54b44f"
+  },
+  "Belum tepat. Untuk mendapatkan lebih banyak benih, bandingkan bilangan kumpulan sepuluh.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/9eef5c99425d02a9c0c6864a42afafd8_speech_62acce26.audio",
+    "credits": 0.2905,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.4,
+    "bytes": 314960,
+    "sha256": "8e2882c397b1e0e065b5d42d6dadad3aa31e51576d5d44c91165370e2739f1b4"
+  },
+  "lima puluh empat": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/bb1dc976b8a562a9906cbedb33e515c4_speech_b1c0e80a.audio",
+    "credits": 0.0904,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 2,
+    "bytes": 103760,
+    "sha256": "91483972ca8020fff50caca7c6de7ce95c66c52a4d0c2cf76b8c827019d74d7c"
+  },
+  "Suku mahu gunakan bekalan paling sedikit dahulu. Bekalan manakah patut Suku ambil?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ab7d9f72d417dda301e30c483c04c953_speech_a9129079.audio",
+    "credits": 0.2939,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.48,
+    "bytes": 318800,
+    "sha256": "531a8c50df5b819551e771cb9495d527d5530507dd4108e5a018f284e8c82de5"
+  },
+  "Dua bekalan ada empat dulang penuh setiap satu. Adakah kedua-dua bekalan sama banyak?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/86ec7702f8144bd6dd2e34f0db2478c9_speech_49926d25.audio",
+    "credits": 0.2796,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.16,
+    "bytes": 303440,
+    "sha256": "ba9563343b1e7eaec8be6197257b02cb973221dae292392d106fcc787e13b84f"
+  },
+  "Wah, betul! Puluh sama, tetapi benih di luar berbeza. Bekalan pertama tiada benih di luar, bekalan kedua ada satu. Tidak sama banyak.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/58a0df7e2a2dc529b6eaf2dd45ec961f_speech_2dca2616.audio",
+    "credits": 0.47539999999999993,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 10.48,
+    "bytes": 510800,
+    "sha256": "9ebf23a457286d9b4924518a504435f1c6f64e612235368bd6c0e41b8ac635a8"
+  },
+  "Wah, betul! Bekalan ketiga ada lapan puluh. Dua bekalan lain ada sembilan puluh. Jadi, lapan puluh tiga paling kecil.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/2bacc2843eada63d8662c2233451db4b_speech_ddc6586a.audio",
+    "credits": 0.41190000000000004,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 9.08,
+    "bytes": 443600,
+    "sha256": "7b5cd98c0adffc518cf1acf5de9b962fa852d94c11f173f7b12ed4e92a677f92"
+  },
+  "Belum tepat. Kira benih di luar dulang pada setiap bekalan. Adakah bilangannya sama?": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/03fca9219a396e04dc1cfcb141e2e9a1_speech_18b5cb2f.audio",
+    "credits": 0.2922,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.44,
+    "bytes": 316880,
+    "sha256": "172a7cb2a58c81ae9ac981a9875b17eca005a335260f5f09d952a6c0307f4505"
+  },
+  "Belum tepat. Cari kumpulan yang lebih sedikit dulang. Jika sama, lihat benih lepas.": {
+    "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/e2b37109068953cf65b073d8621b58c9_speech_f34012b6.audio",
+    "credits": 0.29400000000000004,
+    "playbackRate": 0.88,
+    "voice": "Leda",
+    "model": "gemini_3_8_flash_tts",
+    "seconds": 6.48,
+    "bytes": 318800,
+    "sha256": "d5db34ce050f4bfd067ced67dc79dab148f866a0b17cbebfbba3f325982c181f"
   }
 });

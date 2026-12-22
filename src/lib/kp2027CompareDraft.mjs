@@ -82,7 +82,7 @@ export function explain(q){
  const other=q.values.find(v=>v!==answer);
  const tens=n=>groups(n).trays, units=n=>groups(n).loose;
  switch(q.concept){
- case "jarak": return "Kedua-dua bekalan ada 6 benih. Jarak berubah, tetapi bilangan tetap sama.";
+ case "jarak": return "Ya, sama banyak. Setiap benih ada satu pasangan. Tiada benih berbaki.";
  case "banyak": return "Bekalan kedua ada 8 benih. Bekalan pertama ada 5. 8 lebih daripada 5.";
  case "sifar": return "Bekalan kedua kosong, jadi bilangannya sifar. Sifar kurang daripada 5.";
  case "puluh": return answer+" lebih daripada "+other+" kerana "+tens(answer)+" puluh lebih daripada "+tens(other)+" puluh.";
