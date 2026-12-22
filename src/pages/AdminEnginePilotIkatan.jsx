@@ -47,6 +47,7 @@ export default function AdminEnginePilotIkatan() {
         reasonAudio: data.reasonAudio ?? null,
         resolvedDiagram: data.resolvedDiagram ?? null,
         hint: data.hint ?? null,
+        hintAudio: data.hintAudio ?? null,
         helperDiagram: data.helperDiagram ?? null,
       };
     }
@@ -73,13 +74,13 @@ export default function AdminEnginePilotIkatan() {
         data-qa-preview-banner="true"
         className="mx-auto max-w-4xl rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-semibold text-sky-950"
       >
-        <strong>Draf QA · Audio S329B (123/137 klip Leda aktif · 14 hint2 dihentikan pada had 29.45 kredit) · Tiada ganjaran</strong>{" "}
+        <strong>Draf QA · Audio S329C Lengkap (137/137 klip Leda aktif · mod ketat allowMissingClips=false) · Tiada ganjaran</strong>{" "}
         — Pilot B Ikatan Nombor KP2027 (semakan audio/visual manusia PO diperlukan; baca sahaja tanpa perubahan data murid).
       </div>
       <LearningEngineShell
         spec={IKATAN_NOMBOR_CLIENT_SPEC}
         recorded={IKATAN_RECORDED_CLIPS}
-        allowMissingClips
+        allowMissingClips={false}
         mode="preview"
         onValidateChoice={handlePreviewCheck}
       />

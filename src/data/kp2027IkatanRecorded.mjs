@@ -1,6 +1,6 @@
 // src/data/kp2027IkatanRecorded.mjs
-// Verified Leda BM Malaysia (gemini_3_8_flash_tts, 0.88x) client-safe manifest for Pilot B Ikatan Nombor (S329B).
-// Strictly excludes post-answer Pengukuhan/Misi Akhir/Bonus reasons (returned server-side only on correct answer).
+// Verified Leda BM Malaysia (gemini_3_8_flash_tts, 0.88x) client-safe manifest for Pilot B Ikatan Nombor (S329C).
+// Contains 109 public clips; 14 post-answer reasons + 14 attempt-2 hint2 clips live server-side only (137/137 total).
 export const ikatanRecorded = Object.freeze({
   "Hai, kawan! Bagus kamu jumpa beg benih tadi. Hari ini kita belajar bagaimana dua kumpulan benih membentuk satu jumlah. Itulah ikatan nombor!": {
     "url": "https://media.base44.com/files/public/6b2a36c57f3e8627a3520ab5/f53207e7fa0428c665a43d54a0fd708d_speech_c2469344.audio",

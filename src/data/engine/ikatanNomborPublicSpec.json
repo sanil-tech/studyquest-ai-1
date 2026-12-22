@@ -8,8 +8,8 @@
     "spCode": "1.2.1",
     "title": "Ikatan Nombor",
     "source": "DK Matematik Tahun 1 KP2027 (SK 1.2, SP 1.2.1 — ikatan nombor dua bahagian 0–9 hingga jumlah 18; indikator TP2 bersama kedudukan pada m.s. 38). Susunan halaman Buku Teks Prisma belum disahkan.",
-    "revision": "pilot-b-s329b-audio-qa",
-    "audioStatus": "s329b_qa_123_of_137_ready_14_hint2_held_at_budget_cap",
+    "revision": "pilot-b-s329c-audio-complete",
+    "audioStatus": "s329c_qa_137_of_137_complete_pending_po_review",
     "includeMisiAkhirInCore": true
   },
   "theme": {

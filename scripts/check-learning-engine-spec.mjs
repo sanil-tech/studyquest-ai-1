@@ -7,7 +7,9 @@ import {
   validateMissionSpec,
   assertClientSpecClean,
   computeAudioManifestDigest,
+  ALLOWED_AUDIO_HOSTS,
 } from "../base44/shared/learningEngineSpec.mjs";
+import { ikatanVoiceScripts } from "../base44/shared/kp2027IkatanModel.mjs";
 import {
   SCOPE,
   mission,
@@ -27,7 +29,10 @@ import {
 } from "../base44/shared/kp2027SusunanModel.mjs";
 import { susunanRecorded } from "../src/data/kp2027SusunanRecorded.mjs";
 import { ikatanRecorded } from "../src/data/kp2027IkatanRecorded.mjs";
-import { IKATAN_FEEDBACK_AUDIO } from "../base44/shared/engineGraders/ikatanFeedbackAudio.mjs";
+import {
+  IKATAN_FEEDBACK_AUDIO,
+  IKATAN_HINT2_AUDIO,
+} from "../base44/shared/engineGraders/ikatanFeedbackAudio.mjs";
 
 const pilotASpec = {
   meta: {
@@ -82,16 +87,46 @@ const resB = validateMissionSpec(pilotBPublic, { audioManifest: ikatanRecorded, 
 const leakB = assertClientSpecClean(pilotBPublic, { strictPengukuhan: true });
 const digestB = await computeAudioManifestDigest(ikatanRecorded);
 
+// Strict 137/137 complete audio coverage gate (fails if ANY canonical script is missing or invalid)
+const canonicalIkatanScripts = ikatanVoiceScripts();
+const completeCoverageErrors = [];
+for (const s of canonicalIkatanScripts) {
+  let clip = null;
+  if (s.group === "pengukuhan-feedback") {
+    clip = IKATAN_FEEDBACK_AUDIO[s.id.replace(/-ok$/, "")];
+  } else if (s.group === "pengukuhan-hint" && s.id.endsWith("-h2")) {
+    clip = IKATAN_HINT2_AUDIO[s.id.replace(/-h2$/, "")];
+  } else {
+    clip = ikatanRecorded[s.text];
+  }
+  if (!clip?.url || !ALLOWED_AUDIO_HOSTS.some((p) => String(clip.url).startsWith(p))) {
+    completeCoverageErrors.push(`Missing or disallowed audio for ${s.id}`);
+  } else if (!/^[a-f0-9]{64}$/.test(String(clip.sha256 || "")) || !(clip.seconds > 0)) {
+    completeCoverageErrors.push(`Invalid hash/duration for ${s.id}`);
+  }
+}
+
 const planTextSet = new Set(pilotBAudioPlan.clips.map((c) => c.text));
 const missingFromAudioPlan = (pilotBPublic.requiredAudioTexts || []).filter((t) => !planTextSet.has(t));
 
-if (!resA.valid || !leakA.clean || !resB.valid || !leakB.clean || missingFromAudioPlan.length > 0) {
+if (
+  !resA.valid ||
+  !leakA.clean ||
+  !resB.valid ||
+  !leakB.clean ||
+  missingFromAudioPlan.length > 0 ||
+  completeCoverageErrors.length > 0
+) {
   console.error("Learning Engine Preflight FAILED:");
   for (const e of [...resA.errors, ...resB.errors]) console.error("  - [SPEC]", e);
   for (const l of [...leakA.leaks, ...leakB.leaks]) console.error("  - [LEAK]", l);
   for (const m of missingFromAudioPlan) console.error("  - [AUDIO_PLAN_MISSING]", m);
+  for (const c of completeCoverageErrors) console.error("  - [AUDIO_INCOMPLETE]", c);
   process.exit(1);
 }
+
+const totalRecordedClips =
+  resB.clipCount + Object.keys(IKATAN_FEEDBACK_AUDIO).length + Object.keys(IKATAN_HINT2_AUDIO).length;
 
 console.log(
   JSON.stringify(
@@ -109,7 +144,9 @@ console.log(
           requiredAudioTextsCount: pilotBPublic.requiredAudioTexts.length,
           clientRecordedClipCount: resB.clipCount,
           serverOnlyFeedbackAudioCount: Object.keys(IKATAN_FEEDBACK_AUDIO).length,
-          totalRecordedClips: resB.clipCount + Object.keys(IKATAN_FEEDBACK_AUDIO).length,
+          serverOnlyHint2AudioCount: Object.keys(IKATAN_HINT2_AUDIO).length,
+          totalRecordedClips,
+          canonicalScriptCount: canonicalIkatanScripts.length,
           audioPlanClips: pilotBAudioPlan.uniqueClips,
           recordedAudioSha256: digestB,
           missingFromAudioPlan: missingFromAudioPlan.length,

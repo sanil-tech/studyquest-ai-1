@@ -553,6 +553,7 @@ export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice
   const [resolvedReason, setResolvedReason] = useState(q.reason || "");
   const [resolvedReasonAudio, setResolvedReasonAudio] = useState(null);
   const [serverHint, setServerHint] = useState("");
+  const [serverHintAudio, setServerHintAudio] = useState(null);
   const [serverDiagram, setServerDiagram] = useState(null);
   const [netError, setNetError] = useState("");
   const [checking, setChecking] = useState(false);
@@ -571,6 +572,10 @@ export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice
       ]
     : [cueItemFor(recorded, q.read)];
 
+  const hintPromptItem = serverHintAudio
+    ? { text: activeHint, clip: serverHintAudio }
+    : cueItemFor(recorded, activeHint);
+
   const items = done
     ? [
         resolvedReasonAudio
@@ -578,7 +583,7 @@ export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice
           : resolvedReason || q.reason || "Bagus!",
       ]
     : status === "wrong"
-      ? [{ ...cueItemFor(recorded, copy.wrong), attempt: miss }, cueItemFor(recorded, activeHint), ...questionPromptSequence]
+      ? [{ ...cueItemFor(recorded, copy.wrong), attempt: miss }, hintPromptItem, ...questionPromptSequence]
       : questionPromptSequence;
 
   const gate = useSukuPrompt(recorded, items);
@@ -605,6 +610,7 @@ export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice
       if (!isCorrect) {
         setMiss((m) => m + 1);
         if (verdict?.hint) setServerHint(verdict.hint);
+        setServerHintAudio(verdict?.hintAudio ?? null);
         if (verdict?.helperDiagram) setServerDiagram(verdict.helperDiagram);
         setStatus("wrong");
         return;

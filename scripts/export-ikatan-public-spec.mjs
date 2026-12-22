@@ -39,8 +39,8 @@ const rawPublic = {
     spCode: IKATAN_SCOPE.sp,
     title: IKATAN_SCOPE.title,
     source: IKATAN_SCOPE.sourceNote,
-    revision: "pilot-b-s329b-audio-qa",
-    audioStatus: "s329b_qa_123_of_137_ready_14_hint2_held_at_budget_cap",
+    revision: "pilot-b-s329c-audio-complete",
+    audioStatus: "s329c_qa_137_of_137_complete_pending_po_review",
     includeMisiAkhirInCore: true,
   },
   theme: {

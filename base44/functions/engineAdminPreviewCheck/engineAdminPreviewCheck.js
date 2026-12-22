@@ -103,6 +103,7 @@ export function handleEngineAdminPreviewCheck({ user, input, graders = [] }) {
       reasonAudio: verdict.correct ? verdict.reasonAudio ?? null : null,
       resolvedDiagram: verdict.correct ? verdict.resolvedDiagram ?? null : null,
       hint: !verdict.correct ? verdict.hint ?? null : null,
+      hintAudio: !verdict.correct ? verdict.hintAudio ?? null : null,
       helperDiagram: !verdict.correct ? verdict.helperDiagram ?? null : null,
     },
   };

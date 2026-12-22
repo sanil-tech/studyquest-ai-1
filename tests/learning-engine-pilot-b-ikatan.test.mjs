@@ -43,7 +43,10 @@ import {
 } from "../base44/shared/engineAdminPreviewCheck.mjs";
 import { susunanRecorded } from "../src/data/kp2027SusunanRecorded.mjs";
 import { ikatanRecorded } from "../src/data/kp2027IkatanRecorded.mjs";
-import { IKATAN_FEEDBACK_AUDIO } from "../base44/shared/engineGraders/ikatanFeedbackAudio.mjs";
+import {
+  IKATAN_FEEDBACK_AUDIO,
+  IKATAN_HINT2_AUDIO,
+} from "../base44/shared/engineGraders/ikatanFeedbackAudio.mjs";
 
 const publicSpec = JSON.parse(
   fs.readFileSync(path.resolve("src/data/engine/ikatanNomborPublicSpec.json"), "utf8")
@@ -419,44 +422,78 @@ test("P0 S328 Server-Authoritative Admin Preview Check: auth/role enforcement, z
 
   const pageSrc = fs.readFileSync(path.resolve("src/pages/AdminEnginePilotIkatan.jsx"), "utf8");
   assert.ok(pageSrc.includes('base44.functions.invoke("engineAdminPreviewCheck"'));
-  assert.ok(pageSrc.includes("Draf QA · Audio S329B"));
+  assert.ok(pageSrc.includes("Draf QA · Audio S329C Lengkap"));
+  assert.ok(pageSrc.includes("allowMissingClips={false}"), "QA preview must run strict allowMissingClips={false}");
+  assert.ok(pageSrc.includes("hintAudio: data.hintAudio ?? null"));
   assert.ok(pageSrc.includes("Tiada ganjaran"));
 });
 
-test("S329B Recorded Leda Audio Manifest: 109 public + 14 server-only feedback clips, zero client leaks, <= 29.45 cap", () => {
+test("S329C Complete 137/137 Recorded Leda Audio Gate: 109 public + 14 feedback + 14 hint2, zero leaks, <= 32.46 cap", () => {
   // 1. All 95 public requiredAudioTexts + 14 hint1 = 109 verified Leda clips pass requireAllAudio: true
   const res = validateMissionSpec(publicSpec, { audioManifest: ikatanRecorded, requireAllAudio: true });
   assert.equal(res.valid, true, res.errors.join("; "));
   assert.equal(Object.keys(ikatanRecorded).length, 109);
 
-  // 2. Zero post-answer Pengukuhan/Misi Akhir/Bonus reasons leaked into client recorded manifest
+  // 2. Zero post-answer reasons OR server-only hint2 texts leaked into client recorded manifest
   for (const q of [...IKATAN_CORE_WITH_FINISH, ...IKATAN_BONUS]) {
     assert.equal(ikatanRecorded[q.reason], undefined, `Post-answer reason must NOT be in client manifest: ${q.id}`);
+    assert.equal(ikatanRecorded[q.hint2], undefined, `Server-only hint2 must NOT be in client manifest: ${q.id}`);
     assert.ok(IKATAN_FEEDBACK_AUDIO[q.id]?.url, `Server-only feedback audio missing for ${q.id}`);
+    assert.ok(IKATAN_HINT2_AUDIO[q.id]?.url, `Server-only hint2 audio missing for ${q.id}`);
   }
   assert.equal(Object.keys(IKATAN_FEEDBACK_AUDIO).length, 14);
+  assert.equal(Object.keys(IKATAN_HINT2_AUDIO).length, 14);
 
-  // 3. Server check returns reasonAudio ONLY when correct === true
-  const wrong = checkIkatanSingleAnswer("ik-k7", 12, 1);
-  assert.equal(wrong.correct, false);
-  assert.equal(wrong.reasonAudio, null);
-  const right = checkIkatanSingleAnswer("ik-k7", 13, 2);
+  // 3. Strict 137/137 completeness check helper (must FAIL if even 1 hint2/feedback/public clip is missing!)
+  const checkComplete137 = (pubMap, fbMap, h2Map) => {
+    const missing = [];
+    for (const s of ikatanVoiceScripts()) {
+      const clip =
+        s.group === "pengukuhan-feedback"
+          ? fbMap[s.id.replace(/-ok$/, "")]
+          : s.group === "pengukuhan-hint" && s.id.endsWith("-h2")
+            ? h2Map[s.id.replace(/-h2$/, "")]
+            : pubMap[s.text];
+      if (!clip?.url || !/^[a-f0-9]{64}$/.test(String(clip.sha256 || "")) || !(clip.seconds > 0)) {
+        missing.push(s.id);
+      }
+    }
+    return missing;
+  };
+  assert.deepEqual(checkComplete137(ikatanRecorded, IKATAN_FEEDBACK_AUDIO, IKATAN_HINT2_AUDIO), []);
+  // Negative test: missing even 1 hint2 clip (e.g., 136/137 or 123/137) MUST fail completeness gate!
+  const incompleteH2 = { ...IKATAN_HINT2_AUDIO };
+  delete incompleteH2["ik-k7"];
+  assert.deepEqual(checkComplete137(ikatanRecorded, IKATAN_FEEDBACK_AUDIO, incompleteH2), ["ik-k7-h2"]);
+
+  // 4. Server check returns hintAudio ONLY on wrong attempt >= 2, and reasonAudio ONLY on correct
+  const w1 = checkIkatanSingleAnswer("ik-k7", 12, 1);
+  assert.equal(w1.correct, false);
+  assert.equal(w1.reasonAudio, null);
+  assert.equal(w1.hintAudio, null);
+  const w2 = checkIkatanSingleAnswer("ik-k7", 14, 2);
+  assert.equal(w2.correct, false);
+  assert.equal(w2.reasonAudio, null);
+  assert.ok(w2.hintAudio?.url?.startsWith("https://media.base44.com/files/public/6b2a36c57f3e8627a3520ab5/"));
+  const right = checkIkatanSingleAnswer("ik-k7", 13, 3);
   assert.equal(right.correct, true);
+  assert.equal(right.hintAudio, null);
   assert.ok(right.reasonAudio?.url?.startsWith("https://media.base44.com/files/public/6b2a36c57f3e8627a3520ab5/"));
 
-  // 4. Exact parity of synced server feedback audio file inside Deno function folder
+  // 5. Exact parity of synced server feedback+hint2 audio file inside Deno function folder
   assert.equal(
     fs.readFileSync(path.resolve("base44/functions/engineAdminPreviewCheck/ikatanFeedbackAudio.js"), "utf8"),
     fs.readFileSync(path.resolve("base44/shared/engineGraders/ikatanFeedbackAudio.mjs"), "utf8")
   );
 
-  // 5. Verification JSON confirms hard budget cap honored (<= 29.45) and 0 waveform outliers
+  // 6. Verification JSON confirms 137/137 complete, cumulative cost <= 32.46, 0 held, 0 waveform outliers
   const verif = JSON.parse(
-    fs.readFileSync(path.resolve("docs/studyquest/ikatan-s329b-audio-verification.json"), "utf8")
+    fs.readFileSync(path.resolve("docs/studyquest/ikatan-s329c-audio-verification.json"), "utf8")
   );
-  assert.ok(verif.actualSpentCredits <= 29.45, `Budget cap exceeded: ${verif.actualSpentCredits}`);
-  assert.equal(verif.recordedTotal, 123);
-  assert.equal(verif.heldDueToBudgetCapClips, 14);
+  assert.ok(verif.cumulativeSpentCredits <= 32.46, `Budget cap exceeded: ${verif.cumulativeSpentCredits}`);
+  assert.equal(verif.recordedTotal, 137);
+  assert.equal(verif.missingCount, 0);
+  assert.equal(verif.heldDueToBudgetCapClips, 0);
   assert.equal(verif.waveformOutliers, 0);
 });
 
