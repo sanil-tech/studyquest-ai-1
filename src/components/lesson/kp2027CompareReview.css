@@ -96,3 +96,5 @@
 .kc-numeral-tile {display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem}
 .kc-numeral-tile span {min-width:3.25rem;background:#edf8f0;border:1px solid #8bb99c;padding:.4rem .6rem;border-radius:.7rem;text-align:center;font-size:1.6rem;font-weight:850}
 .kc-model[data-focus-band="angka"] h4 small {outline:2px solid #205e86;outline-offset:2px;border-radius:.28rem;background:#e0f0ff}
+.kc-space-unit {display:grid;flex:none;min-width:1.6rem;grid-template-rows:1.6rem .94rem;justify-items:center}
+.kc-space-unit b {font-size:.75rem;line-height:1;font-variant-numeric:tabular-nums;color:#124635}

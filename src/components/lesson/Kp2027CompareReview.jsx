@@ -53,7 +53,7 @@ function SpacingDemo({item,next}){
  const [passed,P]=useState(false),[miss,M]=useState(false);
  return <><p>{item.ask}</p>
  <div className="kc-space-example">
-  {item.values.map((n,i)=><div key={i}><h4>{supplyName(i)}</h4><div className="kc-space-row" data-spread={i===1||undefined} role="img" aria-label={supplyName(i)+": "+n+" benih"}>{Array.from({length:n},(_,j)=><i key={j} aria-hidden="true"/>)}</div></div>)}
+  {item.values.map((n,i)=><div key={i}><h4>{supplyName(i)}</h4><div className="kc-space-row" data-spread={i===1||undefined} role="img" aria-label={supplyName(i)+": "+n+" benih"}>{Array.from({length:n},(_,j)=><span className="kc-space-unit" key={j} aria-hidden="true"><i/>{passed&&<b data-kc-count-marker>{j+1}</b>}</span>)}</div></div>)}
  </div>
  <p className="font-bold">{item.observe}</p>
  {!passed&&<div className="flex flex-wrap justify-center gap-3"><button type="button" className={plain} onClick={()=>{P(true);M(false);}}>Sama banyak</button><button type="button" className={plain} onClick={()=>M(true)}>Tidak sama banyak</button></div>}
