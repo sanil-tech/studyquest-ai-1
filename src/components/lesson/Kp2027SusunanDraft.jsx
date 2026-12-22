@@ -14,7 +14,7 @@ const words=["Sapaan","Misi","Teroka","Cuba","Ingat","Pengukuhan","Misi Berjaya"
 function Choices({q,next,trial=false}){
  const [picked,P]=useState([]),[retry,R]=useState(false);
  const done=picked.length===q.answer.length;
- const cells=q.kind==="sort"?q.answer.map((_,i)=>picked[i]??"□"):q.values.map(n=>n??(done?picked[0]:"□"));
+ const cells=q.kind==="sort"?q.answer.map((_,i)=>picked[i]??null):q.values.map(n=>n??(done?picked[0]:null));
  function pick(n){
   if(n!==q.answer[picked.length]){R(true);return;}
   R(false);P([...picked,n]);
@@ -36,7 +36,7 @@ export default function Kp2027SusunanDraft(){
   {stage===0&&<div className={panel}><img src={suku} alt="Suku Penyu" className="mx-auto h-24 w-24 rounded-full object-cover"/><p>{mission.greeting}</p><div className="text-center"><button className={go} onClick={next}>Ke Misi</button></div></div>}
   {stage===1&&<div className={panel}><MissionStoryFrame src={storyArt} width={1200} height={800} alt="Papan 29 di kiri, 31 di kanan, dan Suku memegang papan kosong."/><p>{mission.story}</p><p className="font-bold">{mission.challenge}</p><div className="text-center"><button className={go} onClick={next}>Ke Teroka</button></div></div>}
   {stage===2&&<div className={panel}><h2 className="text-lg font-bold">{example.title}</h2><p>{example.spoken}</p>
-   <NumberBoardTrack values={example.values.map((n,i)=>i<shown?n:"□")} caption={slide===1||slide===4?"Arah menurun":"Arah menaik"}/>
+   <NumberBoardTrack values={example.values.map((n,i)=>i<shown?n:null)} active={shown-1} caption={slide===1||slide===4?"Arah menurun":"Arah menaik"}/>
    <div className="text-center"><button className={go} onClick={()=>{if(shown<3){V(shown+1);return;}if(slide<explore.length-1){I(slide+1);V(1);return;}next();}}>{shown<3?"Lihat papan berikutnya":"Langkah seterusnya"}</button></div></div>}
   {stage===3&&<Choices q={trial} next={next} trial/>}
   {stage===4&&<div className={panel}><p className="font-bold">Untuk susunan menurun, mula dengan nombor kecil atau besar?</p>{revealed&&<><p>Mula dengan nombor paling besar. Selepas itu, pilih nombor yang lebih kecil.</p><NumberBoardTrack values={[39,36,32]} caption="Besar → kecil"/></>}
