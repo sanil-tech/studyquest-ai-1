@@ -65,3 +65,12 @@ test("comparison asks for the named supply instead of its number",async()=>{
  }
  assert.equal(questionOptions(practice).find(o=>o.value===64).label,"Bekalan pertama");
 });
+test("recall cards supply their own quantities and reasoning cues",async()=>{
+ const {recall}=await import("../src/lib/kp2027CompareDraft.mjs");
+ assert.equal(recall.length,3);
+ assert.notEqual(groups(recall[0].values[0]).trays,groups(recall[0].values[1]).trays);
+ assert.equal(groups(recall[1].values[0]).trays,groups(recall[1].values[1]).trays);
+ assert.notEqual(groups(recall[1].values[0]).loose,groups(recall[1].values[1]).loose);
+ assert.equal(recall[2].values[0],recall[2].values[1]);
+ assert.ok(recall.every(c=>/[?]$/.test(c.prompt)));
+});

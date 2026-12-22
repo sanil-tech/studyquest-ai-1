@@ -68,7 +68,7 @@ function Recall({i,next}){
  const card=recall[i];
  return <><p className="kc-feedback font-bold">{card.prompt}</p>
  {card.focus?<Models values={card.values} target={shown?card.focus:""} showFigures={false}/>:
- <div className="kc-models" data-n="2">{card.values.map((n,j)=><div key={j} className="kc-model"><h4>{supplyName(j)}</h4><Board trays={0} loose={n} looseOnly/></div>)}</div>}
+ <div className="kc-models" data-n="2">{card.values.map((n,j)=><div key={j} className="kc-model"><h4>{supplyName(j)}</h4><div className="kh-seeds mt-2" role="img" aria-label={n+" benih"}>{Array.from({length:n},(_,k)=><span key={k} aria-hidden="true" className="kh-seed"><span/></span>)}</div></div>)}</div>}
  {shown?<><p role="status">{card.answer}</p><Action onClick={next}>{i===recall.length-1?"Ke Pengukuhan":"Kad seterusnya"}</Action></>:<Action onClick={()=>S(true)}>Selak kad</Action>}</>;
 }
 export default function Kp2027CompareReview(){
