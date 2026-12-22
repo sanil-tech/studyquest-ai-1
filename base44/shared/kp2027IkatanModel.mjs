@@ -30,24 +30,26 @@ export function validBondPairs(whole) {
 }
 
 export const IKATAN_COPY = Object.freeze({
-  // Reused verified byte-identical Leda clip (SHA-256 d59a2c9e4983...)
+  // Reused verified byte-identical Leda clip (SHA-256 d59a2c9e4983...) — exact text/context/tempo match
   wrong: "Belum tepat. Mari fikir dan cuba sekali lagi.",
   partial: "Bagus! Teruskan langkah seterusnya.",
   promptRecall: "Fikir dahulu. Sudah sedia? Ketik lihat jawapan.",
-  // Reused verified byte-identical Leda clip (SHA-256 8360180700ab...)
+  // New mission-specific clip (Misi Akhir sudah selesai sebelum pilihan bonus; tidak guna semula klip Susunan lama)
   bonusInterlude:
-    "Wah, kamu hebat! Semua soalan utama selesai. Mahu cuba tiga soalan bonus atau kembali selesaikan misi?",
+    "Wah, hebatnya kamu! Misi utama sudah selesai. Mahu cuba tiga soalan bonus atau tamatkan misi hari ini?",
+  bonusChooseLabel: "Cuba tiga soalan bonus",
+  bonusSkipLabel: "Tamatkan misi hari ini",
 });
 
 export const IKATAN_MISSION = Object.freeze({
   greeting:
-    "Hai, kawan! Bagus sekali kamu jumpa beg benih tadi. Hari ini kita belajar membahagi benih dengan ikatan nombor!",
+    "Hai, kawan! Bagus kamu jumpa beg benih tadi. Hari ini kita belajar bagaimana dua kumpulan benih membentuk satu jumlah. Itulah ikatan nombor!",
   story:
-    "Suku ada lapan biji benih untuk dua bekas kecil di kebun. Bagaimana kita boleh membahagikan lapan benih ini tanpa mengubah jumlah semua? Jom teroka bersama!",
+    "Suku ada lapan biji benih untuk dua bekas kecil di kebun. Bagaimana kita boleh mengagihkan lapan benih ini kepada dua kumpulan tanpa mengubah jumlah semua? Jom teroka bersama!",
   finish:
     "Syabas, kawan! Kamu sudah melengkapkan ikatan benih untuk kedua-dua bekas Suku. Dua bahagian boleh berubah, tetapi jumlah semua tetap sama. Terima kasih kerana membantu Suku!",
   transfer:
-    "Dengan bimbingan ibu bapa, ambil enam sudu kecil atau enam butang besar dan dua pinggan. Cuba bahagikan kepada empat dan dua, kemudian alih satu demi satu sambil mengira jumlah semua. Aktiviti ini pilihan di rumah dan tidak direkod sebagai ujian.",
+    "Dengan bimbingan ibu bapa, ambil enam sudu kecil atau enam butang besar dan dua pinggan. Cuba asingkan kepada dua kumpulan empat dan dua, kemudian alih satu demi satu sambil mengira jumlah semua. Aktiviti ini pilihan di rumah dan tidak direkod sebagai ujian.",
 });
 
 export const IKATAN_EXPLORE = Object.freeze([
@@ -164,13 +166,13 @@ export const IKATAN_EXPLORE = Object.freeze([
         unknown: "partB",
         focusTarget: "partA",
         showObjects: true,
-        lead: "Jumlah semua ialah 9. Bahagian A ada 4 benih. Berapa lagi untuk cukup 9?",
-        reason: "Jangan teka dahulu — mari kita bilang terus satu demi satu dari 4 hingga 9.",
-        nextLabel: "Bilang dari 4 hingga 9",
+        lead: "Jumlah semua ialah 9. Bahagian A ada 4 benih. Berapa benih lagi untuk cukup 9?",
+        reason: "Jangan teka dahulu — mari kita bilang terus satu demi satu dari titik mula 4 hingga 9.",
+        nextLabel: "Bilang langkah demi langkah",
         cueSequence: [
           { text: "Jumlah semua ialah sembilan.", focus: "bond:whole" },
           { text: "Bahagian A ada empat benih.", focus: "bond:partA" },
-          { text: "Mari kita bilang terus dari empat hingga sembilan.", focus: "bond:partB" },
+          { text: "Mari kita bilang terus dari empat hingga sembilan untuk mencari Bahagian B.", focus: "bond:partB" },
         ],
       },
       {
@@ -181,11 +183,17 @@ export const IKATAN_EXPLORE = Object.freeze([
         focusTarget: "partB",
         showObjects: true,
         countingSteps: { from: 4, steps: [5, 6, 7, 8, 9] },
-        lead: "Mula dari 4, bilang satu demi satu: 5, 6, 7, 8, 9.",
-        reason: "Kira berapa nombor yang baru disebut pada langkah membilang di atas.",
+        lead: "4 ialah titik mula (tidak dikira sebagai langkah pertama). Bilang satu demi satu hingga 9:",
+        reason: "Perhatikan setiap langkah dari titik mula 4 hingga 9: 5, 6, 7, 8, 9.",
         nextLabel: "Lihat bahagian B",
         cueSequence: [
-          { text: "Mula dari empat, bilang satu demi satu: lima, enam, tujuh, lapan, sembilan.", focus: "bond:partB" },
+          { text: "Empat ialah titik mula. Kita tidak mengira empat sebagai langkah pertama.", focus: "step:start" },
+          { text: "Lima, langkah satu.", focus: "step:1" },
+          { text: "Enam, langkah dua.", focus: "step:2" },
+          { text: "Tujuh, langkah tiga.", focus: "step:3" },
+          { text: "Lapan, langkah empat.", focus: "step:4" },
+          { text: "Sembilan, langkah lima.", focus: "step:5" },
+          { text: "Sekarang ketik Lihat bahagian B.", focus: "bond:partB" },
         ],
       },
       {
@@ -199,7 +207,7 @@ export const IKATAN_EXPLORE = Object.freeze([
         lead: "Ada 5 langkah semuanya. Jadi, Bahagian B ada 5 benih.",
         reason: "4 dan 5 membentuk 9. Kita boleh semak dengan membilang semua benih.",
         cueSequence: [
-          { text: "Ada lima langkah. Jadi, Bahagian B ada lima benih.", focus: "bond:partB" },
+          { text: "Ada lima langkah semuanya. Jadi, Bahagian B ada lima benih.", focus: "bond:partB" },
           { text: "Empat dan lima membentuk sembilan.", focus: "bond:whole" },
         ],
       },
@@ -248,19 +256,19 @@ export const IKATAN_CUBA = Object.freeze([
     id: "ik-c1",
     interactionMode: "split_collection",
     prompt:
-      "Cari pasangan nombor baharu bagi 6 (selain pasangan 4 dan 2, termasuk tukar tempat). Ketik butang alih benih, kemudian tekan Semak pembahagian.",
-    read: "Cari pasangan nombor baharu bagi enam selain empat dan dua. Ketik butang alih benih, kemudian tekan Semak pembahagian.",
+      "Asingkan 6 benih kepada pasangan nombor baharu (selain 4 dan 2, termasuk tukar tempat). Ketik butang alih benih, kemudian tekan Semak agihan.",
+    read: "Asingkan enam benih kepada pasangan nombor baharu selain empat dan dua. Ketik butang alih benih, kemudian tekan Semak agihan.",
     total: 6,
     initialA: 4,
     minPart: 0,
     maxPart: 9,
     validationMode: "new_unordered_pair",
-    hint: "Ketik butang alih untuk memindahkan benih sehingga mendapat pasangan nombor baharu, kemudian tekan Semak pembahagian.",
+    hint: "Ketik butang alih untuk memindahkan benih sehingga mendapat pasangan nombor baharu, kemudian tekan Semak agihan.",
     swapHint:
       "Dua dan empat ialah pasangan nombor yang sama dengan empat dan dua cuma bertukar bekas. Cuba alih lagi untuk pasangan nombor baharu!",
     successSummary: "Bahagian berubah, tetapi jumlah semua kekal 6 benih.",
     successAudio: "Wah, betul! Bahagian berubah, tetapi jumlah semua kekal enam benih.",
-    confirmLabel: "Semak pembahagian",
+    confirmLabel: "Semak agihan",
   },
   {
     id: "ik-c2",
@@ -282,17 +290,17 @@ export const IKATAN_CUBA = Object.freeze([
     id: "ik-c3",
     interactionMode: "split_collection",
     prompt:
-      "Bahagikan 12 benih kepada pasangan baharu satu digit (selain 6 dan 6). Ketik butang alih, kemudian tekan Semak pembahagian.",
-    read: "Bahagikan dua belas benih kepada pasangan baharu satu digit selain enam dan enam. Ketik butang alih, kemudian tekan Semak pembahagian.",
+      "Agihkan 12 benih kepada dua kumpulan satu digit yang baharu (selain 6 dan 6). Ketik butang alih, kemudian tekan Semak agihan.",
+    read: "Agihkan dua belas benih kepada dua kumpulan satu digit yang baharu selain enam dan enam. Ketik butang alih, kemudian tekan Semak agihan.",
     total: 12,
     initialA: 6,
     minPart: 0,
     maxPart: 9,
     validationMode: "new_unordered_pair",
-    hint: "Alih benih antara Bahagian A dan Bahagian B supaya setiap bahagian antara 0 hingga 9, kemudian tekan Semak pembahagian.",
+    hint: "Alih benih antara Bahagian A dan Bahagian B supaya setiap bahagian antara 0 hingga 9, kemudian tekan Semak agihan.",
     successSummary: "Kedua-dua bahagian ialah nombor satu digit, dan jumlah semua kekal 12 benih.",
     successAudio: "Wah, betul! Kedua-dua bahagian ialah nombor satu digit, dan jumlah semua kekal dua belas benih.",
-    confirmLabel: "Semak pembahagian",
+    confirmLabel: "Semak agihan",
   },
   {
     id: "ik-c4",

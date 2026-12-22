@@ -37,6 +37,10 @@ import {
   ikatanNomborKp2027Grader,
   checkIkatanSingleAnswer,
 } from "../base44/shared/engineGraders/ikatanNomborKp2027Grader.mjs";
+import {
+  handleEngineAdminPreviewCheck,
+  isAuthorizedPreviewAdmin,
+} from "../base44/shared/engineAdminPreviewCheck.mjs";
 import { susunanRecorded } from "../src/data/kp2027SusunanRecorded.mjs";
 
 const publicSpec = JSON.parse(
@@ -45,9 +49,9 @@ const publicSpec = JSON.parse(
 const audioPlan = JSON.parse(
   fs.readFileSync(path.resolve("docs/studyquest/ikatan-pilot-b-audio-plan.json"), "utf8")
 );
+// S328: Reuse ONLY byte-identical Leda clips whose text, context, voice, and tempo match 100%.
 const reusedAudio = {
   [IKATAN_COPY.wrong]: susunanRecorded[IKATAN_COPY.wrong],
-  [IKATAN_COPY.bonusInterlude]: susunanRecorded[IKATAN_COPY.bonusInterlude],
 };
 
 test("P0 Zero-Key: Build-time public JSON has ZERO answer/bond/reason/hint2/resolved/unmasked diagram leaks", () => {
@@ -310,4 +314,129 @@ test("P0/P1 Server Grading: per-mode whitelist, strict scalar choice_value, stag
   f3.rows.QuestionBank[0].correct_answer = "99";
   assert.equal((await f3.invoke({ mode: "complete", answers: coreWithFinishAnswers })).status, 503);
   assert.equal(f3.rows.CoinTransaction.length, 0);
+});
+
+test("P0 S328 Server-Authoritative Admin Preview Check: auth/role enforcement, zero DB mutations, fail-closed", () => {
+  const graders = [ikatanNomborKp2027Grader];
+  const validInput = { mission_id: "kp2027-ikatan-nombor", question_id: "ik-k7", choice_value: 13, attempt: 1 };
+
+  // Unauthenticated -> 401
+  assert.equal(handleEngineAdminPreviewCheck({ user: null, input: validInput, graders }).status, 401);
+  assert.equal(handleEngineAdminPreviewCheck({ user: {}, input: validInput, graders }).status, 401);
+
+  // Non-admin / student / parent / teacher / locked / disabled / spoofed child -> 403
+  const forbiddenUsers = [
+    { id: "u-stu", app_role: "student", is_child_account: true },
+    { id: "u-stu-spoof", app_role: "student", is_child_account: true, is_admin: true },
+    { id: "u-par", app_role: "parent", role: "user" },
+    { id: "u-tch", app_role: "teacher", role: "teacher" },
+    { id: "u-adm-locked", role: "admin", account_locked: true },
+    { id: "u-adm-off", role: "admin", status: "disabled" },
+  ];
+  for (const u of forbiddenUsers) {
+    assert.equal(isAuthorizedPreviewAdmin(u), false, `Must reject ${u.id}`);
+    assert.equal(handleEngineAdminPreviewCheck({ user: u, input: validInput, graders }).status, 403);
+  }
+
+  // Authorized admin checks
+  const admin = { id: "qa-admin-1", role: "admin", status: "active" };
+  assert.equal(isAuthorizedPreviewAdmin(admin), true);
+
+  // Strict key whitelist & scalar choice validation
+  assert.equal(
+    handleEngineAdminPreviewCheck({ user: admin, input: { ...validInput, extra: 1 }, graders }).status,
+    400
+  );
+  assert.equal(
+    handleEngineAdminPreviewCheck({ user: admin, input: { ...validInput, choice_value: [13] }, graders }).status,
+    400
+  );
+  assert.equal(
+    handleEngineAdminPreviewCheck({ user: admin, input: { ...validInput, mission_id: "unknown" }, graders }).status,
+    404
+  );
+
+  // Attempt 1 wrong -> hint1, no helperDiagram, no reason, mutated=false
+  const w1 = handleEngineAdminPreviewCheck({
+    user: admin,
+    input: { mission_id: "kp2027-ikatan-nombor", question_id: "ik-k7", choice_value: 12, attempt: 1 },
+    graders,
+  });
+  assert.equal(w1.status, 200);
+  assert.equal(w1.body.preview_only, true);
+  assert.equal(w1.body.mutated, false);
+  assert.equal(w1.body.correct, false);
+  assert.equal(w1.body.reason, null);
+  assert.equal(w1.body.helperDiagram, null);
+
+  // Attempt 2 wrong -> hint2 + unsolved helperDiagram
+  const w2 = handleEngineAdminPreviewCheck({
+    user: admin,
+    input: { mission_id: "kp2027-ikatan-nombor", question_id: "ik-k7", choice_value: 14, attempt: 2 },
+    graders,
+  });
+  assert.equal(w2.status, 200);
+  assert.equal(w2.body.correct, false);
+  assert.equal(w2.body.helperDiagram.whole, null);
+  assert.equal(w2.body.helperDiagram.showTenFrame, true);
+
+  // Correct answer -> reason + resolvedDiagram
+  const right = handleEngineAdminPreviewCheck({ user: admin, input: validInput, graders });
+  assert.equal(right.status, 200);
+  assert.equal(right.body.preview_only, true);
+  assert.equal(right.body.mutated, false);
+  assert.equal(right.body.correct, true);
+  assert.equal(right.body.resolvedDiagram.whole, 13);
+  assert.match(right.body.reason, /tiga belas/);
+
+  // Architectural zero-DB-mutation check on Deno entry.ts & hosted call on AdminEnginePilotIkatan.jsx
+  const entrySrc = fs.readFileSync(path.resolve("base44/functions/engineAdminPreviewCheck/entry.ts"), "utf8");
+  assert.ok(entrySrc.includes("base44.auth.me()"), "entry.ts must verify caller via base44.auth.me()");
+  assert.ok(!entrySrc.includes("asServiceRole"), "preview endpoint must NEVER touch asServiceRole");
+  assert.ok(!entrySrc.includes(".entities"), "preview endpoint must NEVER touch entities");
+
+  const pageSrc = fs.readFileSync(path.resolve("src/pages/AdminEnginePilotIkatan.jsx"), "utf8");
+  assert.ok(pageSrc.includes('base44.functions.invoke("engineAdminPreviewCheck"'));
+});
+
+test("P1 S328 Paired Story Art, Stepped 4->9 Counting-On Cues & Year-1 BM Script Hygiene", () => {
+  // 1. Distinct paired opening/closing art files exist and are wired separately
+  const loaderSrc = fs.readFileSync(path.resolve("src/data/engine/ikatanNomborKp2027Spec.mjs"), "utf8");
+  assert.ok(loaderSrc.includes("ikatan-kebun-pembukaan.webp"));
+  assert.ok(loaderSrc.includes("ikatan-kebun-penutup.webp"));
+  assert.ok(!loaderSrc.includes("kedudukan-kebun-pintu.webp"));
+  assert.ok(fs.existsSync(path.resolve("src/assets/images/ikatan-kebun-pembukaan.webp")));
+  assert.ok(fs.existsSync(path.resolve("src/assets/images/ikatan-kebun-penutup.webp")));
+  assert.ok(!/5|lima|3|tiga/i.test(publicSpec.storyArt.opening.alt), "Opening alt text must not spoil 5 & 3");
+  assert.match(publicSpec.storyArt.closing.alt, /lima.*tiga/i);
+
+  // 2. ik-teroka-4 Frame 2 has explicit per-step phrase cues (4 is start, steps 1..5 highlight 5..9 individually)
+  const t4f2 = IKATAN_EXPLORE[3].frames[1];
+  assert.deepEqual(
+    t4f2.cueSequence.map((s) => s.focus),
+    ["step:start", "step:1", "step:2", "step:3", "step:4", "step:5", "bond:partB"]
+  );
+  assert.match(t4f2.cueSequence[0].text, /titik mula/i);
+
+  // 3. Year-1 friendly BM: zero confusing division terminology ("membahagi", "pembahagian", "bahagikan")
+  const allRuntimeTexts = [
+    ...ikatanVoiceScripts().map((s) => s.text),
+    JSON.stringify(publicSpec),
+  ].join("\n");
+  assert.ok(
+    !/membahagi|pembahagian|bahagikan/i.test(allRuntimeTexts),
+    "Year-1 Ikatan Nombor scripts/UI must avoid division wording (membahagi/pembahagian/bahagikan)"
+  );
+
+  // 4. Updated bonus interlude reflects Misi Akhir already completed and matches button labels
+  assert.ok(!/kembali selesaikan misi/i.test(IKATAN_COPY.bonusInterlude));
+  assert.match(IKATAN_COPY.bonusInterlude, /Misi utama sudah selesai/i);
+  assert.match(IKATAN_COPY.bonusInterlude, /tamatkan misi hari ini/i);
+  assert.equal(publicSpec.stops.pengukuhan.bonusChooseLabel, "Cuba tiga soalan bonus");
+  assert.equal(publicSpec.stops.pengukuhan.bonusSkipLabel, "Tamatkan misi hari ini");
+
+  // 5. Only genuine byte-identical match (IKATAN_COPY.wrong) is reused; bonusInterlude is new
+  assert.equal(audioPlan.reusedClips, 1);
+  const bonusClip = audioPlan.clips.find((c) => c.id === "ik-interlude");
+  assert.equal(bonusClip.status, "awaiting-owner-approval");
 });

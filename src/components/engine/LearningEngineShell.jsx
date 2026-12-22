@@ -357,6 +357,8 @@ function EngineLessonBody({
             <BonusChoiceRunner
               recorded={recorded}
               interlude={spec.stops.pengukuhan.bonusInterlude}
+              chooseLabel={spec.stops.pengukuhan.bonusChooseLabel}
+              skipLabel={spec.stops.pengukuhan.bonusSkipLabel}
               onChoose={() => {
                 setQuizSet("bonus");
                 setStep(0);

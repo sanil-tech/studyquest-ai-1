@@ -39,7 +39,7 @@ const rawPublic = {
     spCode: IKATAN_SCOPE.sp,
     title: IKATAN_SCOPE.title,
     source: IKATAN_SCOPE.sourceNote,
-    revision: "pilot-b-s327-audio-pending",
+    revision: "pilot-b-s328-audio-pending",
     audioStatus: "pending_owner_approval",
     includeMisiAkhirInCore: true,
   },
@@ -49,12 +49,12 @@ const rawPublic = {
   },
   storyArt: {
     opening: {
-      src: "__ASSET_KEBUN_OPENING__",
-      alt: "Suku Penyu berdiri di tepi bangku kayu kebun yang sedia untuk membahagikan 8 benih ke dua bekas.",
+      src: "__ASSET_IKATAN_OPENING__",
+      alt: "Suku Penyu di kebun bersama lapan biji benih labu di atas papan tengah dan dua bekas rotan kosong menunggu agihan.",
     },
     closing: {
-      src: "__ASSET_KEBUN_OPENING__",
-      alt: "Suku Penyu di kebun selepas 8 benih siap dibahagikan kepada 5 dan 3.",
+      src: "__ASSET_IKATAN_CLOSING__",
+      alt: "Suku Penyu meraikan kejayaan di kebun yang sama dengan lima biji benih di bekas kiri dan tiga biji benih di bekas kanan.",
     },
   },
   copy: {
@@ -69,7 +69,7 @@ const rawPublic = {
       nextLabel: "Ke Misi",
     },
     misi: {
-      title: "Bahagikan 8 benih Suku",
+      title: "Agihkan 8 benih Suku",
       text: IKATAN_MISSION.story,
       nextLabel: "Ke Teroka",
       widgetType: "part_whole_diagram",
@@ -82,7 +82,7 @@ const rawPublic = {
         labelWhole: "Jumlah semua",
         labelA: "Bahagian A",
         labelB: "Bahagian B",
-        caption: "8 benih perlu diagihkan ke dalam dua bekas tanpa mengubah jumlah semua",
+        caption: "8 benih perlu diagihkan kepada dua kumpulan tanpa mengubah jumlah semua",
       },
     },
     teroka: IKATAN_EXPLORE,
@@ -106,10 +106,12 @@ const rawPublic = {
       core: IKATAN_CORE,
       bonus: IKATAN_BONUS,
       bonusInterlude: IKATAN_COPY.bonusInterlude,
+      bonusChooseLabel: IKATAN_COPY.bonusChooseLabel,
+      bonusSkipLabel: IKATAN_COPY.bonusSkipLabel,
     },
     misiAkhir: {
       title: "Lengkapkan dua bekas Suku",
-      artAlt: "Bangku kebun Suku untuk menyelesaikan pembahagian 8 benih.",
+      artAlt: "Suku Penyu di bangku kebun dengan lapan benih untuk melengkapkan agihan ke dua bekas.",
       question: IKATAN_FINISH_QUESTION,
     },
     penutup: {
@@ -181,11 +183,11 @@ const planningMaxWithRetakes = Number((estimatedCredits * 1.25).toFixed(2));
 
 const audioPlan = {
   module: "kp2027-t1-mat-1.2.1-ikatan-nombor",
-  revision: "pilot-b-s327-audio-pending",
+  revision: "pilot-b-s328-audio-pending",
   voice: "Leda (BM Malaysia, gemini_3_8_flash_tts, 0.88x playback)",
   mode: "review-only; ZERO new TTS generated without specific Pilot B approval",
   cueStrategy:
-    "Phrase-separated clips for Teroka bond targets (bond:partA / bond:partB / bond:whole) and separate question + reusable choice-option clips for neutral option:0/1/2 highlighting; zero uniform timestamp guessing.",
+    "Phrase-separated clips for Teroka bond targets (bond:partA / bond:partB / bond:whole), per-step counting-on clips for ik-teroka-4 (step:start, step:1..5), and separate question + reusable choice-option clips for neutral option:0/1/2 highlighting; zero uniform timestamp guessing.",
   uniqueClips: clips.length,
   reusedClips,
   newClipsNeeded,

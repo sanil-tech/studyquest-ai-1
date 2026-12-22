@@ -14,7 +14,7 @@ export const IKATAN_DRAFT_VERSION = "pilot-b-ikatan-nombor-v1-draft";
 export const IKATAN_DRAFT_TOPIC = "6a67751abb108f8219842e83";
 export const IKATAN_DRAFT_SUBJECT = "6a3f275441dc4ee0d0d5abe9";
 export const IKATAN_DRAFT_NAME = "Nombor hingga 100 — Ikatan Nombor";
-export const IKATAN_MARKER = "kp2027-ikatan-s327-pilot-b";
+export const IKATAN_MARKER = "kp2027-ikatan-s328-pilot-b";
 
 const QUESTION_BY_ID = new Map(
   [

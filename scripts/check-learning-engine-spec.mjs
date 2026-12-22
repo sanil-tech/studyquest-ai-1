@@ -72,8 +72,6 @@ const pilotBAudioPlan = JSON.parse(
 );
 const pilotBReusedAudio = {
   [pilotBPublic.copy.wrong]: susunanRecorded[pilotBPublic.copy.wrong],
-  [pilotBPublic.stops.pengukuhan.bonusInterlude]:
-    susunanRecorded[pilotBPublic.stops.pengukuhan.bonusInterlude],
 };
 
 const resA = validateMissionSpec(pilotASpec, { audioManifest: susunanRecorded, requireAllAudio: true });

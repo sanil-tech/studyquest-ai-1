@@ -338,11 +338,33 @@ export function PartWholeDemoRunner({ recorded, item, onNext }) {
   const gate = useSukuPrompt(recorded, promptItems);
 
   const cueRaw = String(voice.cue ?? "");
+  const isStepCue = cueRaw.startsWith("step:");
+  const activeCountStep = isStepCue ? cueRaw.split(":")[1] : null;
+  const activeStepNumber = activeCountStep && /^\d+$/.test(activeCountStep) ? Number(activeCountStep) : 0;
+
+  const [stepProgress, setStepProgress] = useState({ run: 0, frame: 0, maxStep: 0 });
+  const visibleStepCount =
+    stepProgress.run === voice.playbackId && stepProgress.frame === frameIdx
+      ? Math.max(stepProgress.maxStep, activeStepNumber)
+      : activeStepNumber;
+
+  useEffect(() => {
+    setStepProgress((old) =>
+      old.run === voice.playbackId && old.frame === frameIdx && old.maxStep === visibleStepCount
+        ? old
+        : { run: voice.playbackId, frame: frameIdx, maxStep: visibleStepCount }
+    );
+  }, [voice.playbackId, frameIdx, visibleStepCount]);
+
+  const showAllSteps = !voice.enabled || gate.unlocked;
+
   const cueFocus = cueRaw.startsWith("bond:")
     ? cueRaw.split(":")[1]
-    : !voice.enabled || gate.unlocked
-      ? frame.focusTarget || null
-      : null;
+    : isStepCue
+      ? "partB"
+      : !voice.enabled || gate.unlocked
+        ? frame.focusTarget || null
+        : null;
 
   return (
     <>
@@ -357,6 +379,9 @@ export function PartWholeDemoRunner({ recorded, item, onNext }) {
         focusTarget={cueFocus}
         transferIndicator={frame.transferIndicator || null}
         countingSteps={frame.countingSteps || null}
+        countingStepsActiveStep={activeCountStep}
+        countingStepsVisibleCount={visibleStepCount}
+        countingStepsShowAll={showAllSteps}
         labelWhole={frame.labelWhole || "Jumlah semua"}
         labelA={frame.labelA || "Bahagian A"}
         labelB={frame.labelB || "Bahagian B"}
@@ -513,7 +538,7 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
         </>
       ) : (
         <SukuActionButton locked={!gate.unlocked} onClick={checkSplit}>
-          {task.confirmLabel || "Semak pembahagian"}
+          {task.confirmLabel || "Semak agihan"}
         </SukuActionButton>
       )}
     </>
@@ -720,7 +745,14 @@ export function RecallCardRunner({ recorded, entry, exploreMap, promptRecall, on
   );
 }
 
-export function BonusChoiceRunner({ recorded, interlude, onChoose, onSkip }) {
+export function BonusChoiceRunner({
+  recorded,
+  interlude,
+  chooseLabel = "Cuba bonus",
+  skipLabel = "Langkau bonus",
+  onChoose,
+  onSkip,
+}) {
   const gate = useSukuPrompt(recorded, [interlude]);
   return (
     <>
@@ -732,7 +764,7 @@ export function BonusChoiceRunner({ recorded, interlude, onChoose, onSkip }) {
           disabled={!gate.unlocked}
           onClick={onChoose}
         >
-          Cuba bonus
+          {chooseLabel}
         </button>
         <button
           type="button"
@@ -740,7 +772,7 @@ export function BonusChoiceRunner({ recorded, interlude, onChoose, onSkip }) {
           disabled={!gate.unlocked}
           onClick={onSkip}
         >
-          Langkau bonus
+          {skipLabel}
         </button>
       </div>
     </>

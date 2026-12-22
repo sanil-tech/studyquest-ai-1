@@ -207,32 +207,94 @@
   }
 }
 
-.le-count-steps {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.5rem;
-  border-radius: 0.75rem;
+.le-count-strip {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.55rem;
+  border-radius: 0.85rem;
   border: 1.5px solid #0f766e;
   background: #ffffff;
 }
 
-.le-count-chip {
-  min-width: 2.3rem;
-  padding: 0.25rem 0.5rem;
-  border-radius: 999px;
-  border: 2px solid #0f766e;
-  background: #ccfbf1;
-  font-weight: 900;
+.le-count-caption {
+  margin: 0;
   text-align: center;
-  color: #134e4a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #115e59;
 }
 
-.le-count-chip[data-origin="true"] {
-  background: #fef3c7;
+.le-count-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.le-count-hop-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.le-count-hop-item[data-step-visible="pending"] {
+  opacity: 0.32;
+}
+
+.le-count-arrow {
+  font-weight: 900;
+  color: #0f766e;
+  font-size: 0.95rem;
+}
+
+.le-count-node {
+  min-width: 3.1rem;
+  padding: 0.28rem 0.45rem;
+  border-radius: 0.75rem;
+  border: 2px solid #0f766e;
+  background: #f0fdfa;
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+  color: #134e4a;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.le-count-node[data-origin="true"] {
+  background: #fffbeb;
   border-color: #d97706;
   color: #92400e;
+}
+
+.le-count-node[data-step-done="true"] {
+  background: #ccfbf1;
+  border-color: #0f766e;
+}
+
+.le-count-node[data-step-active="true"] {
+  background: #fef3c7;
+  border-color: #b45309;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.38);
+}
+
+.le-count-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.le-count-num {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.le-count-sub {
+  font-size: 0.62rem;
+  font-weight: 700;
+  opacity: 0.85;
 }
 
 .le-tenframe-legend {
@@ -279,7 +341,9 @@
 @media (prefers-reduced-motion: reduce) {
   .le-bond-node,
   .le-choice-btn,
-  .le-transfer-seed {
+  .le-transfer-seed,
+  .le-count-hop-item,
+  .le-count-node {
     transition: none;
     animation: none;
   }

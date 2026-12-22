@@ -190,6 +190,9 @@ export function PartWholeBondDiagram({
   focusTarget = null,
   transferIndicator = null,
   countingSteps = null,
+  countingStepsActiveStep = null,
+  countingStepsVisibleCount = 0,
+  countingStepsShowAll = true,
   labelWhole = "Jumlah semua",
   labelA = "Bahagian A",
   labelB = "Bahagian B",
@@ -289,18 +292,56 @@ export function PartWholeBondDiagram({
 
       {countingSteps && (
         <div
-          className="le-count-steps"
+          className="le-count-strip"
           data-counting-steps={countingSteps.steps.length}
-          aria-label={`Membilang terus dari ${countingSteps.from}: ${countingSteps.steps.join(", ")}`}
+          data-active-step={countingStepsActiveStep ?? undefined}
+          aria-label={`Membilang terus dari titik mula ${countingSteps.from}: ${countingSteps.steps
+            .map((num, idx) => `${num} langkah ${idx + 1}`)
+            .join(", ")}`}
         >
-          <span className="le-count-chip" data-origin="true">
-            Mula: {countingSteps.from}
-          </span>
-          {countingSteps.steps.map((num, idx) => (
-            <span key={num} className="le-count-chip" data-count-step={idx + 1}>
-              {num}
-            </span>
-          ))}
+          <p className="le-count-caption">
+            {countingSteps.from} ialah titik mula (tidak dikira sebagai langkah 1) · bilang satu demi satu hingga{" "}
+            {countingSteps.steps[countingSteps.steps.length - 1]}
+          </p>
+          <div className="le-count-track">
+            <div
+              className="le-count-node"
+              data-origin="true"
+              data-step-key="start"
+              data-step-active={countingStepsActiveStep === "start" ? "true" : undefined}
+            >
+              <span className="le-count-tag">Mula</span>
+              <span className="le-count-num">{countingSteps.from}</span>
+              <span className="le-count-sub">titik mula</span>
+            </div>
+            {countingSteps.steps.map((num, idx) => {
+              const stepNo = idx + 1;
+              const isActive = String(countingStepsActiveStep) === String(stepNo);
+              const isVisible = countingStepsShowAll || stepNo <= countingStepsVisibleCount;
+              const isDone = countingStepsShowAll || stepNo < countingStepsVisibleCount;
+              return (
+                <div
+                  key={num}
+                  className="le-count-hop-item"
+                  data-step-visible={isVisible ? "true" : "pending"}
+                >
+                  <span className="le-count-arrow" aria-hidden="true">
+                    →
+                  </span>
+                  <div
+                    className="le-count-node"
+                    data-count-step={stepNo}
+                    data-step-key={String(stepNo)}
+                    data-step-active={isActive ? "true" : undefined}
+                    data-step-done={isDone && !isActive ? "true" : undefined}
+                  >
+                    <span className="le-count-tag">Langkah {stepNo}</span>
+                    <span className="le-count-num">{num}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 

@@ -1,30 +1,30 @@
 {
   "module": "kp2027-t1-mat-1.2.1-ikatan-nombor",
-  "revision": "pilot-b-s327-audio-pending",
+  "revision": "pilot-b-s328-audio-pending",
   "voice": "Leda (BM Malaysia, gemini_3_8_flash_tts, 0.88x playback)",
   "mode": "review-only; ZERO new TTS generated without specific Pilot B approval",
-  "cueStrategy": "Phrase-separated clips for Teroka bond targets (bond:partA / bond:partB / bond:whole) and separate question + reusable choice-option clips for neutral option:0/1/2 highlighting; zero uniform timestamp guessing.",
-  "uniqueClips": 131,
-  "reusedClips": 2,
-  "newClipsNeeded": 129,
-  "newWords": 1296,
-  "estimatedCredits": 22.34,
-  "planningMaxWithRetakes": 27.93,
+  "cueStrategy": "Phrase-separated clips for Teroka bond targets (bond:partA / bond:partB / bond:whole), per-step counting-on clips for ik-teroka-4 (step:start, step:1..5), and separate question + reusable choice-option clips for neutral option:0/1/2 highlighting; zero uniform timestamp guessing.",
+  "uniqueClips": 137,
+  "reusedClips": 1,
+  "newClipsNeeded": 136,
+  "newWords": 1349,
+  "estimatedCredits": 23.56,
+  "planningMaxWithRetakes": 29.45,
   "estimateBasis": "Calibrated from S323 Kedudukan actual billing (23.9036 credits for 138 new Leda clips incl. 5 retakes); actual billing may differ; no top-up.",
   "clips": [
     {
       "id": "ik-greeting",
       "group": "sapaan",
-      "text": "Hai, kawan! Bagus sekali kamu jumpa beg benih tadi. Hari ini kita belajar membahagi benih dengan ikatan nombor!",
-      "words": 18,
+      "text": "Hai, kawan! Bagus kamu jumpa beg benih tadi. Hari ini kita belajar bagaimana dua kumpulan benih membentuk satu jumlah. Itulah ikatan nombor!",
+      "words": 22,
       "focus": null,
       "status": "awaiting-owner-approval"
     },
     {
       "id": "ik-mission",
       "group": "misi",
-      "text": "Suku ada lapan biji benih untuk dua bekas kecil di kebun. Bagaimana kita boleh membahagikan lapan benih ini tanpa mengubah jumlah semua? Jom teroka bersama!",
-      "words": 25,
+      "text": "Suku ada lapan biji benih untuk dua bekas kecil di kebun. Bagaimana kita boleh mengagihkan lapan benih ini kepada dua kumpulan tanpa mengubah jumlah semua? Jom teroka bersama!",
+      "words": 28,
       "focus": null,
       "status": "awaiting-owner-approval"
     },
@@ -43,14 +43,10 @@
     {
       "id": "ik-interlude",
       "group": "pengukuhan-choice",
-      "text": "Wah, kamu hebat! Semua soalan utama selesai. Mahu cuba tiga soalan bonus atau kembali selesaikan misi?",
-      "words": 16,
+      "text": "Wah, hebatnya kamu! Misi utama sudah selesai. Mahu cuba tiga soalan bonus atau tamatkan misi hari ini?",
+      "words": 17,
       "focus": null,
-      "status": "reused-verified-leda",
-      "source": "susunanRecorded",
-      "sha256": "8360180700abb74a8b0d4b4e5811bb039d454b0a84791c293b04a5c590ee93d6",
-      "url": "https://media.base44.com/files/public/6a3f271e41dc4ee0d0d5abdf/ccbc78b1761d2d5a4003ed29ed0c0e50_speech_e9001db7.audio",
-      "seconds": 7.92
+      "status": "awaiting-owner-approval"
     },
     {
       "id": "ik-finish",
@@ -63,8 +59,8 @@
     {
       "id": "ik-transfer",
       "group": "penutup-transfer",
-      "text": "Dengan bimbingan ibu bapa, ambil enam sudu kecil atau enam butang besar dan dua pinggan. Cuba bahagikan kepada empat dan dua, kemudian alih satu demi satu sambil mengira jumlah semua. Aktiviti ini pilihan di rumah dan tidak direkod sebagai ujian.",
-      "words": 40,
+      "text": "Dengan bimbingan ibu bapa, ambil enam sudu kecil atau enam butang besar dan dua pinggan. Cuba asingkan kepada dua kumpulan empat dan dua, kemudian alih satu demi satu sambil mengira jumlah semua. Aktiviti ini pilihan di rumah dan tidak direkod sebagai ujian.",
+      "words": 42,
       "focus": null,
       "status": "awaiting-owner-approval"
     },
@@ -175,24 +171,72 @@
     {
       "id": "ik-teroka-4-f1-s3",
       "group": "teroka-phrase",
-      "text": "Mari kita bilang terus dari empat hingga sembilan.",
-      "words": 8,
+      "text": "Mari kita bilang terus dari empat hingga sembilan untuk mencari Bahagian B.",
+      "words": 12,
       "focus": "bond:partB",
       "status": "awaiting-owner-approval"
     },
     {
       "id": "ik-teroka-4-f2-s1",
       "group": "teroka-phrase",
-      "text": "Mula dari empat, bilang satu demi satu: lima, enam, tujuh, lapan, sembilan.",
-      "words": 12,
+      "text": "Empat ialah titik mula. Kita tidak mengira empat sebagai langkah pertama.",
+      "words": 11,
+      "focus": "step:start",
+      "status": "awaiting-owner-approval"
+    },
+    {
+      "id": "ik-teroka-4-f2-s2",
+      "group": "teroka-phrase",
+      "text": "Lima, langkah satu.",
+      "words": 3,
+      "focus": "step:1",
+      "status": "awaiting-owner-approval"
+    },
+    {
+      "id": "ik-teroka-4-f2-s3",
+      "group": "teroka-phrase",
+      "text": "Enam, langkah dua.",
+      "words": 3,
+      "focus": "step:2",
+      "status": "awaiting-owner-approval"
+    },
+    {
+      "id": "ik-teroka-4-f2-s4",
+      "group": "teroka-phrase",
+      "text": "Tujuh, langkah tiga.",
+      "words": 3,
+      "focus": "step:3",
+      "status": "awaiting-owner-approval"
+    },
+    {
+      "id": "ik-teroka-4-f2-s5",
+      "group": "teroka-phrase",
+      "text": "Lapan, langkah empat.",
+      "words": 3,
+      "focus": "step:4",
+      "status": "awaiting-owner-approval"
+    },
+    {
+      "id": "ik-teroka-4-f2-s6",
+      "group": "teroka-phrase",
+      "text": "Sembilan, langkah lima.",
+      "words": 3,
+      "focus": "step:5",
+      "status": "awaiting-owner-approval"
+    },
+    {
+      "id": "ik-teroka-4-f2-s7",
+      "group": "teroka-phrase",
+      "text": "Sekarang ketik Lihat bahagian B.",
+      "words": 5,
       "focus": "bond:partB",
       "status": "awaiting-owner-approval"
     },
     {
       "id": "ik-teroka-4-f3-s1",
       "group": "teroka-phrase",
-      "text": "Ada lima langkah. Jadi, Bahagian B ada lima benih.",
-      "words": 9,
+      "text": "Ada lima langkah semuanya. Jadi, Bahagian B ada lima benih.",
+      "words": 10,
       "focus": "bond:partB",
       "status": "awaiting-owner-approval"
     },
@@ -231,15 +275,15 @@
     {
       "id": "ik-c1-read",
       "group": "cuba-split",
-      "text": "Cari pasangan nombor baharu bagi enam selain empat dan dua. Ketik butang alih benih, kemudian tekan Semak pembahagian.",
-      "words": 18,
+      "text": "Asingkan enam benih kepada pasangan nombor baharu selain empat dan dua. Ketik butang alih benih, kemudian tekan Semak agihan.",
+      "words": 19,
       "focus": null,
       "status": "awaiting-owner-approval"
     },
     {
       "id": "ik-c1-h1",
       "group": "cuba-split-hint",
-      "text": "Ketik butang alih untuk memindahkan benih sehingga mendapat pasangan nombor baharu, kemudian tekan Semak pembahagian.",
+      "text": "Ketik butang alih untuk memindahkan benih sehingga mendapat pasangan nombor baharu, kemudian tekan Semak agihan.",
       "words": 15,
       "focus": null,
       "status": "awaiting-owner-approval"
@@ -287,15 +331,15 @@
     {
       "id": "ik-c3-read",
       "group": "cuba-split",
-      "text": "Bahagikan dua belas benih kepada pasangan baharu satu digit selain enam dan enam. Ketik butang alih, kemudian tekan Semak pembahagian.",
-      "words": 20,
+      "text": "Agihkan dua belas benih kepada dua kumpulan satu digit yang baharu selain enam dan enam. Ketik butang alih, kemudian tekan Semak agihan.",
+      "words": 22,
       "focus": null,
       "status": "awaiting-owner-approval"
     },
     {
       "id": "ik-c3-h1",
       "group": "cuba-split-hint",
-      "text": "Alih benih antara Bahagian A dan Bahagian B supaya setiap bahagian antara 0 hingga 9, kemudian tekan Semak pembahagian.",
+      "text": "Alih benih antara Bahagian A dan Bahagian B supaya setiap bahagian antara 0 hingga 9, kemudian tekan Semak agihan.",
       "words": 19,
       "focus": null,
       "status": "awaiting-owner-approval"
