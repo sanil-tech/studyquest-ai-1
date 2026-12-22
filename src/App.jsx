@@ -85,6 +85,7 @@ const AdminContentStudio = React.lazy(() => import('@/pages/AdminContentStudio')
 const AdminPadananPreview = React.lazy(() => import('@/pages/AdminPadananPreview'));
 const AdminIslandPreview = React.lazy(() => import('@/pages/AdminIslandPreview'));
 const AdminAddSubPreview = React.lazy(() => import('@/pages/AdminAddSubPreview'));
+const AdminEnginePilotSusunan = React.lazy(() => import('@/pages/AdminEnginePilotSusunan'));
 
 // ============================================================================
 // LOADING SPINNER
@@ -141,6 +142,7 @@ const AuthenticatedApp = () => {
             <Route path="/admin/content-studio" element={<AdminContentStudio />} />
             <Route path="/admin/content-studio/kedudukan-kp2027" element={<Kp2027KedudukanDraft />} />
             <Route path="/admin/content-studio/susunan-kp2027" element={<Kp2027SusunanDraft />} />
+            <Route path="/admin/content-studio/engine-pilot/susunan-kp2027" element={<AdminEnginePilotSusunan />} />
             <Route path="/admin/content-studio/banyak-sedikit-pilot" element={<SukuActionGuide><AdminPadananPreview /></SukuActionGuide>} />
             <Route path="/admin/content-studio/peta-pulau" element={<AdminIslandPreview />} />
             <Route path="/admin/content-studio/wang" element={<SukuActionGuide><AdminWangPreview /></SukuActionGuide>} />
