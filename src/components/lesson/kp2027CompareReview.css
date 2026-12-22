@@ -98,3 +98,6 @@
 .kc-model[data-focus-band="angka"] h4 small {outline:2px solid #205e86;outline-offset:2px;border-radius:.28rem;background:#e0f0ff}
 .kc-space-unit {display:grid;flex:none;min-width:1.6rem;grid-template-rows:1.6rem .94rem;justify-items:center}
 .kc-space-unit b {font-size:.75rem;line-height:1;font-variant-numeric:tabular-nums;color:#124635}
+
+.kc [data-kc-reading] {outline:2px solid #205e86;outline-offset:2px;background:#e0f0ff}
+.kc button.bg-emerald-800:disabled {opacity:.62;cursor:wait}
