@@ -11,11 +11,13 @@ export const guidedRecall=[
  {ask:[read[2]],answer:gap(recall[2].answer,["sa:0,1","sa:1","sa:0","supply:1"])},
  {ask:[read[3]],answer:gap(recall[3].answer,["puluh:1","angka:1","angka:0,1"])}
 ];
-export const missionCue=seq(
- ["Alamak! Ada tiga bakul benih.","basket:0,1,2"],
- ["Suku pegang tiga label.",null],
- ["Paling banyak.","label:0"],["Paling sedikit.","label:1"],["Sama banyak.","label:2"],
- ["Boleh kamu bantu Suku pilih label yang sesuai?",null]);
+// Keep this utterance as one Leda take. Offsets are media seconds, not wall time.
+export const missionCue=[{text:voice.misi,timeline:[
+ {from:1.12,to:2.76,focus:"basket:0,1,2"},
+ {from:5.34,to:6.12,focus:"label:0"},
+ {from:6.66,to:7.50,focus:"label:1"},
+ {from:8.02,to:8.82,focus:"label:2"}
+]}];
 export const finishCue=gap(opening.finish,[null,"basket:1","basket:2","label:0",null]);
 export const pairCue=[
  [f(demos[0].answer,"pair-group:0,1")],
