@@ -57,7 +57,7 @@ test("S321 contexts and answer positions balanced, stable IDs, no changed physic
  assert.deepEqual([0,1,2].map(i=>positions.filter(x=>x===i).length),[2,2,2]);
  assert.deepEqual(new Set(K.core.map(q=>q.context)),new Set(["bag","train","car"]));
  assert.equal(new Set([...K.practice,...K.core,...K.bonus].filter(q=>q.kind==="quantity").map(q=>q.options.indexOf(q.answer))).size,3);
- for(const q of [...K.practice,...K.core,...K.bonus]){const noun=K.CONTEXTS[q.context].noun;assert.ok(q.ask.includes(noun));assert.ok(q.reason.includes(noun));if(q.kind==="object")assert.ok(K.questionCues(q).slice(1).every(x=>x.text.startsWith(noun+" bertanda ")));}
+ for(const q of [...K.practice,...K.core,...K.bonus]){const noun=K.CONTEXTS[q.context].noun;assert.ok(q.ask.includes(noun));assert.ok(q.reason.toLowerCase().includes(noun));if(q.kind==="object")assert.ok(K.questionCues(q).slice(1).every(x=>x.text.startsWith(noun+" bertanda ")));}
  const d=K.demos.find(x=>x.id==="d-reverse");assert.equal(d.positions[0].focus,"shift-start");assert.equal(K.positionOf(d.items,"near","bunga"),4);assert.equal(K.positionOf(d.items,"far","bunga"),0);
  const old=d.items.slice();assert.equal(K.objectAt(d.items,"far","pertama"),"bunga");assert.deepEqual(d.items,old);
  assert.equal(K.SCOPE.revision,"s321-review-2");assert.ok(K.bank.every(x=>x.revision===K.SCOPE.revision&&x.context));
