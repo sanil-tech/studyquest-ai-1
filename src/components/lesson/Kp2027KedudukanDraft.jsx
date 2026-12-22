@@ -57,11 +57,14 @@ function Bag({name}){
 function Lane({items,start,focus=null,labels=[],onPick,disabled=false,chosen=null,subject=null,options=[],reading=null,delivered=false}){
  const wrap=useRef(null),fromFar=start==="far";
  const active=focus?.startsWith("item:")?focus.slice(5):focus?.startsWith("subject:")?focus.slice(8):null;
- useEffect(()=>{if(!active||!wrap.current||!matchMedia("(max-width: 650px)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ useEffect(()=>{if(!wrap.current||!matchMedia("(max-width: 850px)").matches)return;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(focus==="start"){wrap.current.scrollTo({top:fromFar?wrap.current.scrollHeight:0,behavior:reduced?"auto":"smooth"});return;}
+  if(!active||reduced)return;
   const el=Array.from(wrap.current.querySelectorAll("[data-bag]")).find(e=>e.dataset.bag===active);if(!el)return;
   const area=wrap.current.getBoundingClientRect(),r=el.getBoundingClientRect();
   if(r.top<area.top||r.bottom>area.bottom)wrap.current.scrollTo({top:wrap.current.scrollTop+r.top-area.top-(area.height-r.height)/2,behavior:"smooth"});
- },[active]);
+ },[active,focus,fromFar]);
  function Marker(){return <div className="kd-start" data-highlight={focus==="start"||undefined}><Flag aria-hidden="true" size={22}/><strong>MULA</strong><span className="kd-arrow horizontal">{fromFar?<ArrowLeft/>:<ArrowRight/>}</span><span className="kd-arrow vertical">{fromFar?<ArrowUp/>:<ArrowDown/>}</span></div>}
  return <figure className="kd-lane" data-start={start} data-delivered={delivered||undefined}>
   <figcaption>Ikut anak panah dari penanda <strong>MULA</strong>.</figcaption>

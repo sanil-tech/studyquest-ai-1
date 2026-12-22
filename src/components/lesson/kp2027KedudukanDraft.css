@@ -47,7 +47,7 @@ button.kd-slot:disabled{cursor:default;opacity:1}
  .kd-contrast{grid-template-columns:1fr}
  .kd-bag{width:36px;height:46px}
 }
-@media(max-width:650px){
+@media(max-width:850px){
  .kd-line{display:flex;flex-direction:column;align-items:stretch;max-height:430px;overflow-y:auto;scrollbar-gutter:stable}
  .kd-bags{grid-template-columns:1fr;gap:.2rem;flex:none}
  .kd-start{flex-direction:row;min-height:48px}
