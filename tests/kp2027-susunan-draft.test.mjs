@@ -43,3 +43,16 @@ test("all narration scripts have stable identifiers and option-order cue targets
   assert.deepEqual(s.targets.map(x=>x.focus),q.choices.map((_,i)=>"option:"+i));
  }
 });
+test("every active narration and spoken option has a verified recorded asset",async()=>{
+ const {susunanRecorded}=await import("../src/data/kp2027SusunanRecorded.mjs");
+ const scripts=voiceScripts();
+ for(const s of scripts){
+  const r=susunanRecorded[s.text];assert.ok(r?.url?.startsWith("https://media.base44.com/files/public/"),s.id);
+  assert.equal(r.voice,"Leda");assert.match(r.sha256,/^[a-f0-9]{64}$/);assert.ok(r.seconds>0);
+  const targets=s.id==="mission"?["story:0","story:2","story:1"]:s.targets?.map(x=>x.focus)??[];
+  assert.deepEqual(r.timeline.map(c=>c.focus),targets,s.id);
+  r.timeline.forEach((c,i)=>{assert.ok(c.from>=0&&c.to>c.from&&c.to<=r.seconds);if(i)assert.ok(c.from>=r.timeline[i-1].to);});
+ }
+ for(const q of [...practice,...review,...bonus,finishQuestion])assert.ok(susunanRecorded[q.hint]?.url);
+ assert.equal(Object.keys(susunanRecorded).length,65);
+});
