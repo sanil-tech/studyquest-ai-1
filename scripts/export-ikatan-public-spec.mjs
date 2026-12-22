@@ -202,6 +202,26 @@ const audioPlan = {
 const audioOutPath = path.resolve("docs/studyquest/ikatan-pilot-b-audio-plan.json");
 fs.writeFileSync(audioOutPath, JSON.stringify(audioPlan, null, 2) + "\n");
 
+// Sync self-contained function bundle copies (.js) inside base44/functions/engineAdminPreviewCheck/
+// (Base44 CLI uploads *.js/*.ts/*.json/*.jsonc under the function folder, not *.mjs).
+const fnDir = path.resolve("base44/functions/engineAdminPreviewCheck");
+fs.mkdirSync(fnDir, { recursive: true });
+for (const stale of ["engineAdminPreviewCheck.mjs", "kp2027IkatanModel.mjs", "ikatanNomborKp2027Grader.mjs"]) {
+  fs.rmSync(path.join(fnDir, stale), { force: true });
+}
+fs.copyFileSync(
+  path.resolve("base44/shared/engineAdminPreviewCheck.mjs"),
+  path.join(fnDir, "engineAdminPreviewCheck.js")
+);
+fs.copyFileSync(
+  path.resolve("base44/shared/kp2027IkatanModel.mjs"),
+  path.join(fnDir, "kp2027IkatanModel.js")
+);
+const graderSrc = fs
+  .readFileSync(path.resolve("base44/shared/engineGraders/ikatanNomborKp2027Grader.mjs"), "utf8")
+  .replace('from "../kp2027IkatanModel.mjs"', 'from "./kp2027IkatanModel.js"');
+fs.writeFileSync(path.join(fnDir, "ikatanNomborKp2027Grader.js"), graderSrc);
+
 console.log(
   JSON.stringify(
     {

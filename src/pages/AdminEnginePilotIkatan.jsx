@@ -5,14 +5,27 @@
 // Dev-only local fixture fallback is strictly gated by `import.meta.env.DEV` so
 // Vite dead-code-eliminates all answer keys from static dist/assets/*.js bundles.
 import React, { useCallback } from "react";
+import { Navigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
 import LearningEngineShell from "@/components/engine/LearningEngineShell";
 import {
   IKATAN_NOMBOR_CLIENT_SPEC,
   IKATAN_REUSED_LEDA_CLIPS,
 } from "@/data/engine/ikatanNomborKp2027Spec.mjs";
 
+function isStrictPlatformAdmin(user) {
+  if (!user || user.is_child_account === true || user.account_locked === true) return false;
+  if (String(user.role ?? "").trim().toLowerCase() !== "admin") return false;
+  if (user.is_admin === false) return false;
+  const appRole = String(user.app_role ?? "").trim().toLowerCase();
+  if (appRole && appRole !== "admin") return false;
+  return true;
+}
+
 export default function AdminEnginePilotIkatan() {
+  const { user, isAuthenticated } = useAuth();
+
   const handlePreviewCheck = useCallback(async (q, choice, idx, attempt) => {
     const payload = {
       mission_id: IKATAN_NOMBOR_CLIENT_SPEC.meta.missionId,
@@ -22,7 +35,7 @@ export default function AdminEnginePilotIkatan() {
     };
 
     // Hosted/production builds ALWAYS verify on the server-authoritative admin endpoint
-    // (protected by server-side auth.me() + admin role check; zero DB/student mutations).
+    // (protected by server-side auth.me() + platform role === "admin" check; zero DB mutations).
     if (!import.meta.env.DEV || import.meta.env.VITE_BASE44_APP_ID) {
       const response = await base44.functions.invoke("engineAdminPreviewCheck", payload);
       const data = response?.data ?? response;
@@ -49,15 +62,20 @@ export default function AdminEnginePilotIkatan() {
     throw new Error("Semakan pelayan diperlukan pada binaan terhos.");
   }, []);
 
+  if (!isAuthenticated || !isStrictPlatformAdmin(user)) {
+    return <Navigate to="/" replace />;
+  }
+
   return (
     <div className="space-y-2">
       <div
         role="note"
+        data-qa-preview-banner="true"
         className="mx-auto max-w-4xl rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-semibold text-sky-950"
       >
-        Status Pilot B (S328):{" "}
-        <strong>Visual / Pedagogi / Skrip Sedia · Audio Baharu Menunggu Kelulusan</strong>{" "}
-        (1 klip Leda sedia ada diguna semula; tiada TTS baharu dijana · semakan pelayan baca sahaja).
+        <strong>Draf QA · Audio belum lengkap · Tiada ganjaran</strong> — Pilot B Ikatan Nombor
+        KP2027 (1 klip Leda diguna semula; 136 klip baharu menunggu kelulusan PO; semakan pelayan
+        baca sahaja tanpa perubahan data murid).
       </div>
       <LearningEngineShell
         spec={IKATAN_NOMBOR_CLIENT_SPEC}

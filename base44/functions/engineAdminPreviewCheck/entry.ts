@@ -1,9 +1,9 @@
 // base44/functions/engineAdminPreviewCheck/entry.ts
 // Server-authoritative QA/staging admin preview check endpoint for Learning Engine v1.
-// Requires authenticated admin session on the server; strictly read-only (zero DB mutations).
+// Requires authenticated platform admin session on the server; strictly read-only (zero DB mutations).
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.65";
-import { handleEngineAdminPreviewCheck } from "../../shared/engineAdminPreviewCheck.mjs";
-import { ikatanNomborKp2027Grader } from "../../shared/engineGraders/ikatanNomborKp2027Grader.mjs";
+import { handleEngineAdminPreviewCheck } from "./engineAdminPreviewCheck.js";
+import { ikatanNomborKp2027Grader } from "./ikatanNomborKp2027Grader.js";
 
 const REGISTERED_PREVIEW_GRADERS = [ikatanNomborKp2027Grader];
 
@@ -12,11 +12,11 @@ const reply = (body: unknown, status: number) =>
     status,
     headers: {
       "Cache-Control": "no-store",
-      "X-StudyQuest-Revision": "ikatan-preview-s328",
+      "X-StudyQuest-Revision": "ikatan-preview-s329a",
     },
   });
 
-Deno.serve(async (req) => {
+export default async function (req: Request): Promise<Response> {
   if (req.method !== "POST") return reply({ success: false, error: "Kaedah tidak dibenarkan." }, 405);
   try {
     const raw = await req.text();
@@ -41,4 +41,4 @@ Deno.serve(async (req) => {
   } catch {
     return reply({ success: false, error: "Semakan pratonton pelayan belum tersedia." }, 503);
   }
-});
+}

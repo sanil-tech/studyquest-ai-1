@@ -13,9 +13,12 @@ const isValidScalarChoice = (v) =>
 const fail = (status, error) => ({ status, body: { success: false, error } });
 
 /**
- * Verifies an authenticated active administrator account (fail-closed).
- * Rejects unauthenticated callers, child/student accounts, parents, teachers,
- * and locked/inactive accounts.
+ * Verifies an authenticated active platform administrator account (fail-closed).
+ * Requires the Base44 platform-authoritative built-in `user.role === "admin"`
+ * (which cannot be self-assigned by users) and explicitly rejects self-writable
+ * custom flags (`app_role: "admin"`, `is_admin: true` without built-in admin),
+ * conflicting/delegated non-admin roles (`role: "admin"` with `app_role: "student"|"parent"|"teacher"`
+ * or `is_admin: false`), child accounts, and locked/inactive accounts.
  */
 export function isAuthorizedPreviewAdmin(user) {
   if (!user || typeof user !== "object" || typeof user.id !== "string" || !user.id.trim()) {
@@ -27,9 +30,19 @@ export function isAuthorizedPreviewAdmin(user) {
   if (["inactive", "disabled", "suspended"].includes(norm(user.status))) {
     return false;
   }
-  const role = norm(user.role);
+  // Built-in platform-authoritative role ONLY (never self-writable custom fields)
+  if (norm(user.role) !== "admin") {
+    return false;
+  }
+  // Reject conflicting / revoked / delegated non-admin authority
+  if (user.is_admin === false) {
+    return false;
+  }
   const appRole = norm(user.app_role);
-  return role === "admin" || appRole === "admin" || user.is_admin === true;
+  if (appRole && appRole !== "admin") {
+    return false;
+  }
+  return true;
 }
 
 /**

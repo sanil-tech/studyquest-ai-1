@@ -324,12 +324,19 @@ test("P0 S328 Server-Authoritative Admin Preview Check: auth/role enforcement, z
   assert.equal(handleEngineAdminPreviewCheck({ user: null, input: validInput, graders }).status, 401);
   assert.equal(handleEngineAdminPreviewCheck({ user: {}, input: validInput, graders }).status, 401);
 
-  // Non-admin / student / parent / teacher / locked / disabled / spoofed child -> 403
+  // Non-admin / student / parent / teacher / self-assigned custom flags / conflicting roles -> 403
   const forbiddenUsers = [
-    { id: "u-stu", app_role: "student", is_child_account: true },
-    { id: "u-stu-spoof", app_role: "student", is_child_account: true, is_admin: true },
+    { id: "u-stu", role: "user", app_role: "student", is_child_account: true },
+    { id: "u-stu-spoof", role: "user", app_role: "student", is_child_account: true, is_admin: true },
     { id: "u-par", app_role: "parent", role: "user" },
-    { id: "u-tch", app_role: "teacher", role: "teacher" },
+    { id: "u-tch", app_role: "teacher", role: "user" },
+    { id: "u-self-approle", role: "user", app_role: "admin", status: "active" },
+    { id: "u-self-flag", role: "user", is_admin: true, status: "active" },
+    { id: "u-conflict-stu", role: "admin", app_role: "student", status: "active" },
+    { id: "u-conflict-par", role: "admin", app_role: "parent", status: "active" },
+    { id: "u-conflict-tch", role: "admin", app_role: "teacher", status: "active" },
+    { id: "u-conflict-flag", role: "admin", is_admin: false, status: "active" },
+    { id: "u-child-admin", role: "admin", is_child_account: true, status: "active" },
     { id: "u-adm-locked", role: "admin", account_locked: true },
     { id: "u-adm-off", role: "admin", status: "disabled" },
   ];
@@ -338,9 +345,11 @@ test("P0 S328 Server-Authoritative Admin Preview Check: auth/role enforcement, z
     assert.equal(handleEngineAdminPreviewCheck({ user: u, input: validInput, graders }).status, 403);
   }
 
-  // Authorized admin checks
+  // Authorized platform admin checks (built-in role === "admin" with no conflicting app_role)
   const admin = { id: "qa-admin-1", role: "admin", status: "active" };
+  const adminWithMatchingAppRole = { id: "qa-admin-2", role: "admin", app_role: "admin", status: "active" };
   assert.equal(isAuthorizedPreviewAdmin(admin), true);
+  assert.equal(isAuthorizedPreviewAdmin(adminWithMatchingAppRole), true);
 
   // Strict key whitelist & scalar choice validation
   assert.equal(
@@ -394,9 +403,21 @@ test("P0 S328 Server-Authoritative Admin Preview Check: auth/role enforcement, z
   assert.ok(entrySrc.includes("base44.auth.me()"), "entry.ts must verify caller via base44.auth.me()");
   assert.ok(!entrySrc.includes("asServiceRole"), "preview endpoint must NEVER touch asServiceRole");
   assert.ok(!entrySrc.includes(".entities"), "preview endpoint must NEVER touch entities");
+  assert.ok(!entrySrc.includes("../"), "Deno entry.ts must not use parent-directory relative imports");
+
+  // Exact parity between base44/shared/ and self-contained Deno function bundle copies (.js)
+  assert.equal(
+    fs.readFileSync(path.resolve("base44/functions/engineAdminPreviewCheck/engineAdminPreviewCheck.js"), "utf8"),
+    fs.readFileSync(path.resolve("base44/shared/engineAdminPreviewCheck.mjs"), "utf8")
+  );
+  assert.equal(
+    fs.readFileSync(path.resolve("base44/functions/engineAdminPreviewCheck/kp2027IkatanModel.js"), "utf8"),
+    fs.readFileSync(path.resolve("base44/shared/kp2027IkatanModel.mjs"), "utf8")
+  );
 
   const pageSrc = fs.readFileSync(path.resolve("src/pages/AdminEnginePilotIkatan.jsx"), "utf8");
   assert.ok(pageSrc.includes('base44.functions.invoke("engineAdminPreviewCheck"'));
+  assert.ok(pageSrc.includes("Draf QA · Audio belum lengkap · Tiada ganjaran"));
 });
 
 test("P1 S328 Paired Story Art, Stepped 4->9 Counting-On Cues & Year-1 BM Script Hygiene", () => {
