@@ -135,6 +135,7 @@ test("strict guided phrase targets cover the sa recall, unit counting and assess
  assert.deepEqual(spacingCue.filter(x=>x.focus?.startsWith("unit:")).map(x=>x.focus),["unit:0,0","unit:0,1","unit:0,2","unit:0,3","unit:1,0","unit:1,1","unit:1,2","unit:1,3"]);
  assert.equal(guidedDemo.workIntro.find(x=>x.text.startsWith("Satu dulang")).focus,"first-tray:0");
  assert.equal(missionCue.length,1);
+ const {opening}=await import("../src/lib/kp2027CompareDraft.mjs");
  assert.equal(missionCue[0].text,opening.mission);
  assert.match(compareRecorded[missionCue[0].text].url,/672345be/);
  assert.deepEqual(missionCue[0].timeline.map(x=>x.focus),["basket:0,1,2","label:0","label:1","label:2"]);
