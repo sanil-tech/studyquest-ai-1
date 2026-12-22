@@ -6,10 +6,10 @@ import SukuTrail from "./SukuTrail";
 import MissionStoryFrame from "./MissionStoryFrame";
 import {CompareVoiceProvider,useCompareVoice} from "./CompareReviewVoice";
 import {usePracticeCelebration} from "./PracticeCelebration";
-import {SUSUNAN_OPENING_ART} from "@/data/numberBookArt.mjs";
+const KEDUDUKAN_SCENE="https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/e597a02ce72a45ac2a2e7db9cb1e717c_kedudukan-kebun-suku-pintu-penghantaran.png";
 import realSeed from "@/assets/images/kp2027-pumpkin-seed-real.webp";
 import {kedudukanRecorded} from "@/data/kp2027KedudukanRecorded.mjs";
-import {SCOPE,ORDINAL,positionOf,greeting,missionSafe,demos,practice,core,bonus,recalls,finishQ,missionItems,closing,transfer,wrong,bonusIntro,questionCues,checkResponses} from "../../../base44/shared/kp2027KedudukanModel.mjs";
+import {SCOPE,ORDINAL,CONTEXTS,objectLabel,positionOf,greeting,missionSafe,demos,practice,core,bonus,recalls,finishQ,missionItems,closing,transfer,wrong,bonusIntro,questionCues,checkResponses} from "../../../base44/shared/kp2027KedudukanModel.mjs";
 import "./suku-next-cue.css";
 import "./kp2027KedudukanDraft.css";
 function Butterfly(props){return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" {...props}><path d="M12 11C8 1 1 3 3 10c1 3 4 4 7 5-6 0-6 7-2 6 2 0 4-3 4-6 0 3 2 6 4 6 4 1 4-6-2-6 3-1 6-2 7-5 2-7-5-9-9 1ZM12 10V17M10 5 8 2M14 5l2-3"/></svg>;}
@@ -50,48 +50,71 @@ function Action({locked,next,children="Seterusnya"}){
  const voice=useCompareVoice();
  return <div className="flex justify-center"><button className={primary} disabled={locked||voice.busy} data-suku-next={locked||voice.busy?undefined:"ready"} onClick={next}>{children}</button></div>;
 }
-function Bag({name}){
+function Bag({name,context="bag"}){
  const Icon=pictos[name];
- return <span className="kd-bag" aria-hidden="true"><span className="kd-bag-label"><Icon strokeWidth={2.5}/></span><i style={{backgroundImage:"url("+realSeed+")"}}/></span>;
+ return <span className={"kd-bag kd-object-"+context} aria-hidden="true"><span className="kd-bag-label"><Icon strokeWidth={2.5}/></span>{context==="bag"?<i style={{backgroundImage:"url("+realSeed+")"}}/>:<><span className="kd-vehicle-window"/><span className="kd-wheel kd-wheel-front"/><span className="kd-wheel kd-wheel-back"/></>}</span>;
 }
-function Lane({items,start,focus=null,labels=[],onPick,disabled=false,chosen=null,subject=null,options=[],reading=null,delivered=false}){
- const fromFar=start==="far";
+function Lane({items,start,context="bag",focus=null,labels=[],onPick,disabled=false,chosen=null,subject=null,options=[],reading=null,delivered=false,shift=false,showOld=false,scrollCue=false}){
+ const fromFar=start==="far",wrap=useRef(null),scroller=useRef(null);
+ const noun=CONTEXTS[context].noun;
  const active=focus?.startsWith("item:")?focus.slice(5):focus?.startsWith("subject:")?focus.slice(8):null;
- function Marker(){return <div className="kd-start" data-highlight={focus==="start"||undefined}><Flag aria-hidden="true" size={22}/><strong>MULA</strong><span className="kd-arrow horizontal">{fromFar?<ArrowLeft/>:<ArrowRight/>}</span><span className="kd-arrow vertical">{fromFar?<ArrowUp/>:<ArrowDown/>}</span></div>}
- return <figure className="kd-lane" data-start={start} data-delivered={delivered||undefined}>
-  <figcaption><span className="kd-dir-horizontal">{fromFar?"Mula dari kanan, ikut anak panah ke kiri.":"Mula dari kiri, ikut anak panah ke kanan."}</span><span className="kd-dir-vertical">{fromFar?"Mula dari bawah, ikut anak panah ke atas.":"Mula dari atas, ikut anak panah ke bawah."}</span></figcaption>
-  <div className="kd-line" aria-label="Barisan beg benih">
-   {!fromFar&&<Marker/>}
+ useEffect(()=>{
+  if(!scrollCue||!wrap.current||!matchMedia("(max-width: 850px)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const target=active||reading,el=target?Array.from(wrap.current.querySelectorAll("[data-bag]")).find(e=>e.dataset.bag===target):focus==="start"||focus==="shift-start"?wrap.current.querySelector("[data-marker-active]"):null;
+  // Only move the internal queue when narrated focus is outside its viewport.
+  const list=scroller.current;if(!el||!list||list.scrollHeight<=list.clientHeight)return;
+  const rect=el.getBoundingClientRect(),box=list.getBoundingClientRect();
+  if(rect.top<box.top||rect.bottom>box.bottom)list.scrollTo({top:list.scrollTop+rect.top-box.top-(box.height-rect.height)/2,behavior:"smooth"});
+ },[active,reading,focus,scrollCue,fromFar]);
+ const marker=<div className="kd-start" data-highlight={focus==="start"||focus==="shift-start"||undefined} data-marker-active="true"><Flag aria-hidden="true" size={19}/><strong>MULA</strong><span className="kd-arrow horizontal">{fromFar?<ArrowLeft/>:<ArrowRight/>}</span><span className="kd-arrow vertical">{fromFar?<ArrowUp/>:<ArrowDown/>}</span></div>;
+ return <figure className={"kd-lane kd-context-"+context} data-start={start} data-delivered={delivered||undefined} data-shift={shift||undefined}>
+  <figcaption><span className="kd-dir-horizontal">{fromFar?"Mula di kanan. Ikut anak panah ke kiri.":"Mula di kiri. Ikut anak panah ke kanan."}</span><span className="kd-dir-vertical">{fromFar?"Mula di bawah. Ikut anak panah ke atas.":"Mula di atas. Ikut anak panah ke bawah."}</span></figcaption>
+  <div ref={scroller} className="kd-line-viewport"><div ref={wrap} className="kd-line" aria-label={"Barisan "+noun}>
+   <div className="kd-marker-zone kd-marker-near">{!fromFar&&marker}</div>
    <div className="kd-bags" style={{"--bag-count":items.length}}>
     {items.map(name=>{
      const selected=chosen===name,read=reading===name,marked=active===name,show=labels.includes(name),rank=positionOf(items,start,name);
-     const cls="kd-slot";
-     const content=<><Bag name={name}/><span className="kd-name">{name}</span>{show&&<span className="kd-ordinal">{ORDINAL[rank]}</span>}{selected&&<span className="kd-check" aria-label="Pilihan tepat">✓</span>}</>;
-     return onPick?<button type="button" key={name} data-bag={name} data-active={marked||read||undefined} data-chosen={selected||undefined} className={cls} aria-label={"Beg "+name} disabled={disabled||!options.includes(name)} onClick={()=>onPick(name)}>{content}</button>:
-     <div key={name} data-bag={name} data-active={marked||read||undefined} data-chosen={selected||undefined} data-subject={subject===name||undefined} className={cls}>{content}</div>
+     const content=<><Bag name={name} context={context}/><span className="kd-name">{name}</span>{show&&<span className="kd-ordinal">{ORDINAL[rank]}</span>}{showOld&&name==="bunga"&&<span className="kd-old-label">Tadi: kelima</span>}{selected&&<span className="kd-check" aria-label="Pilihan tepat">✓</span>}</>;
+     return onPick?<button type="button" key={name} data-bag={name} data-active={marked||read||undefined} data-chosen={selected||undefined} className="kd-slot" aria-label={objectLabel(context,name)} disabled={disabled||!options.includes(name)} onClick={()=>onPick(name)}>{content}</button>:
+     <div key={name} data-bag={name} data-active={marked||read||undefined} data-chosen={selected||undefined} data-subject={subject===name||undefined} className="kd-slot">{content}</div>
     })}
    </div>
-   {fromFar&&<Marker/>}
-  </div>
+   <div className="kd-marker-zone kd-marker-far">{fromFar&&marker}</div>
+   {shift&&<div className="kd-moving-marker" aria-hidden="true"><Flag size={20}/> MULA</div>}
+  </div></div>
   {delivered&&<p className="kd-done" role="status">✓ Bekalan diterima!</p>}
  </figure>
 }
 function SukuScene({finished=false}){
- return <MissionStoryFrame><div className="kd-story"><div className="kd-suku-box"><div role="img" aria-label="Suku Penyu di kebun" className="kd-garden-suku" style={{backgroundImage:"url("+SUSUNAN_OPENING_ART+")"}}/><div><strong>{finished?"Bekalan sampai!":"Pintu Kebun Suku"}</strong><p>{finished?"Terima kasih, kawan!":"Bantu Suku hantar bekalan benih."}</p></div></div><Lane items={missionItems} start="near" chosen={finished?finishQ.answer:null} labels={finished?[finishQ.answer]:[]} delivered={finished}/></div></MissionStoryFrame>;
+ const [close,C]=useState(false);
+ // Raster background is intentionally empty. Exactly ten independently modelled parcels form the story scene.
+ return <MissionStoryFrame className="kd-story-frame"><div className="kd-story-scene" data-story-complete={finished||undefined}>
+  <img src={KEDUDUKAN_SCENE} alt="Suku tersenyum di pintu kebun dengan pelantar penghantaran."/>
+  <div className="kd-story-overlay" role="img" aria-label={finished?"Sepuluh beg dalam barisan. Beg bunga ketiga telah dipilih.":"Sepuluh beg berlabel simbol dalam satu barisan di pelantar kebun."}>
+   <span className="kd-story-marker"><Flag/><ArrowRight/><span>MULA</span></span>
+   {missionItems.map((name)=><span key={name} data-story-bag={name} data-delivered={finished&&name===finishQ.answer||undefined}><Bag name={name}/>{finished&&name===finishQ.answer&&<b>ketiga ✓</b>}</span>)}
+  </div>
+  {finished&&<div className="kd-story-receipt">✓ Bekalan diterima!</div>}
+ </div><div className="kd-story-caption"><strong>{finished?"Bekalan sampai!":"Pintu Kebun Suku"}</strong><button type="button" className={soft} aria-expanded={close} onClick={()=>C(x=>!x)}>{close?"Tutup paparan dekat":"Lihat barisan dengan dekat"}</button></div>
+ {close&&<Lane items={missionItems} start="near" chosen={finished?finishQ.answer:null} labels={finished?[finishQ.answer]:[]} delivered={finished}/>}</MissionStoryFrame>;
 }
 function Intro({text,visual,next,label}){
  const review=useCues(sentence(text,"start"));
- return <>{visual}<p className="text-lg leading-relaxed">{text}</p><CuePanel review={review}/><Action locked={!review.done} next={next}>{label}</Action></>;
+ return <>{visual}<CuePanel review={review} doneText={text}/><Action locked={!review.done} next={next}>{label}</Action></>;
 }
 function Demo({demo,next}){
  const segments=useMemo(()=>[{text:demo.lead,focus:"start"},...demo.positions,{text:demo.summary,focus:"summary"}],[demo]);
  const review=useCues(segments);
- const focus=review.cue?.focus;
+ const focus=review.cue?.focus,reverseDemo=demo.id==="d-reverse";
+ // The same ordered items and keys persist throughout the shift.
+ const start=reverseDemo&&review.index===0&&!review.done?"near":demo.start;
  const introduced=review.done?demo.positions:segments.slice(0,review.index+1);
- const labels=introduced.filter(c=>c.focus?.startsWith("item:")).map(c=>c.focus.slice(5));
- return <><p className="text-lg font-bold">{demo.lead}</p><Lane items={demo.items} start={demo.start} focus={focus} labels={labels}/>
+ const labels=reverseDemo&&start==="near"?demo.items:introduced.filter(c=>c.focus?.startsWith("item:")).map(c=>c.focus.slice(5));
+ const shifting=reverseDemo&&focus==="shift-start";
+ return <><p className="text-lg font-bold">{demo.lead}</p>
+ <Lane items={demo.items} start={start} focus={focus} labels={labels} shift={shifting} showOld={reverseDemo&&start==="far"} scrollCue={!review.done}/>
  {demo.id==="d-bilangan"&&(review.done||review.cue?.focus==="all")&&<div className="kd-contrast"><strong>Bilangan: tiga beg</strong><strong>Kedudukan: tempat kedua</strong></div>}
- {demo.id==="d-reverse"&&<div className="kd-contrast"><div><p className="font-bold">Tadi</p><Lane items={demo.items} start="near" labels={review.done?["bunga"]:[]} /></div><div><p className="font-bold">Sekarang</p><p>{review.done?demo.summary:"Beg tidak bergerak. Penanda mula berpindah."}</p></div></div>}
+ {reverseDemo&&<div className="kd-direction-compare"><div><span>Tadi</span><Bag name="bunga"/><strong>kelima</strong></div><ArrowRight aria-hidden="true"/><div><span>Sekarang</span><Bag name="bunga"/><strong>{review.done||review.index>=2?"pertama":"?"}</strong></div></div>}
  <CuePanel review={review} doneText={demo.summary}/><Action locked={!review.done} next={next}>Langkah seterusnya</Action></>;
 }
 function Question({q,next}){
@@ -100,14 +123,17 @@ function Question({q,next}){
  const review=useCues(segments),cue=review.cue?.focus??null;
  const idx=cue?.startsWith("option:")?Number(cue.split(":")[1]):-1;
  const reading=q.kind==="object"?q.options[idx]:null;
- const applause=usePracticeCelebration(q.id,false);
+ const applause=usePracticeCelebration(q.id,false),context=q.context??"bag",noun=CONTEXTS[context].noun;
  const pick=value=>{if(right||!review.done||voice.busy)return;P(value);if(value===q.answer){B(false);R(true);applause.reward();}else{W(n=>n+1);B(true);review.replay();}};
- return <><p className="text-lg font-bold">{q.ask}</p>
- <Lane items={q.items} start={q.start} focus={cue?.startsWith("subject:")?cue:cue==="start"?"start":null}
+ return <><p className="kd-context-label">{CONTEXTS[context].title}</p><p className="text-lg font-bold">{q.ask}</p>
+ <div className={"kd-q-layout "+(q.kind==="object"?"kd-object-question":"kd-word-question")}>
+ <Lane items={q.items} start={q.start} context={context} focus={cue?.startsWith("subject:")?cue:cue==="start"?"start":null}
   onPick={q.kind==="object"?pick:null} disabled={!review.done||right||voice.busy} options={q.options} reading={reading} subject={q.kind==="rank"?q.item:null}
-  labels={right&&q.kind!=="quantity"?[q.kind==="object"?q.answer:q.item]:[]} chosen={right?(q.kind==="object"?q.answer:q.kind==="rank"?q.item:null):null}/>
-  {q.kind==="rank"&&<div className="kd-target"><span>Beg yang ditanya:</span><Bag name={q.item}/><strong>{q.item}</strong></div>}
-  {q.kind!=="object"&&<div className="kd-options" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button className="kd-choice" key={o} type="button" disabled={!review.done||right||voice.busy} data-active={idx===i||undefined} data-correct={right&&o===q.answer||undefined} onClick={()=>pick(o)}>{o}</button>)}</div>}
+  labels={right&&q.kind!=="quantity"?[q.kind==="object"?q.answer:q.item]:[]} chosen={right?(q.kind==="object"?q.answer:q.kind==="rank"?q.item:null):null} scrollCue={!review.done}/>
+  {q.kind!=="object"&&<div className="kd-answer-column">
+  {q.kind==="rank"&&<div className="kd-target"><span>{noun.charAt(0).toUpperCase()+noun.slice(1)} yang ditanya:</span><Bag name={q.item} context={context}/><strong>{q.item}</strong></div>}
+  <div className="kd-options" role="group" aria-label="Pilihan jawapan">{q.options.map((o,i)=><button className="kd-choice" key={o} type="button" disabled={!review.done||right||voice.busy} data-active={idx===i||undefined} data-correct={right&&o===q.answer||undefined} onClick={()=>pick(o)}>{o}</button>)}</div></div>}
+ </div>
   {bad&&<p className="kd-wrong" role="status">{wrong} {q.hint}</p>}
   {right&&<p className="kd-correct" role="status">{q.reason}</p>}
   <CuePanel review={review} doneText={right?"Sorotan selesai. Teruskan apabila sedia.":"Sekarang giliran kamu. Pilih jawapan."}/>
@@ -149,7 +175,7 @@ function Lesson({onMap,onCoreComplete,onBonusComplete}){
   <p className="kd-draft">Draf QA · KP2027 SP {SCOPE.sp} · Skrip dan simulasi sorotan; audio baharu belum dijana. Tiada perubahan rekod murid.</p>
   <header className="rounded-2xl bg-emerald-950 p-4 text-white"><p>Kebun Suku Penyu</p><h1 className="text-2xl font-black">{SCOPE.title}</h1></header>
   {stage>0&&<SukuTrail stage={Math.min(stage-1,4)} furthest={Math.min(stage-1,4)} complete={stage===7}/>}
-  {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><Intro text={greeting} visual={<div className="kd-greeting"><div role="img" aria-label="Suku Penyu di kebun" className="kd-garden-suku" style={{backgroundImage:"url("+SUSUNAN_OPENING_ART+")"}}/></div>} label="Ke Misi" next={()=>go(1)}/></Card>}
+  {stage===0&&<Card kind="sapaan" title="Kenali misi hari ini"><Intro text={greeting} visual={<div className="kd-greeting"><div role="img" aria-label="Suku Penyu tersenyum dan melambai ke arah murid di pintu kebun" className="kd-garden-suku" style={{backgroundImage:"url("+KEDUDUKAN_SCENE+")"}}/></div>} label="Ke Misi" next={()=>go(1)}/></Card>}
   {stage===1&&<Card kind="misi" title="Bantu Suku cari beg"><Intro text={missionSafe} visual={<SukuScene/>} label="Ke Teroka" next={()=>go(2)}/></Card>}
   {stage===2&&<Card key={demos[step].id} kind="teroka" title={demos[step].title} step={(step+1)+" / "+demos.length}><Demo demo={demos[step]} next={()=>step===demos.length-1?go(3):I(step+1)}/></Card>}
   {stage===3&&<Card key={practice[step].id} kind="cuba" title="Cuba sendiri" step={(step+1)+" / "+practice.length}><Question q={practice[step]} next={()=>step===practice.length-1?go(4):I(step+1)}/></Card>}
