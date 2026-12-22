@@ -328,11 +328,21 @@ export function PartWholeDemoRunner({ recorded, item, onNext }) {
   const frames = Array.isArray(item.frames) && item.frames.length ? item.frames : [item];
   const frame = frames[frameIdx];
   const isLastFrame = frameIdx >= frames.length - 1;
-  const spokenText = frame.spoken || item.spoken || frame.lead || item.lead;
-  const gate = useSukuPrompt(recorded, [spokenText]);
+
+  // Phrase-level cue sequence (S309): each phrase highlights its exact target during playback.
+  const promptItems =
+    Array.isArray(frame.cueSequence) && frame.cueSequence.length
+      ? frame.cueSequence.map((seg) => ({ text: seg.text, focus: seg.focus ?? null }))
+      : [frame.spoken || item.spoken || frame.lead || item.lead];
+
+  const gate = useSukuPrompt(recorded, promptItems);
 
   const cueRaw = String(voice.cue ?? "");
-  const cueFocus = cueRaw.startsWith("bond:") ? cueRaw.split(":")[1] : frame.focusTarget || null;
+  const cueFocus = cueRaw.startsWith("bond:")
+    ? cueRaw.split(":")[1]
+    : !voice.enabled || gate.unlocked
+      ? frame.focusTarget || null
+      : null;
 
   return (
     <>
@@ -345,11 +355,14 @@ export function PartWholeDemoRunner({ recorded, item, onNext }) {
         showObjects={frame.showObjects !== false}
         showTenFrame={Boolean(frame.showTenFrame)}
         focusTarget={cueFocus}
-        labelA={frame.labelA || "Bekas A"}
-        labelB={frame.labelB || "Bekas B"}
+        transferIndicator={frame.transferIndicator || null}
+        countingSteps={frame.countingSteps || null}
+        labelWhole={frame.labelWhole || "Jumlah semua"}
+        labelA={frame.labelA || "Bahagian A"}
+        labelB={frame.labelB || "Bahagian B"}
         caption={frame.caption || item.title}
       />
-      <p className="su-cue-text">{frame.reason || item.reason}</p>
+      {(frame.reason || item.reason) && <p className="su-cue-text">{frame.reason || item.reason}</p>}
       {frames.length > 1 && (
         <p className="text-center text-xs font-bold text-teal-900">
           Paparan {frameIdx + 1} daripada {frames.length}
@@ -373,14 +386,20 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
   const [partA, setPartA] = useState(task.initialA ?? minA);
   const [status, setStatus] = useState("idle"); // idle | wrong | done
   const [feedback, setFeedback] = useState("");
+  const [wrongAudioKey, setWrongAudioKey] = useState(task.hint);
   const [miss, setMiss] = useState(0);
 
   const partB = task.total - partA;
   const done = status === "done";
+  // Registered static audio script (zero unrecorded dynamic strings)
   const items = done
-    ? [task.successText || `${partA} dan ${partB} membentuk ${task.total}. Jumlah kekal ${task.total}.`]
+    ? [task.successAudio]
     : status === "wrong"
-      ? [{ ...cueItemFor(recorded, copy.wrong), attempt: miss }, cueItemFor(recorded, task.hint)]
+      ? [
+          { ...cueItemFor(recorded, copy.wrong), attempt: miss },
+          cueItemFor(recorded, wrongAudioKey || task.hint),
+          cueItemFor(recorded, task.read || task.prompt),
+        ]
       : [task.read || task.prompt];
   const gate = useSukuPrompt(recorded, items);
 
@@ -394,7 +413,7 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
   }, [done, reward]);
 
   const move = (deltaA) => {
-    if (done) return;
+    if (done || !gate.unlocked) return;
     const nextA = partA + deltaA;
     if (nextA < minA || nextA > maxA) return;
     setPartA(nextA);
@@ -409,7 +428,19 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
     const validBounds =
       partA >= minPart && partA <= maxPart && partB >= minPart && partB <= maxPart && partA + partB === task.total;
     let passed = validBounds;
-    if (passed && task.validationMode === "different_from_initial") {
+    let customHint = task.hint;
+    if (passed && task.validationMode === "new_unordered_pair") {
+      const initialB = task.total - task.initialA;
+      const isSameUnordered =
+        (partA === task.initialA && partB === initialB) ||
+        (partA === initialB && partB === task.initialA);
+      if (isSameUnordered) {
+        passed = false;
+        if (partA === initialB && partB === task.initialA && task.swapHint) {
+          customHint = task.swapHint;
+        }
+      }
+    } else if (passed && task.validationMode === "different_from_initial") {
       passed = partA !== task.initialA;
     } else if (passed && task.validationMode === "target_part" && typeof task.targetA === "number") {
       passed = partA === task.targetA;
@@ -418,14 +449,14 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
     }
     if (!passed) {
       setMiss((m) => m + 1);
+      setWrongAudioKey(customHint);
       setStatus("wrong");
-      setFeedback(task.hint || "Cuba alih benih supaya memenuhi arahan.");
+      setFeedback(customHint || "Cuba alih benih supaya memenuhi arahan.");
       return;
     }
     setStatus("done");
     setFeedback(
-      task.successText ||
-        `Wah, betul! ${partA} dan ${partB} membentuk ${task.total}. Jumlah keseluruhan kekal ${task.total}.`
+      `Wah, betul! ${partA} dan ${partB} membentuk ${task.total}. ${task.successSummary || `Jumlah keseluruhan kekal ${task.total}.`}`
     );
   };
 
@@ -438,27 +469,28 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
         partB={partB}
         showObjects
         showTenFrame={task.total > 10}
-        labelA={task.labelA || "Bekas A"}
-        labelB={task.labelB || "Bekas B"}
-        caption={`Jumlah kekal: ${task.total} benih (${partA} dan ${partB})`}
+        labelWhole="Jumlah semua"
+        labelA={task.labelA || "Bahagian A"}
+        labelB={task.labelB || "Bahagian B"}
+        caption={`Jumlah semua kekal: ${task.total} benih (${partA} dan ${partB})`}
       />
       {!done && (
         <div className="le-split-controls" role="group" aria-label="Alih benih antara dua bekas">
           <button
             type="button"
             className={ENGINE_BUTTON_SOFT}
-            disabled={partA <= minA}
+            disabled={!gate.unlocked || partA <= minA}
             onClick={() => move(-1)}
           >
-            Alih 1 ke {task.labelB || "Bekas B"} →
+            Alih 1 ke {task.labelB || "Bahagian B"} →
           </button>
           <button
             type="button"
             className={ENGINE_BUTTON_SOFT}
-            disabled={partA >= maxA}
+            disabled={!gate.unlocked || partA >= maxA}
             onClick={() => move(1)}
           >
-            ← Alih 1 ke {task.labelA || "Bekas A"}
+            ← Alih 1 ke {task.labelA || "Bahagian A"}
           </button>
         </div>
       )}
@@ -494,17 +526,30 @@ export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice
   const [status, setStatus] = useState("idle"); // idle | wrong | right
   const [miss, setMiss] = useState(0);
   const [resolvedReason, setResolvedReason] = useState(q.reason || "");
+  const [serverHint, setServerHint] = useState("");
+  const [serverDiagram, setServerDiagram] = useState(null);
+  const [netError, setNetError] = useState("");
   const [checking, setChecking] = useState(false);
 
   const done = status === "right";
-  const showDiagramHelper = Boolean(q.diagramAlways) || miss >= 2 || done;
-  const activeHint = miss >= 2 && q.hint2 ? q.hint2 : q.hint;
+  const activeHint = serverHint || (miss >= 2 && q.hint2 ? q.hint2 : q.hint);
+
+  // Build neutral phrase-separated question + per-option highlight sequence (S309)
+  const questionPromptSequence = q.readQuestion
+    ? [
+        cueItemFor(recorded, q.readQuestion),
+        ...q.choices.map((raw, idx) => {
+          const spokenText = typeof raw === "object" && raw !== null ? raw.spoken || raw.label : String(raw);
+          return { text: spokenText, focus: `option:${idx}` };
+        }),
+      ]
+    : [cueItemFor(recorded, q.read)];
 
   const items = done
     ? [resolvedReason || q.reason || "Bagus!"]
     : status === "wrong"
-      ? [{ ...cueItemFor(recorded, copy.wrong), attempt: miss }, cueItemFor(recorded, activeHint), cueItemFor(recorded, q.read)]
-      : [q.read];
+      ? [{ ...cueItemFor(recorded, copy.wrong), attempt: miss }, cueItemFor(recorded, activeHint), ...questionPromptSequence]
+      : questionPromptSequence;
 
   const gate = useSukuPrompt(recorded, items);
   const { reward } = usePracticeCelebration(q.id, false);
@@ -513,14 +558,14 @@ export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice
   const handleChoose = async (choice, idx) => {
     if (done || checking || !gate.unlocked) return;
     setSelected(idx);
+    setNetError("");
     setChecking(true);
     try {
       let isCorrect = false;
-      let serverReason = null;
+      let verdict = null;
       if (typeof onValidateChoice === "function") {
-        const verdict = await onValidateChoice(q, choice, idx);
+        verdict = await onValidateChoice(q, choice, idx, miss + 1);
         isCorrect = Boolean(verdict?.correct);
-        serverReason = verdict?.reason || null;
       } else if (Array.isArray(q.answer)) {
         isCorrect = q.answer[0] === choice.value;
       } else if (q.answer !== undefined) {
@@ -529,35 +574,45 @@ export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice
 
       if (!isCorrect) {
         setMiss((m) => m + 1);
+        if (verdict?.hint) setServerHint(verdict.hint);
+        if (verdict?.helperDiagram) setServerDiagram(verdict.helperDiagram);
         setStatus("wrong");
         return;
       }
-      if (serverReason) setResolvedReason(serverReason);
+      if (verdict?.reason) setResolvedReason(verdict.reason);
+      if (verdict?.resolvedDiagram) setServerDiagram(verdict.resolvedDiagram);
       setStatus("right");
       if (!celebratedRef.current) {
         celebratedRef.current = true;
         reward();
       }
+    } catch {
+      // Network/server failure must NEVER count as a wrong answer or set independent=false.
+      setNetError("Semakan pelayan terganggu sebentar. Sila cuba pilih jawapan semula.");
     } finally {
       setChecking(false);
     }
   };
 
+  const activeDiagram = serverDiagram || q.diagram || null;
+  const showDiagram = Boolean(activeDiagram) && (Boolean(q.diagramAlways) || Boolean(serverDiagram) || miss >= 2 || done);
+
   return (
     <>
       <p className="text-lg font-bold">{q.title}</p>
       {q.contextLine && <p className="text-base text-slate-800">{q.contextLine}</p>}
-      {q.diagram && showDiagramHelper && (
+      {activeDiagram && showDiagram && (
         <PartWholeBondDiagram
-          whole={done && q.diagram.unknown === "whole" ? q.diagram.resolvedWhole : q.diagram.whole}
-          partA={done && q.diagram.unknown === "partA" ? q.diagram.resolvedPartA : q.diagram.partA}
-          partB={done && q.diagram.unknown === "partB" ? q.diagram.resolvedPartB : q.diagram.partB}
-          unknown={done ? null : q.diagram.unknown}
-          showObjects={q.diagram.showObjects !== false}
-          showTenFrame={Boolean(q.diagram.showTenFrame)}
-          labelA={q.diagram.labelA || "Bekas A"}
-          labelB={q.diagram.labelB || "Bekas B"}
-          caption={q.diagram.caption || ""}
+          whole={activeDiagram.whole}
+          partA={activeDiagram.partA}
+          partB={activeDiagram.partB}
+          unknown={done ? null : activeDiagram.unknown}
+          showObjects={activeDiagram.showObjects !== false}
+          showTenFrame={Boolean(activeDiagram.showTenFrame)}
+          labelWhole={activeDiagram.labelWhole || "Jumlah semua"}
+          labelA={activeDiagram.labelA || "Bahagian A"}
+          labelB={activeDiagram.labelB || "Bahagian B"}
+          caption={activeDiagram.caption || ""}
         />
       )}
       <div className="le-choice-grid" role="group" aria-label={q.choicesLabel || "Pilihan jawapan"}>
@@ -581,7 +636,12 @@ export function SingleChoiceRunner({ recorded, q, copy, onNext, onValidateChoice
         })}
       </div>
 
-      {status === "wrong" && (
+      {netError && (
+        <p className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-rose-900" role="alert">
+          {netError}
+        </p>
+      )}
+      {status === "wrong" && !netError && (
         <p className="rounded-lg bg-amber-50 p-3" role="status">
           {copy.wrong} {activeHint}
         </p>

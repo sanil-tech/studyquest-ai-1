@@ -105,11 +105,11 @@ test("MissionSpec v1 validator passes Pilot A with 65 byte-identical Leda clips 
 
 test("Client spec leak guard and strict Pengukuhan sanitizer enforce answer separation", () => {
   assert.equal(assertClientSpecClean(pilotSpec).clean, true);
-  // Raw Susunan interactive spec intentionally keeps q.answer for instant tap feedback;
-  // strictPengukuhan flags those 15 answer fields unless sanitized.
+  // Raw Susunan interactive spec has 16 answer + 16 reason fields across core(12)+bonus(3)+misiAkhir(1) = 32 leaks;
+  // strictPengukuhan flags all 32 unless sanitized.
   const rawStrict = assertClientSpecClean(pilotSpec, { strictPengukuhan: true });
   assert.equal(rawStrict.clean, false);
-  assert.equal(rawStrict.leaks.length, 15);
+  assert.equal(rawStrict.leaks.length, 32);
 
   // sanitizeClientMissionSpec strips all 15 Pengukuhan answers & exclusive reasons while preserving answerLength
   const sanitized = sanitizeClientMissionSpec(pilotSpec, { stripReasons: true });

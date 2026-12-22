@@ -188,22 +188,27 @@ export function PartWholeBondDiagram({
   showObjects = true,
   showTenFrame = false,
   focusTarget = null,
-  labelWhole = "Jumlah",
-  labelA = "Bekas A",
-  labelB = "Bekas B",
+  transferIndicator = null,
+  countingSteps = null,
+  labelWhole = "Jumlah semua",
+  labelA = "Bahagian A",
+  labelB = "Bahagian B",
   caption = "",
 }) {
   const displayWhole = unknown === "whole" || whole === null ? "?" : String(whole);
-  const displayA = unknown === "partA" || partA === null ? "?" : String(partA);
-  const displayB = unknown === "partB" || partB === null ? "?" : String(partB);
+  const displayA = unknown === "partA" || unknown === "bothParts" || partA === null ? "?" : String(partA);
+  const displayB = unknown === "partB" || unknown === "bothParts" || partB === null ? "?" : String(partB);
 
   const focusWhole = focusTarget === "whole";
   const focusA = focusTarget === "partA" || focusTarget === "bothParts";
   const focusB = focusTarget === "partB" || focusTarget === "bothParts";
 
-  const countA = typeof partA === "number" && unknown !== "partA" ? partA : 0;
-  const countB = typeof partB === "number" && unknown !== "partB" ? partB : 0;
-  const tenFrameTotal = showTenFrame && unknown !== "partA" && unknown !== "partB" ? countA + countB : 0;
+  const countA = typeof partA === "number" && unknown !== "partA" && unknown !== "bothParts" ? partA : 0;
+  const countB = typeof partB === "number" && unknown !== "partB" && unknown !== "bothParts" ? partB : 0;
+  const tenFrameTotal =
+    showTenFrame && unknown !== "partA" && unknown !== "partB" && unknown !== "bothParts"
+      ? countA + countB
+      : 0;
 
   return (
     <figure
@@ -244,7 +249,7 @@ export function PartWholeBondDiagram({
           cx="72"
           cy="126"
           r="24"
-          fill={unknown === "partA" ? "#fef3c7" : "#fffbeb"}
+          fill={unknown === "partA" || unknown === "bothParts" ? "#fef3c7" : "#fffbeb"}
           stroke="#d97706"
           strokeWidth="3"
           className="le-bond-node"
@@ -261,7 +266,7 @@ export function PartWholeBondDiagram({
           cx="208"
           cy="126"
           r="24"
-          fill={unknown === "partB" ? "#fef3c7" : "#f0fdfa"}
+          fill={unknown === "partB" || unknown === "bothParts" ? "#fef3c7" : "#f0fdfa"}
           stroke="#0f766e"
           strokeWidth="3"
           className="le-bond-node"
@@ -275,6 +280,44 @@ export function PartWholeBondDiagram({
         </text>
       </svg>
 
+      {transferIndicator && (
+        <div className="le-transfer-pill" data-transfer-indicator="true" role="status">
+          <span className="le-transfer-seed" aria-hidden="true" />
+          <span>{transferIndicator.text}</span>
+        </div>
+      )}
+
+      {countingSteps && (
+        <div
+          className="le-count-steps"
+          data-counting-steps={countingSteps.steps.length}
+          aria-label={`Membilang terus dari ${countingSteps.from}: ${countingSteps.steps.join(", ")}`}
+        >
+          <span className="le-count-chip" data-origin="true">
+            Mula: {countingSteps.from}
+          </span>
+          {countingSteps.steps.map((num, idx) => (
+            <span key={num} className="le-count-chip" data-count-step={idx + 1}>
+              {num}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {showObjects && unknown === "bothParts" && typeof whole === "number" && (
+        <div className="le-supply-pool" data-supply-total={whole}>
+          <div className="le-container-head">
+            <span>Bekalan benih untuk diagih</span>
+            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-950">{whole} benih</span>
+          </div>
+          <div className="le-seed-grid" aria-label={`Bekalan ${whole} biji benih`}>
+            {Array.from({ length: whole }, (_, i) => (
+              <span key={i} className="le-seed-dot" aria-hidden="true" />
+            ))}
+          </div>
+        </div>
+      )}
+
       {showObjects && (
         <div className="le-containers">
           <div className="le-container" data-side="a" data-engine-focus={focusA ? "true" : undefined}>
@@ -283,8 +326,10 @@ export function PartWholeBondDiagram({
               <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-950">{displayA}</span>
             </div>
             <div className="le-seed-grid" aria-label={`${labelA}: ${displayA} benih`}>
-              {unknown === "partA" ? (
-                <span className="text-sm font-bold text-amber-900">Cari bahagian ini (?)</span>
+              {unknown === "partA" || unknown === "bothParts" ? (
+                <span className="text-sm font-bold text-amber-900">
+                  {unknown === "bothParts" ? "Menunggu agihan (?)" : "Cari bahagian ini (?)"}
+                </span>
               ) : countA === 0 ? (
                 <span className="text-sm font-bold text-amber-900">Kosong · 0</span>
               ) : (
@@ -301,8 +346,10 @@ export function PartWholeBondDiagram({
               <span className="rounded-full bg-teal-100 px-2 py-0.5 text-teal-950">{displayB}</span>
             </div>
             <div className="le-seed-grid" aria-label={`${labelB}: ${displayB} benih`}>
-              {unknown === "partB" ? (
-                <span className="text-sm font-bold text-teal-900">Cari bahagian ini (?)</span>
+              {unknown === "partB" || unknown === "bothParts" ? (
+                <span className="text-sm font-bold text-teal-900">
+                  {unknown === "bothParts" ? "Menunggu agihan (?)" : "Cari bahagian ini (?)"}
+                </span>
               ) : countB === 0 ? (
                 <span className="text-sm font-bold text-teal-900">Kosong · 0</span>
               ) : (
@@ -316,11 +363,37 @@ export function PartWholeBondDiagram({
       )}
 
       {showTenFrame && tenFrameTotal > 0 && (
-        <div className="space-y-1.5" data-tenframe-total={tenFrameTotal}>
+        <div
+          className="space-y-1.5"
+          data-tenframe-total={unknown === "whole" ? undefined : tenFrameTotal}
+        >
           <p className="text-center text-xs font-bold text-teal-900">
-            Rangka sepuluh {tenFrameTotal > 10 ? `(10 + ${tenFrameTotal - 10} lebihan)` : "(hingga 10)"}
+            Rangka sepuluh — perwakilan yang sama bagi benih di atas
+            {unknown === "whole"
+              ? ""
+              : tenFrameTotal > 10
+                ? ` (10 dan ${tenFrameTotal - 10} lagi)`
+                : " (hingga 10)"}
           </p>
-          <div className="le-tenframe" role="img" aria-label={`Rangka sepuluh pertama untuk ${Math.min(10, tenFrameTotal)} daripada ${tenFrameTotal} benih`}>
+          <div className="le-tenframe-legend">
+            <span>
+              <i className="le-legend-swatch" style={{ background: "#fef3c7", border: "1.5px solid #d97706" }} />
+              {labelA} ({countA})
+            </span>
+            <span>
+              <i className="le-legend-swatch" style={{ background: "#ccfbf1", border: "1.5px solid #0f766e" }} />
+              {labelB} ({countB})
+            </span>
+          </div>
+          <div
+            className="le-tenframe"
+            role="img"
+            aria-label={
+              unknown === "whole"
+                ? "Rangka sepuluh pertama untuk membantu membilang benih"
+                : `Rangka sepuluh pertama untuk ${Math.min(10, tenFrameTotal)} daripada ${tenFrameTotal} benih`
+            }
+          >
             {Array.from({ length: 10 }, (_, idx) => {
               const part = idx < countA ? "a" : idx < countA + countB ? "b" : null;
               return (
@@ -331,7 +404,15 @@ export function PartWholeBondDiagram({
             })}
           </div>
           {tenFrameTotal > 10 && (
-            <div className="le-tenframe" role="img" aria-label={`Rangka sepuluh kedua untuk baki ${tenFrameTotal - 10} benih`}>
+            <div
+              className="le-tenframe"
+              role="img"
+              aria-label={
+                unknown === "whole"
+                  ? "Rangka sepuluh kedua untuk baki benih"
+                  : `Rangka sepuluh kedua untuk baki ${tenFrameTotal - 10} benih`
+              }
+            >
               {Array.from({ length: 10 }, (_, idx) => {
                 const overall = 10 + idx;
                 const part = overall < countA ? "a" : overall < countA + countB ? "b" : null;

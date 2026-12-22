@@ -14,7 +14,7 @@ import {
   cueItemFor,
   SukuVoiceControls,
 } from "./SukuVoiceEngine";
-import { StorySceneFocus } from "./EngineWidgetRegistry";
+import { StorySceneFocus, PartWholeBondDiagram } from "./EngineWidgetRegistry";
 import {
   IntroRunner,
   DemoRunner,
@@ -44,13 +44,18 @@ function EngineStoryScene({ spec }) {
   const raw = String(voice.cue ?? "");
   const active = raw.startsWith("story:") ? Number(raw.split(":")[1]) : -1;
   return (
-    <StorySceneFocus
-      src={spec.storyArt.opening.src}
-      alt={spec.storyArt.opening.alt}
-      trackValues={spec.stops.misi.trackValues}
-      trackCaption={spec.stops.misi.trackCaption}
-      active={active}
-    />
+    <>
+      <StorySceneFocus
+        src={spec.storyArt.opening.src}
+        alt={spec.storyArt.opening.alt}
+        trackValues={spec.stops.misi.trackValues}
+        trackCaption={spec.stops.misi.trackCaption}
+        active={active}
+      />
+      {spec.stops.misi.widgetType === "part_whole_diagram" && spec.stops.misi.widgetProps && (
+        <PartWholeBondDiagram {...spec.stops.misi.widgetProps} />
+      )}
+    </>
   );
 }
 
@@ -95,7 +100,26 @@ function EngineLessonBody({
     setStage(nextStage);
   };
 
+  const includeMisiAkhirInCore = Boolean(spec.meta.includeMisiAkhirInCore);
   const quizList = quizSet === "bonus" ? spec.stops.pengukuhan.bonus : spec.stops.pengukuhan.core;
+
+  async function settleCore(payloadAnswers) {
+    if (saving.current) return false;
+    saving.current = true;
+    setBusy(true);
+    setErr("");
+    try {
+      const val = !isPreview && onCoreComplete ? await onCoreComplete(payloadAnswers) : null;
+      setAward(val);
+      return true;
+    } catch {
+      setErr("Kemajuan belum disimpan. Cuba sekali lagi.");
+      return false;
+    } finally {
+      setBusy(false);
+      saving.current = false;
+    }
+  }
 
   async function handleQuizStepComplete(answerRecord) {
     if (saving.current) return;
@@ -108,22 +132,42 @@ function EngineLessonBody({
       return;
     }
 
+    if (quizSet === "core" && includeMisiAkhirInCore) {
+      // Story resolution (Misi Akhir) completes core BEFORE reward settlement!
+      goStage(6);
+      return;
+    }
+
+    if (quizSet === "core") {
+      const saved = await settleCore([...target.current]);
+      if (saved) setQuizSet("choice");
+      return;
+    }
+
     saving.current = true;
     setBusy(true);
     try {
-      if (quizSet === "core") {
-        const val = !isPreview && onCoreComplete ? await onCoreComplete([...target.current]) : null;
-        setAward(val);
-        setQuizSet("choice");
-      } else {
-        if (!isPreview && onBonusComplete) await onBonusComplete([...target.current]);
-        goStage(6);
-      }
+      if (!isPreview && onBonusComplete) await onBonusComplete([...target.current]);
+      goStage(includeMisiAkhirInCore ? 7 : 6);
     } catch {
-      setErr("Kemajuan belum disimpan. Cuba sekali lagi.");
+      setErr("Kemajuan bonus belum disimpan. Cuba sekali lagi.");
     } finally {
       setBusy(false);
       saving.current = false;
+    }
+  }
+
+  async function handleMisiAkhirComplete(answerRecord) {
+    if (!includeMisiAkhirInCore) {
+      goStage(7);
+      return;
+    }
+    const coreWithFinish = [...results.current, answerRecord];
+    const saved = await settleCore(coreWithFinish);
+    if (saved) {
+      setQuizSet("choice");
+      setStep(0);
+      setStage(5);
     }
   }
 
@@ -317,7 +361,7 @@ function EngineLessonBody({
                 setQuizSet("bonus");
                 setStep(0);
               }}
-              onSkip={() => goStage(6)}
+              onSkip={() => goStage(includeMisiAkhirInCore ? 7 : 6)}
             />
           ) : (
             <>
@@ -356,16 +400,18 @@ function EngineLessonBody({
               q={spec.stops.misiAkhir.question}
               copy={spec.copy}
               onValidateChoice={onValidateChoice}
-              onNext={() => goStage(7)}
+              onNext={handleMisiAkhirComplete}
             />
           ) : (
             <SequenceOrGapRunner
               recorded={recorded}
               q={spec.stops.misiAkhir.question}
               copy={spec.copy}
-              onNext={() => goStage(7)}
+              onNext={handleMisiAkhirComplete}
             />
           )}
+          {busy && <p role="status">Menyimpan kemajuan...</p>}
+          {err && <p role="alert">{err}</p>}
         </Card>
       )}
 
@@ -387,10 +433,12 @@ function EngineLessonBody({
   );
 }
 
-export default function LearningEngineShell({ spec, recorded, allowMissingClips = false, ...props }) {
+export default function LearningEngineShell({ spec, recorded, allowMissingClips = false, mode = "preview", ...props }) {
+  // Never permit allowMissingClips in student mode (P0 S327 safety invariant).
+  const effectiveAllowMissing = mode === "preview" && Boolean(allowMissingClips);
   return (
-    <SukuVoiceProvider recorded={recorded} allowMissingClips={allowMissingClips}>
-      <EngineLessonBody spec={spec} recorded={recorded} {...props} />
+    <SukuVoiceProvider recorded={recorded} allowMissingClips={effectiveAllowMissing}>
+      <EngineLessonBody spec={spec} recorded={recorded} mode={mode} {...props} />
     </SukuVoiceProvider>
   );
 }

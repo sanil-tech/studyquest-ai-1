@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // scripts/check-learning-engine-spec.mjs
-// Preflight gate for Learning Engine v1 specs (Pilot A Susunan + Pilot B Ikatan).
+// Preflight gate for Learning Engine v1 specs (Pilot A Susunan + Pilot B Ikatan S327).
+import fs from "node:fs";
+import path from "node:path";
 import {
   validateMissionSpec,
-  sanitizeClientMissionSpec,
   assertClientSpecClean,
   computeAudioManifestDigest,
 } from "../base44/shared/learningEngineSpec.mjs";
@@ -24,17 +25,6 @@ import {
   partial,
   voiceScripts,
 } from "../base44/shared/kp2027SusunanModel.mjs";
-import {
-  IKATAN_SCOPE,
-  IKATAN_COPY,
-  IKATAN_MISSION,
-  IKATAN_EXPLORE,
-  IKATAN_CUBA,
-  IKATAN_INGAT,
-  IKATAN_CORE,
-  IKATAN_BONUS,
-  IKATAN_FINISH_QUESTION,
-} from "../base44/shared/kp2027IkatanModel.mjs";
 import { susunanRecorded } from "../src/data/kp2027SusunanRecorded.mjs";
 
 const pilotASpec = {
@@ -73,57 +63,36 @@ const pilotASpec = {
   ],
 };
 
-const pilotBRaw = {
-  meta: {
-    schemaVersion: "1.0",
-    missionId: "kp2027-ikatan-nombor",
-    curriculum: "KP2027",
-    year: IKATAN_SCOPE.year,
-    spCode: IKATAN_SCOPE.sp,
-    title: IKATAN_SCOPE.title,
-  },
-  storyArt: {
-    opening: {
-      src: "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/ikatan-opening-placeholder",
-      alt: "Suku di tepi bangku kebun sedia membahagikan benih.",
-    },
-    closing: {
-      src: "https://media.base44.com/images/public/6a3f271e41dc4ee0d0d5abdf/ikatan-closing-placeholder",
-      alt: "Dua bekas benih Suku telah lengkap disusun.",
-    },
-  },
-  copy: { wrong: IKATAN_COPY.wrong, partial: IKATAN_COPY.partial, promptRecall: IKATAN_COPY.promptRecall },
-  stops: {
-    sapaan: { title: "Kenali misi hari ini", text: IKATAN_MISSION.greeting },
-    misi: { title: "Bahagikan 8 benih Suku", text: IKATAN_MISSION.story },
-    teroka: IKATAN_EXPLORE,
-    cuba: IKATAN_CUBA,
-    ingat: IKATAN_INGAT,
-    pengukuhan: { core: IKATAN_CORE, bonus: IKATAN_BONUS, bonusInterlude: IKATAN_COPY.bonusInterlude },
-    misiAkhir: { title: "Lengkapkan dua bekas Suku", question: IKATAN_FINISH_QUESTION },
-    penutup: { finishText: IKATAN_MISSION.finish, physicalTransferText: IKATAN_MISSION.transfer },
-  },
-  requiredAudioTexts: [IKATAN_COPY.wrong, IKATAN_COPY.bonusInterlude],
-};
-
-const pilotBClient = sanitizeClientMissionSpec(pilotBRaw, { stripReasons: true });
+// Load build-time exported public JSON for Pilot B directly (zero runtime sanitization)
+const pilotBPublic = JSON.parse(
+  fs.readFileSync(path.resolve("src/data/engine/ikatanNomborPublicSpec.json"), "utf8")
+);
+const pilotBAudioPlan = JSON.parse(
+  fs.readFileSync(path.resolve("docs/studyquest/ikatan-pilot-b-audio-plan.json"), "utf8")
+);
 const pilotBReusedAudio = {
-  [IKATAN_COPY.wrong]: susunanRecorded[IKATAN_COPY.wrong],
-  [IKATAN_COPY.bonusInterlude]: susunanRecorded[IKATAN_COPY.bonusInterlude],
+  [pilotBPublic.copy.wrong]: susunanRecorded[pilotBPublic.copy.wrong],
+  [pilotBPublic.stops.pengukuhan.bonusInterlude]:
+    susunanRecorded[pilotBPublic.stops.pengukuhan.bonusInterlude],
 };
 
 const resA = validateMissionSpec(pilotASpec, { audioManifest: susunanRecorded, requireAllAudio: true });
 const leakA = assertClientSpecClean(pilotASpec);
 const digestA = await computeAudioManifestDigest(susunanRecorded);
 
-const resB = validateMissionSpec(pilotBClient, { audioManifest: pilotBReusedAudio, requireAllAudio: true });
-const leakB = assertClientSpecClean(pilotBClient, { strictPengukuhan: true });
+// Validate Pilot B structure + reused clips + 100% coverage of requiredAudioTexts in audio plan
+const resB = validateMissionSpec(pilotBPublic, { audioManifest: pilotBReusedAudio, requireAllAudio: false });
+const leakB = assertClientSpecClean(pilotBPublic, { strictPengukuhan: true });
 const digestB = await computeAudioManifestDigest(pilotBReusedAudio);
 
-if (!resA.valid || !leakA.clean || !resB.valid || !leakB.clean) {
+const planTextSet = new Set(pilotBAudioPlan.clips.map((c) => c.text));
+const missingFromAudioPlan = (pilotBPublic.requiredAudioTexts || []).filter((t) => !planTextSet.has(t));
+
+if (!resA.valid || !leakA.clean || !resB.valid || !leakB.clean || missingFromAudioPlan.length > 0) {
   console.error("Learning Engine Preflight FAILED:");
   for (const e of [...resA.errors, ...resB.errors]) console.error("  - [SPEC]", e);
   for (const l of [...leakA.leaks, ...leakB.leaks]) console.error("  - [LEAK]", l);
+  for (const m of missingFromAudioPlan) console.error("  - [AUDIO_PLAN_MISSING]", m);
   process.exit(1);
 }
 
@@ -139,11 +108,14 @@ console.log(
           clientLeaks: leakA.leaks.length,
         },
         {
-          missionId: pilotBClient.meta.missionId,
+          missionId: pilotBPublic.meta.missionId,
+          requiredAudioTextsCount: pilotBPublic.requiredAudioTexts.length,
+          audioPlanClips: pilotBAudioPlan.uniqueClips,
           reusedClipCount: resB.clipCount,
           reusedAudioSha256: digestB,
+          missingFromAudioPlan: missingFromAudioPlan.length,
           strictPengukuhanClientLeaks: leakB.leaks.length,
-          audioStatus: "pending_owner_approval",
+          audioStatus: pilotBPublic.meta.audioStatus,
         },
       ],
     },

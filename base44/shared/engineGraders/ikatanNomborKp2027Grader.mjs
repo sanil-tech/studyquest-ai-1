@@ -1,47 +1,95 @@
 // base44/shared/engineGraders/ikatanNomborKp2027Grader.mjs
-// Pilot B server-only grader & canonical bank validator for Ikatan Nombor KP2027 (SK 1.2, SP 1.2.1).
-// Never imported into production student bundles under src/.
+// Pilot B SERVER-ONLY grader & canonical bank validator for Ikatan Nombor KP2027 (SK 1.2, SP 1.2.1).
+// NEVER imported by student specs or student bundles under src/.
 import {
   IKATAN_SCOPE,
-  IKATAN_CORE,
+  IKATAN_CORE_WITH_FINISH,
   IKATAN_BONUS,
-  IKATAN_FINISH_QUESTION,
   IKATAN_CUBA,
 } from "../kp2027IkatanModel.mjs";
 
+// Draft-only fixture identifiers (must be replaced by canonical staged IDs upon official release)
 export const IKATAN_DRAFT_LESSON = "pilot-b-ikatan-nombor-draft-lesson";
 export const IKATAN_DRAFT_VERSION = "pilot-b-ikatan-nombor-v1-draft";
 export const IKATAN_DRAFT_TOPIC = "6a67751abb108f8219842e83";
 export const IKATAN_DRAFT_SUBJECT = "6a3f275441dc4ee0d0d5abe9";
 export const IKATAN_DRAFT_NAME = "Nombor hingga 100 — Ikatan Nombor";
-export const IKATAN_MARKER = "kp2027-ikatan-s326-pilot-b";
+export const IKATAN_MARKER = "kp2027-ikatan-s327-pilot-b";
 
 const QUESTION_BY_ID = new Map(
-  [...IKATAN_CUBA.filter((q) => q.interactionMode === "single_choice"), ...IKATAN_CORE, ...IKATAN_BONUS, IKATAN_FINISH_QUESTION].map(
-    (q) => [q.id, q]
-  )
+  [
+    ...IKATAN_CUBA.filter((q) => q.interactionMode === "single_choice"),
+    ...IKATAN_CORE_WITH_FINISH,
+    ...IKATAN_BONUS,
+  ].map((q) => [q.id, q])
 );
+
+function buildUnsolvedHelperDiagram(diagram) {
+  if (!diagram) return null;
+  const out = { ...diagram };
+  delete out.resolvedWhole;
+  delete out.resolvedPartA;
+  delete out.resolvedPartB;
+  if (out.unknown === "whole") out.whole = null;
+  if (out.unknown === "partA") out.partA = null;
+  if (out.unknown === "partB") out.partB = null;
+  if (out.unknown === "bothParts") {
+    out.partA = null;
+    out.partB = null;
+  }
+  return out;
+}
+
+function buildResolvedDiagram(diagram) {
+  if (!diagram) return null;
+  return {
+    whole: diagram.unknown === "whole" ? diagram.resolvedWhole ?? diagram.whole : diagram.whole,
+    partA: diagram.unknown === "partA" ? diagram.resolvedPartA ?? diagram.partA : diagram.partA,
+    partB: diagram.unknown === "partB" ? diagram.resolvedPartB ?? diagram.partB : diagram.partB,
+    unknown: null,
+    showObjects: diagram.showObjects !== false,
+    showTenFrame: Boolean(diagram.showTenFrame),
+  };
+}
 
 /**
  * Server-authoritative single-question validator (`mode: "check"`).
- * Allows client UI to stay 100% free of Pengukuhan answer keys and exclusive post-answer reasons.
+ * Strict scalar `choiceValue` only (rejects arrays/objects).
+ * Returns `reason` + `resolvedDiagram` ONLY when correct; returns staged `hint`
+ * and unsolved `helperDiagram` ONLY on attempt >= 2 when wrong.
  */
-export function checkIkatanSingleAnswer(questionId, submittedValue) {
+export function checkIkatanSingleAnswer(questionId, choiceValue, attempt = 1) {
   const q = QUESTION_BY_ID.get(questionId);
-  if (!q || !Array.isArray(q.answer)) {
-    return { valid: false, correct: false, reason: null };
+  const validScalar =
+    (typeof choiceValue === "string" && choiceValue.length > 0 && choiceValue.length <= 40) ||
+    (typeof choiceValue === "number" && Number.isFinite(choiceValue));
+  if (!q || !Array.isArray(q.answer) || !validScalar) {
+    return { valid: false, correct: false, reason: null, hint: null, helperDiagram: null, resolvedDiagram: null };
   }
-  const normalized = Array.isArray(submittedValue) ? submittedValue[0] : submittedValue;
-  const correct = q.answer[0] === normalized;
+  const correct = q.answer[0] === choiceValue;
+  if (correct) {
+    return {
+      valid: true,
+      correct: true,
+      reason: q.reason,
+      resolvedDiagram: buildResolvedDiagram(q.diagram),
+      hint: null,
+      helperDiagram: null,
+    };
+  }
+  const secondOrMore = Number.isInteger(attempt) && attempt >= 2;
   return {
     valid: true,
-    correct,
-    reason: correct ? q.reason : null,
+    correct: false,
+    reason: null,
+    resolvedDiagram: null,
+    hint: secondOrMore && q.hint2 ? q.hint2 : q.hint,
+    helperDiagram: secondOrMore ? buildUnsolvedHelperDiagram(q.diagram) : null,
   };
 }
 
 export function ikatanCanonicalBank(status = "draft") {
-  return [...IKATAN_CORE, ...IKATAN_BONUS].map((q, idx) => ({
+  return [...IKATAN_CORE_WITH_FINISH, ...IKATAN_BONUS].map((q, idx) => ({
     lesson_id: IKATAN_DRAFT_LESSON,
     topic_id: IKATAN_DRAFT_TOPIC,
     subject_id: IKATAN_DRAFT_SUBJECT,
@@ -55,7 +103,7 @@ export function ikatanCanonicalBank(status = "draft") {
     standard_pembelajaran: IKATAN_SCOPE.sp,
     quiz_type: "practice",
     skill_tag: `kp2027-ikatan:${q.skill}`,
-    difficulty: idx < 4 ? "easy" : idx < 10 ? "medium" : "hard",
+    difficulty: idx < 4 ? "easy" : idx < 11 ? "medium" : "hard",
     status,
   }));
 }
@@ -64,7 +112,7 @@ export function matchesIkatanHook(payload) {
   return (
     payload?.ikatan_revision === IKATAN_MARKER &&
     payload?.curriculum_edition === "KP2027" &&
-    payload?.core_count === IKATAN_CORE.length &&
+    payload?.core_count === IKATAN_CORE_WITH_FINISH.length &&
     payload?.bonus_count === IKATAN_BONUS.length
   );
 }
@@ -99,7 +147,7 @@ export function matchesIkatanBank(rows, status = "published") {
 }
 
 export function correctIkatanAnswers(answers, mode) {
-  const set = mode === "complete" ? IKATAN_CORE : mode === "bonus" ? IKATAN_BONUS : null;
+  const set = mode === "complete" ? IKATAN_CORE_WITH_FINISH : mode === "bonus" ? IKATAN_BONUS : null;
   return (
     Boolean(set) &&
     Array.isArray(answers) &&

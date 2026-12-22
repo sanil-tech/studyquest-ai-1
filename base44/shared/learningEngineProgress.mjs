@@ -8,19 +8,19 @@ import {
   withSubtopicPupilLock,
 } from "./subtopicCompletionReward.mjs";
 
-const ALLOWED_INPUT_KEYS = new Set([
-  "lesson_version_id",
-  "child_session_token",
-  "mode",
-  "answers",
-  "question_id",
-  "choice_value",
-]);
-const ALLOWED_MODES = new Set(["read", "check", "complete", "bonus"]);
+const MODE_INPUT_KEYS = Object.freeze({
+  read: new Set(["lesson_version_id", "child_session_token", "mode"]),
+  check: new Set(["lesson_version_id", "child_session_token", "mode", "question_id", "choice_value", "attempt"]),
+  complete: new Set(["lesson_version_id", "child_session_token", "mode", "answers"]),
+  bonus: new Set(["lesson_version_id", "child_session_token", "mode", "answers"]),
+});
 
 const fail = (status, error) => ({ status, body: { success: false, error } });
 const ok = (body) => ({ status: 200, body: { success: true, ...body } });
 const norm = (x) => String(x ?? "").trim().toLowerCase();
+const isValidScalarChoice = (v) =>
+  (typeof v === "string" && v.length > 0 && v.length <= 40) ||
+  (typeof v === "number" && Number.isFinite(v));
 
 /**
  * Resolves a registered mission grader by pinned lesson_version_id.
@@ -31,27 +31,33 @@ export function resolveEngineGrader(versionId, graders = []) {
 }
 
 /**
- * Executes server-authoritative read/complete/bonus progress operations for any
+ * Executes server-authoritative read/check/complete/bonus progress operations for any
  * Learning Engine v1 mission grader.
- *
- * Security invariants:
- * - Strict input key whitelist; rejects answers on read mode.
- * - Active child pupil eligibility check (year/role/lock/status).
- * - Exact pinned Lesson + LessonVersion + STORY_HOOK + QuestionBank verification.
- * - Server-only answer validation (ignores client `independent` for mastery/TP).
- * - Serialized atomic lock (`withSubtopicPupilLock`) + conditional settlement.
- * - O(1) entity_list calls (3 filters total regardless of cohort size).
  */
 export async function enginePracticeOperation(db, studentId, input, grader) {
+  const allowedKeys = input && typeof input.mode === "string" ? MODE_INPUT_KEYS[input.mode] : null;
   if (
     !grader ||
     !input ||
+    !allowedKeys ||
     input.lesson_version_id !== grader.versionId ||
-    !ALLOWED_MODES.has(input.mode) ||
-    Object.keys(input).some((k) => !ALLOWED_INPUT_KEYS.has(k)) ||
-    (input.mode === "read" && input.answers !== undefined)
+    Object.keys(input).some((k) => !allowedKeys.has(k))
   ) {
     return fail(400, "Permintaan misi tidak sah.");
+  }
+
+  if (input.mode === "check") {
+    const attemptValid =
+      input.attempt === undefined ||
+      (Number.isInteger(input.attempt) && input.attempt >= 1 && input.attempt <= 20);
+    if (
+      typeof input.question_id !== "string" ||
+      !input.question_id.trim() ||
+      !isValidScalarChoice(input.choice_value) ||
+      !attemptValid
+    ) {
+      return fail(400, "Format semakan jawapan tidak sah.");
+    }
   }
 
   const allowedYears = grader.allowedYears || ["1", "tahun 1"];
@@ -88,12 +94,18 @@ export async function enginePracticeOperation(db, studentId, input, grader) {
   }
 
   if (input.mode === "check") {
-    if (typeof grader.checkSingle !== "function" || typeof input.question_id !== "string") {
+    if (typeof grader.checkSingle !== "function") {
       return fail(400, "Semakan soalan tidak disokong untuk misi ini.");
     }
-    const verdict = grader.checkSingle(input.question_id, input.choice_value);
+    const verdict = grader.checkSingle(input.question_id, input.choice_value, input.attempt ?? 1);
     if (!verdict?.valid) return fail(404, "Soalan tidak ditemui.");
-    return ok({ correct: verdict.correct, reason: verdict.correct ? verdict.reason : null });
+    return ok({
+      correct: verdict.correct,
+      reason: verdict.correct ? verdict.reason : null,
+      resolvedDiagram: verdict.correct ? verdict.resolvedDiagram ?? null : null,
+      hint: !verdict.correct ? verdict.hint ?? null : null,
+      helperDiagram: !verdict.correct ? verdict.helperDiagram ?? null : null,
+    });
   }
 
   if (input.mode !== "read" && !grader.gradeAnswers(input.answers, input.mode)) {

@@ -1,0 +1,1032 @@
+{
+  "meta": {
+    "schemaVersion": "1.0",
+    "missionId": "kp2027-ikatan-nombor",
+    "curriculum": "KP2027",
+    "year": "Tahun 1",
+    "skCode": "1.2",
+    "spCode": "1.2.1",
+    "title": "Ikatan Nombor",
+    "source": "DK Matematik Tahun 1 KP2027 (SK 1.2, SP 1.2.1 — ikatan nombor dua bahagian 0–9 hingga jumlah 18; indikator TP2 bersama kedudukan pada m.s. 38). Susunan halaman Buku Teks Prisma belum disahkan.",
+    "revision": "pilot-b-s327-audio-pending",
+    "audioStatus": "pending_owner_approval",
+    "includeMisiAkhirInCore": true
+  },
+  "theme": {
+    "worldHeader": "Kebun Suku Penyu",
+    "portraitAlt": "Suku Penyu memandang murid sambil melambai mesra di kebun."
+  },
+  "storyArt": {
+    "opening": {
+      "src": "__ASSET_KEBUN_OPENING__",
+      "alt": "Suku Penyu berdiri di tepi bangku kayu kebun yang sedia untuk membahagikan 8 benih ke dua bekas."
+    },
+    "closing": {
+      "src": "__ASSET_KEBUN_OPENING__",
+      "alt": "Suku Penyu di kebun selepas 8 benih siap dibahagikan kepada 5 dan 3."
+    }
+  },
+  "copy": {
+    "wrong": "Belum tepat. Mari fikir dan cuba sekali lagi.",
+    "partial": "Bagus! Teruskan langkah seterusnya.",
+    "promptRecall": "Fikir dahulu. Sudah sedia? Ketik lihat jawapan."
+  },
+  "stops": {
+    "sapaan": {
+      "title": "Kenali misi hari ini",
+      "text": "Hai, kawan! Bagus sekali kamu jumpa beg benih tadi. Hari ini kita belajar membahagi benih dengan ikatan nombor!",
+      "nextLabel": "Ke Misi"
+    },
+    "misi": {
+      "title": "Bahagikan 8 benih Suku",
+      "text": "Suku ada lapan biji benih untuk dua bekas kecil di kebun. Bagaimana kita boleh membahagikan lapan benih ini tanpa mengubah jumlah semua? Jom teroka bersama!",
+      "nextLabel": "Ke Teroka",
+      "widgetType": "part_whole_diagram",
+      "widgetProps": {
+        "whole": 8,
+        "partA": null,
+        "partB": null,
+        "unknown": "bothParts",
+        "showObjects": true,
+        "labelWhole": "Jumlah semua",
+        "labelA": "Bahagian A",
+        "labelB": "Bahagian B",
+        "caption": "8 benih perlu diagihkan ke dalam dua bekas tanpa mengubah jumlah semua"
+      }
+    },
+    "teroka": [
+      {
+        "id": "ik-teroka-1",
+        "widgetType": "part_whole_diagram",
+        "title": "Bahagian dan jumlah semua",
+        "lead": "Satu kumpulan benih boleh dilihat sebagai dua bahagian dan satu jumlah semua.",
+        "frames": [
+          {
+            "whole": 5,
+            "partA": 3,
+            "partB": 2,
+            "unknown": "whole",
+            "focusTarget": "bothParts",
+            "showObjects": true,
+            "lead": "Lihat dua bahagian dahulu. Bahagian A ada 3 benih. Bahagian B ada 2 benih.",
+            "reason": "3 dan 2 ialah dua bahagian yang akan kita gabungkan.",
+            "nextLabel": "Gabungkan jumlah semua",
+            "cueSequence": [
+              {
+                "text": "Lihat Bahagian A. Ada tiga benih.",
+                "focus": "bond:partA"
+              },
+              {
+                "text": "Lihat Bahagian B. Ada dua benih.",
+                "focus": "bond:partB"
+              }
+            ]
+          },
+          {
+            "whole": 5,
+            "partA": 3,
+            "partB": 2,
+            "unknown": null,
+            "focusTarget": "whole",
+            "showObjects": true,
+            "lead": "Sekarang lihat bulatan di atas. Jumlah semua ialah 5.",
+            "reason": "3 dan 2 membentuk 5. Itulah ikatan nombor bagi 5.",
+            "cueSequence": [
+              {
+                "text": "Apabila digabungkan, tiga dan dua membentuk lima. Jumlah semua ialah lima.",
+                "focus": "bond:whole"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ik-teroka-2",
+        "widgetType": "part_whole_diagram",
+        "title": "Jumlah semua kekal apabila diagih semula",
+        "lead": "Satu jumlah boleh dibentuk oleh beberapa pasangan nombor yang berbeza.",
+        "frames": [
+          {
+            "whole": 6,
+            "partA": 4,
+            "partB": 2,
+            "focusTarget": "bothParts",
+            "showObjects": true,
+            "lead": "Mula dengan 6 benih: 4 di Bahagian A dan 2 di Bahagian B.",
+            "reason": "4 dan 2 membentuk 6.",
+            "nextLabel": "Alih 1 benih ke Bahagian B",
+            "cueSequence": [
+              {
+                "text": "Ada enam benih semuanya.",
+                "focus": "bond:whole"
+              },
+              {
+                "text": "Empat di Bahagian A.",
+                "focus": "bond:partA"
+              },
+              {
+                "text": "Dua di Bahagian B. Empat dan dua membentuk enam.",
+                "focus": "bond:partB"
+              }
+            ]
+          },
+          {
+            "whole": 6,
+            "partA": 3,
+            "partB": 3,
+            "focusTarget": "whole",
+            "showObjects": true,
+            "transferIndicator": {
+              "from": "a",
+              "to": "b",
+              "count": 1,
+              "text": "1 benih dialih: Bahagian A → Bahagian B · Jumlah semua kekal 6"
+            },
+            "lead": "1 benih dialih dari Bahagian A ke Bahagian B. Sekarang 3 dan 3.",
+            "reason": "Bahagian berubah, tetapi jumlah semua kekal 6 kerana tiada benih ditambah atau dibuang.",
+            "cueSequence": [
+              {
+                "text": "Satu benih dialih dari Bahagian A ke Bahagian B.",
+                "focus": "bond:bothParts"
+              },
+              {
+                "text": "Sekarang tiga dan tiga. Jumlah semua kekal enam.",
+                "focus": "bond:whole"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ik-teroka-3",
+        "widgetType": "part_whole_diagram",
+        "title": "Pasangan dengan sifar",
+        "lead": "Bagaimana jika satu bahagian kosong?",
+        "frames": [
+          {
+            "whole": 7,
+            "partA": 7,
+            "partB": 0,
+            "focusTarget": "partB",
+            "showObjects": true,
+            "lead": "Bahagian A ada 7 benih. Bahagian B kosong, iaitu sifar.",
+            "reason": "7 dan 0 tetap membentuk 7. Bekas kosong tetap satu bahagian bernilai sifar.",
+            "cueSequence": [
+              {
+                "text": "Bahagian A ada tujuh benih.",
+                "focus": "bond:partA"
+              },
+              {
+                "text": "Bahagian B kosong, iaitu sifar.",
+                "focus": "bond:partB"
+              },
+              {
+                "text": "Tujuh dan sifar tetap membentuk tujuh.",
+                "focus": "bond:whole"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ik-teroka-4",
+        "widgetType": "part_whole_diagram",
+        "title": "Cari bahagian yang hilang",
+        "lead": "Jika kita tahu jumlah semua dan satu bahagian, kita boleh membilang terus untuk mencari bahagian satu lagi.",
+        "frames": [
+          {
+            "whole": 9,
+            "partA": 4,
+            "partB": null,
+            "unknown": "partB",
+            "focusTarget": "partA",
+            "showObjects": true,
+            "lead": "Jumlah semua ialah 9. Bahagian A ada 4 benih. Berapa lagi untuk cukup 9?",
+            "reason": "Jangan teka dahulu — mari kita bilang terus satu demi satu dari 4 hingga 9.",
+            "nextLabel": "Bilang dari 4 hingga 9",
+            "cueSequence": [
+              {
+                "text": "Jumlah semua ialah sembilan.",
+                "focus": "bond:whole"
+              },
+              {
+                "text": "Bahagian A ada empat benih.",
+                "focus": "bond:partA"
+              },
+              {
+                "text": "Mari kita bilang terus dari empat hingga sembilan.",
+                "focus": "bond:partB"
+              }
+            ]
+          },
+          {
+            "whole": 9,
+            "partA": 4,
+            "partB": null,
+            "unknown": "partB",
+            "focusTarget": "partB",
+            "showObjects": true,
+            "countingSteps": {
+              "from": 4,
+              "steps": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "lead": "Mula dari 4, bilang satu demi satu: 5, 6, 7, 8, 9.",
+            "reason": "Kira berapa nombor yang baru disebut pada langkah membilang di atas.",
+            "nextLabel": "Lihat bahagian B",
+            "cueSequence": [
+              {
+                "text": "Mula dari empat, bilang satu demi satu: lima, enam, tujuh, lapan, sembilan.",
+                "focus": "bond:partB"
+              }
+            ]
+          },
+          {
+            "whole": 9,
+            "partA": 4,
+            "partB": 5,
+            "unknown": null,
+            "focusTarget": "whole",
+            "showObjects": true,
+            "countingSteps": {
+              "from": 4,
+              "steps": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "lead": "Ada 5 langkah semuanya. Jadi, Bahagian B ada 5 benih.",
+            "reason": "4 dan 5 membentuk 9. Kita boleh semak dengan membilang semua benih.",
+            "cueSequence": [
+              {
+                "text": "Ada lima langkah. Jadi, Bahagian B ada lima benih.",
+                "focus": "bond:partB"
+              },
+              {
+                "text": "Empat dan lima membentuk sembilan.",
+                "focus": "bond:whole"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ik-teroka-5",
+        "widgetType": "part_whole_diagram",
+        "title": "Ikatan nombor hingga lapan belas",
+        "lead": "Dua bahagian satu digit (0 hingga 9) boleh membentuk jumlah melebihi 10 hingga 18.",
+        "frames": [
+          {
+            "whole": 13,
+            "partA": 8,
+            "partB": 5,
+            "focusTarget": "whole",
+            "showObjects": true,
+            "showTenFrame": true,
+            "lead": "Lihat 8 benih di Bahagian A dan 5 benih di Bahagian B. Rangka sepuluh di bawah menunjukkan benih yang sama.",
+            "reason": "8 dan 5 memenuhi 10 dan 3 lagi — jumlah semua ialah 13.",
+            "nextLabel": "Lihat jumlah terbesar",
+            "cueSequence": [
+              {
+                "text": "Bahagian A ada lapan benih dan Bahagian B ada lima benih.",
+                "focus": "bond:bothParts"
+              },
+              {
+                "text": "Rangka sepuluh menunjukkan benih yang sama: sepuluh dan tiga lagi. Semuanya tiga belas.",
+                "focus": "bond:whole"
+              }
+            ]
+          },
+          {
+            "whole": 18,
+            "partA": 9,
+            "partB": 9,
+            "focusTarget": "bothParts",
+            "showObjects": true,
+            "showTenFrame": true,
+            "lead": "Pasangan terbesar bagi dua bahagian satu digit ialah 9 dan 9.",
+            "reason": "9 dan 9 membentuk 18 — jumlah terbesar dalam ikatan nombor dua bahagian satu digit.",
+            "cueSequence": [
+              {
+                "text": "Sembilan dan sembilan membentuk lapan belas. Ini jumlah terbesar bagi dua nombor satu digit.",
+                "focus": "bond:whole"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cuba": [
+      {
+        "id": "ik-c1",
+        "interactionMode": "split_collection",
+        "prompt": "Cari pasangan nombor baharu bagi 6 (selain pasangan 4 dan 2, termasuk tukar tempat). Ketik butang alih benih, kemudian tekan Semak pembahagian.",
+        "read": "Cari pasangan nombor baharu bagi enam selain empat dan dua. Ketik butang alih benih, kemudian tekan Semak pembahagian.",
+        "total": 6,
+        "initialA": 4,
+        "minPart": 0,
+        "maxPart": 9,
+        "validationMode": "new_unordered_pair",
+        "hint": "Ketik butang alih untuk memindahkan benih sehingga mendapat pasangan nombor baharu, kemudian tekan Semak pembahagian.",
+        "swapHint": "Dua dan empat ialah pasangan nombor yang sama dengan empat dan dua cuma bertukar bekas. Cuba alih lagi untuk pasangan nombor baharu!",
+        "successSummary": "Bahagian berubah, tetapi jumlah semua kekal 6 benih.",
+        "successAudio": "Wah, betul! Bahagian berubah, tetapi jumlah semua kekal enam benih.",
+        "confirmLabel": "Semak pembahagian"
+      },
+      {
+        "id": "ik-c2",
+        "interactionMode": "split_collection",
+        "prompt": "Tunjukkan pasangan dengan sifar bagi jumlah 5 (kosongkan satu bekas). Ketik butang alih, kemudian tekan Semak pasangan sifar.",
+        "read": "Tunjukkan pasangan dengan sifar bagi jumlah lima dengan mengosongkan satu bekas. Ketik butang alih, kemudian tekan Semak pasangan sifar.",
+        "total": 5,
+        "initialA": 3,
+        "minPart": 0,
+        "maxPart": 9,
+        "validationMode": "zero_pair",
+        "hint": "Alih semua benih ke satu bekas sahaja supaya bekas satu lagi menjadi sifar, kemudian tekan Semak pasangan sifar.",
+        "successSummary": "Satu bahagian kosong bernilai sifar, dan jumlah semua kekal 5 benih.",
+        "successAudio": "Wah, betul! Satu bahagian kosong bernilai sifar, dan jumlah semua kekal lima benih.",
+        "confirmLabel": "Semak pasangan sifar"
+      },
+      {
+        "id": "ik-c3",
+        "interactionMode": "split_collection",
+        "prompt": "Bahagikan 12 benih kepada pasangan baharu satu digit (selain 6 dan 6). Ketik butang alih, kemudian tekan Semak pembahagian.",
+        "read": "Bahagikan dua belas benih kepada pasangan baharu satu digit selain enam dan enam. Ketik butang alih, kemudian tekan Semak pembahagian.",
+        "total": 12,
+        "initialA": 6,
+        "minPart": 0,
+        "maxPart": 9,
+        "validationMode": "new_unordered_pair",
+        "hint": "Alih benih antara Bahagian A dan Bahagian B supaya setiap bahagian antara 0 hingga 9, kemudian tekan Semak pembahagian.",
+        "successSummary": "Kedua-dua bahagian ialah nombor satu digit, dan jumlah semua kekal 12 benih.",
+        "successAudio": "Wah, betul! Kedua-dua bahagian ialah nombor satu digit, dan jumlah semua kekal dua belas benih.",
+        "confirmLabel": "Semak pembahagian"
+      },
+      {
+        "id": "ik-c4",
+        "interactionMode": "single_choice",
+        "title": "Bahagian A ada 4 benih dan Bahagian B ada 5 benih. Berapakah jumlah semua?",
+        "readQuestion": "Bahagian A ada empat benih dan Bahagian B ada lima benih. Berapakah jumlah semua?",
+        "choices": [
+          {
+            "label": "8",
+            "value": 8,
+            "spoken": "lapan"
+          },
+          {
+            "label": "9",
+            "value": 9,
+            "spoken": "sembilan"
+          },
+          {
+            "label": "10",
+            "value": 10,
+            "spoken": "sepuluh"
+          }
+        ],
+        "hint": "Gabungkan benih di Bahagian A dan Bahagian B dengan membilang terus.",
+        "diagramAlways": true,
+        "diagram": {
+          "whole": null,
+          "partA": 4,
+          "partB": 5,
+          "unknown": "whole",
+          "showObjects": true
+        }
+      },
+      {
+        "id": "ik-c5",
+        "interactionMode": "single_choice",
+        "title": "Jumlah semua ialah 11. Bahagian A ada 6 benih. Berapakah benih di Bahagian B?",
+        "readQuestion": "Jumlah semua ialah sebelas. Bahagian A ada enam benih. Berapakah benih di Bahagian B?",
+        "choices": [
+          {
+            "label": "4",
+            "value": 4,
+            "spoken": "empat"
+          },
+          {
+            "label": "5",
+            "value": 5,
+            "spoken": "lima"
+          },
+          {
+            "label": "6",
+            "value": 6,
+            "spoken": "enam"
+          }
+        ],
+        "hint": "Bilang terus dari enam sehingga sampai sebelas.",
+        "diagramAlways": true,
+        "diagram": {
+          "whole": 11,
+          "partA": 6,
+          "partB": null,
+          "unknown": "partB",
+          "showObjects": true
+        }
+      }
+    ],
+    "ingat": [
+      {
+        "id": "ik-i1",
+        "ask": "Jika benih dialih antara dua bahagian tanpa menambah atau membuang, adakah jumlah semua berubah?",
+        "answer": "Tidak berubah. Bahagian boleh berubah, tetapi jumlah semua kekal sama.",
+        "widgetType": "part_whole_diagram",
+        "widgetProps": {
+          "whole": 6,
+          "partA": 3,
+          "partB": 3,
+          "showObjects": true,
+          "caption": "4 dan 2, atau 3 dan 3 — jumlah semua kekal 6"
+        }
+      },
+      {
+        "id": "ik-i2",
+        "ask": "Jika semua 6 benih di Bahagian A dan Bahagian B kosong, apakah ikatan nombornya?",
+        "answer": "Enam dan sifar membentuk enam. Bekas kosong mewakili sifar.",
+        "widgetType": "part_whole_diagram",
+        "widgetProps": {
+          "whole": 6,
+          "partA": 6,
+          "partB": 0,
+          "showObjects": true,
+          "caption": "6 dan 0 membentuk 6"
+        }
+      },
+      {
+        "id": "ik-i3",
+        "ask": "Jumlah semua ialah 10 dan satu bahagian ialah 7. Bagaimana mencari bahagian satu lagi?",
+        "answer": "Bilang terus dari tujuh hingga sepuluh. Bahagian satu lagi ialah tiga.",
+        "widgetType": "part_whole_diagram",
+        "widgetProps": {
+          "whole": 10,
+          "partA": 7,
+          "partB": 3,
+          "showObjects": true,
+          "caption": "7 dan 3 membentuk 10"
+        }
+      },
+      {
+        "id": "ik-i4",
+        "ask": "Berapakah jumlah terbesar bagi dua bahagian satu digit (0 hingga 9)?",
+        "answer": "Lapan belas, iaitu apabila kedua-dua bahagian ialah sembilan dan sembilan.",
+        "widgetType": "part_whole_diagram",
+        "widgetProps": {
+          "whole": 18,
+          "partA": 9,
+          "partB": 9,
+          "showObjects": true,
+          "showTenFrame": true,
+          "caption": "9 dan 9 membentuk 18"
+        }
+      }
+    ],
+    "pengukuhan": {
+      "core": [
+        {
+          "id": "ik-k1",
+          "skill": "cari_jumlah_kecil",
+          "interactionMode": "single_choice",
+          "title": "Bahagian A ada 3 benih dan Bahagian B ada 4 benih. Berapakah jumlah semua?",
+          "readQuestion": "Bahagian A ada tiga benih dan Bahagian B ada empat benih. Berapakah jumlah semua?",
+          "choices": [
+            {
+              "label": "7",
+              "value": 7,
+              "spoken": "tujuh"
+            },
+            {
+              "label": "6",
+              "value": 6,
+              "spoken": "enam"
+            },
+            {
+              "label": "8",
+              "value": 8,
+              "spoken": "lapan"
+            }
+          ],
+          "hint": "Gabungkan bilangan di Bahagian A dan Bahagian B.",
+          "diagramAlways": true,
+          "diagram": {
+            "whole": null,
+            "partA": 3,
+            "partB": 4,
+            "unknown": "whole",
+            "showObjects": true
+          },
+          "answerLength": 1
+        },
+        {
+          "id": "ik-k2",
+          "skill": "pasangan_sifar",
+          "interactionMode": "single_choice",
+          "title": "Jumlah semua ialah 8. Bahagian A ada 8 benih. Berapakah benih di Bahagian B?",
+          "readQuestion": "Jumlah semua ialah lapan. Bahagian A ada lapan benih. Berapakah benih di Bahagian B?",
+          "choices": [
+            {
+              "label": "8",
+              "value": 8,
+              "spoken": "lapan"
+            },
+            {
+              "label": "1",
+              "value": 1,
+              "spoken": "satu"
+            },
+            {
+              "label": "0",
+              "value": 0,
+              "spoken": "sifar"
+            }
+          ],
+          "hint": "Semua lapan benih sudah berada di Bahagian A. Fikirkan berapa baki di Bahagian B.",
+          "diagramAlways": true,
+          "diagram": {
+            "whole": 8,
+            "partA": 8,
+            "partB": null,
+            "unknown": "partB",
+            "showObjects": true
+          },
+          "answerLength": 1
+        },
+        {
+          "id": "ik-k3",
+          "skill": "pasangan_sama",
+          "interactionMode": "single_choice",
+          "title": "Dua bahagian sama banyak membentuk jumlah 10. Berapa benih di setiap bahagian?",
+          "readQuestion": "Dua bahagian sama banyak membentuk jumlah sepuluh. Berapa benih di setiap bahagian?",
+          "choices": [
+            {
+              "label": "4",
+              "value": 4,
+              "spoken": "empat"
+            },
+            {
+              "label": "5",
+              "value": 5,
+              "spoken": "lima"
+            },
+            {
+              "label": "6",
+              "value": 6,
+              "spoken": "enam"
+            }
+          ],
+          "hint": "Fikirkan satu nombor yang apabila digandingkan dengan nombor yang sama menjadi sepuluh.",
+          "diagramAlways": false,
+          "answerLength": 1
+        },
+        {
+          "id": "ik-k4",
+          "skill": "jumlah_kekal",
+          "interactionMode": "single_choice",
+          "title": "Asalnya ada 4 dan 3 benih (jumlah 7). Suku alih 1 benih supaya menjadi 5 dan 2. Berapakah jumlah semua sekarang?",
+          "readQuestion": "Asalnya ada empat dan tiga benih, jumlah tujuh. Suku alih satu benih supaya menjadi lima dan dua. Berapakah jumlah semua sekarang?",
+          "choices": [
+            {
+              "label": "7",
+              "value": 7,
+              "spoken": "tujuh"
+            },
+            {
+              "label": "8",
+              "value": 8,
+              "spoken": "lapan"
+            },
+            {
+              "label": "6",
+              "value": 6,
+              "spoken": "enam"
+            }
+          ],
+          "hint": "Fikirkan sama ada Suku menambah atau membuang sebarang benih.",
+          "diagramAlways": false,
+          "answerLength": 1
+        },
+        {
+          "id": "ik-k5",
+          "skill": "cari_bahagian_a_hilang",
+          "interactionMode": "single_choice",
+          "title": "Jumlah semua ialah 9. Bahagian B ada 6 benih. Berapakah benih di Bahagian A?",
+          "readQuestion": "Jumlah semua ialah sembilan. Bahagian B ada enam benih. Berapakah benih di Bahagian A?",
+          "choices": [
+            {
+              "label": "2",
+              "value": 2,
+              "spoken": "dua"
+            },
+            {
+              "label": "4",
+              "value": 4,
+              "spoken": "empat"
+            },
+            {
+              "label": "3",
+              "value": 3,
+              "spoken": "tiga"
+            }
+          ],
+          "hint": "Bilang terus dari enam sehingga mencapai sembilan.",
+          "diagramAlways": true,
+          "diagram": {
+            "whole": 9,
+            "partA": null,
+            "partB": 6,
+            "unknown": "partA",
+            "showObjects": false
+          },
+          "answerLength": 1
+        },
+        {
+          "id": "ik-k6",
+          "skill": "pasangan_alternatif_sama_jumlah",
+          "interactionMode": "single_choice",
+          "title": "4 dan 2 membentuk 6. Pasangan nombor baharu manakah yang juga membentuk 6?",
+          "readQuestion": "Empat dan dua membentuk enam. Pasangan nombor baharu manakah yang juga membentuk enam?",
+          "choices": [
+            {
+              "label": "3 dan 2",
+              "value": "3-2",
+              "spoken": "tiga dan dua"
+            },
+            {
+              "label": "3 dan 3",
+              "value": "3-3",
+              "spoken": "tiga dan tiga"
+            },
+            {
+              "label": "4 dan 3",
+              "value": "4-3",
+              "spoken": "empat dan tiga"
+            }
+          ],
+          "hint": "Semak setiap pasangan untuk mencari yang membentuk jumlah tepat enam.",
+          "diagramAlways": false,
+          "answerLength": 1
+        },
+        {
+          "id": "ik-k7",
+          "skill": "cari_jumlah_melebihi_10",
+          "interactionMode": "single_choice",
+          "title": "Bahagian A ada 8 benih dan Bahagian B ada 5 benih. Berapakah jumlah semua?",
+          "readQuestion": "Bahagian A ada lapan benih dan Bahagian B ada lima benih. Berapakah jumlah semua?",
+          "choices": [
+            {
+              "label": "13",
+              "value": 13,
+              "spoken": "tiga belas"
+            },
+            {
+              "label": "12",
+              "value": 12,
+              "spoken": "dua belas"
+            },
+            {
+              "label": "14",
+              "value": 14,
+              "spoken": "empat belas"
+            }
+          ],
+          "hint": "Penuhkan sepuluh dahulu daripada lapan, kemudian kira lebihan benih.",
+          "diagramAlways": false,
+          "answerLength": 1
+        },
+        {
+          "id": "ik-k8",
+          "skill": "cari_bahagian_melebihi_10",
+          "interactionMode": "single_choice",
+          "title": "Jumlah semua ialah 14. Bahagian A ada 6 benih. Berapakah benih di Bahagian B?",
+          "readQuestion": "Jumlah semua ialah empat belas. Bahagian A ada enam benih. Berapakah benih di Bahagian B?",
+          "choices": [
+            {
+              "label": "7",
+              "value": 7,
+              "spoken": "tujuh"
+            },
+            {
+              "label": "9",
+              "value": 9,
+              "spoken": "sembilan"
+            },
+            {
+              "label": "8",
+              "value": 8,
+              "spoken": "lapan"
+            }
+          ],
+          "hint": "Fikir berapa langkah dari enam untuk cukup sepuluh, kemudian sampai empat belas.",
+          "diagramAlways": true,
+          "diagram": {
+            "whole": 14,
+            "partA": 6,
+            "partB": null,
+            "unknown": "partB",
+            "showObjects": false
+          },
+          "answerLength": 1
+        },
+        {
+          "id": "ik-k9",
+          "skill": "pasangan_maksimum",
+          "interactionMode": "single_choice",
+          "title": "Bahagian A ada 9 benih dan Bahagian B ada 9 benih. Berapakah jumlah semua?",
+          "readQuestion": "Bahagian A ada sembilan benih dan Bahagian B ada sembilan benih. Berapakah jumlah semua?",
+          "choices": [
+            {
+              "label": "17",
+              "value": 17,
+              "spoken": "tujuh belas"
+            },
+            {
+              "label": "18",
+              "value": 18,
+              "spoken": "lapan belas"
+            },
+            {
+              "label": "19",
+              "value": 19,
+              "spoken": "sembilan belas"
+            }
+          ],
+          "hint": "Penuhkan sepuluh daripada sembilan, kemudian lihat baki benih.",
+          "diagramAlways": false,
+          "answerLength": 1
+        },
+        {
+          "id": "ik-k10",
+          "skill": "aplikasi_kebun_bahagian_a",
+          "interactionMode": "single_choice",
+          "title": "Aina ada 12 benih. 7 benih diletakkan di Bahagian B. Berapakah benih di Bahagian A?",
+          "readQuestion": "Aina ada dua belas benih. Tujuh benih diletakkan di Bahagian B. Berapakah benih di Bahagian A?",
+          "choices": [
+            {
+              "label": "5",
+              "value": 5,
+              "spoken": "lima"
+            },
+            {
+              "label": "6",
+              "value": 6,
+              "spoken": "enam"
+            },
+            {
+              "label": "4",
+              "value": 4,
+              "spoken": "empat"
+            }
+          ],
+          "hint": "Bilang terus dari tujuh sehingga mencapai dua belas.",
+          "diagramAlways": false,
+          "answerLength": 1
+        }
+      ],
+      "bonus": [
+        {
+          "id": "ik-b1",
+          "skill": "bonus_sifar_minimum",
+          "interactionMode": "single_choice",
+          "title": "Jumlah semua ialah 1. Jika Bahagian A ada 0 benih, berapakah benih di Bahagian B?",
+          "readQuestion": "Jumlah semua ialah satu. Jika Bahagian A ada sifar benih, berapakah benih di Bahagian B?",
+          "choices": [
+            {
+              "label": "0",
+              "value": 0,
+              "spoken": "sifar"
+            },
+            {
+              "label": "1",
+              "value": 1,
+              "spoken": "satu"
+            },
+            {
+              "label": "2",
+              "value": 2,
+              "spoken": "dua"
+            }
+          ],
+          "hint": "Bahagian A kosong, jadi fikirkan di mana benih itu berada.",
+          "diagramAlways": true,
+          "diagram": {
+            "whole": 1,
+            "partA": 0,
+            "partB": null,
+            "unknown": "partB",
+            "showObjects": true
+          },
+          "answerLength": 1
+        },
+        {
+          "id": "ik-b2",
+          "skill": "bonus_pasangan_15",
+          "interactionMode": "single_choice",
+          "title": "Pasangan satu digit manakah yang membentuk 15?",
+          "readQuestion": "Pasangan satu digit manakah yang membentuk lima belas?",
+          "choices": [
+            {
+              "label": "7 dan 7",
+              "value": "7-7",
+              "spoken": "tujuh dan tujuh"
+            },
+            {
+              "label": "8 dan 6",
+              "value": "8-6",
+              "spoken": "lapan dan enam"
+            },
+            {
+              "label": "9 dan 6",
+              "value": "9-6",
+              "spoken": "sembilan dan enam"
+            }
+          ],
+          "hint": "Cari pasangan yang membentuk tepat sepuluh dan lima lagi.",
+          "diagramAlways": false,
+          "answerLength": 1
+        },
+        {
+          "id": "ik-b3",
+          "skill": "bonus_bahagian_17",
+          "interactionMode": "single_choice",
+          "title": "Jumlah semua ialah 17. Satu bahagian ialah 8. Apakah bahagian satu lagi?",
+          "readQuestion": "Jumlah semua ialah tujuh belas. Satu bahagian ialah lapan. Apakah bahagian satu lagi?",
+          "choices": [
+            {
+              "label": "9",
+              "value": 9,
+              "spoken": "sembilan"
+            },
+            {
+              "label": "8",
+              "value": 8,
+              "spoken": "lapan"
+            },
+            {
+              "label": "7",
+              "value": 7,
+              "spoken": "tujuh"
+            }
+          ],
+          "hint": "Dari lapan, fikir berapa lagi untuk cukup sepuluh, kemudian hingga tujuh belas.",
+          "diagramAlways": false,
+          "answerLength": 1
+        }
+      ],
+      "bonusInterlude": "Wah, kamu hebat! Semua soalan utama selesai. Mahu cuba tiga soalan bonus atau kembali selesaikan misi?"
+    },
+    "misiAkhir": {
+      "title": "Lengkapkan dua bekas Suku",
+      "artAlt": "Bangku kebun Suku untuk menyelesaikan pembahagian 8 benih.",
+      "question": {
+        "id": "ik-finish",
+        "skill": "misi_akhir_lapan",
+        "interactionMode": "single_choice",
+        "title": "Suku ada 8 benih untuk dua bekas. Bahagian A sudah diisi 5 benih. Berapa benih untuk Bahagian B?",
+        "readQuestion": "Suku ada lapan benih untuk dua bekas. Bahagian A sudah diisi lima benih. Berapa benih untuk Bahagian B?",
+        "choices": [
+          {
+            "label": "2",
+            "value": 2,
+            "spoken": "dua"
+          },
+          {
+            "label": "3",
+            "value": 3,
+            "spoken": "tiga"
+          },
+          {
+            "label": "4",
+            "value": 4,
+            "spoken": "empat"
+          }
+        ],
+        "hint": "Bilang terus dari lima sehingga mencapai lapan.",
+        "diagramAlways": true,
+        "diagram": {
+          "whole": 8,
+          "partA": 5,
+          "partB": null,
+          "unknown": "partB",
+          "showObjects": true
+        },
+        "answerLength": 1
+      }
+    },
+    "penutup": {
+      "finishText": "Syabas, kawan! Kamu sudah melengkapkan ikatan benih untuk kedua-dua bekas Suku. Dua bahagian boleh berubah, tetapi jumlah semua tetap sama. Terima kasih kerana membantu Suku!",
+      "physicalTransferText": "Dengan bimbingan ibu bapa, ambil enam sudu kecil atau enam butang besar dan dua pinggan. Cuba bahagikan kepada empat dan dua, kemudian alih satu demi satu sambil mengira jumlah semua. Aktiviti ini pilihan di rumah dan tidak direkod sebagai ujian.",
+      "widgetType": "part_whole_diagram",
+      "widgetProps": {
+        "whole": 8,
+        "partA": 5,
+        "partB": 3,
+        "showObjects": true,
+        "labelWhole": "Jumlah semua",
+        "labelA": "Bahagian A",
+        "labelB": "Bahagian B",
+        "caption": "5 dan 3 membentuk 8 — jumlah semua kekal 8 benih"
+      }
+    }
+  },
+  "requiredAudioTexts": [
+    "Hai, kawan! Bagus sekali kamu jumpa beg benih tadi. Hari ini kita belajar membahagi benih dengan ikatan nombor!",
+    "Suku ada lapan biji benih untuk dua bekas kecil di kebun. Bagaimana kita boleh membahagikan lapan benih ini tanpa mengubah jumlah semua? Jom teroka bersama!",
+    "Belum tepat. Mari fikir dan cuba sekali lagi.",
+    "Wah, kamu hebat! Semua soalan utama selesai. Mahu cuba tiga soalan bonus atau kembali selesaikan misi?",
+    "Syabas, kawan! Kamu sudah melengkapkan ikatan benih untuk kedua-dua bekas Suku. Dua bahagian boleh berubah, tetapi jumlah semua tetap sama. Terima kasih kerana membantu Suku!",
+    "Dengan bimbingan ibu bapa, ambil enam sudu kecil atau enam butang besar dan dua pinggan. Cuba bahagikan kepada empat dan dua, kemudian alih satu demi satu sambil mengira jumlah semua. Aktiviti ini pilihan di rumah dan tidak direkod sebagai ujian.",
+    "Lihat Bahagian A. Ada tiga benih.",
+    "Lihat Bahagian B. Ada dua benih.",
+    "Apabila digabungkan, tiga dan dua membentuk lima. Jumlah semua ialah lima.",
+    "Ada enam benih semuanya.",
+    "Empat di Bahagian A.",
+    "Dua di Bahagian B. Empat dan dua membentuk enam.",
+    "Satu benih dialih dari Bahagian A ke Bahagian B.",
+    "Sekarang tiga dan tiga. Jumlah semua kekal enam.",
+    "Bahagian A ada tujuh benih.",
+    "Bahagian B kosong, iaitu sifar.",
+    "Tujuh dan sifar tetap membentuk tujuh.",
+    "Jumlah semua ialah sembilan.",
+    "Bahagian A ada empat benih.",
+    "Mari kita bilang terus dari empat hingga sembilan.",
+    "Mula dari empat, bilang satu demi satu: lima, enam, tujuh, lapan, sembilan.",
+    "Ada lima langkah. Jadi, Bahagian B ada lima benih.",
+    "Empat dan lima membentuk sembilan.",
+    "Bahagian A ada lapan benih dan Bahagian B ada lima benih.",
+    "Rangka sepuluh menunjukkan benih yang sama: sepuluh dan tiga lagi. Semuanya tiga belas.",
+    "Sembilan dan sembilan membentuk lapan belas. Ini jumlah terbesar bagi dua nombor satu digit.",
+    "Cari pasangan nombor baharu bagi enam selain empat dan dua. Ketik butang alih benih, kemudian tekan Semak pembahagian.",
+    "Ketik butang alih untuk memindahkan benih sehingga mendapat pasangan nombor baharu, kemudian tekan Semak pembahagian.",
+    "Dua dan empat ialah pasangan nombor yang sama dengan empat dan dua cuma bertukar bekas. Cuba alih lagi untuk pasangan nombor baharu!",
+    "Wah, betul! Bahagian berubah, tetapi jumlah semua kekal enam benih.",
+    "Tunjukkan pasangan dengan sifar bagi jumlah lima dengan mengosongkan satu bekas. Ketik butang alih, kemudian tekan Semak pasangan sifar.",
+    "Alih semua benih ke satu bekas sahaja supaya bekas satu lagi menjadi sifar, kemudian tekan Semak pasangan sifar.",
+    "Wah, betul! Satu bahagian kosong bernilai sifar, dan jumlah semua kekal lima benih.",
+    "Bahagikan dua belas benih kepada pasangan baharu satu digit selain enam dan enam. Ketik butang alih, kemudian tekan Semak pembahagian.",
+    "Alih benih antara Bahagian A dan Bahagian B supaya setiap bahagian antara 0 hingga 9, kemudian tekan Semak pembahagian.",
+    "Wah, betul! Kedua-dua bahagian ialah nombor satu digit, dan jumlah semua kekal dua belas benih.",
+    "Bahagian A ada empat benih dan Bahagian B ada lima benih. Berapakah jumlah semua?",
+    "lapan",
+    "sembilan",
+    "sepuluh",
+    "Gabungkan benih di Bahagian A dan Bahagian B dengan membilang terus.",
+    "Mulakan dari empat, kemudian bilang lima langkah lagi.",
+    "Wah, betul! Empat dan lima membentuk sembilan.",
+    "Jumlah semua ialah sebelas. Bahagian A ada enam benih. Berapakah benih di Bahagian B?",
+    "empat",
+    "lima",
+    "enam",
+    "Bilang terus dari enam sehingga sampai sebelas.",
+    "Mula selepas enam: tujuh, lapan, sembilan, sepuluh, sebelas. Kira berapa langkah itu.",
+    "Wah, betul! Enam dan lima membentuk sebelas.",
+    "Jika benih dialih antara dua bahagian tanpa menambah atau membuang, adakah jumlah semua berubah? Fikir dahulu. Sudah sedia? Ketik lihat jawapan.",
+    "Tidak berubah. Bahagian boleh berubah, tetapi jumlah semua kekal sama.",
+    "Jika semua 6 benih di Bahagian A dan Bahagian B kosong, apakah ikatan nombornya? Fikir dahulu. Sudah sedia? Ketik lihat jawapan.",
+    "Enam dan sifar membentuk enam. Bekas kosong mewakili sifar.",
+    "Jumlah semua ialah 10 dan satu bahagian ialah 7. Bagaimana mencari bahagian satu lagi? Fikir dahulu. Sudah sedia? Ketik lihat jawapan.",
+    "Bilang terus dari tujuh hingga sepuluh. Bahagian satu lagi ialah tiga.",
+    "Berapakah jumlah terbesar bagi dua bahagian satu digit (0 hingga 9)? Fikir dahulu. Sudah sedia? Ketik lihat jawapan.",
+    "Lapan belas, iaitu apabila kedua-dua bahagian ialah sembilan dan sembilan.",
+    "Bahagian A ada tiga benih dan Bahagian B ada empat benih. Berapakah jumlah semua?",
+    "tujuh",
+    "Jumlah semua ialah lapan. Bahagian A ada lapan benih. Berapakah benih di Bahagian B?",
+    "satu",
+    "sifar",
+    "Dua bahagian sama banyak membentuk jumlah sepuluh. Berapa benih di setiap bahagian?",
+    "Asalnya ada empat dan tiga benih, jumlah tujuh. Suku alih satu benih supaya menjadi lima dan dua. Berapakah jumlah semua sekarang?",
+    "Jumlah semua ialah sembilan. Bahagian B ada enam benih. Berapakah benih di Bahagian A?",
+    "dua",
+    "tiga",
+    "Empat dan dua membentuk enam. Pasangan nombor baharu manakah yang juga membentuk enam?",
+    "tiga dan dua",
+    "tiga dan tiga",
+    "empat dan tiga",
+    "Bahagian A ada lapan benih dan Bahagian B ada lima benih. Berapakah jumlah semua?",
+    "tiga belas",
+    "dua belas",
+    "empat belas",
+    "Jumlah semua ialah empat belas. Bahagian A ada enam benih. Berapakah benih di Bahagian B?",
+    "Bahagian A ada sembilan benih dan Bahagian B ada sembilan benih. Berapakah jumlah semua?",
+    "tujuh belas",
+    "lapan belas",
+    "sembilan belas",
+    "Aina ada dua belas benih. Tujuh benih diletakkan di Bahagian B. Berapakah benih di Bahagian A?",
+    "Suku ada lapan benih untuk dua bekas. Bahagian A sudah diisi lima benih. Berapa benih untuk Bahagian B?",
+    "Jumlah semua ialah satu. Jika Bahagian A ada sifar benih, berapakah benih di Bahagian B?",
+    "Pasangan satu digit manakah yang membentuk lima belas?",
+    "tujuh dan tujuh",
+    "lapan dan enam",
+    "sembilan dan enam",
+    "Jumlah semua ialah tujuh belas. Satu bahagian ialah lapan. Apakah bahagian satu lagi?"
+  ]
+}

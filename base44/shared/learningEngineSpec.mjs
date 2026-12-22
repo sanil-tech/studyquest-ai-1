@@ -22,6 +22,17 @@ const FORBIDDEN_CLIENT_KEYS = new Set([
   "correctIndex",
   "correct_answer",
   "serverSecret",
+  "resolvedWhole",
+  "resolvedPartA",
+  "resolvedPartB",
+  "resolvedDiagram",
+]);
+
+const STRICT_PENGUKUHAN_FORBIDDEN_KEYS = new Set([
+  "answer",
+  "bond",
+  "reason",
+  "hint2",
 ]);
 
 function isNonEmptyString(v) {
@@ -150,12 +161,30 @@ export function validateMissionSpec(spec, { audioManifest = null, requireAllAudi
   return { valid: errors.length === 0, errors, clipCount };
 }
 
+function scrubDiagram(diagram, diagramAlways) {
+  if (!diagram || typeof diagram !== "object") return undefined;
+  if (diagramAlways === false) return undefined;
+  const clean = { ...diagram };
+  delete clean.resolvedWhole;
+  delete clean.resolvedPartA;
+  delete clean.resolvedPartB;
+  if (clean.unknown === "whole") clean.whole = null;
+  if (clean.unknown === "partA") clean.partA = null;
+  if (clean.unknown === "partB") clean.partB = null;
+  if (clean.unknown === "bothParts") {
+    clean.partA = null;
+    clean.partB = null;
+  }
+  return clean;
+}
+
 /**
- * Strips server-authoritative answer keys (and optionally exclusive post-answer
- * reasons) from `stops.pengukuhan.{core,bonus}` when preparing strict zero-key
- * client packages.
+ * Strips server-authoritative answer keys, hidden bond metadata, resolved diagram
+ * answers, hint2 spoilers, and exclusive post-answer reasons from
+ * `stops.pengukuhan.{core,bonus}` and `stops.misiAkhir.question` when preparing
+ * build-time zero-key client packages.
  */
-export function sanitizeClientMissionSpec(spec, { stripReasons = false } = {}) {
+export function sanitizeClientMissionSpec(spec, { stripReasons = true, includeMisiAkhir = true } = {}) {
   const clone = structuredClone(spec);
   const scrubQuestion = (q) => {
     if (!q || typeof q !== "object") return q;
@@ -169,7 +198,14 @@ export function sanitizeClientMissionSpec(spec, { stripReasons = false } = {}) {
     delete out.correct_index;
     delete out.correctIndex;
     delete out.correct_answer;
+    delete out.bond;
+    delete out.hint2;
     if (stripReasons) delete out.reason;
+    if (out.diagram) {
+      const cleanedDiagram = scrubDiagram(out.diagram, out.diagramAlways);
+      if (cleanedDiagram) out.diagram = cleanedDiagram;
+      else delete out.diagram;
+    }
     return out;
   };
   if (Array.isArray(clone?.stops?.pengukuhan?.core)) {
@@ -178,32 +214,47 @@ export function sanitizeClientMissionSpec(spec, { stripReasons = false } = {}) {
   if (Array.isArray(clone?.stops?.pengukuhan?.bonus)) {
     clone.stops.pengukuhan.bonus = clone.stops.pengukuhan.bonus.map(scrubQuestion);
   }
+  if (includeMisiAkhir && clone?.stops?.misiAkhir?.question) {
+    clone.stops.misiAkhir.question = scrubQuestion(clone.stops.misiAkhir.question);
+  }
   return clone;
 }
 
 /**
  * Ensures a client-facing MissionSpec payload does not leak server-only grading keys.
- * When `strictPengukuhan` is true, also rejects `answer` fields inside
- * `stops.pengukuhan.{core,bonus}`.
+ * When `strictPengukuhan` is true, recursively rejects `answer`, `bond`, `reason`,
+ * `hint2`, and unmasked unknown diagram values inside `stops.pengukuhan.*` and
+ * `stops.misiAkhir.question`.
  */
 export function assertClientSpecClean(payload, { strictPengukuhan = false } = {}) {
   const leaks = [];
+  const inProtectedSection = (p) =>
+    p.startsWith("stops.pengukuhan.core[") ||
+    p.startsWith("stops.pengukuhan.bonus[") ||
+    p.startsWith("stops.misiAkhir.question");
+
   const walk = (node, path) => {
     if (!node || typeof node !== "object") return;
     if (Array.isArray(node)) {
       node.forEach((item, idx) => walk(item, `${path}[${idx}]`));
       return;
     }
+    if (strictPengukuhan && inProtectedSection(path) && path.endsWith(".diagram")) {
+      if (node.unknown === "whole" && node.whole !== null && node.whole !== undefined) {
+        leaks.push(`${path}.whole`);
+      }
+      if (node.unknown === "partA" && node.partA !== null && node.partA !== undefined) {
+        leaks.push(`${path}.partA`);
+      }
+      if (node.unknown === "partB" && node.partB !== null && node.partB !== undefined) {
+        leaks.push(`${path}.partB`);
+      }
+    }
     for (const [k, v] of Object.entries(node)) {
       const nextPath = path ? `${path}.${k}` : k;
       if (FORBIDDEN_CLIENT_KEYS.has(k)) {
         leaks.push(nextPath);
-      } else if (
-        strictPengukuhan &&
-        k === "answer" &&
-        (nextPath.startsWith("stops.pengukuhan.core[") ||
-          nextPath.startsWith("stops.pengukuhan.bonus["))
-      ) {
+      } else if (strictPengukuhan && inProtectedSection(nextPath) && STRICT_PENGUKUHAN_FORBIDDEN_KEYS.has(k)) {
         leaks.push(nextPath);
       }
       walk(v, nextPath);
