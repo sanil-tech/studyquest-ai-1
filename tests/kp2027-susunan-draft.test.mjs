@@ -6,7 +6,7 @@ test("SP 1.1.3 has six demonstrations with distinct sort and count patterns",()=
  assert.deepEqual(explore.map(x=>x.kind),["sort","sort","line","line","ten","ten"]);
  assert.deepEqual(explore[2].values,[28,29,30,31]);
  assert.deepEqual(explore[3].values,[31,30,29,28]);
- assert.ok(!/tiga puluh(?! satu)/.test(mission.story)); 
+ assert.ok(!/tiga puluh(?! satu)/.test(mission.story));
  assert.deepEqual(finishQuestion.answer,[30]);
  assert.equal(recall.length,4);
  assert.equal(practice.length,4);

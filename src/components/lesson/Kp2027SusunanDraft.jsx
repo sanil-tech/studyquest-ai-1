@@ -39,7 +39,7 @@ function NumberLine({values,focus=-1,step=1,revealed=true}){
   {focus>=0&&<circle data-line-focus={values[focus]} cx={at(values[focus])} cy="54" r="7" fill="#f6b83b" stroke="#164c3d" strokeWidth="2"/>}
  </svg><figcaption>{step===10?"Setiap lompatan 10 unit.":"Setiap lompatan 1 unit."} {values[0]<values.at(-1)?"Ke kanan: menaik.":"Ke kiri: menurun."}</figcaption></figure>
 }
-function SeedModel({n}){return <div className="su-seed-model" style={{"--su-seed":`url(${seed})`"}}><Board trays={Math.floor(n/10)} loose={n%10}/><p className="font-bold text-center">{Math.floor(n/10)} puluh · {n%10} sa</p></div>;}
+function SeedModel({n}){return <div className="su-seed-model" style={{"--su-seed":`url(${seed})`}}><Board trays={Math.floor(n/10)} loose={n%10}/><p className="font-bold text-center">{Math.floor(n/10)} puluh · {n%10} sa</p></div>;}
 function LessonIntro({text,children,onNext,label}){const gate=usePrompt([text]);return <>{children}<p className="text-lg leading-relaxed">{text}</p><Action locked={!gate.unlocked} onClick={onNext}>{label}</Action></>;}
 function Demo({item,next}){
  const voice=useCompareVoice(),gate=usePrompt([item.spoken]);const focus=Number(String(voice.cue??"").split(":")[1]);
@@ -72,11 +72,11 @@ function Recall({entry,next}){
  <Action locked={!gate.unlocked} onClick={show?next:()=>S(true)}>{show?"Seterusnya":"Lihat jawapan"}</Action></>;
 }
 function EndCard({restart,onMap,award}){
- const voice=useCompareVoice();const gate=usePrompt([finish]);const [transfer,T]=useState(false),[celebrated,C]=useState(false);const celebration=usePracticeCelebration("susunan-end",voice.enabled);
+ const voice=useCompareVoice();const [transfer,T]=useState(false),[celebrated,C]=useState(false);const gate=usePrompt([transfer?extra:finish]);const celebration=usePracticeCelebration("susunan-end",voice.enabled);
  useEffect(()=>{if(gate.unlocked&&!celebrated){C(true);celebration.reward();}},[gate.unlocked,celebrated]);
  return <><MissionStoryFrame src={NUMBER_BOOK_ART.order} alt="Laluan kebun selepas papan tanda dilengkapkan."/><NumberBoardTrack values={[29,30,31]} caption="Laluan siap"/><p>{finish}</p>
  {award&&onMap&&<MissionEndReward reward={award} onMap={onMap} hasClip voiceEnabled={voice.enabled} voiceStatus={voice.failed?"blocked":gate.unlocked?"ended":"waiting"} sound={voice.enabled}/>}
- <button className={soft} disabled={!gate.unlocked} onClick={()=>{T(v=>!v);if(!transfer)voice.play([cueItem(extra)]);}}>Cuba di rumah (pilihan)</button>{transfer&&<p>{extra}</p>}
+ <button className={soft} disabled={!gate.unlocked} onClick={()=>T(v=>!v)}>Cuba di rumah (pilihan)</button>{transfer&&<p>{extra}</p>}
  <div className="flex flex-wrap justify-center gap-2"><button className={soft} disabled={!gate.unlocked&&!voice.failed} onClick={restart}>Ulang pengembaraan</button>{onMap?<button className={go} disabled={!gate.unlocked} onClick={onMap}>Kembali ke Peta</button>:<Link className={go} to="/admin/content-studio/peta-pulau">Kembali ke Peta</Link>}</div></>;
 }
 function BonusChoice({choose,skip}){const gate=usePrompt([interlude]);return <><p>{interlude}</p><div className="flex flex-wrap justify-center gap-2"><button className={go} disabled={!gate.unlocked} onClick={choose}>Cuba bonus</button><button className={soft} disabled={!gate.unlocked} onClick={skip}>Langkau bonus</button></div></>;}
