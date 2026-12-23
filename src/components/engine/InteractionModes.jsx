@@ -488,6 +488,11 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
   return (
     <>
       <p className="text-lg font-bold">{task.prompt}</p>
+      {!done && Array.isArray(task.visualSteps) && (
+        <ol className="list-decimal space-y-1 rounded-lg bg-emerald-50 py-3 pl-8 pr-3 text-base">
+          {task.visualSteps.map((instruction) => <li key={instruction}>{instruction}</li>)}
+        </ol>
+      )}
       <PartWholeBondDiagram
         whole={task.total}
         partA={partA}
@@ -728,7 +733,16 @@ export function RecallCardRunner({ recorded, entry, exploreMap, promptRecall, on
       <p className="text-lg font-bold">{entry.ask}</p>
       {show && (
         <>
-          {entry.widgetType === "part_whole_diagram" && entry.widgetProps ? (
+          {Array.isArray(entry.comparisonModels) ? (
+            <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+              {entry.comparisonModels.map((model, index) => (
+                <div key={index} className="min-w-0 rounded-xl border border-emerald-200 p-2">
+                  <p className="font-bold text-teal-950">{model.caption}</p>
+                  <PartWholeBondDiagram {...model} caption="" />
+                </div>
+              ))}
+            </div>
+          ) : entry.widgetType === "part_whole_diagram" && entry.widgetProps ? (
             <PartWholeBondDiagram {...entry.widgetProps} />
           ) : (
             Array.isArray(entry.values) && <NumberBoardTrack values={entry.values} caption="Lihat contoh" />

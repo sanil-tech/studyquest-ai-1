@@ -18,7 +18,7 @@ export function useComparePrompt(items){
  return {unlocked:key==="[]"||!voice.enabled||(voice.queueKey===key&&voice.ready),current:voice.queueKey===key};
 }
 export function CompareVoiceProvider({children,recorded=compareRecorded}){
- const [state,set]=useState({enabled:true,busy:false,cue:null,ready:false,failed:false,queueKey:"",playbackId:0});
+ const [state,set]=useState({enabled:true,busy:false,cue:null,ready:false,failed:false,errorKind:null,queueKey:"",playbackId:0});
  const enabled=useRef(true),serial=useRef(0),player=useRef(null),last=useRef([]),media=useRef(null),activeKey=useRef(null);
  const clean=useCallback(()=>{
   const p=player.current;player.current=null;
@@ -28,16 +28,16 @@ export function CompareVoiceProvider({children,recorded=compareRecorded}){
  },[]);
  const stop=useCallback(()=>{
   ++serial.current; activeKey.current=null; clean();
-  set(s=>({...s,busy:false,cue:null,ready:false,failed:false}));
+  set(s=>({...s,busy:false,cue:null,ready:false,failed:false,errorKind:null}));
  },[clean]);
  useEffect(()=>()=>{++serial.current;clean();},[clean]);
  const play=useCallback((payload)=>{
   ++serial.current; clean(); const token=serial.current;
   const items=payload.map(spoken).filter(x=>x?.text);
   last.current=items;activeKey.current=JSON.stringify(items);
-  set(s=>({...s,busy:enabled.current&&items.length>0,cue:null,ready:false,failed:false,queueKey:JSON.stringify(items),playbackId:token}));
+  set(s=>({...s,busy:enabled.current&&items.length>0,cue:null,ready:false,failed:false,errorKind:null,queueKey:JSON.stringify(items),playbackId:token}));
   if(!enabled.current||!items.length)return;
-  const finish=ok=>{if(token!==serial.current)return;clean();set(s=>({...s,busy:false,cue:null,ready:ok,failed:!ok}));};
+  const finish=(ok,errorKind="playback")=>{if(token!==serial.current)return;clean();set(s=>({...s,busy:false,cue:null,ready:ok,failed:!ok,errorKind:ok?null:errorKind}));};
   const run=i=>{
    if(token!==serial.current)return;
    clean();
@@ -80,7 +80,7 @@ export function CompareVoiceProvider({children,recorded=compareRecorded}){
     current.segmentTimer=setInterval(sync,25);
    }
    a.onerror=()=>finish(false);
-   a.play().catch(()=>{if(isCurrent())finish(false);});
+   a.play().catch(error=>{if(isCurrent())finish(false,error?.name==="NotAllowedError"?"autoplay":"playback");});
   };
   run(0);
  },[clean,recorded]);

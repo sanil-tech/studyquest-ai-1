@@ -392,10 +392,12 @@ function EngineLessonBody({
 
       {stage === 6 && (
         <Card kind="misi-akhir" title={spec.stops.misiAkhir.title}>
-          <MissionStoryFrame
-            src={spec.storyArt.opening.src}
-            alt={spec.stops.misiAkhir.artAlt || spec.storyArt.opening.alt}
-          />
+          {spec.stops.misiAkhir.showOpeningArt !== false && (
+            <MissionStoryFrame
+              src={spec.storyArt.opening.src}
+              alt={spec.stops.misiAkhir.artAlt || spec.storyArt.opening.alt}
+            />
+          )}
           {spec.stops.misiAkhir.question?.interactionMode === "single_choice" ? (
             <SingleChoiceRunner
               recorded={recorded}

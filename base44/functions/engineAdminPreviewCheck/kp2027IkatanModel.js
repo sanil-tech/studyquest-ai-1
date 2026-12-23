@@ -256,7 +256,8 @@ export const IKATAN_CUBA = Object.freeze([
     id: "ik-c1",
     interactionMode: "split_collection",
     prompt:
-      "Asingkan 6 benih kepada pasangan nombor baharu (selain 4 dan 2, termasuk tukar tempat). Ketik butang alih benih, kemudian tekan Semak agihan.",
+      "Asingkan 6 benih kepada pasangan nombor baharu. Jangan guna semula pasangan 4 dan 2, walaupun bertukar bekas.",
+    visualSteps: ["Lihat 4 benih dan 2 benih pada permulaan.","Ketik butang alih benih untuk mengubah kumpulan.","Tekan Semak agihan apabila sudah mendapat pasangan baharu."],
     read: "Asingkan enam benih kepada pasangan nombor baharu selain empat dan dua. Ketik butang alih benih, kemudian tekan Semak agihan.",
     total: 6,
     initialA: 4,
@@ -345,6 +346,7 @@ export const IKATAN_INGAT = Object.freeze([
     answer: "Tidak berubah. Bahagian boleh berubah, tetapi jumlah semua kekal sama.",
     widgetType: "part_whole_diagram",
     widgetProps: { whole: 6, partA: 3, partB: 3, showObjects: true, caption: "4 dan 2, atau 3 dan 3 — jumlah semua kekal 6" },
+    comparisonModels: [{"whole":6,"partA":4,"partB":2,"showObjects":true,"caption":"Sebelum: 4 dan 2"},{"whole":6,"partA":3,"partB":3,"showObjects":true,"caption":"Selepas: 3 dan 3"}],
   },
   {
     id: "ik-i2",

@@ -111,6 +111,7 @@ const rawPublic = {
     },
     misiAkhir: {
       title: "Lengkapkan dua bekas Suku",
+      showOpeningArt: false,
       artAlt: "Suku Penyu di bangku kebun dengan lapan benih untuk melengkapkan agihan ke dua bekas.",
       question: IKATAN_FINISH_QUESTION,
     },

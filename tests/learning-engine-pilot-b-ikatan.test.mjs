@@ -538,3 +538,15 @@ test("P1 S328 Paired Story Art, Stepped 4->9 Counting-On Cues & Year-1 BM Script
   const bonusClip = audioPlan.clips.find((c) => c.id === "ik-interlude");
   assert.equal(bonusClip.status, "awaiting-owner-approval");
 });
+
+
+test("S329D: recall compares two conserved arrangements, Cuba guides without revealing a new pair, final uses masked diagram", () => {
+  const [first, second] = publicSpec.stops.ingat[0].comparisonModels;
+  assert.deepEqual([first.partA, first.partB], [4, 2]);
+  assert.deepEqual([second.partA, second.partB], [3, 3]);
+  for (const m of [first, second]) assert.equal(m.partA + m.partB, m.whole);
+  assert.deepEqual(publicSpec.stops.cuba[0].visualSteps, IKATAN_CUBA[0].visualSteps);
+  assert.ok(publicSpec.stops.cuba[0].read.includes("selain empat dan dua"));
+  assert.equal(publicSpec.stops.misiAkhir.showOpeningArt, false);
+  assert.equal(publicSpec.stops.misiAkhir.question.diagram.partB, null);
+});

@@ -66,8 +66,8 @@ export function SukuVoiceControls() {
       </button>
       {voice.enabled && (
         <>
-          <button type="button" className={ENGINE_BUTTON_SOFT} onClick={voice.replay}>
-            Dengar semula
+          <button type="button" className={voice.errorKind === "autoplay" ? ENGINE_BUTTON_PRIMARY : ENGINE_BUTTON_SOFT} onClick={voice.replay}>
+            {voice.errorKind === "autoplay" ? "Dengar Suku" : "Dengar semula"}
           </button>
           {voice.busy && (
             <>
@@ -83,7 +83,9 @@ export function SukuVoiceControls() {
       )}
       {voice.failed && (
         <p role="status" className="w-full text-center text-sm text-amber-900">
-          Audio tidak dapat dimainkan. Dengar semula atau pilih mod senyap.
+          {voice.errorKind === "autoplay"
+            ? "Ketik Dengar Suku untuk mula. Pelayar memerlukan satu ketikan sebelum suara boleh dimainkan."
+            : "Audio tidak dapat dimainkan. Dengar semula atau pilih mod senyap."}
         </p>
       )}
     </div>
@@ -120,7 +122,7 @@ export function SukuActionButton({ children, onClick, locked = false }) {
         type="button"
         className={ENGINE_BUTTON_PRIMARY}
         disabled={locked || voice.busy}
-        data-suku-next={!voice.enabled ? "quiet" : voice.ready || voice.failed ? "ready" : undefined}
+        data-suku-next={!voice.enabled ? "quiet" : voice.ready ? "ready" : undefined}
         onClick={onClick}
       >
         {children}
