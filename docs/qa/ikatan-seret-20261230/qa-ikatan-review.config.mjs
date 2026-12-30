@@ -1,0 +1,2 @@
+import {defineConfig} from "vite"; import react from "@vitejs/plugin-react"; import path from "node:path";
+export default defineConfig({plugins:[react()],resolve:{alias:{"@":path.resolve("src")}},build:{outDir:"/tmp/ikatan-offline-dist",emptyOutDir:true,assetsInlineLimit:20000000,cssCodeSplit:false,modulePreload:false,rollupOptions:{input:path.resolve("qa-ikatan-review.html"),output:{inlineDynamicImports:true}}}});

@@ -327,7 +327,20 @@ export function SequenceOrGapRunner({ recorded, q, copy, onNext, practiceMode = 
 export function PartWholeDemoRunner({ recorded, item, onNext }) {
   const voice = useSukuVoice();
   const [frameIdx, setFrameIdx] = useState(0);
-  const frames = Array.isArray(item.frames) && item.frames.length ? item.frames : [item];
+  const [basketBusy, setBasketBusy] = useState(false);
+  const [zeroMoved, setZeroMoved] = useState(false);
+  const basketRef = useRef(null);
+  const storyBaskets = item.id?.startsWith("ik-teroka-");
+  const baseFrames = Array.isArray(item.frames) && item.frames.length ? item.frames : [item];
+  // Reuse the exact pre-approved Leda hint from Cuba 2. This extra visual
+  // rehearsal teaches emptying a basket before the existing 7-and-0 narration.
+  const zeroPrelude = item.id === "ik-teroka-3" && Boolean(recorded?.["Alih semua benih ke satu bekas sahaja supaya bekas satu lagi menjadi sifar, kemudian tekan Semak pasangan sifar."]?.url);
+  const frames = zeroPrelude ? [{
+    whole: 7, partA: 6, partB: 1, showObjects: true, focusTarget: "bothParts",
+    lead: "Jom kosongkan satu bakul! Seret satu benih dari Bahagian B ke Bahagian A.",
+    nextLabel: "Semak pasangan sifar",
+    cueSequence: [{text:"Alih semua benih ke satu bekas sahaja supaya bekas satu lagi menjadi sifar, kemudian tekan Semak pasangan sifar.", focus:"bond:bothParts"}],
+  }, ...baseFrames] : baseFrames;
   const frame = frames[frameIdx];
   const isLastFrame = frameIdx >= frames.length - 1;
 
@@ -368,18 +381,54 @@ export function PartWholeDemoRunner({ recorded, item, onNext }) {
         ? frame.focusTarget || null
         : null;
 
+  const isGuidedTransfer = item.id === "ik-teroka-2" && frameIdx === 0;
+  const isZeroPrelude = zeroPrelude && frameIdx === 0;
+  const visualA = isZeroPrelude && zeroMoved ? 7 : frame.partA;
+  const visualB = isZeroPrelude && zeroMoved ? 0 : frame.partB;
+  const canGuide = gate.unlocked && (isGuidedTransfer || (isZeroPrelude && !zeroMoved));
+  const handleGuidedTransfer = (delta) => {
+    if (!gate.unlocked) return;
+    if (isGuidedTransfer && delta === -1) setFrameIdx(1);
+    if (isZeroPrelude && delta === 1) setZeroMoved(true);
+  };
+  const next = () => {
+    if (basketBusy || !gate.unlocked) return;
+    if (isGuidedTransfer) {
+      basketRef.current?.animateTransfer("a");
+      return;
+    }
+    if (isZeroPrelude && !zeroMoved) return;
+    if (isLastFrame) onNext(); else setFrameIdx((i) => i + 1);
+  };
+
   return (
     <>
       <p className="text-lg font-semibold">{frame.lead || item.lead}</p>
+      {storyBaskets && (
+        <SeedBasketTransfer
+          ref={basketRef}
+          partA={visualA} partB={visualB} total={frame.whole}
+          minA={Math.max(0, frame.whole-9)} maxA={Math.min(9, frame.whole)}
+          enabled={canGuide} allowedFrom={isGuidedTransfer ? "a" : isZeroPrelude ? "b" : null}
+          onTransfer={handleGuidedTransfer} onBusyChange={setBasketBusy}
+          unknown={frame.unknown || null} hideTotal={frame.unknown === "whole"}
+          focus={cueFocus} counting={Boolean(frame.countingSteps) && frame.unknown === "partB"}
+          countStep={frame.countingSteps ? (showAllSteps ? frame.countingSteps.steps.length : visibleStepCount) : 0}
+          labelA={frame.labelA || "Bahagian A"} labelB={frame.labelB || "Bahagian B"}
+        />
+      )}
+      {isGuidedTransfer && gate.unlocked && <p className="text-center font-bold text-teal-900">Seret satu benih dari Bahagian A ke Bahagian B.</p>}
+      {isZeroPrelude && gate.unlocked && !zeroMoved && <button type="button" className={ENGINE_BUTTON_SOFT} disabled={basketBusy} onClick={() => basketRef.current?.animateTransfer("b")}>Alih 1 benih ke Bahagian A</button>}
+      <div className="le-demo-symbols" data-animate-tenframe={storyBaskets && frame.showTenFrame && cueFocus === "whole" ? "true" : undefined}>
       <PartWholeBondDiagram
         whole={frame.whole}
-        partA={frame.partA}
-        partB={frame.partB}
+        partA={visualA}
+        partB={visualB}
         unknown={frame.unknown || null}
-        showObjects={frame.showObjects !== false}
+        showObjects={!storyBaskets && frame.showObjects !== false}
         showTenFrame={Boolean(frame.showTenFrame)}
         focusTarget={cueFocus}
-        transferIndicator={frame.transferIndicator || null}
+        transferIndicator={storyBaskets ? null : frame.transferIndicator || null}
         countingSteps={frame.countingSteps || null}
         countingStepsActiveStep={activeCountStep}
         countingStepsVisibleCount={visibleStepCount}
@@ -389,6 +438,7 @@ export function PartWholeDemoRunner({ recorded, item, onNext }) {
         labelB={frame.labelB || "Bahagian B"}
         caption={frame.caption || item.title}
       />
+      </div>
       {(frame.reason || item.reason) && <p className="su-cue-text">{frame.reason || item.reason}</p>}
       {frames.length > 1 && (
         <p className="text-center text-xs font-bold text-teal-900">
@@ -396,10 +446,10 @@ export function PartWholeDemoRunner({ recorded, item, onNext }) {
         </p>
       )}
       <SukuActionButton
-        locked={!gate.unlocked}
-        onClick={() => (isLastFrame ? onNext() : setFrameIdx((i) => i + 1))}
+        locked={!gate.unlocked || basketBusy || (isZeroPrelude && !zeroMoved)}
+        onClick={next}
       >
-        {isLastFrame ? "Langkah seterusnya" : frame.nextLabel || "Lihat perubahan"}
+        {isLastFrame ? "Langkah seterusnya" : (item.id === "ik-teroka-1" && frameIdx === 0 ? "Lihat jumlah semua" : frame.nextLabel || "Lihat perubahan")}
       </SukuActionButton>
     </>
   );
@@ -415,6 +465,8 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
   const [feedback, setFeedback] = useState("");
   const [wrongAudioKey, setWrongAudioKey] = useState(task.hint);
   const [miss, setMiss] = useState(0);
+  const [basketBusy, setBasketBusy] = useState(false);
+  const basketRef = useRef(null);
 
   const partB = task.total - partA;
   const done = status === "done";
@@ -451,7 +503,7 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
   };
 
   const checkSplit = () => {
-    if (done || !gate.unlocked) return;
+    if (done || !gate.unlocked || basketBusy) return;
     const validBounds =
       partA >= minPart && partA <= maxPart && partB >= minPart && partB <= maxPart && partA + partB === task.total;
     let passed = validBounds;
@@ -489,15 +541,16 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
 
   return (
     <>
-      <p className="text-lg font-bold">{task.prompt}</p>
+      <p className="text-lg font-bold">{task.prompt.replace("Ketik butang alih, kemudian", "Seret benih ke bakul sebelah, kemudian")}</p>
       {!done && Array.isArray(task.visualSteps) && (
         <ol className="list-decimal space-y-1 rounded-lg bg-emerald-50 py-3 pl-8 pr-3 text-base">
-          {task.visualSteps.map((instruction) => <li key={instruction}>{instruction}</li>)}
+          {task.visualSteps.map((instruction) => <li key={instruction}>{instruction.replace("Ketik butang alih benih untuk mengubah kumpulan.", "Seret satu biji benih ke bakul sebelah untuk mengubah kumpulan.")}</li>)}
         </ol>
       )}
       <SeedBasketTransfer
+        ref={basketRef}
         partA={partA} partB={partB} minA={minA} maxA={maxA}
-        enabled={!done && gate.unlocked} onTransfer={move}
+        enabled={!done && gate.unlocked} onTransfer={move} onBusyChange={setBasketBusy}
         labelA={task.labelA || "Bahagian A"} labelB={task.labelB || "Bahagian B"}
       />
       <PartWholeBondDiagram
@@ -516,16 +569,16 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
           <button
             type="button"
             className={ENGINE_BUTTON_SOFT}
-            disabled={!gate.unlocked || partA <= minA}
-            onClick={() => move(-1)}
+            disabled={!gate.unlocked || basketBusy || partA <= minA}
+            onClick={() => basketRef.current?.animateTransfer("a")}
           >
             Alih 1 ke {task.labelB || "Bahagian B"} →
           </button>
           <button
             type="button"
             className={ENGINE_BUTTON_SOFT}
-            disabled={!gate.unlocked || partA >= maxA}
-            onClick={() => move(1)}
+            disabled={!gate.unlocked || basketBusy || partA >= maxA}
+            onClick={() => basketRef.current?.animateTransfer("b")}
           >
             ← Alih 1 ke {task.labelA || "Bahagian A"}
           </button>
@@ -549,7 +602,7 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
           </SukuActionButton>
         </>
       ) : (
-        <SukuActionButton locked={!gate.unlocked} onClick={checkSplit}>
+        <SukuActionButton locked={!gate.unlocked || basketBusy} onClick={checkSplit}>
           {task.confirmLabel || "Semak agihan"}
         </SukuActionButton>
       )}
