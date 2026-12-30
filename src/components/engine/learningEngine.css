@@ -348,3 +348,24 @@
     animation: none;
   }
 }
+
+/* Concrete manipulation before the symbolic bond. Pointer capture + touch-action
+   only on seeds; pupils can still scroll the rest of the lesson normally. */
+.le-basket-scene{max-width:36rem;margin:0 auto;padding:.75rem;border-radius:1.1rem;background:linear-gradient(145deg,#f5dbac,#b37c44);box-shadow:inset 0 0 0 1px #9c622f;}
+.le-basket-tip,.le-basket-total{margin:.25rem 0 .55rem;text-align:center;font-weight:800;color:#422006;}
+.le-basket-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;}
+.le-basket{min-width:0;padding:.45rem;border:4px solid #ae7946;border-radius:1.2rem;background:repeating-linear-gradient(25deg,#bc8a56 0 4px,#d5ad78 4px 8px);box-shadow:0 4px 5px #5b39194d;}
+.le-basket[data-seed-basket="b"]{border-color:#16847b}
+.le-basket[data-drop-ready="true"]{outline:4px solid #14695c;outline-offset:3px;}
+.le-basket-label{display:flex;align-items:center;justify-content:space-between;gap:.25rem;margin-bottom:.4rem;padding:.25rem .5rem;border-radius:.5rem;background:#fff9e8;color:#422006;font-weight:800;font-size:.85rem;}
+.le-basket-label strong{font-size:1.2rem;}
+.le-basket-interior{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));align-content:start;justify-items:center;gap:2px;min-height:9.2rem;padding:.3rem;border-radius:.8rem;background:radial-gradient(ellipse,#e6cb9e 20%,#a97c47 100%);box-shadow:inset 0 3px 7px #693d1a8c;}
+.le-basket-seed{width:44px;height:44px;padding:1px;border:0;border-radius:12px;background:transparent;touch-action:none;user-select:none;cursor:grab;}
+.le-basket-seed:disabled{cursor:default;}
+.le-basket-seed:focus-visible{outline:3px solid #164e63;outline-offset:1px;}
+.le-basket-seed-picture{display:block;width:100%;height:100%;background:var(--le-seed-img) center/contain no-repeat;filter:drop-shadow(1px 3px 2px #56340f66);pointer-events:none;}
+.le-basket-seed[data-drag-source="true"] .le-basket-seed-picture{opacity:0;}
+.le-basket-drag-ghost{position:fixed;z-index:2147483646;width:54px;height:54px;transform:translate(-50%,-50%);background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(2px 5px 4px #42200680);pointer-events:none;}
+.le-basket-empty{grid-column:1/-1;align-self:center;padding:1rem .2rem;color:#422006;font-weight:800;text-align:center;}
+.le-basket-total{margin:.65rem 0 0;border-radius:.55rem;background:#fff9e8;padding:.45rem;}
+@media(max-width:380px){.le-basket-scene{padding:.42rem}.le-basket-pair{gap:.4rem}.le-basket{padding:.25rem;border-width:3px}.le-basket-interior{padding:.15rem;grid-template-columns:repeat(2,minmax(44px,1fr));min-height:12rem}}
