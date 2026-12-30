@@ -1,6 +1,8 @@
 // src/components/engine/InteractionModes.jsx
 // Reusable data-driven interaction runners enforcing S309/S315 audio-cue & recovery invariants.
 import React, { useEffect, useRef, useState } from "react";
+import SeedBasketTransfer from "./SeedBasketTransfer";
+import { boundedSeedTransfer } from "./seedTransfer.mjs";
 import { Link } from "react-router-dom";
 import MissionStoryFrame from "@/components/lesson/MissionStoryFrame";
 import NumberBoardTrack from "@/components/lesson/NumberBoardTrack";
@@ -439,9 +441,9 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
 
   const move = (deltaA) => {
     if (done || !gate.unlocked) return;
-    const nextA = partA + deltaA;
-    if (nextA < minA || nextA > maxA) return;
-    setPartA(nextA);
+    const nextA = boundedSeedTransfer(partA, deltaA, task.total, minPart, maxPart);
+    if (nextA === partA) return;
+    setPartA((previous) => boundedSeedTransfer(previous, deltaA, task.total, minPart, maxPart));
     if (status === "wrong") {
       setStatus("idle");
       setFeedback("");
@@ -493,11 +495,16 @@ export function SplitCollectionRunner({ recorded, task, copy, onNext }) {
           {task.visualSteps.map((instruction) => <li key={instruction}>{instruction}</li>)}
         </ol>
       )}
+      <SeedBasketTransfer
+        partA={partA} partB={partB} minA={minA} maxA={maxA}
+        enabled={!done && gate.unlocked} onTransfer={move}
+        labelA={task.labelA || "Bahagian A"} labelB={task.labelB || "Bahagian B"}
+      />
       <PartWholeBondDiagram
         whole={task.total}
         partA={partA}
         partB={partB}
-        showObjects
+        showObjects={false}
         showTenFrame={task.total > 10}
         labelWhole="Jumlah semua"
         labelA={task.labelA || "Bahagian A"}
